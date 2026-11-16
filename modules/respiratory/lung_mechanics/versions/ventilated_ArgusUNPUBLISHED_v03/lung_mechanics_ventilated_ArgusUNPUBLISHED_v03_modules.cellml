@@ -81,7 +81,8 @@
         <variable name="alpha_LR" public_interface="out" units="dimensionless"/>
         <variable name="R_plwall" public_interface="in" units="Js_per_m6"/>
         <!-- glottal braking: after inspiration (t_floor >= T_I) the mouth-trachea resistance is raised by the factor
- 1 + a_G exp(-(t_floor - T_I)/tau_G); a_G = 0 turns it off.-->
+ 1 + a_G g_G, g_G = (s/tau_G) exp(1 - s/tau_G) with s = t_floor - T_I: zero at T_I, 1 at s = tau_G, then decaying.
+ a_G = 0 turns it off.-->
         <variable name="a_G" public_interface="in" units="dimensionless"/>
         <variable name="tau_G" public_interface="in" units="second"/>
         <variable name="g_G" public_interface="out" units="dimensionless"/>
@@ -94,15 +95,31 @@
                 <piecewise>
                     <piece>
                         <apply>
-                            <exp/>
+                            <times/>
                             <apply>
                                 <divide/>
                                 <apply>
                                     <minus/>
-                                    <ci>T_I</ci>
                                     <ci>t_floor</ci>
+                                    <ci>T_I</ci>
                                 </apply>
                                 <ci>tau_G</ci>
+                            </apply>
+                            <apply>
+                                <exp/>
+                                <apply>
+                                    <minus/>
+                                    <cn cellml:units="dimensionless">1</cn>
+                                    <apply>
+                                        <divide/>
+                                        <apply>
+                                            <minus/>
+                                            <ci>t_floor</ci>
+                                            <ci>T_I</ci>
+                                        </apply>
+                                        <ci>tau_G</ci>
+                                    </apply>
+                                </apply>
                             </apply>
                         </apply>
                         <apply>

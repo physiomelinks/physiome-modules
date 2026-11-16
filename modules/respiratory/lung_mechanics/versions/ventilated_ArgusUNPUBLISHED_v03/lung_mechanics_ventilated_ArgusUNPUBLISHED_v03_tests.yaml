@@ -9,10 +9,11 @@ notes: 'Mechanically-ventilated lung (author''s model): ventilator pressure P_ve
   alpha_LR is hard-coded to 1. The stretch volume q_str is the stressed alveolar volume q_A_stressed (q_A - q_A_us), so a
   lung stretch receptor on volume_stretch_port follows inflation; the equations are otherwise ventilated_ArgusUNPUBLISHED_v01''s,
   whose q_str is the constant 1 m3. This version adds glottal braking to ventilated_ArgusUNPUBLISHED_v02: after inspiration
-  (t_floor >= T_I) the mouth-trachea resistance R_mt is its unbraked value R_mt_0 times 1 + a_G exp(-(t_floor - T_I)/tau_G),
-  slowing early expiration; R_tb stays R_mt_0, and a_G = 0 gives ventilated_ArgusUNPUBLISHED_v02. With q_str in m3, a receptor
-  gain G_al of about 1e4-1.5e4 per_m3_s gives f_ls of about 6-12 Hz in quiet breathing (M. Shafizadegan, control_parasymp).
-  ALL VALUES ARE PROPOSED PLACEHOLDERS so the component can be verified; they are not a calibrated patient.
+  (t_floor >= T_I) the mouth-trachea resistance R_mt is its unbraked value R_mt_0 times 1 + a_G g_G, with g_G = (s/tau_G)
+  exp(1 - s/tau_G) and s = t_floor - T_I (zero at T_I, 1 at s = tau_G, then decaying), slowing early expiration; R_tb stays
+  R_mt_0, and a_G = 0 gives ventilated_ArgusUNPUBLISHED_v02. With q_str in m3, a receptor gain G_al of about 1e4-1.5e4 per_m3_s
+  gives f_ls of about 6-12 Hz in quiet breathing (M. Shafizadegan, control_parasymp). ALL VALUES ARE PROPOSED PLACEHOLDERS
+  so the component can be verified; they are not a calibrated patient.
 
 
   Ports of the versions of lung_mechanics (the same port types):

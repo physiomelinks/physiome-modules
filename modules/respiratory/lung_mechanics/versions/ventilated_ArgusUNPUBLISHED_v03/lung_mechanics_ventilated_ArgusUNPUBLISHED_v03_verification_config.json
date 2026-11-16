@@ -60,15 +60,15 @@
     },
     {
       "description": "glottal braking: R_mt = R_mt_0 (1 + a_G g_G), with g_G in [0, 1]",
-      "expr": "np.max(np.abs(R_mt - R_mt_0*(1 + a_G*g_G))) <= 1e-9*np.max(np.abs(R_mt)) and np.all((g_G >= 0) & (g_G <= 1))"
+      "expr": "np.max(np.abs(R_mt - R_mt_0*(1 + a_G*g_G))) <= 1e-9*np.max(np.abs(R_mt)) and np.all((g_G >= 0) & (g_G <= 1 + 1e-12))"
     },
     {
-      "description": "g_G decays as exp(-t/tau_G) where it is on (d ln g_G/dt = -1/tau_G between samples where g_G > 1e-6, away from its switch-on)",
-      "expr": "(lambda m: np.all(np.abs(np.diff(np.log(np.where(g_G > 1e-6, g_G, 1.0)))[m]/np.diff(t)[m] + 1/tau_G) <= 1e-3/tau_G))((g_G[1:] > 1e-6) & (g_G[:-1] > 1e-6) & (g_G[1:] < g_G[:-1]))"
+      "description": "the braking switches on and off smoothly: g_G changes by at most 0.05 between samples",
+      "expr": "np.max(np.abs(np.diff(g_G))) <= 0.05"
     },
     {
-      "description": "the braking acts: R_mt rises to R_mt_0 (1 + a_G) after inspiration and equals R_mt_0 during inspiration (g_G = 0)",
-      "expr": "np.max(R_mt/R_mt_0) >= 1 + 0.9*a_G and np.min(g_G) == 0"
+      "description": "the braking acts: R_mt reaches R_mt_0 (1 + a_G) after inspiration and equals R_mt_0 during inspiration (g_G = 0)",
+      "expr": "np.max(R_mt/R_mt_0) >= 1 + 0.99*a_G and np.min(g_G) == 0"
     }
   ],
   "bc_sweep": {
