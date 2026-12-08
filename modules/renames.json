@@ -3243,5 +3243,956 @@
     "ArgusUNPUBLISHED_v01"
    ]
   }
- ]
+ ],
+ "heart_parameters": {
+  "version": 1,
+  "description": "circulatory_autogen's flat heart -> the heart supermodule, for cuflynx-upgrade heart. heart_versions: the split version replacing each flat version, and instances it adds. parameters and outputs: each flat name -> its submodule (under the heart's instance) or instance; parameter values are multiplied by factor. derived: parameters the listed flat versions compute from another. rho, T, T_min and l_eff stay global. Written by python -m physiome_modules_testing.release renames from physiome_modules_testing/heart_renames.py.",
+  "heart_versions": [
+   {
+    "from": [
+     "heart",
+     "vp"
+    ],
+    "to": [
+     "heart",
+     "Argus2026_v01"
+    ]
+   },
+   {
+    "from": [
+     "heart",
+     "vp_LVprop"
+    ],
+    "to": [
+     "heart",
+     "Argus2026_v01"
+    ]
+   },
+   {
+    "from": [
+     "heart",
+     "vp_wCont"
+    ],
+    "to": [
+     "heart",
+     "controlled_Argus2026_v01"
+    ]
+   },
+   {
+    "from": [
+     "heart",
+     "vp_wCont_ASD"
+    ],
+    "to": [
+     "heart",
+     "controlled_Argus2026_v01"
+    ],
+    "add_instances": [
+     {
+      "name": "asd_shunt",
+      "module_type": "resistor",
+      "module_subtype": "pp",
+      "from_submodule": "la",
+      "to_submodule": "ra"
+     }
+    ]
+   },
+   {
+    "from": [
+     "heart",
+     "vp_wCont_nonstiff"
+    ],
+    "to": [
+     "heart",
+     "nonstiff_Argus2026_v01"
+    ]
+   }
+  ],
+  "parameters": [
+   {
+    "old": "A_nn_aov",
+    "new": [
+     {
+      "submodule": "aov",
+      "param": "A_nn",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "A_nn_miv",
+    "new": [
+     {
+      "submodule": "miv",
+      "param": "A_nn",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "A_nn_puv",
+    "new": [
+     {
+      "submodule": "puv",
+      "param": "A_nn",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "A_nn_trv",
+    "new": [
+     {
+      "submodule": "trv",
+      "param": "A_nn",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "E_la_A",
+    "new": [
+     {
+      "submodule": "la",
+      "param": "E_A",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "E_la_B",
+    "new": [
+     {
+      "submodule": "la",
+      "param": "E_B",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "E_lv_A",
+    "new": [
+     {
+      "submodule": "lv",
+      "param": "E_A",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "E_lv_B",
+    "new": [
+     {
+      "submodule": "lv",
+      "param": "E_B",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "E_ra_A",
+    "new": [
+     {
+      "submodule": "ra",
+      "param": "E_A",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "E_ra_B",
+    "new": [
+     {
+      "submodule": "ra",
+      "param": "E_B",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "E_rv_A",
+    "new": [
+     {
+      "submodule": "rv",
+      "param": "E_A",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "E_rv_B",
+    "new": [
+     {
+      "submodule": "rv",
+      "param": "E_B",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "K_vc_aov",
+    "new": [
+     {
+      "submodule": "aov",
+      "param": "K_vc",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "K_vc_miv",
+    "new": [
+     {
+      "submodule": "miv",
+      "param": "K_vc",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "K_vc_puv",
+    "new": [
+     {
+      "submodule": "puv",
+      "param": "K_vc",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "K_vc_trv",
+    "new": [
+     {
+      "submodule": "trv",
+      "param": "K_vc",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "K_vo_aov",
+    "new": [
+     {
+      "submodule": "aov",
+      "param": "K_vo",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "K_vo_miv",
+    "new": [
+     {
+      "submodule": "miv",
+      "param": "K_vo",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "K_vo_puv",
+    "new": [
+     {
+      "submodule": "puv",
+      "param": "K_vo",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "K_vo_trv",
+    "new": [
+     {
+      "submodule": "trv",
+      "param": "K_vo",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "M_rg_aov",
+    "new": [
+     {
+      "submodule": "aov",
+      "param": "M_rg",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "M_rg_miv",
+    "new": [
+     {
+      "submodule": "miv",
+      "param": "M_rg",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "M_rg_puv",
+    "new": [
+     {
+      "submodule": "puv",
+      "param": "M_rg",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "M_rg_trv",
+    "new": [
+     {
+      "submodule": "trv",
+      "param": "M_rg",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "M_st_aov",
+    "new": [
+     {
+      "submodule": "aov",
+      "param": "M_st",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "M_st_miv",
+    "new": [
+     {
+      "submodule": "miv",
+      "param": "M_st",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "M_st_puv",
+    "new": [
+     {
+      "submodule": "puv",
+      "param": "M_st",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "M_st_trv",
+    "new": [
+     {
+      "submodule": "trv",
+      "param": "M_st",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "R_ASD",
+    "new": [
+     {
+      "instance": "asd_shunt",
+      "param": "R",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "T_ac",
+    "new": [
+     {
+      "submodule": "ra",
+      "param": "T_c",
+      "factor": 1.0
+     },
+     {
+      "submodule": "la",
+      "param": "T_c",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "T_ar",
+    "new": [
+     {
+      "submodule": "ra",
+      "param": "T_r",
+      "factor": 1.0
+     },
+     {
+      "submodule": "la",
+      "param": "T_r",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "T_vc",
+    "new": [
+     {
+      "submodule": "rv",
+      "param": "T_c",
+      "factor": 1.0
+     },
+     {
+      "submodule": "lv",
+      "param": "T_c",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "T_vr",
+    "new": [
+     {
+      "submodule": "rv",
+      "param": "T_r",
+      "factor": 1.0
+     },
+     {
+      "submodule": "lv",
+      "param": "T_r",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "q_la_init",
+    "new": [
+     {
+      "submodule": "la",
+      "param": "q_init",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "q_la_us",
+    "new": [
+     {
+      "submodule": "la",
+      "param": "q_us",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "q_lv_init",
+    "new": [
+     {
+      "submodule": "lv",
+      "param": "q_init",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "q_lv_us",
+    "new": [
+     {
+      "submodule": "lv",
+      "param": "q_us",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "q_ra_init",
+    "new": [
+     {
+      "submodule": "ra",
+      "param": "q_init",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "q_ra_us",
+    "new": [
+     {
+      "submodule": "ra",
+      "param": "q_us",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "q_rv_init",
+    "new": [
+     {
+      "submodule": "rv",
+      "param": "q_init",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "q_rv_us",
+    "new": [
+     {
+      "submodule": "rv",
+      "param": "q_us",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "t_astart",
+    "new": [
+     {
+      "submodule": "ra",
+      "param": "t_start",
+      "factor": 1.0
+     },
+     {
+      "submodule": "la",
+      "param": "t_start",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "t_vstart",
+    "new": [
+     {
+      "submodule": "rv",
+      "param": "t_start",
+      "factor": 1.0
+     },
+     {
+      "submodule": "lv",
+      "param": "t_start",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "v_ref_aov",
+    "new": [
+     {
+      "submodule": "aov",
+      "param": "v_ref",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "v_ref_miv",
+    "new": [
+     {
+      "submodule": "miv",
+      "param": "v_ref",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "v_ref_puv",
+    "new": [
+     {
+      "submodule": "puv",
+      "param": "v_ref",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "v_ref_trv",
+    "new": [
+     {
+      "submodule": "trv",
+      "param": "v_ref",
+      "factor": 1.0
+     }
+    ]
+   }
+  ],
+  "derived": [
+   {
+    "old": "E_lv_A",
+    "new": [
+     {
+      "submodule": "la",
+      "param": "E_A",
+      "factor": 0.02
+     }
+    ],
+    "heart_versions": [
+     [
+      "heart",
+      "vp_LVprop"
+     ]
+    ],
+    "formula": "E_A_la = 0.02 * E_lv_A"
+   },
+   {
+    "old": "E_lv_A",
+    "new": [
+     {
+      "submodule": "ra",
+      "param": "E_A",
+      "factor": 0.02
+     }
+    ],
+    "heart_versions": [
+     [
+      "heart",
+      "vp_LVprop"
+     ]
+    ],
+    "formula": "E_A_ra = 0.02 * E_lv_A"
+   },
+   {
+    "old": "E_lv_A",
+    "new": [
+     {
+      "submodule": "rv",
+      "param": "E_A",
+      "factor": 0.8
+     }
+    ],
+    "heart_versions": [
+     [
+      "heart",
+      "vp_LVprop"
+     ]
+    ],
+    "formula": "E_A_rv = 0.8 * E_lv_A"
+   },
+   {
+    "old": "E_lv_B",
+    "new": [
+     {
+      "submodule": "la",
+      "param": "E_B",
+      "factor": 0.9
+     }
+    ],
+    "heart_versions": [
+     [
+      "heart",
+      "vp_LVprop"
+     ]
+    ],
+    "formula": "E_B_la = 0.9 * E_lv_B"
+   },
+   {
+    "old": "E_lv_B",
+    "new": [
+     {
+      "submodule": "ra",
+      "param": "E_B",
+      "factor": 0.9
+     }
+    ],
+    "heart_versions": [
+     [
+      "heart",
+      "vp_LVprop"
+     ]
+    ],
+    "formula": "E_B_ra = 0.9 * E_lv_B"
+   },
+   {
+    "old": "E_lv_B",
+    "new": [
+     {
+      "submodule": "rv",
+      "param": "E_B",
+      "factor": 0.6
+     }
+    ],
+    "heart_versions": [
+     [
+      "heart",
+      "vp_LVprop"
+     ]
+    ],
+    "formula": "E_B_rv = 0.6 * E_lv_B"
+   }
+  ],
+  "outputs": [
+   {
+    "old": "A_eff_aov",
+    "new": {
+     "submodule": "aov",
+     "variable": "A_eff"
+    }
+   },
+   {
+    "old": "A_eff_miv",
+    "new": {
+     "submodule": "miv",
+     "variable": "A_eff"
+    }
+   },
+   {
+    "old": "A_eff_puv",
+    "new": {
+     "submodule": "puv",
+     "variable": "A_eff"
+    }
+   },
+   {
+    "old": "A_eff_trv",
+    "new": {
+     "submodule": "trv",
+     "variable": "A_eff"
+    }
+   },
+   {
+    "old": "E_lv_A_wCont",
+    "new": {
+     "submodule": "lv",
+     "variable": "E_A_eff"
+    }
+   },
+   {
+    "old": "E_rv_A_wCont",
+    "new": {
+     "submodule": "rv",
+     "variable": "E_A_eff"
+    }
+   },
+   {
+    "old": "R_lin_aov",
+    "new": {
+     "submodule": "aov",
+     "variable": "R_lin"
+    }
+   },
+   {
+    "old": "R_lin_miv",
+    "new": {
+     "submodule": "miv",
+     "variable": "R_lin"
+    }
+   },
+   {
+    "old": "R_lin_puv",
+    "new": {
+     "submodule": "puv",
+     "variable": "R_lin"
+    }
+   },
+   {
+    "old": "R_lin_trv",
+    "new": {
+     "submodule": "trv",
+     "variable": "R_lin"
+    }
+   },
+   {
+    "old": "T_ac_wCont",
+    "new": {
+     "submodule": "ra",
+     "variable": "T_c_eff"
+    }
+   },
+   {
+    "old": "T_ar_wCont",
+    "new": {
+     "submodule": "ra",
+     "variable": "T_r_eff"
+    }
+   },
+   {
+    "old": "T_vc_wCont",
+    "new": {
+     "submodule": "lv",
+     "variable": "T_c_eff"
+    }
+   },
+   {
+    "old": "T_vr_wCont",
+    "new": {
+     "submodule": "lv",
+     "variable": "T_r_eff"
+    }
+   },
+   {
+    "old": "T_wCont",
+    "new": {
+     "submodule": "clock",
+     "variable": "T_eff"
+    }
+   },
+   {
+    "old": "chi_a",
+    "new": {
+     "submodule": "ra",
+     "variable": "chi"
+    }
+   },
+   {
+    "old": "chi_afloor",
+    "new": {
+     "submodule": "ra",
+     "variable": "chi_floor"
+    }
+   },
+   {
+    "old": "e_a",
+    "new": {
+     "submodule": "ra",
+     "variable": "e"
+    }
+   },
+   {
+    "old": "e_v",
+    "new": {
+     "submodule": "lv",
+     "variable": "e"
+    }
+   },
+   {
+    "old": "mt",
+    "new": {
+     "submodule": "clock",
+     "variable": "mt"
+    }
+   },
+   {
+    "old": "q_heart",
+    "new": null,
+    "reason": "sum of the four chambers (no single variable after the split)"
+   },
+   {
+    "old": "q_la",
+    "new": {
+     "submodule": "la",
+     "variable": "q"
+    }
+   },
+   {
+    "old": "q_lv",
+    "new": {
+     "submodule": "lv",
+     "variable": "q"
+    }
+   },
+   {
+    "old": "q_ra",
+    "new": {
+     "submodule": "ra",
+     "variable": "q"
+    }
+   },
+   {
+    "old": "q_rv",
+    "new": {
+     "submodule": "rv",
+     "variable": "q"
+    }
+   },
+   {
+    "old": "t_astart_norm",
+    "new": {
+     "submodule": "ra",
+     "variable": "t_start_norm"
+    }
+   },
+   {
+    "old": "t_vstart_norm",
+    "new": {
+     "submodule": "lv",
+     "variable": "t_start_norm"
+    }
+   },
+   {
+    "old": "u_la",
+    "new": {
+     "submodule": "la",
+     "variable": "u"
+    }
+   },
+   {
+    "old": "u_lv",
+    "new": {
+     "submodule": "lv",
+     "variable": "u"
+    }
+   },
+   {
+    "old": "u_ra",
+    "new": {
+     "submodule": "ra",
+     "variable": "u"
+    }
+   },
+   {
+    "old": "u_rv",
+    "new": {
+     "submodule": "rv",
+     "variable": "u"
+    }
+   },
+   {
+    "old": "v_aov",
+    "new": {
+     "submodule": "aov",
+     "variable": "v"
+    }
+   },
+   {
+    "old": "v_asd",
+    "new": {
+     "instance": "asd_shunt",
+     "variable": "v"
+    }
+   },
+   {
+    "old": "v_miv",
+    "new": {
+     "submodule": "miv",
+     "variable": "v"
+    }
+   },
+   {
+    "old": "v_puv",
+    "new": {
+     "submodule": "puv",
+     "variable": "v"
+    }
+   },
+   {
+    "old": "v_trv",
+    "new": {
+     "submodule": "trv",
+     "variable": "v"
+    }
+   },
+   {
+    "old": "vel_aov",
+    "new": {
+     "submodule": "aov",
+     "variable": "vel"
+    }
+   },
+   {
+    "old": "vel_miv",
+    "new": {
+     "submodule": "miv",
+     "variable": "vel"
+    }
+   },
+   {
+    "old": "vel_puv",
+    "new": {
+     "submodule": "puv",
+     "variable": "vel"
+    }
+   },
+   {
+    "old": "vel_trv",
+    "new": {
+     "submodule": "trv",
+     "variable": "vel"
+    }
+   }
+  ]
+ }
 }
