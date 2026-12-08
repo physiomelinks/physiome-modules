@@ -128,7 +128,7 @@ def test_heart_section_rows():
     assert [(r['old'], r['heart_versions']) for r in rv] == [('E_lv_A', [['heart', 'vp_LVprop']])]
     lvprop = {c[0] for c in library.load_version('heart', 'vp_LVprop').config['variables_and_units']}
     assert not {'E_ra_A', 'E_rv_A', 'E_la_A'} & lvprop
-    assert outputs['s'] == {'submodule': 'clock', 'variable': 's'}
+    assert outputs['mt'] == {'submodule': 'clock', 'variable': 'mt'}
     assert outputs['q_heart'] is None
     asd = {tuple(r['from']): r for r in section['heart_versions']}[('heart', 'vp_wCont_ASD')]
     assert asd['to'] == ['heart', 'controlled_Argus2026_v01']
