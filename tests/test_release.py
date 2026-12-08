@@ -105,7 +105,12 @@ def test_tags_are_calendar_tags(tag, ok):
     ('modules/heart/versions/vp/figures/f.png', False),
     ('modules/README.md', False),
     ('physiome_modules_testing/release.py', False),
-    ('system_models/cellular/SN_simple/SN_simple_module_array.json', False),
+    ('system_models/cellular/SN_simple/SN_simple_module_array.json', True),
+    ('system_models/cellular/SN_simple/SN_simple_obs_data.json', True),
+    ('system_models/closed_loop_cvs/3compartment/parameterisations/default/default_parameters.json', True),
+    ('system_models/cellular/SN_simple/SN_simple_system.yaml', False),
+    ('system_models/cellular/SN_simple/reference/SN_simple.cellml', False),
+    ('system_models/cellular/SN_simple/reference/SN_simple_module_array.json', False),
 ])
 def test_asset_content(path, ok):
     assert release.in_asset(path) is ok
@@ -131,6 +136,7 @@ def test_asset_is_reproducible_and_complete(tmp_path):
     assert meta['files'] == len(files) == len(meta['sha256'])
     assert all(hashlib.sha256(files[p]).hexdigest() == h for p, h in meta['sha256'].items())
     assert 'modules/renames.json' in files and 'LICENSE' in files
+    assert 'system_models/closed_loop_cvs/3compartment/3compartment_module_array.json' in files
     assert all(release.in_asset(p) for p in files)
     # every version's config, CellML and units are in it
     for v in library.version_index().values():
