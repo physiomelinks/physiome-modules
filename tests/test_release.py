@@ -3,12 +3,13 @@ itself, and a reproducible slim release asset (physiome_modules_testing.release)
 import hashlib
 import json
 import os
+import re
 import subprocess
 import tarfile
 
 import pytest
 
-from physiome_modules_testing import library, release
+from physiome_modules_testing import heart_renames, library, release
 
 ROOT = release.repo_root()
 
@@ -68,6 +69,70 @@ def test_builtin_same_maths_versions_keep_the_builtin_component():
         with open(index[new].path('modules_config.json')) as f:
             entry = json.load(f)[0]
         assert entry['component_type'] == f'{old[0]}_OLD'
+
+
+def _heart_targets(split, flat_pair):
+    '''{(where, name): (constants, CellML variable names)} of the instances a split heart version's
+    parameters and outputs go to: ("submodule", <name>) under the heart, ("instance", <added instance>).'''
+    targets = {('submodule', name): v for name, v in heart_renames.submodule_versions(split).items()}
+    for inst in heart_renames.ADDED_INSTANCES.get(flat_pair, []):
+        targets[('instance', inst['name'])] = library.load_version(inst['module_type'], inst['module_subtype'])
+    out = {}
+    for key, v in targets.items():
+        constants = {c[0] for c in v.config['variables_and_units'] if c[3] in ('constant', 'global_constant')}
+        with open(v.cellml_path) as f:
+            variables = set(re.findall(r'<variable[^>]*\bname="([^"]+)"', f.read()))
+        out[key] = (constants, variables)
+    return out
+
+
+def _where(target):
+    return ('instance', target['instance']) if 'instance' in target else ('submodule', target['submodule'])
+
+
+@pytest.mark.parametrize('flat_pair', sorted(heart_renames.HEART_VERSIONS), ids=lambda p: '/'.join(p))
+def test_heart_section_targets_exist(flat_pair):
+    '''Every global constant and variable of a flat heart version maps, in renames.json's heart_parameters
+    section, to a constant or CellML variable of the split version's submodule or added instance (or to
+    null, for an output with no single variable).'''
+    section = heart_renames.section()
+    targets = _heart_targets(heart_renames.HEART_VERSIONS[flat_pair], flat_pair)
+    flat = library.load_version(*flat_pair)
+    kinds = {c[0]: c[3] for c in flat.config['variables_and_units']}
+    params = {r['old']: r['new'] for r in section['parameters']}
+    outputs = {r['old']: r['new'] for r in section['outputs']}
+    derived = [r for r in section['derived'] if list(flat_pair) in r['heart_versions']]
+    problems = []
+    for name, kind in kinds.items():
+        if kind == 'global_constant' and name not in heart_renames.SHARED_GLOBALS:
+            for t in params.get(name) or [None]:
+                if t is None or t['param'] not in targets[_where(t)][0]:
+                    problems.append(f'constant {name} -> {t}')
+        elif kind == 'variable':
+            t = outputs.get(name, 'missing')
+            if t == 'missing' or (t is not None and t['variable'] not in targets[_where(t)][1]):
+                problems.append(f'variable {name} -> {t}')
+    for r in derived:
+        problems += [f'derived {r["old"]} -> {t}' for t in r['new'] if t['param'] not in targets[_where(t)][0]]
+    assert not problems, '\n'.join(problems)
+
+
+def test_heart_section_rows():
+    section = heart_renames.section()
+    params = {r['old']: r['new'] for r in section['parameters']}
+    outputs = {r['old']: r['new'] for r in section['outputs']}
+    assert params['T_ac'] == [{'submodule': 'ra', 'param': 'T_c', 'factor': 1.0},
+                              {'submodule': 'la', 'param': 'T_c', 'factor': 1.0}]
+    assert params['R_ASD'] == [{'instance': 'asd_shunt', 'param': 'R', 'factor': 1.0}]
+    rv = [r for r in section['derived'] if r['new'] == [{'submodule': 'rv', 'param': 'E_A', 'factor': 0.8}]]
+    assert [(r['old'], r['heart_versions']) for r in rv] == [('E_lv_A', [['heart', 'vp_LVprop']])]
+    lvprop = {c[0] for c in library.load_version('heart', 'vp_LVprop').config['variables_and_units']}
+    assert not {'E_ra_A', 'E_rv_A', 'E_la_A'} & lvprop
+    assert outputs['s'] == {'submodule': 'clock', 'variable': 's'}
+    assert outputs['q_heart'] is None
+    asd = {tuple(r['from']): r for r in section['heart_versions']}[('heart', 'vp_wCont_ASD')]
+    assert asd['to'] == ['heart', 'controlled_Argus2026_v01']
+    assert [i['name'] for i in asd['add_instances']] == ['asd_shunt']
 
 
 @pytest.mark.parametrize('pair', LIBCUFLYNX_PAIRS, ids=lambda p: '/'.join(p))
