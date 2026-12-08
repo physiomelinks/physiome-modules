@@ -1,6 +1,7 @@
 """The pinned physiome_schemas release (physiome_modules_testing/data/physiome_schemas) and its update command."""
 import json
 import os
+import re
 import subprocess
 import urllib.error
 import urllib.request
@@ -9,7 +10,7 @@ import pytest
 
 from physiome_modules_testing import physiome_schemas
 
-NAMES = ['module_array.schema.json', 'module_config.schema.json', 'parameters.schema.json']
+NAMES = ['module_array.schema.json', 'module_config.schema.json', 'obs_data.schema.json', 'parameters.schema.json']
 
 
 def test_the_pinned_schemas_are_physiome_schemas():
@@ -19,6 +20,14 @@ def test_the_pinned_schemas_are_physiome_schemas():
     assert physiome_schemas.schema_names() == NAMES
     for name in NAMES:
         assert physiome_schemas.schema(name)['$id'] == f'{pin["repository"]}/schemas/{name}'
+
+
+def test_the_structure_checks_use_only_pinned_schemas():
+    '''Every schema the structure suite validates against is in the pinned release: none comes from libcuflynx.'''
+    with open(os.path.join(os.path.dirname(physiome_schemas.__file__), 'suite', 'test_structure.py')) as f:
+        used = set(re.findall(r"_validate\(path, '([^']+)'\)", f.read()))
+    assert 'obs_data.schema.json' in used
+    assert used <= set(physiome_schemas.schema_names()), sorted(used - set(physiome_schemas.schema_names()))
 
 
 def test_the_copy_matches_the_pinned_commit():
