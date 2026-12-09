@@ -38,7 +38,7 @@ physiome_modules_testing = ["templates/*.html", "templates/*.js", "data/*.json",
 # the libcuflynx a release's modules need: written into the release asset's physiome_modules_release.json
 # (README "Releases"). Raise it when the library starts using a newer libcuflynx.
 [tool.physiome_modules_testing.release]
-libcuflynx = ">=1.0.0"
+libcuflynx = ">=0.8.1"
 
 [tool.physiome_modules_testing.manifests]
 "index.json" = ["vessels", "heart"]
