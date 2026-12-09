@@ -9,7 +9,8 @@ modules and this library's renamed versions -- to the version that replaces it
 (library.legacy_renames()). It is committed, and tests/test_release.py checks it is in step.
 
 The asset is a tar.gz of the committed files libcuflynx needs to generate models: modules/ without
-the test specs, reports, figures, risk analyses and Markdown (SLIM_EXCLUDED), manifests/ and LICENSE,
+the test specs, reports, figures, risk analyses and Markdown (SLIM_EXCLUDED), system_models/ without
+reference/ and the test specs (SYSTEM_EXCLUDED), manifests/ and LICENSE,
 under one top directory physiome-modules-<tag>/, with physiome_modules_release.json: the tag, the commit, the
 libcuflynx it needs ([tool.physiome_modules_testing.release] libcuflynx in pyproject.toml), and every file's
 sha256. Members are sorted, with a fixed mtime, owner and mode, and gzip writes no name or time, so
@@ -32,9 +33,12 @@ RENAMES_FILE = 'renames.json'
 RELEASE_FILE = 'physiome_modules_release.json'
 ASSET_PREFIX = 'physiome-modules'   # the asset is <ASSET_PREFIX>-<tag>.tar.gz, its files under <ASSET_PREFIX>-<tag>/
 TAG_RE = re.compile(r'^v(\d{4})\.(\d{2})\.(\d+)$')
-ASSET_CONTENT = ('modules', 'manifests', 'LICENSE')
+ASSET_CONTENT = ('modules', 'system_models', 'manifests', 'LICENSE')
 # path parts and file name endings left out of the asset (reports, figures, analyses, test specs)
 SLIM_EXCLUDED_DIRS = {'risk', 'figures', 'source_figures', 'plots', 'results'}
+# left out of system_models/ too: circulatory_autogen's originals (reference/) and the test specs
+SYSTEM_EXCLUDED_DIRS = {'reference'}
+SYSTEM_EXCLUDED_SUFFIXES = ('_system.yaml',)
 SLIM_EXCLUDED_SUFFIXES = ('_references_proposed.bib', '.html', '.png', '.svg', '.jpg', '.jpeg', '.gif', '.pdf', '.ttl', '.npz', '.md',
                           '_tests.yaml', '_verification_config.json')
 FIXED_MTIME = 0
@@ -103,6 +107,9 @@ def in_asset(path):
     if parts[0] not in ASSET_CONTENT:
         return False
     if SLIM_EXCLUDED_DIRS.intersection(parts[:-1]):
+        return False
+    if parts[0] == 'system_models' and (SYSTEM_EXCLUDED_DIRS.intersection(parts[:-1])
+                                        or parts[-1].endswith(SYSTEM_EXCLUDED_SUFFIXES)):
         return False
     return not parts[-1].endswith(SLIM_EXCLUDED_SUFFIXES)
 

@@ -303,7 +303,8 @@ libcuflynx release fetches one yet: users point `module_library_dirs` at a check
   `tests/test_release.py` and `tests/test_structure.py`, builds `physiome-modules-<tag>.tar.gz` and its
   `.sha256` (`python -m physiome_modules_testing.release asset <tag>`), and publishes them as the GitHub release. The
   asset is `modules/` without the test specs (`*_tests.yaml`, `*_verification_config.json`), reports,
-  figures, risk analyses, proposed citations and Markdown, plus `manifests/`, `LICENSE` and
+  figures, risk analyses, proposed citations and Markdown; `system_models/` without `reference/` (circulatory_autogen's
+  originals) and the test specs (`*_system.yaml`), so the examples come with the download; plus `manifests/`, `LICENSE` and
   `physiome_modules_release.json` (tag, commit, the libcuflynx it needs and every file's sha256), under one
   directory `physiome-modules-<tag>/`. The same commit always builds the same bytes, so a published sha256 can be
   checked by rebuilding. A manual run of the workflow (`workflow_dispatch`) builds the asset of a
