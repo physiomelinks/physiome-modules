@@ -220,6 +220,13 @@ def test_asset_is_reproducible_and_complete(tmp_path):
                 assert p in files, f'{p} missing from the asset ({rel_dir})'
 
 
+def test_libcuflynx_requirement_admits_the_first_downloading_libcuflynx():
+    '''libcuflynx 0.8.1 is the first that downloads the library (Q-0309): the requirement must not warn it.'''
+    from packaging.specifiers import SpecifierSet
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    assert SpecifierSet(release.libcuflynx_requirement(root)).contains('0.8.1')
+
+
 def test_libcuflynx_requirement_is_the_built_commits(tmp_path):
     '''The asset's libcuflynx requirement is read from the commit being built, not the working tree.'''
     repo = tmp_path / 'r'

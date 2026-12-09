@@ -310,7 +310,7 @@ libcuflynx release fetches one yet: users point `module_library_dirs` at a check
   checked by rebuilding. A manual run of the workflow (`workflow_dispatch`) builds the asset of a
   branch as a workflow artifact without publishing it.
 - **The libcuflynx it needs.** `[tool.physiome_modules_testing.release] libcuflynx` in `pyproject.toml` (e.g.
-  `">=1.0.0"`) goes into the release file, for a reader to check against its libcuflynx.
+  `">=0.8.1"`, the first libcuflynx that downloads the library) goes into the release file, for a reader to check against its libcuflynx.
   Raise it in the PR that makes the library depend on a newer libcuflynx (a new config key, a format
   change), to the first libcuflynx release that has it.
 - **Renames.** `modules/renames.json` lists every (module_type, module_subtype) the library no longer has
