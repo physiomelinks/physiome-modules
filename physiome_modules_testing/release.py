@@ -64,7 +64,9 @@ def junction_renames():
 def renames_document():
     '''modules/renames.json's content: every old pair and the version that replaces it, sorted. A pair
     renamed to a junction version gets that junction's entry (for cuflynx-upgrade junctions), so
-    `cuflynx-upgrade module-names` never renames to a version the library no longer has.'''
+    `cuflynx-upgrade module-names` never renames to a version the library no longer has.
+    "heart_parameters" maps the flat heart onto the heart supermodule (heart_renames.section()).'''
+    from physiome_modules_testing import heart_renames
     from physiome_modules_testing.library import legacy_renames
     junctions = junction_renames()
     rows = {}
@@ -79,7 +81,8 @@ def renames_document():
                             'renamed versions. Entries with "by": "cuflynx-upgrade junctions" are the junction '
                             'module types, which that command converts (it renames variables too). Written by '
                             'python -m physiome_modules_testing.release renames.'),
-            'renames': [rows[old] for old in sorted(rows)]}
+            'renames': [rows[old] for old in sorted(rows)],
+            'heart_parameters': heart_renames.section()}
 
 
 def renames_text():
