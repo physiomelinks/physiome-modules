@@ -3808,6 +3808,61 @@
       "factor": 1.0
      }
     ]
+   },
+   {
+    "old": "Delta_E_lv",
+    "new": [
+     {
+      "submodule": "lv",
+      "param": "Delta_E",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "Delta_E_rv",
+    "new": [
+     {
+      "submodule": "rv",
+      "param": "Delta_E",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "Delta_T",
+    "new": [
+     {
+      "submodule": "clock",
+      "param": "Delta_T",
+      "factor": 1.0
+     }
+    ]
+   },
+   {
+    "old": "u_intraThor",
+    "new": [
+     {
+      "submodule": "ra",
+      "param": "u_ext",
+      "factor": 1.0
+     },
+     {
+      "submodule": "rv",
+      "param": "u_ext",
+      "factor": 1.0
+     },
+     {
+      "submodule": "la",
+      "param": "u_ext",
+      "factor": 1.0
+     },
+     {
+      "submodule": "lv",
+      "param": "u_ext",
+      "factor": 1.0
+     }
+    ]
    }
   ],
   "derived": [

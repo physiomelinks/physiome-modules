@@ -8,7 +8,8 @@ them as modules/renames.json's "heart_parameters" section (release.renames_docum
 - "heart_versions": each flat heart version (named as after `cuflynx-upgrade module-names`) -> the split
   heart version that replaces it, and any instance it adds (heart vp_wCont_ASD: the asd_shunt resistor,
   from the la submodule to the ra submodule). A flat version not listed has no split version.
-- "parameters": each flat heart global constant -> the parameters it becomes, under the heart's own
+- "parameters": each flat heart global constant, and each control input left unconnected
+  (CONTROL_PORTS), -> the parameters it becomes, under the heart's own
   instance ({"submodule", "param"}) or another instance ({"instance", "param"}), each value times "factor".
 - "derived": parameters a flat version computes from another (heart vp_LVprop's right heart and atria
   from the left ventricle), with the formula; they apply to the versions in "heart_versions" only.
@@ -48,6 +49,13 @@ HEART_PARAM_TARGETS.update({'T_ac': ('ra la', 'T_c'), 'T_ar': ('ra la', 'T_r'), 
 for _v in VALVES:
     for _k in ('K_vo', 'K_vc', 'M_rg', 'M_st', 'A_nn', 'v_ref', 'Rmod_valve'):
         HEART_PARAM_TARGETS[f'{_k}_{_v}'] = (_v, _k)
+
+# flat heart control inputs (boundary conditions; 0 unless a controller drives them) -> (submodules,
+# boundary condition); a model that leaves one unconnected sets its value as a parameter
+CONTROL_PORTS = {'u_intraThor': ('ra rv la lv', 'u_ext'), 'Delta_E_rv': ('rv', 'Delta_E'),
+                 'Delta_E_lv': ('lv', 'Delta_E'), 'Delta_T': (CLOCK, 'Delta_T')}
+# flat heart ports the module array connects to vessels: no parameter
+CONNECTED_PORTS = ('u_root', 'u_par', 'v_ivc', 'v_svc', 'v_pvn')
 
 # heart_LVprop: the chamber parameter -> (the left-ventricle parameter it is computed from, factor)
 LVPROP = {'E_A_rv': ('E_lv_A', 0.8), 'E_A_ra': ('E_lv_A', 0.02), 'E_A_la': ('E_lv_A', 0.02),
@@ -115,8 +123,10 @@ def section():
     flat = {pair: library.load_version(*pair) for pair in HEART_VERSIONS}
     constants = sorted({c for v in flat.values() for c in _variables(v, 'global_constant')} - set(SHARED_GLOBALS))
     variables = sorted({c for v in flat.values() for c in _variables(v, 'variable')})
-    params = [{'old': old, 'new': [_target(i, param=HEART_PARAM_TARGETS[old][1], factor=1.0)
-                                   for i in HEART_PARAM_TARGETS[old][0].split()]} for old in constants]
+    ports = sorted({c for v in flat.values() for c in _variables(v, 'boundary_condition')} & set(CONTROL_PORTS))
+    targets = dict(HEART_PARAM_TARGETS, **CONTROL_PORTS)
+    params = [{'old': old, 'new': [_target(i, param=targets[old][1], factor=1.0) for i in targets[old][0].split()]}
+              for old in constants + ports]
     derived = [{'old': base, 'new': [_target(new.rsplit('_', 1)[1], param=new.rsplit('_', 1)[0], factor=factor)],
                 'heart_versions': [list(p) for p in LVPROP_VERSIONS],
                 'formula': f'{new} = {factor} * {base}'} for new, (base, factor) in sorted(LVPROP.items())]

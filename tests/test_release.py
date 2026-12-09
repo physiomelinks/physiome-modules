@@ -72,17 +72,19 @@ def test_builtin_same_maths_versions_keep_the_builtin_component():
 
 
 def _heart_targets(split, flat_pair):
-    '''{(where, name): (constants, CellML variable names)} of the instances a split heart version's
-    parameters and outputs go to: ("submodule", <name>) under the heart, ("instance", <added instance>).'''
+    '''{(where, name): (constants, CellML variable names, boundary conditions)} of the instances a split
+    heart version's parameters and outputs go to: ("submodule", <name>) under the heart, ("instance",
+    <added instance>).'''
     targets = {('submodule', name): v for name, v in heart_renames.submodule_versions(split).items()}
     for inst in heart_renames.ADDED_INSTANCES.get(flat_pair, []):
         targets[('instance', inst['name'])] = library.load_version(inst['module_type'], inst['module_subtype'])
     out = {}
     for key, v in targets.items():
-        constants = {c[0] for c in v.config['variables_and_units'] if c[3] in ('constant', 'global_constant')}
+        kinds = {c[0]: c[3] for c in v.config['variables_and_units']}
+        constants = {n for n, k in kinds.items() if k in ('constant', 'global_constant')}
         with open(v.cellml_path) as f:
             variables = set(re.findall(r'<variable[^>]*\bname="([^"]+)"', f.read()))
-        out[key] = (constants, variables)
+        out[key] = (constants, variables, {n for n, k in kinds.items() if k == 'boundary_condition'})
     return out
 
 
@@ -94,7 +96,7 @@ def _where(target):
 def test_heart_section_targets_exist(flat_pair):
     '''Every global constant and variable of a flat heart version maps, in renames.json's heart_parameters
     section, to a constant or CellML variable of the split version's submodule or added instance (or to
-    null, for an output with no single variable).'''
+    null, for an output with no single variable); every control input to a boundary condition there.'''
     section = heart_renames.section()
     targets = _heart_targets(heart_renames.HEART_VERSIONS[flat_pair], flat_pair)
     flat = library.load_version(*flat_pair)
@@ -108,6 +110,10 @@ def test_heart_section_targets_exist(flat_pair):
             for t in params.get(name) or [None]:
                 if t is None or t['param'] not in targets[_where(t)][0]:
                     problems.append(f'constant {name} -> {t}')
+        elif kind == 'boundary_condition' and name not in heart_renames.CONNECTED_PORTS:
+            for t in params.get(name) or [None]:
+                if t is None or t['param'] not in targets[_where(t)][2]:
+                    problems.append(f'control input {name} -> {t}')
         elif kind == 'variable':
             t = outputs.get(name, 'missing')
             if t == 'missing' or (t is not None and t['variable'] not in targets[_where(t)][1]):
@@ -130,6 +136,8 @@ def test_heart_section_rows():
     assert not {'E_ra_A', 'E_rv_A', 'E_la_A'} & lvprop
     assert outputs['mt'] == {'submodule': 'clock', 'variable': 'mt'}
     assert outputs['q_heart'] is None
+    assert params['u_intraThor'] == [{'submodule': c, 'param': 'u_ext', 'factor': 1.0} for c in ('ra', 'rv', 'la', 'lv')]
+    assert params['Delta_T'] == [{'submodule': 'clock', 'param': 'Delta_T', 'factor': 1.0}]
     asd = {tuple(r['from']): r for r in section['heart_versions']}[('heart', 'vp_wCont_ASD')]
     assert asd['to'] == ['heart', 'controlled_Argus2026_v01']
     assert [i['name'] for i in asd['add_instances']] == ['asd_shunt']
