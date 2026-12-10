@@ -102,7 +102,7 @@
   ],
   "to": [
    "arterial",
-   "vv_nonlinear"
+   "vv_nonlinear_visco"
   ],
   "by": "cuflynx-upgrade junctions",
   "variables": {
@@ -314,7 +314,7 @@
   ],
   "to": [
    "arterial",
-   "vv_nonlinear"
+   "vv_nonlinear_visco"
   ],
   "by": "cuflynx-upgrade junctions",
   "variables": {
@@ -524,7 +524,7 @@
   ],
   "to": [
    "arterial",
-   "vv_nonlinear"
+   "vv_nonlinear_visco"
   ],
   "by": "cuflynx-upgrade junctions",
   "variables": {

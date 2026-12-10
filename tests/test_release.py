@@ -59,6 +59,14 @@ def test_junction_entries_say_how_to_convert():
     assert renames[('inlet_flow', 'nn_constant_2')]['split'] == junctions[('inlet_flow', 'constant_2')]['split']
 
 
+def test_a_viscoelastic_junction_converts_to_a_viscoelastic_version():
+    '''A junction with a viscoelastic wall (K_tube_visco) keeps it: its replacement is a _visco version.'''
+    rows = [r for r in release.junction_renames().values() if r['from'][1].endswith('_visco') and r['to']]
+    assert rows
+    lost = [(r['from'], r['to']) for r in rows if not r['to'][1].endswith('_visco')]
+    assert not lost, f'junctions converted to a version without the viscoelastic wall: {lost}'
+
+
 def test_builtin_same_maths_versions_keep_the_builtin_component():
     '''The versions BUILTIN_SAME_MATHS maps circulatory_autogen's built-ins to are where renames.json
     sends them, and each is a version of its own (its component named <built-in>_OLD).'''
