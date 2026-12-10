@@ -1,0 +1,94 @@
+{
+  "derivations": [
+    {
+      "name": "ra_E_A",
+      "inputs": {
+        "E_lv": {
+          "parameter": "lv/E_A"
+        }
+      },
+      "fixed_constants": [
+        "ratio"
+      ],
+      "outputs": {
+        "E": "ra/E_A"
+      },
+      "cellml": "elastance_ratio.cellml"
+    },
+    {
+      "name": "ra_E_B",
+      "inputs": {
+        "E_lv": {
+          "parameter": "lv/E_B"
+        }
+      },
+      "fixed_constants": [
+        "ratio"
+      ],
+      "outputs": {
+        "E": "ra/E_B"
+      },
+      "cellml": "elastance_ratio.cellml"
+    },
+    {
+      "name": "rv_E_A",
+      "inputs": {
+        "E_lv": {
+          "parameter": "lv/E_A"
+        }
+      },
+      "fixed_constants": [
+        "ratio"
+      ],
+      "outputs": {
+        "E": "rv/E_A"
+      },
+      "cellml": "elastance_ratio.cellml"
+    },
+    {
+      "name": "rv_E_B",
+      "inputs": {
+        "E_lv": {
+          "parameter": "lv/E_B"
+        }
+      },
+      "fixed_constants": [
+        "ratio"
+      ],
+      "outputs": {
+        "E": "rv/E_B"
+      },
+      "cellml": "elastance_ratio.cellml"
+    },
+    {
+      "name": "la_E_A",
+      "inputs": {
+        "E_lv": {
+          "parameter": "lv/E_A"
+        }
+      },
+      "fixed_constants": [
+        "ratio"
+      ],
+      "outputs": {
+        "E": "la/E_A"
+      },
+      "cellml": "elastance_ratio.cellml"
+    },
+    {
+      "name": "la_E_B",
+      "inputs": {
+        "E_lv": {
+          "parameter": "lv/E_B"
+        }
+      },
+      "fixed_constants": [
+        "ratio"
+      ],
+      "outputs": {
+        "E": "la/E_B"
+      },
+      "cellml": "elastance_ratio.cellml"
+    }
+  ]
+}
