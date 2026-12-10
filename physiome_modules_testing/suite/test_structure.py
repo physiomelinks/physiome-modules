@@ -815,6 +815,51 @@ def test_licence_and_creator_rules():
 
 
 # ----------------------------------------------------------------------------------------------
+# boundary_condition_defaults (Q-0356, Q-0364; modules/README.md, "Boundary-condition defaults")
+# ----------------------------------------------------------------------------------------------
+
+def boundary_condition_defaults_problems(entry, default_parameters):
+    '''Each name in the entry's "boundary_condition_defaults" is one of its boundary_condition variables,
+    and its default parameterisation (``default_parameters``, the parameters file's dict) gives it a number.'''
+    flags = entry.get('boundary_condition_defaults', [])
+    bcs = {r[0] for r in entry.get('variables_and_units', []) if len(r) > 3 and r[3] == 'boundary_condition'}
+    problems = [f'boundary_condition_defaults: {b} is not a boundary_condition of the entry'
+                for b in flags if b not in bcs]
+    problems += [f'boundary_condition_defaults: {b} has no number in the default parameterisation'
+                 for b in flags if b in bcs
+                 and not isinstance((default_parameters.get(b) or {}).get('value'), (int, float))]
+    return problems
+
+
+def test_boundary_condition_defaults_name_boundary_conditions_with_a_default():
+    problems = []
+    for path in MODULE_CONFIGS:
+        with open(path) as f:
+            entries = json.load(f)
+        for e in entries:
+            if 'boundary_condition_defaults' not in e:
+                continue
+            dp = e.get('default_parameterisation', '')
+            pfile = os.path.join(os.path.dirname(path), 'parameterisations', dp, f'{dp}_parameters.json')
+            params = json.load(open(pfile)) if os.path.isfile(pfile) else {}
+            problems += [f'{os.path.relpath(path, MODULES_DIR)}: {p}'
+                         for p in boundary_condition_defaults_problems(e, params)]
+    assert not problems, '\n'.join(problems[:30])
+
+
+def test_boundary_condition_defaults_rules():
+    entry = {'variables_and_units': [['u_ext', 'J_per_m3', 'access', 'boundary_condition'],
+                                     ['R', 'Js_per_m6', 'access', 'constant']],
+             'boundary_condition_defaults': ['u_ext']}
+    assert boundary_condition_defaults_problems(entry, {'u_ext': {'value': 0.0}}) == []
+    assert 'has no number' in boundary_condition_defaults_problems(entry, {'u_ext': {'value': 'TODO'}})[0]
+    assert 'has no number' in boundary_condition_defaults_problems(entry, {})[0]
+    assert 'is not a boundary_condition' in boundary_condition_defaults_problems(
+        dict(entry, boundary_condition_defaults=['R']), {'R': {'value': 1.0}})[0]
+    assert boundary_condition_defaults_problems({'variables_and_units': []}, {}) == []
+
+
+# ----------------------------------------------------------------------------------------------
 # required_citations and the bib key convention (2026-10-06; modules/README.md, "Citations")
 # ----------------------------------------------------------------------------------------------
 

@@ -267,6 +267,15 @@ keys (these, and the citation keys below), and both config formats carry them un
 `library.to_phlynx_entry`). The tools that write new config entries (`tools/restructure_to_versions.py`,
 `tools/import_from_libcuflynx.py`, `tools/split_module.py`) add them with `library.with_record_keys`.
 
+**Boundary-condition defaults.** An unconnected boundary condition takes the model's parameters file's
+value or, only if the entry lists it in `"boundary_condition_defaults"` (after `default_parameterisation`),
+the default parameterisation's; with neither, generation stops with an error naming it. List only the
+module's environment (`u_ext`, `u_intraThor`, `A_mem`, `A_ER`, `Vol`) and control offsets whose default
+means no control acting (`Delta_R`, `Delta_C`, `Delta_E`, `Delta_T`, `R_local_multiplier` and similar).
+An inlet or outlet pressure or flow, or a cell state a neighbour supplies (`V`, `Cai`, `E_K`, ...), is not
+listed: a model connects it or sets it. `tests/test_structure.py` checks that each listed name is one of
+the entry's boundary conditions with a number in its default parameterisation.
+
 **Citations.** Every config entry names the papers its model is built on, after `creator`:
 - `"required_citations"`: a non-empty list of BibTeX keys, each with its entry in the version's
   `<module_type>_<version>_references.bib`. These are the papers whose *model* (equations) the
