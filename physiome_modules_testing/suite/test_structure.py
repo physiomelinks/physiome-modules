@@ -495,6 +495,20 @@ def test_system_model_records_resolve(path):
 # each version
 # ----------------------------------------------------------------------------------------------
 
+def mixed_port_problems(entry):
+    """A single port beside a multi_port port of the same type on the same side: a neighbour of that
+    type is connected through both, so libcuflynx counts its variable twice and refuses the model."""
+    problems = []
+    for side in ('entrance_ports', 'exit_ports'):
+        ports = entry.get(side) or []
+        multi = {q['port_type'] for q in ports if q.get('multi_port') not in (None, False, 'False')}
+        for q in ports:
+            if q.get('multi_port') in (None, False, 'False') and q['port_type'] in multi:
+                problems.append(f"{side}: single {q['port_type']} {q['variables']} beside a multi_port "
+                                f"{q['port_type']}; keep only the multi_port one")
+    return problems
+
+
 def version_problems(version, library_components=None):
     """
     Returns (errors, warnings) for one version. Errors break model generation or are plainly
@@ -534,6 +548,7 @@ def version_problems(version, library_components=None):
                     # libcuflynx stops ("the port variable ... is not a variable") as soon as such
                     # a port is connected, so this is an error even if no model connects it yet
                     errors.append(f"{key}: port variable {var} not in variables_and_units")
+        errors += [f'{key}: {p}' for p in mixed_port_problems(entry)]
         extra = sorted(components - {entry['module_type']})
         if extra:
             errors.append(f'{key}: components other than its own in the CellML file: {extra}')
@@ -853,6 +868,18 @@ def test_required_citations_rules():
         {'required_citations': ['tao2011model'], 'required_citations_uncertain': ['paci2013computational']}, keys)[0]
     assert 'non-empty' in required_citations_problems(
         {'required_citations': ['tao2011model'], 'required_citations_uncertain': []}, keys)[0]
+
+
+def test_mixed_port_rules():
+    multi = {'port_type': 'flow_port', 'variables': ['v'], 'multi_port': 'True'}
+    single = {'port_type': 'flow_port', 'variables': ['v']}
+    pressure = {'port_type': 'pressure_port', 'variables': ['u']}
+    assert mixed_port_problems({'exit_ports': [multi, pressure]}) == []
+    assert mixed_port_problems({'exit_ports': [single, pressure]}) == []
+    assert mixed_port_problems({'entrance_ports': [single], 'exit_ports': [multi]}) == []
+    problems = mixed_port_problems({'exit_ports': [multi, single, pressure]})
+    assert len(problems) == 1 and problems[0].startswith('exit_ports: single flow_port')
+    assert mixed_port_problems({'exit_ports': [dict(multi, multi_port='sum'), dict(single, multi_port='False')]})
 
 
 def test_config_key_lists_match_the_schema():
