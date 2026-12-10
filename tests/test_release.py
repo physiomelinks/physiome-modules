@@ -150,6 +150,27 @@ def test_heart_section_rows():
     assert asd['to'] == ['heart', 'controlled_Argus2026_v01']
     assert [i['name'] for i in asd['add_instances']] == ['asd_shunt']
 
+    lvprop_entry = {tuple(r['from']): r for r in section['heart_versions']}[('heart', 'vp_LVprop')]
+    assert lvprop_entry['parameterisation'] == 'LVprop'
+
+
+@pytest.mark.parametrize('flat_pair', sorted(heart_renames.PARAMETERISATIONS), ids=lambda p: '/'.join(p))
+def test_heart_section_parameterisation_derives_the_derived_rows(flat_pair):
+    '''A flat version's named parameterisation exists in its split version, and its derivations set
+    exactly the parameters the section's "derived" rows set for that version, from the same parameter.'''
+    section = heart_renames.section()
+    name = heart_renames.PARAMETERISATIONS[flat_pair]
+    split = library.load_version('heart', heart_renames.HEART_VERSIONS[flat_pair])
+    folder = os.path.join(split.dir, 'parameterisations', name)
+    assert os.path.isfile(os.path.join(folder, f'{name}_parameters.json'))
+    with open(os.path.join(folder, f'{name}_derivations.json')) as f:
+        derivations = json.load(f)['derivations']
+    lv = {'E_lv_A': 'lv/E_A', 'E_lv_B': 'lv/E_B'}
+    rows = {(lv[r['old']], f"{t['submodule']}/{t['param']}") for r in section['derived']
+            if list(flat_pair) in r['heart_versions'] for t in r['new']}
+    made = {(next(iter(d['inputs'].values()))['parameter'], out) for d in derivations
+            for out in d['outputs'].values()}
+    assert made == rows
 
 @pytest.mark.parametrize('pair', LIBCUFLYNX_PAIRS, ids=lambda p: '/'.join(p))
 def test_libcuflynx_pairs_exist(pair):

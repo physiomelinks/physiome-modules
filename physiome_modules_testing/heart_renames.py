@@ -7,12 +7,16 @@ them as modules/renames.json's "heart_parameters" section (release.renames_docum
 
 - "heart_versions": each flat heart version (named as after `cuflynx-upgrade module-names`) -> the split
   heart version that replaces it, and any instance it adds (heart vp_wCont_ASD: the asd_shunt resistor,
-  from the la submodule to the ra submodule). A flat version not listed has no split version.
+  from the la submodule to the ra submodule), and the split version's parameterisation it takes where
+  that is not the default (heart vp_LVprop: LVprop, whose derivations compute the "derived" parameters
+  in the model). A flat version not listed has no split version.
 - "parameters": each flat heart global constant, and each control input left unconnected
   (CONTROL_PORTS), -> the parameters it becomes, under the heart's own
   instance ({"submodule", "param"}) or another instance ({"instance", "param"}), each value times "factor".
 - "derived": parameters a flat version computes from another (heart vp_LVprop's right heart and atria
-  from the left ventricle), with the formula; they apply to the versions in "heart_versions" only.
+  from the left ventricle), with the formula; they apply to the versions in "heart_versions" only. A
+  libcuflynx that reads "parameterisation" leaves them to that parameterisation's derivations; an
+  older one writes them as plain values.
 - "outputs": each flat heart variable -> the variable it becomes ("new" null: no single variable).
 The global constants rho, T, T_min and l_eff stay global.
 """
@@ -36,6 +40,8 @@ HEART_VERSIONS = {
 ASD_SHUNT = {'name': 'asd_shunt', 'module_type': 'resistor', 'module_subtype': 'pp',
              'from_submodule': 'la', 'to_submodule': 'ra'}
 ADDED_INSTANCES = {('heart', 'vp_wCont_ASD'): [ASD_SHUNT]}
+# flat heart version -> the split version's parameterisation it takes, when not the default
+PARAMETERISATIONS = {('heart', 'vp_LVprop'): 'LVprop'}
 
 # flat heart global constant -> (instances, parameter) after the split; instances are submodules,
 # or asd_shunt
@@ -91,10 +97,12 @@ NO_SPLIT_OUTPUT = {'q_heart': 'sum of the four chambers (no single variable afte
 
 
 DESCRIPTION = ('circulatory_autogen\'s flat heart -> the heart supermodule, for cuflynx-upgrade heart. '
-               'heart_versions: the split version replacing each flat version, and instances it adds. '
+               'heart_versions: the split version replacing each flat version, instances it adds, and the '
+               'parameterisation it takes when not the default. '
                'parameters and outputs: each flat name -> its submodule (under the heart\'s instance) or '
                'instance; parameter values are multiplied by factor. derived: parameters the listed flat '
-               'versions compute from another. rho, T, T_min and l_eff stay global. Written by python -m '
+               'versions compute from another (a named parameterisation\'s derivations compute them in the '
+               'model). rho, T, T_min and l_eff stay global. Written by python -m '
                'physiome_modules_testing.release renames from physiome_modules_testing/heart_renames.py.')
 
 
@@ -136,6 +144,7 @@ def section():
     return {'version': SECTION_VERSION,
             'description': DESCRIPTION,
             'heart_versions': [{'from': list(pair), 'to': ['heart', new],
-                                **({'add_instances': ADDED_INSTANCES[pair]} if pair in ADDED_INSTANCES else {})}
+                                **({'add_instances': ADDED_INSTANCES[pair]} if pair in ADDED_INSTANCES else {}),
+                                **({'parameterisation': PARAMETERISATIONS[pair]} if pair in PARAMETERISATIONS else {})}
                                for pair, new in sorted(HEART_VERSIONS.items())],
             'parameters': params, 'derived': derived, 'outputs': outputs}

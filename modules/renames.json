@@ -3246,7 +3246,7 @@
  ],
  "heart_parameters": {
   "version": 1,
-  "description": "circulatory_autogen's flat heart -> the heart supermodule, for cuflynx-upgrade heart. heart_versions: the split version replacing each flat version, and instances it adds. parameters and outputs: each flat name -> its submodule (under the heart's instance) or instance; parameter values are multiplied by factor. derived: parameters the listed flat versions compute from another. rho, T, T_min and l_eff stay global. Written by python -m physiome_modules_testing.release renames from physiome_modules_testing/heart_renames.py.",
+  "description": "circulatory_autogen's flat heart -> the heart supermodule, for cuflynx-upgrade heart. heart_versions: the split version replacing each flat version, instances it adds, and the parameterisation it takes when not the default. parameters and outputs: each flat name -> its submodule (under the heart's instance) or instance; parameter values are multiplied by factor. derived: parameters the listed flat versions compute from another (a named parameterisation's derivations compute them in the model). rho, T, T_min and l_eff stay global. Written by python -m physiome_modules_testing.release renames from physiome_modules_testing/heart_renames.py.",
   "heart_versions": [
    {
     "from": [
@@ -3266,7 +3266,8 @@
     "to": [
      "heart",
      "Argus2026_v01"
-    ]
+    ],
+    "parameterisation": "LVprop"
    },
    {
     "from": [
