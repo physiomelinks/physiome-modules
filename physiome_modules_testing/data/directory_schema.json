@@ -120,7 +120,7 @@
       "min_children": 1
     },
     "parameterisation": {
-      "description": "One parameter set of the version (never different math). Named by its obs_data's obs_data_name; 'default' is the parameters a version has unless a model names another parameterisation.",
+      "description": "One parameter set of the version (never different math). Named by its obs_data's obs_data_name; 'default' is the parameters a version has unless a model names another parameterisation. It may calculate some of its parameters from others: {parameterisation}_derivations.json (libcuflynx's derivations) beside its parameters, with the CellML files the derivations name, and each derivation's own constants under the top key \"derivation_<name>\" of its parameters file. A model using the parameterisation gets its derivations (libcuflynx embeds them per instance).",
       "name_pattern": "^[A-Za-z0-9][A-Za-z0-9_]*$",
       "files": {
         "required": [
@@ -128,19 +128,20 @@
         ],
         "optional": [
           "{parameterisation}_obs_data.json",
+          "{parameterisation}_derivations.json",
           "{parameterisation}_params_for_id.json",
           "{parameterisation}_calibrated_parameters.json",
           "{parameterisation}_calibration.json",
           "SOURCES.md"
         ],
-        "data_file_pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*\\.(csv|json|txt|md)$",
+        "data_file_pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*\\.(csv|json|txt|md|cellml)$",
         "generated": [
           "{module_type}_{version}_{parameterisation}.omex"
         ],
         "ignored_pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*\\.omex$",
         "generated_note": "Built by tools/build_parameterisation_omex.py (make omex) from the files above and the version's files; not committed. A COMBINE archive for CUFLynx: the flattened model of the version's test network with this parameterisation's parameters as master, the obs_data and params_for_id, and every input incl. the verification config."
       },
-      "parameters_note": "{parameterisation}_parameters.json (and _calibrated_parameters.json) is libcuflynx's nested JSON rooted at the module: own variables at the top, globals under \"global\", a supermodule's instances nested; each parameter has the keys in parameters_columns (sourced, origin and reason optional; origin and reason are libcuflynx's: what set the value, and why when it is set_by_hand).",
+      "parameters_note": "{parameterisation}_parameters.json (and _calibrated_parameters.json) is libcuflynx's nested JSON rooted at the module: own variables at the top, globals under \"global\", a supermodule's instances nested; each parameter has the keys in parameters_columns (sourced, origin, reason, derivation and fixed_constants optional; they are libcuflynx's: what set the value, why when it is set_by_hand, and the derivation that calculates a derived value with its constants).",
       "parameters_columns": [
         "variable_name",
         "units",
@@ -148,7 +149,9 @@
         "data_reference",
         "sourced",
         "origin",
-        "reason"
+        "reason",
+        "derivation",
+        "fixed_constants"
       ],
       "directories": [],
       "subdirectories": {

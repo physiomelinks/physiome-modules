@@ -37,6 +37,7 @@ modules/
             <p>/                                         a parameterisation; p == its obs_data_name
               <p>_parameters.json                        nested values (see "Parameterisations")
               <p>_obs_data.json                          calibration and held-out validation data (optional)
+              <p>_derivations.json, *.cellml             parameters calculated from others (optional, see "Parameterisations")
               <p>_params_for_id.json                      parameters to calibrate, with bounds (optional)
               <p>_calibrated_parameters.json             a calibration's result (committed with calibrate keep)
               <p>_calibration.json                       calibration summary: method, cost, values, date (committed)
@@ -374,6 +375,14 @@ A parameterisation is **a parameter set of a version: only the parameters change
 
   `global`, `value` and `schema_version` are reserved: no instance or variable has those names.
   `cuflynx-upgrade parameters <file or directory>` converts the older CSVs.
+- **Derivations.** A parameterisation may calculate some of its parameters from others:
+  `<p>_derivations.json` beside its parameters is libcuflynx's derivations file (tutorial "Parameter
+  derivations", section "In a module library"), with the CellML files its derivations name. Its parameter
+  paths are the parameterisation's own (`lv/E_A` in a supermodule's). Each derivation's own constants are
+  under the top key `"derivation_<name>"` of `<p>_parameters.json` (`{"derivation_la_E_A": {"ratio": {...}}}`),
+  and each value it sets is in the file with `"origin": "derived"` and `"derivation": "<name>"`. libcuflynx
+  embeds the derivations in every model that uses the parameterisation, once per instance, so a model
+  that changes `lv/E_A` changes the derived values too. Example: heart `Argus2026_v01`'s `LVprop`.
 - **Naming.** A parameterisation is named by its data set: its obs_data carries
   `"obs_data_name": "<p>"`, which must equal the directory's name.
 - **One data file.** `<p>_obs_data.json` holds all of a parameterisation's data. Its `data_items`

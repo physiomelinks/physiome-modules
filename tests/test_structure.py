@@ -76,3 +76,13 @@ def test_version_may_hold_a_phlynx_annotations_sidecar(tmp_path):
     structure._check_files('version', str(tmp_path), {'module_type': 'chamber', 'version': 'v1'}, problems)
     assert [p.split(': ', 1)[1].split(' (')[0] for p in problems if 'unexpected' in p] == [
         'unexpected file chamber_v1_notes.ttl']
+
+
+def test_parameterisation_may_hold_derivations(tmp_path):
+    """A parameterisation may hold libcuflynx derivations beside its parameters: {parameterisation}_derivations.json
+    and the CellML files it names; other code is refused."""
+    for f in ('p_parameters.json', 'p_derivations.json', 'ratio.cellml', 'ratio.py'):
+        (tmp_path / f).write_text('')
+    problems = []
+    structure._check_files('parameterisation', str(tmp_path), {'parameterisation': 'p'}, problems)
+    assert [p.split(': ', 1)[1].split(' (')[0] for p in problems] == ['unexpected file ratio.py']
