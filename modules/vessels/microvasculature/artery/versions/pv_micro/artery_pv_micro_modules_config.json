@@ -48,12 +48,6 @@
         "multi_port": "True"
       },
       {
-        "port_type": "flow_port",
-        "variables": [
-          "v"
-        ]
-      },
-      {
         "port_type": "pressure_feedback_port",
         "variables": [
           "u"
