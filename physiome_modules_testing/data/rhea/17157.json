@@ -1,0 +1,57 @@
+{
+ "equation": "creatine + ATP = N-phosphocreatine + ADP + H(+)",
+ "id": "17157",
+ "is_transport": false,
+ "participants": [
+  {
+   "charge": -4,
+   "chebi": "CHEBI:30616",
+   "coefficient": "1",
+   "formula": "C10H12N5O13P3",
+   "location": null,
+   "name": "ATP",
+   "polymer_index": null,
+   "side": "L"
+  },
+  {
+   "charge": 0,
+   "chebi": "CHEBI:57947",
+   "coefficient": "1",
+   "formula": "C4H9N3O2",
+   "location": null,
+   "name": "creatine",
+   "polymer_index": null,
+   "side": "L"
+  },
+  {
+   "charge": 1,
+   "chebi": "CHEBI:15378",
+   "coefficient": "1",
+   "formula": "H",
+   "location": null,
+   "name": "H(+)",
+   "polymer_index": null,
+   "side": "R"
+  },
+  {
+   "charge": -3,
+   "chebi": "CHEBI:456216",
+   "coefficient": "1",
+   "formula": "C10H12N5O10P2",
+   "location": null,
+   "name": "ADP",
+   "polymer_index": null,
+   "side": "R"
+  },
+  {
+   "charge": -2,
+   "chebi": "CHEBI:58092",
+   "coefficient": "1",
+   "formula": "C4H8N3O5P",
+   "location": null,
+   "name": "N-phosphocreatine",
+   "polymer_index": null,
+   "side": "R"
+  }
+ ]
+}
