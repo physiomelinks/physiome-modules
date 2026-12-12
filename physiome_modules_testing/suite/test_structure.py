@@ -681,18 +681,8 @@ def test_manifest_paths_exist(manifest):
 
 
 # ----------------------------------------------------------------------------------------------
-# JSON files against the pinned physiome_schemas release (physiome_modules_testing/data/physiome_schemas), and
-# obs_data files, which physiome_schemas does not cover yet, against libcuflynx's (libcuflynx/schemas)
+# JSON files against the pinned physiome_schemas release (physiome_modules_testing/data/physiome_schemas)
 # ----------------------------------------------------------------------------------------------
-
-def _libcuflynx_schema(name):
-    try:
-        import importlib.resources as ir
-        path = ir.files('libcuflynx').joinpath('schemas', name)
-        return json.loads(path.read_text()) if path.is_file() else None
-    except (ImportError, FileNotFoundError, ModuleNotFoundError):
-        return None
-
 
 def _not_excluded(p):
     return not any(p.startswith(e + os.sep) for e in EXCLUDED)
@@ -721,12 +711,7 @@ def _parameters_file_problems(path):
 
 def _validate(path, schema_name):
     jsonschema = pytest.importorskip('jsonschema')
-    if schema_name in physiome_schemas.schema_names():
-        schema = physiome_schemas.schema(schema_name)
-    else:
-        schema = _libcuflynx_schema(schema_name)
-        if schema is None:
-            pytest.skip(f'the installed libcuflynx has no schemas/{schema_name}')
+    schema = physiome_schemas.schema(schema_name)
     with open(path) as f:
         data = json.load(f)
     errors = sorted(jsonschema.Draft202012Validator(schema).iter_errors(data), key=lambda e: list(e.path))
@@ -950,7 +935,7 @@ def test_bib_key_rules():
 
 
 @pytest.mark.parametrize('path', OBS_DATA, ids=lambda p: os.path.relpath(p, MODULES_DIR))
-def test_obs_data_matches_libcuflynx_schema(path):
+def test_obs_data_matches_physiome_schemas(path):
     _validate(path, 'obs_data.schema.json')
 
 

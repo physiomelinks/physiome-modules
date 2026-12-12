@@ -497,8 +497,7 @@ not_applicable). An item's source combines two places, and `SOURCES.md` is the e
 `data_reference`:
 
 1. its **`data_reference`** key in its data file: a string, `<BibTeX key>; <short note>`, never an object
-   (as in libcuflynx, whose obs_data schema takes a string or null on data and prediction items:
-   physiomelinks/circulatory_autogen#618, on CA master). The same holds for baseline targets and blocks.
+   (physiome_schemas' obs_data schema allows a string or null on data and prediction items). The same holds for baseline targets and blocks.
    Everything else about the item (figure, how obtained, species, kind, sigma, ...) goes in its SOURCES.md
    section. An object `data_reference` fails `data_sources_test`, naming the item and its file. On a
    baseline with a data file, the baseline's own `data_reference` sources its columns.
@@ -1079,9 +1078,9 @@ A parameterisation with no obs_data or params_for_id still loads and simulates, 
 - every system-model record (instance) names an existing version and parameterisation.
 
 `tests/test_structure.py` walks `modules/` and `system_models/` and checks all of this. It also checks
-each version's CellML, config and units, and validates the module configs, module arrays and parameters files
+each version's CellML, config and units, and validates the module configs, module arrays, parameters files and obs_data files
 against the [physiome_schemas](https://github.com/physiomelinks/physiome_schemas) release pinned in
-`physiome_modules_testing/data/physiome_schemas/pin.json` (obs_data files against libcuflynx's schema). To pin a
+`physiome_modules_testing/data/physiome_schemas/pin.json`. To pin a
 newer release: `python -m physiome_modules_testing.physiome_schemas update <tag>`.
 
 `physiome_modules_testing/data/directory_schema.json` is a copy of this file, shipped with the package for repos
