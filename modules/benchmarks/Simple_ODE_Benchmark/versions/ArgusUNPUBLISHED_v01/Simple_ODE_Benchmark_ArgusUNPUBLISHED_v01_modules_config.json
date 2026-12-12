@@ -1,0 +1,56 @@
+[
+  {
+    "module_type": "Simple_ODE_Benchmark",
+    "module_subtype": "ArgusUNPUBLISHED_v01",
+    "module_format": "cellml",
+    "component_file": "Simple_ODE_Benchmark_ArgusUNPUBLISHED_v01_modules.cellml",
+    "component_type": "Simple_ODE_Benchmark",
+    "default_parameterisation": "default",
+    "licence": "CC0-1.0",
+    "creator": [],
+    "required_citations": [
+      "argus2026circulatory"
+    ],
+    "entrance_ports": [],
+    "exit_ports": [],
+    "general_ports": [],
+    "variables_and_units": [
+      [
+        "x_init",
+        "dimensionless",
+        "access",
+        "constant"
+      ],
+      [
+        "y_init",
+        "dimensionless",
+        "access",
+        "constant"
+      ],
+      [
+        "p",
+        "dimensionless",
+        "access",
+        "constant"
+      ],
+      [
+        "q",
+        "dimensionless",
+        "access",
+        "constant"
+      ],
+      [
+        "x",
+        "dimensionless",
+        "access",
+        "variable"
+      ],
+      [
+        "y",
+        "dimensionless",
+        "access",
+        "variable"
+      ]
+    ]
+  }
+]
