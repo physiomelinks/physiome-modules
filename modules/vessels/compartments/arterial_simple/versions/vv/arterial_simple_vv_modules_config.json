@@ -6,6 +6,7 @@
     "component_file": "arterial_simple_vv_modules.cellml",
     "component_type": "vv_simple_type__arterial_simple_vv",
     "default_parameterisation": "default",
+    "boundary_condition_defaults": ["u_ext"],
     "licence": "CC0-1.0",
     "creator": [],
     "required_citations": [

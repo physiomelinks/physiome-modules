@@ -6,6 +6,7 @@
     "component_file": "PMCA_Colegrove2000_v01_modules.cellml",
     "component_type": "PMCA_Colegrove2000",
     "default_parameterisation": "default",
+    "boundary_condition_defaults": ["A_mem"],
     "licence": "CC0-1.0",
     "creator": [],
     "required_citations": [

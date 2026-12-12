@@ -6,6 +6,7 @@
     "component_file": "cardiac_clock_controlled_modules.cellml",
     "component_type": "cardiac_clock_controlled_type",
     "default_parameterisation": "default",
+    "boundary_condition_defaults": ["Delta_T"],
     "licence": "CC0-1.0",
     "creator": [],
     "required_citations": [

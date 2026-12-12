@@ -6,6 +6,7 @@
     "component_file": "i_Kv2_Argus2026_v01_modules.cellml",
     "component_type": "i_Kv2_SN",
     "default_parameterisation": "default",
+    "boundary_condition_defaults": ["A_mem"],
     "licence": "CC0-1.0",
     "creator": [
       "Finbar Argus"
