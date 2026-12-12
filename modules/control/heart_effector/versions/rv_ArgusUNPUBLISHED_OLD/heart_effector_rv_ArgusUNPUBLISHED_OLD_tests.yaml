@@ -24,6 +24,12 @@ notes: 'Compliance (inverse-elastance) form of the gee2023closed effector. The c
 known_issues:
 - CellML input G_Es of heart_effector_Gee2023__heart_effector_Gee2023_OLD_nn_rv is not declared in the config
 - CellML input G_Ev of heart_effector_Gee2023__heart_effector_Gee2023_OLD_nn_rv is not declared in the config
+- config variable inv_G_Es is not in CellML component heart_effector_Gee2023__heart_effector_Gee2023_OLD_nn_rv
+- config variable inv_Delta_Es is not in CellML component heart_effector_Gee2023__heart_effector_Gee2023_OLD_nn_rv
+- config variable inv_sigma_Es is not in CellML component heart_effector_Gee2023__heart_effector_Gee2023_OLD_nn_rv
+- config variable inv_G_Ev is not in CellML component heart_effector_Gee2023__heart_effector_Gee2023_OLD_nn_rv
+- config variable inv_Delta_Ev is not in CellML component heart_effector_Gee2023__heart_effector_Gee2023_OLD_nn_rv
+- config variable inv_sigma_Ev is not in CellML component heart_effector_Gee2023__heart_effector_Gee2023_OLD_nn_rv
 expected_failures:
   verification_test_invariants: config module_type is heart_effector_Gee2023 but the variables (inv_*) belong to heart_effector_Gee2023_INV;
     the generated model leaves inv_* unset (all outputs 0), so the INV-law invariants fail. Also heart_effector_Gee2023_INV
