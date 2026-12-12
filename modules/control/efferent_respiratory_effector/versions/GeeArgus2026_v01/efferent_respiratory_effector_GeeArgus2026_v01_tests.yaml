@@ -14,14 +14,6 @@ notes: 'Chemoreflex respiratory effector (multiplicative muscle-pressure form): 
   exit respiratory_lung_muscle_pressure_port: Albanese2016_v01 [Delta_P_mus]; GeeArgus2026_v01 [alpha_P_mus]
 
   exit respiratory_rate_port: Albanese2016_v01 [Delta_RR_resp]; GeeArgus2026_v01 [Delta_RR_resp]'
-expected_failures:
-  run_test: u_p_resp is listed twice in the config variables_and_units (and twice in the parameters csv), so the generated
-    component declares it twice and libcellml rejects the model (VARIABLE_NAME_UNIQUE). A patched copy with the duplicate
-    removed generates and passes the invariants.
-  verification_test_invariants: generation fails (see run_test)
-  verification_test_BC: generation fails (see run_test)
-  verification_test_timestep: generation fails (see run_test)
-  stability_test: generation fails (see run_test)
 reference_proposals:
   u_c_resp:
     reference: argus2026circulatory; test operating point (100, above the CO2 threshold)
