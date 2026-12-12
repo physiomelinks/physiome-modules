@@ -86,3 +86,20 @@ def test_parameterisation_may_hold_derivations(tmp_path):
     problems = []
     structure._check_files('parameterisation', str(tmp_path), {'parameterisation': 'p'}, problems)
     assert [p.split(': ', 1)[1].split(' (')[0] for p in problems] == ['unexpected file ratio.py']
+
+
+
+def test_a_config_row_twice_or_missing_from_the_cellml_is_an_error():
+    """libcuflynx declares a variable listed twice twice, which libcellml refuses; a config variable the CellML
+    component lacks has no equation. Both are errors, so a version with one fails unless it is a known issue."""
+    import copy
+    import dataclasses
+    from physiome_modules_testing.library import load_version
+    version = load_version('efferent_respiratory_effector', 'Albanese2016_v01')
+    assert not structure.version_problems(version)[0]
+    config = copy.deepcopy(version.config)
+    config['variables_and_units'] += [config['variables_and_units'][0], ['not_in_cellml', 'second', 'access', 'variable']]
+    errors, _ = structure.version_problems(dataclasses.replace(version, config=config))
+    name = config['variables_and_units'][0][0]
+    assert errors == [f'{version.key}: variable {name} listed more than once in variables_and_units',
+                      f'{version.key}: config variable not_in_cellml is not in CellML component {config["module_type"]}']

@@ -1,11 +1,12 @@
 """
 The cardiac clocks' phase computed from the beat phase s (docs/heart/cardiac_clock_phase.md).
 
-Every heart and chamber version with a chamber phase clock (a component variable chi_afloor, chi_vfloor
-or chi_floor) has it in one of two forms:
+A chamber phase clock (a component variable chi_afloor, chi_vfloor or chi_floor) has one of two forms:
   integrated  chi is a state with the piecewise rate of the original law (start window, wait at the integer)
   phase       chi_floor = P(s), the closed form, and chi = floor(s - t_s) + P(s), computed from the beat phase s
+Every heart and chamber version uses the phase form; the tests build the integrated form with a converter.
 The tests:
+  - every version's clocks are in the phase form (test_every_version_clock_is_in_phase_form);
   - the closed form P(s) (written here as the document writes it) equals the original law integrated
     exactly, for constant periods and for discrete period changes at any point of the beat, and the output
     chi equals the integrated state, across the onsets;
@@ -249,6 +250,14 @@ def form(text, clock):
     root = etree.fromstring(text.encode())
     _alg, ode = equations(component_of(root, CLOCKS[clock]['floor']))
     return 'integrated' if clock in ode else 'phase'
+
+
+def test_every_version_clock_is_in_phase_form():
+    """Every heart and chamber version computes its clocks from the beat phase s: the integrated form's atrial onset
+    moves by round-off (docs/heart/cardiac_clock_phase.md, section 6)."""
+    integrated = [f'{p} {c}' for p, cs in CLOCK_FILES.items() for c in cs
+                  if form(open(os.path.join(ROOT, p)).read(), c) == 'integrated']
+    assert CLOCK_FILES and not integrated, integrated
 
 
 def integrates_chi(path):

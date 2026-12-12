@@ -592,11 +592,11 @@ def version_problems(version, library_components=None):
                 warnings.append(f'{key}: CellML input {name} of {entry["module_type"]} is not declared in the config (left unset)')
         seen_names = [v[0] for v in entry['variables_and_units']]
         for name in sorted({n for n in seen_names if seen_names.count(n) > 1}):
-            warnings.append(f'{key}: variable {name} listed more than once in variables_and_units')
+            errors.append(f'{key}: variable {name} listed more than once in variables_and_units')
         for name, units, *_ in entry['variables_and_units']:
             v = cvars.get(name)
             if v is None:
-                warnings.append(f'{key}: config variable {name} is not in CellML component {entry["module_type"]}')
+                errors.append(f'{key}: config variable {name} is not in CellML component {entry["module_type"]}')
                 continue
             if not same_units(v.get('units'), units):
                 warnings.append(f'{key}: {name} has units {units} in the config but {v.get("units")} in the CellML')
