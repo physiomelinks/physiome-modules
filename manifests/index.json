@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-20T09:23:22Z",
+  "generatedAt": "2026-12-12T20:33:25Z",
   "collections": {
     "modules": [
       {
@@ -61,6 +61,16 @@
         "name": "heart (vp_wCont_ASD)",
         "file": "heart_vp_wCont_ASD_modules.cellml",
         "path": "modules/heart/versions/vp_wCont_ASD/heart_vp_wCont_ASD_modules.cellml"
+      },
+      {
+        "name": "heart (vp_wCont_mitral)",
+        "file": "heart_vp_wCont_mitral_modules.cellml",
+        "path": "modules/heart/versions/vp_wCont_mitral/heart_vp_wCont_mitral_modules.cellml"
+      },
+      {
+        "name": "heart (vp_wCont_mitral_smoothfloor)",
+        "file": "heart_vp_wCont_mitral_smoothfloor_modules.cellml",
+        "path": "modules/heart/versions/vp_wCont_mitral_smoothfloor/heart_vp_wCont_mitral_smoothfloor_modules.cellml"
       },
       {
         "name": "heart (vp_wCont_nonstiff)",
@@ -845,6 +855,16 @@
         "path": "modules/heart/versions/vp_wCont_ASD/heart_vp_wCont_ASD_modules_config.json"
       },
       {
+        "name": "heart (vp_wCont_mitral)",
+        "file": "heart_vp_wCont_mitral_modules_config.json",
+        "path": "modules/heart/versions/vp_wCont_mitral/heart_vp_wCont_mitral_modules_config.json"
+      },
+      {
+        "name": "heart (vp_wCont_mitral_smoothfloor)",
+        "file": "heart_vp_wCont_mitral_smoothfloor_modules_config.json",
+        "path": "modules/heart/versions/vp_wCont_mitral_smoothfloor/heart_vp_wCont_mitral_smoothfloor_modules_config.json"
+      },
+      {
         "name": "heart (vp_wCont_nonstiff)",
         "file": "heart_vp_wCont_nonstiff_modules_config.json",
         "path": "modules/heart/versions/vp_wCont_nonstiff/heart_vp_wCont_nonstiff_modules_config.json"
@@ -1605,6 +1625,16 @@
         "name": "heart (vp_wCont_ASD)",
         "file": "heart_vp_wCont_ASD_units.cellml",
         "path": "modules/heart/versions/vp_wCont_ASD/heart_vp_wCont_ASD_units.cellml"
+      },
+      {
+        "name": "heart (vp_wCont_mitral)",
+        "file": "heart_vp_wCont_mitral_units.cellml",
+        "path": "modules/heart/versions/vp_wCont_mitral/heart_vp_wCont_mitral_units.cellml"
+      },
+      {
+        "name": "heart (vp_wCont_mitral_smoothfloor)",
+        "file": "heart_vp_wCont_mitral_smoothfloor_units.cellml",
+        "path": "modules/heart/versions/vp_wCont_mitral_smoothfloor/heart_vp_wCont_mitral_smoothfloor_units.cellml"
       },
       {
         "name": "heart (vp_wCont_nonstiff)",
