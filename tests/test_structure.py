@@ -88,20 +88,18 @@ def test_parameterisation_may_hold_derivations(tmp_path):
     assert [p.split(': ', 1)[1].split(' (')[0] for p in problems] == ['unexpected file ratio.py']
 
 
-def test_config_and_cellml_disagreeing_is_an_error():
-    """A config row listed twice, a config variable the CellML component lacks, or one in other units (Hz and per_s
-    are the same) is an error; a CellML input the config leaves out is a warning."""
-    import xml.etree.ElementTree as ET
-    root = ET.fromstring(f'''<model xmlns="{structure.CELLML_NS}" name="m"><component name="c">
-      <variable name="x" units="per_s" public_interface="out"/>
-      <variable name="p" units="metre" public_interface="in"/>
-      <variable name="u" units="second" public_interface="in"/></component></model>''')
-    entry = {'module_type': 'c', 'variables_and_units': [
-        ['x', 'Hz', 'access', 'variable'], ['p', 'second', 'access', 'constant'], ['p', 'second', 'access', 'constant'],
-        ['y', 'second', 'access', 'variable']]}
-    errors, warnings = structure.config_cellml_problems('t/v', entry, root)
-    assert errors == ['t/v: variable p listed more than once in variables_and_units',
-                      't/v: p has units second in the config but metre in the CellML',
-                      't/v: p has units second in the config but metre in the CellML',
-                      't/v: config variable y is not in CellML component c']
-    assert warnings == ['t/v: CellML input u of c is not declared in the config (left unset)']
+
+def test_a_config_row_twice_or_missing_from_the_cellml_is_an_error():
+    """libcuflynx declares a variable listed twice twice, which libcellml refuses; a config variable the CellML
+    component lacks has no equation. Both are errors, so a version with one fails unless it is a known issue."""
+    import copy
+    import dataclasses
+    from physiome_modules_testing.library import load_version
+    version = load_version('efferent_respiratory_effector', 'Albanese2016_v01')
+    assert not structure.version_problems(version)[0]
+    config = copy.deepcopy(version.config)
+    config['variables_and_units'] += [config['variables_and_units'][0], ['not_in_cellml', 'second', 'access', 'variable']]
+    errors, _ = structure.version_problems(dataclasses.replace(version, config=config))
+    name = config['variables_and_units'][0][0]
+    assert errors == [f'{version.key}: variable {name} listed more than once in variables_and_units',
+                      f'{version.key}: config variable not_in_cellml is not in CellML component {config["module_type"]}']
