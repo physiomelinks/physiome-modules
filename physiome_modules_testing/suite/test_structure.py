@@ -581,27 +581,37 @@ def version_problems(version, library_components=None):
         for name in sorted(used - declared):
             warnings.append(f"component {comp.get('name')}: equations use undeclared variable {name}")
 
-    # config variables must exist in the CellML component with the same units and a public interface
-    comps = {c.get('name'): c for c in root.iter(f'{{{CELLML_NS}}}component')}
-    comp = comps.get(entry.get('module_type'))
-    if comp is not None and entry.get('module_format', 'cellml') == 'cellml':
-        cvars = {v.get('name'): v for v in comp.findall(f'{{{CELLML_NS}}}variable')}
-        declared_cfg = {v[0] for v in entry['variables_and_units']}
-        for name, v in cvars.items():
-            if v.get('public_interface') == 'in' and name not in declared_cfg and name not in ('t', 'time'):
-                warnings.append(f'{key}: CellML input {name} of {entry["module_type"]} is not declared in the config (left unset)')
-        seen_names = [v[0] for v in entry['variables_and_units']]
-        for name in sorted({n for n in seen_names if seen_names.count(n) > 1}):
-            warnings.append(f'{key}: variable {name} listed more than once in variables_and_units')
-        for name, units, *_ in entry['variables_and_units']:
-            v = cvars.get(name)
-            if v is None:
-                warnings.append(f'{key}: config variable {name} is not in CellML component {entry["module_type"]}')
-                continue
-            if not same_units(v.get('units'), units):
-                warnings.append(f'{key}: {name} has units {units} in the config but {v.get("units")} in the CellML')
-            if not v.get('public_interface'):
-                warnings.append(f'{key}: config variable {name} has no public_interface in the CellML')
+    cfg_errors, cfg_warnings = config_cellml_problems(key, entry, root)
+    errors += cfg_errors
+    warnings += cfg_warnings
+    return errors, warnings
+
+
+def config_cellml_problems(key, entry, root):
+    """(errors, warnings) comparing a CellML version's config entry with its CellML component (root: the parsed
+    modules file). Errors: a variable listed twice in variables_and_units, a config variable the component lacks, or
+    one whose units differ from the CellML's. Warnings: a CellML input the config leaves out, or a config variable
+    with no public_interface."""
+    errors, warnings = [], []
+    comp = next((c for c in root.iter(f'{{{CELLML_NS}}}component') if c.get('name') == entry.get('module_type')), None)
+    if comp is None or entry.get('module_format', 'cellml') != 'cellml':
+        return errors, warnings
+    cvars = {v.get('name'): v for v in comp.findall(f'{{{CELLML_NS}}}variable')}
+    names = [v[0] for v in entry['variables_and_units']]
+    for name, v in cvars.items():
+        if v.get('public_interface') == 'in' and name not in names and name not in ('t', 'time'):
+            warnings.append(f'{key}: CellML input {name} of {entry["module_type"]} is not declared in the config (left unset)')
+    for name in sorted({n for n in names if names.count(n) > 1}):
+        errors.append(f'{key}: variable {name} listed more than once in variables_and_units')
+    for name, units, *_ in entry['variables_and_units']:
+        v = cvars.get(name)
+        if v is None:
+            errors.append(f'{key}: config variable {name} is not in CellML component {entry["module_type"]}')
+            continue
+        if not same_units(v.get('units'), units):
+            errors.append(f'{key}: {name} has units {units} in the config but {v.get("units")} in the CellML')
+        if not v.get('public_interface'):
+            warnings.append(f'{key}: config variable {name} has no public_interface in the CellML')
     return errors, warnings
 
 

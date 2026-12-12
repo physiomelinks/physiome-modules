@@ -86,3 +86,22 @@ def test_parameterisation_may_hold_derivations(tmp_path):
     problems = []
     structure._check_files('parameterisation', str(tmp_path), {'parameterisation': 'p'}, problems)
     assert [p.split(': ', 1)[1].split(' (')[0] for p in problems] == ['unexpected file ratio.py']
+
+
+def test_config_and_cellml_disagreeing_is_an_error():
+    """A config row listed twice, a config variable the CellML component lacks, or one in other units (Hz and per_s
+    are the same) is an error; a CellML input the config leaves out is a warning."""
+    import xml.etree.ElementTree as ET
+    root = ET.fromstring(f'''<model xmlns="{structure.CELLML_NS}" name="m"><component name="c">
+      <variable name="x" units="per_s" public_interface="out"/>
+      <variable name="p" units="metre" public_interface="in"/>
+      <variable name="u" units="second" public_interface="in"/></component></model>''')
+    entry = {'module_type': 'c', 'variables_and_units': [
+        ['x', 'Hz', 'access', 'variable'], ['p', 'second', 'access', 'constant'], ['p', 'second', 'access', 'constant'],
+        ['y', 'second', 'access', 'variable']]}
+    errors, warnings = structure.config_cellml_problems('t/v', entry, root)
+    assert errors == ['t/v: variable p listed more than once in variables_and_units',
+                      't/v: p has units second in the config but metre in the CellML',
+                      't/v: p has units second in the config but metre in the CellML',
+                      't/v: config variable y is not in CellML component c']
+    assert warnings == ['t/v: CellML input u of c is not declared in the config (left unset)']
