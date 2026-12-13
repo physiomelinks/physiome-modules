@@ -1,5 +1,5 @@
 """
-The system model pages (cam_testing.report: build_system, the site's system_models/ and its index, the
+The system model pages (physiome_modules_testing.report: build_system, the site's system_models/ and its index, the
 shareable zip) on a small synthetic system model in a repo of its own, built from this library's versions:
 an inlet, an artery, the heart supermodule and a record naming no version. No model is generated or simulated.
 """
@@ -13,8 +13,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from cam_testing import paths, report, system as systems
-from cam_testing.library import load_version
+from physiome_modules_testing import paths, report, system as systems
+from physiome_modules_testing.library import load_version
 
 pytest.importorskip('libcuflynx')
 
@@ -51,7 +51,8 @@ def repo(tmp_path):
     sdir = root / 'system_models' / 'demo' / 'chain'
     (sdir / 'results').mkdir(parents=True)
     (sdir / 'chain_module_array.json').write_text(json.dumps(RECORDS))
-    (sdir / 'chain_parameters.json').write_text(json.dumps(PARAMETERS))
+    (sdir / 'parameterisations' / 'default').mkdir(parents=True)
+    (sdir / 'parameterisations' / 'default' / 'default_parameters.json').write_text(json.dumps(PARAMETERS))
     (sdir / 'chain_system.yaml').write_text('model: chain\ncategory: demo\nsim_time: 1.0\n'
                                             'description: An inlet feeding an artery, with a heart.\n'
                                             'notes: [a note]\n')
@@ -170,7 +171,7 @@ def test_site_and_zip_link_every_page(repo):
 
 
 def test_celldl_note_is_a_report_option(tmp_path, monkeypatch):
-    '''--celldl-note (CAM_CELLDL_NOTE) puts a note under every bond graph and beside its CellDL link.'''
+    '''--celldl-note (PHYSIOME_MODULES_CELLDL_NOTE) puts a note under every bond graph and beside its CellDL link.'''
     vdir = tmp_path / 'v'
     vdir.mkdir()
     v = SimpleNamespace(name='v', stem='mt_v', dir=str(vdir), is_supermodule=False, config={'module_format': 'cellml'},

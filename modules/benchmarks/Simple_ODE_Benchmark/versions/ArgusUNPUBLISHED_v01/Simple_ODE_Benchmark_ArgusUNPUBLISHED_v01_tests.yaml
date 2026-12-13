@@ -1,0 +1,4 @@
+module_type: Simple_ODE_Benchmark
+version: ArgusUNPUBLISHED_v01
+reviewed: false
+notes: "Two uncoupled linear decays, dx/dt = -x + p and dy/dt = -3y + q, from circulatory_autogen's module_config_user (the Simple_ODE_Benchmark parameter-identification test model). The closed-form solution is checked as an invariant."

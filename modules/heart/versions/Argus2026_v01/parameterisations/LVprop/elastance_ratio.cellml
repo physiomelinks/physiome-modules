@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://www.cellml.org/cellml/2.0#" name="elastance_ratio">
+  <units name="J_per_m6">
+    <unit units="joule"/>
+    <unit units="metre" exponent="-6"/>
+  </units>
+  <component name="derivation">
+    <variable name="E_lv" units="J_per_m6" initial_value="1"/>
+    <variable name="ratio" units="dimensionless" initial_value="1"/>
+    <variable name="E" units="J_per_m6"/>
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <apply><eq/><ci>E</ci><apply><times/><ci>ratio</ci><ci>E_lv</ci></apply></apply>
+    </math>
+  </component>
+</model>

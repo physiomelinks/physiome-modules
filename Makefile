@@ -10,7 +10,7 @@ PYTEST_ARGS ?=
 PHLYNX_DIR ?= ../phlynx
 CUFLYNX_BIN ?= $(HOME)/software/CUFLynx
 
-.PHONY: setup structure test test-all systems system-sources coupled pipeline pipeline-setup omex omex-test report site serve clean manifests risk
+.PHONY: setup structure heart-clock test test-all systems system-sources coupled pipeline pipeline-setup celldl-setup omex omex-test report site serve clean manifests risk
 
 setup:
 	python3 -m venv venv
@@ -21,7 +21,12 @@ else
 endif
 
 structure:
-	$(PYTHON) -m pytest tests/test_structure.py tests/test_pr_scope.py tests/test_ci_setup.py
+	$(PYTHON) -m pytest tests/test_structure.py tests/test_pr_scope.py tests/test_ci_setup.py tests/test_release.py
+
+# the cardiac clocks' phase computed from the beat phase (docs/heart/cardiac_clock_phase.md): the closed form against
+# the integrated law, both forms of each heart family simulated, the onset's insensitivity to round-off (a few minutes)
+heart-clock:
+	$(PYTHON) -m pytest tests/test_cardiac_clock_phase.py $(PYTEST_ARGS)
 
 # V&V tests, skipping slow calibration. MODULE=<module_type or path under modules/> runs those versions
 # (reviewed or not), e.g. MODULE=Lotka_Volterra, MODULE=heart (with cardiac_clock, chamber, valve) or MODULE=cell.
@@ -48,7 +53,11 @@ coupled:
 
 # PhLynx build & export -> CUFLynx import & simulate -> compare with libcuflynx, per version
 pipeline-setup:
-	cd cam_testing/bridges/phlynx && npm ci --no-audit --no-fund
+	cd physiome_modules_testing/bridges/phlynx && npm ci --no-audit --no-fund
+
+# PhLynx's CellDL-to-CellML converter, for the bond-graph tests (bondgraph_celldl_test, bondgraph_cellml_test)
+celldl-setup:
+	cd physiome_modules_testing/bridges/celldl && npm ci --no-audit --no-fund
 
 pipeline:
 	PHLYNX_DIR=$(PHLYNX_DIR) CUFLYNX_BIN=$(CUFLYNX_BIN) $(PYTHON) -m pytest tests/test_phlynx.py $(MODULE_ARGS) $(PYTEST_ARGS)
@@ -62,17 +71,17 @@ omex-test:
 	CUFLYNX_BIN=$(CUFLYNX_BIN) $(PYTHON) -m pytest tests/test_parameterisation_omex.py $(MODULE_ARGS) $(PYTEST_ARGS)
 
 report:
-	$(PYTHON) -m cam_testing.report $(MODULE_ARGS)
+	$(PYTHON) -m physiome_modules_testing.report $(MODULE_ARGS)
 
 # site/ exactly as GitHub Pages serves it
 site:
-	$(PYTHON) -m cam_testing.report --site $(MODULE_ARGS)
+	$(PYTHON) -m physiome_modules_testing.report --site $(MODULE_ARGS)
 
 serve: site
 	$(PYTHON) -m http.server -d site 8000
 
 manifests:
-	$(PYTHON) -m cam_testing.manifests
+	$(PYTHON) -m physiome_modules_testing.manifests
 
 clean:
 	rm -rf site
@@ -82,4 +91,4 @@ clean:
 # joint failure-risk analysis (on request): MODULE=<module_type or category>; RISK_ARGS=--reviewed-only in CI
 RISK_ARGS ?=
 risk:
-	$(PYTHON) -m cam_testing.risk $(MODULE_ARGS) $(RISK_ARGS)
+	$(PYTHON) -m physiome_modules_testing.risk $(MODULE_ARGS) $(RISK_ARGS)

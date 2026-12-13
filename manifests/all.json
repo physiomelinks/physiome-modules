@@ -1,7 +1,12 @@
 {
-  "generatedAt": "2026-11-13T21:47:50Z",
+  "generatedAt": "2026-12-13T17:36:59Z",
   "collections": {
     "modules": [
+      {
+        "name": "breathing_linear (ArgusUNPUBLISHED_v01)",
+        "file": "breathing_linear_ArgusUNPUBLISHED_v01_modules.cellml",
+        "path": "modules/benchmarks/breathing_linear/versions/ArgusUNPUBLISHED_v01/breathing_linear_ArgusUNPUBLISHED_v01_modules.cellml"
+      },
       {
         "name": "delay_test (ArgusUNPUBLISHED_v01)",
         "file": "delay_test_ArgusUNPUBLISHED_v01_modules.cellml",
@@ -13,9 +18,39 @@
         "path": "modules/benchmarks/FitzHugh_Nagumo/versions/FitzHugh1961_v01/FitzHugh_Nagumo_FitzHugh1961_v01_modules.cellml"
       },
       {
+        "name": "hopf_limit_cycle (ArgusUNPUBLISHED_v01)",
+        "file": "hopf_limit_cycle_ArgusUNPUBLISHED_v01_modules.cellml",
+        "path": "modules/benchmarks/hopf_limit_cycle/versions/ArgusUNPUBLISHED_v01/hopf_limit_cycle_ArgusUNPUBLISHED_v01_modules.cellml"
+      },
+      {
+        "name": "input_bilinear (ArgusUNPUBLISHED_v01)",
+        "file": "input_bilinear_ArgusUNPUBLISHED_v01_modules.cellml",
+        "path": "modules/benchmarks/input_bilinear/versions/ArgusUNPUBLISHED_v01/input_bilinear_ArgusUNPUBLISHED_v01_modules.cellml"
+      },
+      {
+        "name": "linear_periodic (ArgusUNPUBLISHED_v01)",
+        "file": "linear_periodic_ArgusUNPUBLISHED_v01_modules.cellml",
+        "path": "modules/benchmarks/linear_periodic/versions/ArgusUNPUBLISHED_v01/linear_periodic_ArgusUNPUBLISHED_v01_modules.cellml"
+      },
+      {
+        "name": "linear_rule (ArgusUNPUBLISHED_v01)",
+        "file": "linear_rule_ArgusUNPUBLISHED_v01_modules.cellml",
+        "path": "modules/benchmarks/linear_rule/versions/ArgusUNPUBLISHED_v01/linear_rule_ArgusUNPUBLISHED_v01_modules.cellml"
+      },
+      {
         "name": "Lotka_Volterra (Lotka1925_v01)",
         "file": "Lotka_Volterra_Lotka1925_v01_modules.cellml",
         "path": "modules/benchmarks/Lotka_Volterra/versions/Lotka1925_v01/Lotka_Volterra_Lotka1925_v01_modules.cellml"
+      },
+      {
+        "name": "quadratic_oscillator (ArgusUNPUBLISHED_v01)",
+        "file": "quadratic_oscillator_ArgusUNPUBLISHED_v01_modules.cellml",
+        "path": "modules/benchmarks/quadratic_oscillator/versions/ArgusUNPUBLISHED_v01/quadratic_oscillator_ArgusUNPUBLISHED_v01_modules.cellml"
+      },
+      {
+        "name": "Simple_ODE_Benchmark (ArgusUNPUBLISHED_v01)",
+        "file": "Simple_ODE_Benchmark_ArgusUNPUBLISHED_v01_modules.cellml",
+        "path": "modules/benchmarks/Simple_ODE_Benchmark/versions/ArgusUNPUBLISHED_v01/Simple_ODE_Benchmark_ArgusUNPUBLISHED_v01_modules.cellml"
       },
       {
         "name": "TwoMinima (ArgusUNPUBLISHED_v01)",
@@ -68,11 +103,6 @@
         "path": "modules/boundary_conditions/inlet_flow/versions/constant/inlet_flow_constant_modules.cellml"
       },
       {
-        "name": "inlet_flow (constant_2)",
-        "file": "inlet_flow_constant_2_modules.cellml",
-        "path": "modules/boundary_conditions/inlet_flow/versions/constant_2/inlet_flow_constant_2_modules.cellml"
-      },
-      {
         "name": "inlet_flow (constant_flow_port)",
         "file": "inlet_flow_constant_flow_port_modules.cellml",
         "path": "modules/boundary_conditions/inlet_flow/versions/constant_flow_port/inlet_flow_constant_flow_port_modules.cellml"
@@ -96,6 +126,11 @@
         "name": "muscle_pressure (constant)",
         "file": "muscle_pressure_constant_modules.cellml",
         "path": "modules/boundary_conditions/muscle_pressure/versions/constant/muscle_pressure_constant_modules.cellml"
+      },
+      {
+        "name": "muscle_pressure (cosine_EllweinFix2018_v01)",
+        "file": "muscle_pressure_cosine_EllweinFix2018_v01_modules.cellml",
+        "path": "modules/boundary_conditions/muscle_pressure/versions/cosine_EllweinFix2018_v01/muscle_pressure_cosine_EllweinFix2018_v01_modules.cellml"
       },
       {
         "name": "outlet_flow (constant)",
@@ -488,6 +523,11 @@
         "path": "modules/control/afferent_to_vagal_efferent/versions/Ursino1998_v01/afferent_to_vagal_efferent_Ursino1998_v01_modules.cellml"
       },
       {
+        "name": "ans_linear (ArgusUNPUBLISHED_v01)",
+        "file": "ans_linear_ArgusUNPUBLISHED_v01_modules.cellml",
+        "path": "modules/control/ans_linear/versions/ArgusUNPUBLISHED_v01/ans_linear_ArgusUNPUBLISHED_v01_modules.cellml"
+      },
+      {
         "name": "baroreceptor (Ursino1998_v01)",
         "file": "baroreceptor_Ursino1998_v01_modules.cellml",
         "path": "modules/control/baroreceptor/versions/Ursino1998_v01/baroreceptor_Ursino1998_v01_modules.cellml"
@@ -703,6 +743,16 @@
         "path": "modules/coupling/volume_sum/versions/ArgusUNPUBLISHED_v01/volume_sum_ArgusUNPUBLISHED_v01_modules.cellml"
       },
       {
+        "name": "heart (pp_elastance_cosine_ArgusUNPUBLISHED_v01)",
+        "file": "heart_pp_elastance_cosine_ArgusUNPUBLISHED_v01_modules.cellml",
+        "path": "modules/heart/versions/pp_elastance_cosine_ArgusUNPUBLISHED_v01/heart_pp_elastance_cosine_ArgusUNPUBLISHED_v01_modules.cellml"
+      },
+      {
+        "name": "heart (pp_starling_cosine_ArgusUNPUBLISHED_v01)",
+        "file": "heart_pp_starling_cosine_ArgusUNPUBLISHED_v01_modules.cellml",
+        "path": "modules/heart/versions/pp_starling_cosine_ArgusUNPUBLISHED_v01/heart_pp_starling_cosine_ArgusUNPUBLISHED_v01_modules.cellml"
+      },
+      {
         "name": "heart (vp)",
         "file": "heart_vp_modules.cellml",
         "path": "modules/heart/versions/vp/heart_vp_modules.cellml"
@@ -753,9 +803,24 @@
         "path": "modules/heart/versions/vp_wCont_ASD/heart_vp_wCont_ASD_modules.cellml"
       },
       {
+        "name": "heart (vp_wCont_mitral)",
+        "file": "heart_vp_wCont_mitral_modules.cellml",
+        "path": "modules/heart/versions/vp_wCont_mitral/heart_vp_wCont_mitral_modules.cellml"
+      },
+      {
+        "name": "heart (vp_wCont_mitral_smoothfloor)",
+        "file": "heart_vp_wCont_mitral_smoothfloor_modules.cellml",
+        "path": "modules/heart/versions/vp_wCont_mitral_smoothfloor/heart_vp_wCont_mitral_smoothfloor_modules.cellml"
+      },
+      {
         "name": "heart (vp_wCont_nonstiff)",
         "file": "heart_vp_wCont_nonstiff_modules.cellml",
         "path": "modules/heart/versions/vp_wCont_nonstiff/heart_vp_wCont_nonstiff_modules.cellml"
+      },
+      {
+        "name": "heart (vp_wCont_smoothfloor)",
+        "file": "heart_vp_wCont_smoothfloor_modules.cellml",
+        "path": "modules/heart/versions/vp_wCont_smoothfloor/heart_vp_wCont_smoothfloor_modules.cellml"
       },
       {
         "name": "cardiac_clock (controlled)",
@@ -846,6 +911,11 @@
         "name": "lung_mechanics (ArgusUNPUBLISHED_v01)",
         "file": "lung_mechanics_ArgusUNPUBLISHED_v01_modules.cellml",
         "path": "modules/respiratory/lung_mechanics/versions/ArgusUNPUBLISHED_v01/lung_mechanics_ArgusUNPUBLISHED_v01_modules.cellml"
+      },
+      {
+        "name": "lung_mechanics (driven_ArgusUNPUBLISHED_v01)",
+        "file": "lung_mechanics_driven_ArgusUNPUBLISHED_v01_modules.cellml",
+        "path": "modules/respiratory/lung_mechanics/versions/driven_ArgusUNPUBLISHED_v01/lung_mechanics_driven_ArgusUNPUBLISHED_v01_modules.cellml"
       },
       {
         "name": "lung_mechanics (ventilated_ArgusUNPUBLISHED_v01)",
@@ -993,6 +1063,11 @@
         "path": "modules/vessels/compartments/arterial/versions/vv_nonlinear_visco/arterial_vv_nonlinear_visco_modules.cellml"
       },
       {
+        "name": "arterial (vv_novisco)",
+        "file": "arterial_vv_novisco_modules.cellml",
+        "path": "modules/vessels/compartments/arterial/versions/vv_novisco/arterial_vv_novisco_modules.cellml"
+      },
+      {
         "name": "arterial_simple (pp)",
         "file": "arterial_simple_pp_modules.cellml",
         "path": "modules/vessels/compartments/arterial_simple/versions/pp/arterial_simple_pp_modules.cellml"
@@ -1011,6 +1086,11 @@
         "name": "arterial_simple (vp_nonlinear)",
         "file": "arterial_simple_vp_nonlinear_modules.cellml",
         "path": "modules/vessels/compartments/arterial_simple/versions/vp_nonlinear/arterial_simple_vp_nonlinear_modules.cellml"
+      },
+      {
+        "name": "arterial_simple (vp_usV_C_ctl)",
+        "file": "arterial_simple_vp_usV_C_ctl_modules.cellml",
+        "path": "modules/vessels/compartments/arterial_simple/versions/vp_usV_C_ctl/arterial_simple_vp_usV_C_ctl_modules.cellml"
       },
       {
         "name": "arterial_simple (vv)",
@@ -1033,9 +1113,24 @@
         "path": "modules/vessels/compartments/capillary/versions/pp_micro/capillary_pp_micro_modules.cellml"
       },
       {
+        "name": "capillary (pv)",
+        "file": "capillary_pv_modules.cellml",
+        "path": "modules/vessels/compartments/capillary/versions/pv/capillary_pv_modules.cellml"
+      },
+      {
         "name": "capillary (pv_micro)",
         "file": "capillary_pv_micro_modules.cellml",
         "path": "modules/vessels/compartments/capillary/versions/pv_micro/capillary_pv_micro_modules.cellml"
+      },
+      {
+        "name": "capillary (pv_micro_noI)",
+        "file": "capillary_pv_micro_noI_modules.cellml",
+        "path": "modules/vessels/compartments/capillary/versions/pv_micro_noI/capillary_pv_micro_noI_modules.cellml"
+      },
+      {
+        "name": "capillary (pv_micro_noI_visco)",
+        "file": "capillary_pv_micro_noI_visco_modules.cellml",
+        "path": "modules/vessels/compartments/capillary/versions/pv_micro_noI_visco/capillary_pv_micro_noI_visco_modules.cellml"
       },
       {
         "name": "capillary (vp)",
@@ -1048,9 +1143,19 @@
         "path": "modules/vessels/compartments/capillary/versions/vp_micro/capillary_vp_micro_modules.cellml"
       },
       {
+        "name": "capillary (vp_micro_noI)",
+        "file": "capillary_vp_micro_noI_modules.cellml",
+        "path": "modules/vessels/compartments/capillary/versions/vp_micro_noI/capillary_vp_micro_noI_modules.cellml"
+      },
+      {
         "name": "capillary (vv_micro)",
         "file": "capillary_vv_micro_modules.cellml",
         "path": "modules/vessels/compartments/capillary/versions/vv_micro/capillary_vv_micro_modules.cellml"
+      },
+      {
+        "name": "capillary (vv_micro_noI_visco)",
+        "file": "capillary_vv_micro_noI_visco_modules.cellml",
+        "path": "modules/vessels/compartments/capillary/versions/vv_micro_noI_visco/capillary_vv_micro_noI_visco_modules.cellml"
       },
       {
         "name": "capillary_simple (pp)",
@@ -1093,6 +1198,11 @@
         "path": "modules/vessels/compartments/resistor/versions/pp/resistor_pp_modules.cellml"
       },
       {
+        "name": "resistor (pp_conductance)",
+        "file": "resistor_pp_conductance_modules.cellml",
+        "path": "modules/vessels/compartments/resistor/versions/pp_conductance/resistor_pp_conductance_modules.cellml"
+      },
+      {
         "name": "rigid_vessel (vv)",
         "file": "rigid_vessel_vv_modules.cellml",
         "path": "modules/vessels/compartments/rigid_vessel/versions/vv/rigid_vessel_vv_modules.cellml"
@@ -1131,6 +1241,11 @@
         "name": "simple (vv_noI)",
         "file": "simple_vv_noI_modules.cellml",
         "path": "modules/vessels/compartments/simple/versions/vv_noI/simple_vv_noI_modules.cellml"
+      },
+      {
+        "name": "simple (vv_noI_ext_flow)",
+        "file": "simple_vv_noI_ext_flow_modules.cellml",
+        "path": "modules/vessels/compartments/simple/versions/vv_noI_ext_flow/simple_vv_noI_ext_flow_modules.cellml"
       },
       {
         "name": "simple (vv_noI_SI)",
@@ -1193,349 +1308,14 @@
         "path": "modules/vessels/compartments/venous_Rctl/versions/vp_woCont/venous_Rctl_vp_woCont_modules.cellml"
       },
       {
-        "name": "2in2out_junction (vv)",
-        "file": "2in2out_junction_vv_modules.cellml",
-        "path": "modules/vessels/junctions/2in2out_junction/versions/vv/2in2out_junction_vv_modules.cellml"
-      },
-      {
-        "name": "capillary_merge (vp)",
-        "file": "capillary_merge_vp_modules.cellml",
-        "path": "modules/vessels/junctions/capillary_merge/versions/vp/capillary_merge_vp_modules.cellml"
-      },
-      {
-        "name": "capillary_split (pv)",
-        "file": "capillary_split_pv_modules.cellml",
-        "path": "modules/vessels/junctions/capillary_split/versions/pv/capillary_split_pv_modules.cellml"
-      },
-      {
-        "name": "flow_merge (vp)",
-        "file": "flow_merge_vp_modules.cellml",
-        "path": "modules/vessels/junctions/flow_merge/versions/vp/flow_merge_vp_modules.cellml"
-      },
-      {
-        "name": "flow_split (pv)",
-        "file": "flow_split_pv_modules.cellml",
-        "path": "modules/vessels/junctions/flow_split/versions/pv/flow_split_pv_modules.cellml"
-      },
-      {
-        "name": "flow_sum_2 (Safaei2016_v01)",
-        "file": "flow_sum_2_Safaei2016_v01_modules.cellml",
-        "path": "modules/vessels/junctions/flow_sum_2/versions/Safaei2016_v01/flow_sum_2_Safaei2016_v01_modules.cellml"
-      },
-      {
-        "name": "merge_junction (vp)",
-        "file": "merge_junction_vp_modules.cellml",
-        "path": "modules/vessels/junctions/merge_junction/versions/vp/merge_junction_vp_modules.cellml"
-      },
-      {
-        "name": "merge_junction (vp_nonlinear)",
-        "file": "merge_junction_vp_nonlinear_modules.cellml",
-        "path": "modules/vessels/junctions/merge_junction/versions/vp_nonlinear/merge_junction_vp_nonlinear_modules.cellml"
-      },
-      {
-        "name": "merge_junction (vp_nonlinear_constR)",
-        "file": "merge_junction_vp_nonlinear_constR_modules.cellml",
-        "path": "modules/vessels/junctions/merge_junction/versions/vp_nonlinear_constR/merge_junction_vp_nonlinear_constR_modules.cellml"
-      },
-      {
-        "name": "merge_junction (vp_nonlinear_visco)",
-        "file": "merge_junction_vp_nonlinear_visco_modules.cellml",
-        "path": "modules/vessels/junctions/merge_junction/versions/vp_nonlinear_visco/merge_junction_vp_nonlinear_visco_modules.cellml"
-      },
-      {
-        "name": "merge_junction (vv)",
-        "file": "merge_junction_vv_modules.cellml",
-        "path": "modules/vessels/junctions/merge_junction/versions/vv/merge_junction_vv_modules.cellml"
-      },
-      {
-        "name": "merge_junction (vv_nonlinear)",
-        "file": "merge_junction_vv_nonlinear_modules.cellml",
-        "path": "modules/vessels/junctions/merge_junction/versions/vv_nonlinear/merge_junction_vv_nonlinear_modules.cellml"
-      },
-      {
-        "name": "merge_junction (vv_nonlinear_constR)",
-        "file": "merge_junction_vv_nonlinear_constR_modules.cellml",
-        "path": "modules/vessels/junctions/merge_junction/versions/vv_nonlinear_constR/merge_junction_vv_nonlinear_constR_modules.cellml"
-      },
-      {
-        "name": "merge_junction (vv_nonlinear_visco)",
-        "file": "merge_junction_vv_nonlinear_visco_modules.cellml",
-        "path": "modules/vessels/junctions/merge_junction/versions/vv_nonlinear_visco/merge_junction_vv_nonlinear_visco_modules.cellml"
-      },
-      {
-        "name": "merge_junction_simple (vp)",
-        "file": "merge_junction_simple_vp_modules.cellml",
-        "path": "modules/vessels/junctions/merge_junction_simple/versions/vp/merge_junction_simple_vp_modules.cellml"
-      },
-      {
-        "name": "merge_junction_simple (vv)",
-        "file": "merge_junction_simple_vv_modules.cellml",
-        "path": "modules/vessels/junctions/merge_junction_simple/versions/vv/merge_junction_simple_vv_modules.cellml"
-      },
-      {
-        "name": "Min_junction (vp)",
-        "file": "Min_junction_vp_modules.cellml",
-        "path": "modules/vessels/junctions/Min_junction/versions/vp/Min_junction_vp_modules.cellml"
-      },
-      {
-        "name": "Min_junction (vp_noI)",
-        "file": "Min_junction_vp_noI_modules.cellml",
-        "path": "modules/vessels/junctions/Min_junction/versions/vp_noI/Min_junction_vp_noI_modules.cellml"
-      },
-      {
-        "name": "Min_junction (vp_noI_SI)",
-        "file": "Min_junction_vp_noI_SI_modules.cellml",
-        "path": "modules/vessels/junctions/Min_junction/versions/vp_noI_SI/Min_junction_vp_noI_SI_modules.cellml"
-      },
-      {
-        "name": "Min_junction (vp_nonlinear)",
-        "file": "Min_junction_vp_nonlinear_modules.cellml",
-        "path": "modules/vessels/junctions/Min_junction/versions/vp_nonlinear/Min_junction_vp_nonlinear_modules.cellml"
-      },
-      {
-        "name": "Min_junction (vp_nonlinear_constR)",
-        "file": "Min_junction_vp_nonlinear_constR_modules.cellml",
-        "path": "modules/vessels/junctions/Min_junction/versions/vp_nonlinear_constR/Min_junction_vp_nonlinear_constR_modules.cellml"
-      },
-      {
-        "name": "Min_junction (vp_nonlinear_visco)",
-        "file": "Min_junction_vp_nonlinear_visco_modules.cellml",
-        "path": "modules/vessels/junctions/Min_junction/versions/vp_nonlinear_visco/Min_junction_vp_nonlinear_visco_modules.cellml"
-      },
-      {
-        "name": "Min_junction (vp_simple)",
-        "file": "Min_junction_vp_simple_modules.cellml",
-        "path": "modules/vessels/junctions/Min_junction/versions/vp_simple/Min_junction_vp_simple_modules.cellml"
-      },
-      {
-        "name": "Min_junction (vp_simple_novisco)",
-        "file": "Min_junction_vp_simple_novisco_modules.cellml",
-        "path": "modules/vessels/junctions/Min_junction/versions/vp_simple_novisco/Min_junction_vp_simple_novisco_modules.cellml"
-      },
-      {
-        "name": "Min_junction (vv)",
-        "file": "Min_junction_vv_modules.cellml",
-        "path": "modules/vessels/junctions/Min_junction/versions/vv/Min_junction_vv_modules.cellml"
-      },
-      {
-        "name": "Min_junction (vv_noI)",
-        "file": "Min_junction_vv_noI_modules.cellml",
-        "path": "modules/vessels/junctions/Min_junction/versions/vv_noI/Min_junction_vv_noI_modules.cellml"
-      },
-      {
-        "name": "Min_junction (vv_noI_SI)",
-        "file": "Min_junction_vv_noI_SI_modules.cellml",
-        "path": "modules/vessels/junctions/Min_junction/versions/vv_noI_SI/Min_junction_vv_noI_SI_modules.cellml"
-      },
-      {
-        "name": "Min_junction (vv_nonlinear)",
-        "file": "Min_junction_vv_nonlinear_modules.cellml",
-        "path": "modules/vessels/junctions/Min_junction/versions/vv_nonlinear/Min_junction_vv_nonlinear_modules.cellml"
-      },
-      {
-        "name": "Min_junction (vv_nonlinear_constR)",
-        "file": "Min_junction_vv_nonlinear_constR_modules.cellml",
-        "path": "modules/vessels/junctions/Min_junction/versions/vv_nonlinear_constR/Min_junction_vv_nonlinear_constR_modules.cellml"
-      },
-      {
-        "name": "Min_junction (vv_nonlinear_visco)",
-        "file": "Min_junction_vv_nonlinear_visco_modules.cellml",
-        "path": "modules/vessels/junctions/Min_junction/versions/vv_nonlinear_visco/Min_junction_vv_nonlinear_visco_modules.cellml"
-      },
-      {
-        "name": "Min_junction (vv_simple)",
-        "file": "Min_junction_vv_simple_modules.cellml",
-        "path": "modules/vessels/junctions/Min_junction/versions/vv_simple/Min_junction_vv_simple_modules.cellml"
-      },
-      {
-        "name": "Min_junction_usV_C_ctl (vp_simple)",
-        "file": "Min_junction_usV_C_ctl_vp_simple_modules.cellml",
-        "path": "modules/vessels/junctions/Min_junction_usV_C_ctl/versions/vp_simple/Min_junction_usV_C_ctl_vp_simple_modules.cellml"
-      },
-      {
-        "name": "MinNout_junction (vv)",
-        "file": "MinNout_junction_vv_modules.cellml",
-        "path": "modules/vessels/junctions/MinNout_junction/versions/vv/MinNout_junction_vv_modules.cellml"
-      },
-      {
-        "name": "MinNout_junction (vv_noI)",
-        "file": "MinNout_junction_vv_noI_modules.cellml",
-        "path": "modules/vessels/junctions/MinNout_junction/versions/vv_noI/MinNout_junction_vv_noI_modules.cellml"
-      },
-      {
-        "name": "MinNout_junction (vv_noI_SI)",
-        "file": "MinNout_junction_vv_noI_SI_modules.cellml",
-        "path": "modules/vessels/junctions/MinNout_junction/versions/vv_noI_SI/MinNout_junction_vv_noI_SI_modules.cellml"
-      },
-      {
-        "name": "MinNout_junction (vv_nonlinear)",
-        "file": "MinNout_junction_vv_nonlinear_modules.cellml",
-        "path": "modules/vessels/junctions/MinNout_junction/versions/vv_nonlinear/MinNout_junction_vv_nonlinear_modules.cellml"
-      },
-      {
-        "name": "MinNout_junction (vv_nonlinear_constR)",
-        "file": "MinNout_junction_vv_nonlinear_constR_modules.cellml",
-        "path": "modules/vessels/junctions/MinNout_junction/versions/vv_nonlinear_constR/MinNout_junction_vv_nonlinear_constR_modules.cellml"
-      },
-      {
-        "name": "MinNout_junction (vv_nonlinear_visco)",
-        "file": "MinNout_junction_vv_nonlinear_visco_modules.cellml",
-        "path": "modules/vessels/junctions/MinNout_junction/versions/vv_nonlinear_visco/MinNout_junction_vv_nonlinear_visco_modules.cellml"
-      },
-      {
-        "name": "MinNout_junction (vv_simple)",
-        "file": "MinNout_junction_vv_simple_modules.cellml",
-        "path": "modules/vessels/junctions/MinNout_junction/versions/vv_simple/MinNout_junction_vv_simple_modules.cellml"
-      },
-      {
-        "name": "Nout_junction (pv)",
-        "file": "Nout_junction_pv_modules.cellml",
-        "path": "modules/vessels/junctions/Nout_junction/versions/pv/Nout_junction_pv_modules.cellml"
-      },
-      {
-        "name": "Nout_junction (pv_noI)",
-        "file": "Nout_junction_pv_noI_modules.cellml",
-        "path": "modules/vessels/junctions/Nout_junction/versions/pv_noI/Nout_junction_pv_noI_modules.cellml"
-      },
-      {
-        "name": "Nout_junction (pv_noI_SI)",
-        "file": "Nout_junction_pv_noI_SI_modules.cellml",
-        "path": "modules/vessels/junctions/Nout_junction/versions/pv_noI_SI/Nout_junction_pv_noI_SI_modules.cellml"
-      },
-      {
-        "name": "Nout_junction (pv_nonlinear)",
-        "file": "Nout_junction_pv_nonlinear_modules.cellml",
-        "path": "modules/vessels/junctions/Nout_junction/versions/pv_nonlinear/Nout_junction_pv_nonlinear_modules.cellml"
-      },
-      {
-        "name": "Nout_junction (pv_nonlinear_constR)",
-        "file": "Nout_junction_pv_nonlinear_constR_modules.cellml",
-        "path": "modules/vessels/junctions/Nout_junction/versions/pv_nonlinear_constR/Nout_junction_pv_nonlinear_constR_modules.cellml"
-      },
-      {
-        "name": "Nout_junction (pv_nonlinear_visco)",
-        "file": "Nout_junction_pv_nonlinear_visco_modules.cellml",
-        "path": "modules/vessels/junctions/Nout_junction/versions/pv_nonlinear_visco/Nout_junction_pv_nonlinear_visco_modules.cellml"
-      },
-      {
-        "name": "Nout_junction (pv_simple)",
-        "file": "Nout_junction_pv_simple_modules.cellml",
-        "path": "modules/vessels/junctions/Nout_junction/versions/pv_simple/Nout_junction_pv_simple_modules.cellml"
-      },
-      {
-        "name": "Nout_junction (vv)",
-        "file": "Nout_junction_vv_modules.cellml",
-        "path": "modules/vessels/junctions/Nout_junction/versions/vv/Nout_junction_vv_modules.cellml"
-      },
-      {
-        "name": "Nout_junction (vv_noI)",
-        "file": "Nout_junction_vv_noI_modules.cellml",
-        "path": "modules/vessels/junctions/Nout_junction/versions/vv_noI/Nout_junction_vv_noI_modules.cellml"
-      },
-      {
-        "name": "Nout_junction (vv_noI_SI)",
-        "file": "Nout_junction_vv_noI_SI_modules.cellml",
-        "path": "modules/vessels/junctions/Nout_junction/versions/vv_noI_SI/Nout_junction_vv_noI_SI_modules.cellml"
-      },
-      {
-        "name": "Nout_junction (vv_nonlinear)",
-        "file": "Nout_junction_vv_nonlinear_modules.cellml",
-        "path": "modules/vessels/junctions/Nout_junction/versions/vv_nonlinear/Nout_junction_vv_nonlinear_modules.cellml"
-      },
-      {
-        "name": "Nout_junction (vv_nonlinear_constR)",
-        "file": "Nout_junction_vv_nonlinear_constR_modules.cellml",
-        "path": "modules/vessels/junctions/Nout_junction/versions/vv_nonlinear_constR/Nout_junction_vv_nonlinear_constR_modules.cellml"
-      },
-      {
-        "name": "Nout_junction (vv_nonlinear_visco)",
-        "file": "Nout_junction_vv_nonlinear_visco_modules.cellml",
-        "path": "modules/vessels/junctions/Nout_junction/versions/vv_nonlinear_visco/Nout_junction_vv_nonlinear_visco_modules.cellml"
-      },
-      {
-        "name": "Nout_junction (vv_simple)",
-        "file": "Nout_junction_vv_simple_modules.cellml",
-        "path": "modules/vessels/junctions/Nout_junction/versions/vv_simple/Nout_junction_vv_simple_modules.cellml"
-      },
-      {
-        "name": "split_junction (pv)",
-        "file": "split_junction_pv_modules.cellml",
-        "path": "modules/vessels/junctions/split_junction/versions/pv/split_junction_pv_modules.cellml"
-      },
-      {
-        "name": "split_junction (pv_nonlinear)",
-        "file": "split_junction_pv_nonlinear_modules.cellml",
-        "path": "modules/vessels/junctions/split_junction/versions/pv_nonlinear/split_junction_pv_nonlinear_modules.cellml"
-      },
-      {
-        "name": "split_junction (pv_nonlinear_constR)",
-        "file": "split_junction_pv_nonlinear_constR_modules.cellml",
-        "path": "modules/vessels/junctions/split_junction/versions/pv_nonlinear_constR/split_junction_pv_nonlinear_constR_modules.cellml"
-      },
-      {
-        "name": "split_junction (pv_nonlinear_visco)",
-        "file": "split_junction_pv_nonlinear_visco_modules.cellml",
-        "path": "modules/vessels/junctions/split_junction/versions/pv_nonlinear_visco/split_junction_pv_nonlinear_visco_modules.cellml"
-      },
-      {
-        "name": "split_junction (vv)",
-        "file": "split_junction_vv_modules.cellml",
-        "path": "modules/vessels/junctions/split_junction/versions/vv/split_junction_vv_modules.cellml"
-      },
-      {
-        "name": "split_junction (vv_nonlinear)",
-        "file": "split_junction_vv_nonlinear_modules.cellml",
-        "path": "modules/vessels/junctions/split_junction/versions/vv_nonlinear/split_junction_vv_nonlinear_modules.cellml"
-      },
-      {
-        "name": "split_junction (vv_nonlinear_constR)",
-        "file": "split_junction_vv_nonlinear_constR_modules.cellml",
-        "path": "modules/vessels/junctions/split_junction/versions/vv_nonlinear_constR/split_junction_vv_nonlinear_constR_modules.cellml"
-      },
-      {
-        "name": "split_junction (vv_nonlinear_visco)",
-        "file": "split_junction_vv_nonlinear_visco_modules.cellml",
-        "path": "modules/vessels/junctions/split_junction/versions/vv_nonlinear_visco/split_junction_vv_nonlinear_visco_modules.cellml"
-      },
-      {
-        "name": "split_junction (vv_novisco)",
-        "file": "split_junction_vv_novisco_modules.cellml",
-        "path": "modules/vessels/junctions/split_junction/versions/vv_novisco/split_junction_vv_novisco_modules.cellml"
-      },
-      {
-        "name": "split_junction_simple (pv)",
-        "file": "split_junction_simple_pv_modules.cellml",
-        "path": "modules/vessels/junctions/split_junction_simple/versions/pv/split_junction_simple_pv_modules.cellml"
-      },
-      {
-        "name": "split_junction_simple (vv)",
-        "file": "split_junction_simple_vv_modules.cellml",
-        "path": "modules/vessels/junctions/split_junction_simple/versions/vv/split_junction_simple_vv_modules.cellml"
-      },
-      {
-        "name": "venous_merge_junction (vp_nonlinear)",
-        "file": "venous_merge_junction_vp_nonlinear_modules.cellml",
-        "path": "modules/vessels/junctions/venous_merge_junction/versions/vp_nonlinear/venous_merge_junction_vp_nonlinear_modules.cellml"
-      },
-      {
-        "name": "venous_merge_junction_simple (vp)",
-        "file": "venous_merge_junction_simple_vp_modules.cellml",
-        "path": "modules/vessels/junctions/venous_merge_junction_simple/versions/vp/venous_merge_junction_simple_vp_modules.cellml"
-      },
-      {
-        "name": "venous_merge_junction_simple (vv)",
-        "file": "venous_merge_junction_simple_vv_modules.cellml",
-        "path": "modules/vessels/junctions/venous_merge_junction_simple/versions/vv/venous_merge_junction_simple_vv_modules.cellml"
-      },
-      {
-        "name": "venous_split_junction_simple (vv)",
-        "file": "venous_split_junction_simple_vv_modules.cellml",
-        "path": "modules/vessels/junctions/venous_split_junction_simple/versions/vv/venous_split_junction_simple_vv_modules.cellml"
-      },
-      {
         "name": "arteriole (pp_micro)",
         "file": "arteriole_pp_micro_modules.cellml",
         "path": "modules/vessels/microvasculature/arteriole/versions/pp_micro/arteriole_pp_micro_modules.cellml"
+      },
+      {
+        "name": "arteriole (pp_micro_noI_visco)",
+        "file": "arteriole_pp_micro_noI_visco_modules.cellml",
+        "path": "modules/vessels/microvasculature/arteriole/versions/pp_micro_noI_visco/arteriole_pp_micro_noI_visco_modules.cellml"
       },
       {
         "name": "arteriole (pv_micro)",
@@ -1543,9 +1323,29 @@
         "path": "modules/vessels/microvasculature/arteriole/versions/pv_micro/arteriole_pv_micro_modules.cellml"
       },
       {
+        "name": "arteriole (pv_micro_noI)",
+        "file": "arteriole_pv_micro_noI_modules.cellml",
+        "path": "modules/vessels/microvasculature/arteriole/versions/pv_micro_noI/arteriole_pv_micro_noI_modules.cellml"
+      },
+      {
+        "name": "arteriole (pv_micro_noI_visco)",
+        "file": "arteriole_pv_micro_noI_visco_modules.cellml",
+        "path": "modules/vessels/microvasculature/arteriole/versions/pv_micro_noI_visco/arteriole_pv_micro_noI_visco_modules.cellml"
+      },
+      {
         "name": "arteriole (vp_micro)",
         "file": "arteriole_vp_micro_modules.cellml",
         "path": "modules/vessels/microvasculature/arteriole/versions/vp_micro/arteriole_vp_micro_modules.cellml"
+      },
+      {
+        "name": "arteriole (vp_micro_noI)",
+        "file": "arteriole_vp_micro_noI_modules.cellml",
+        "path": "modules/vessels/microvasculature/arteriole/versions/vp_micro_noI/arteriole_vp_micro_noI_modules.cellml"
+      },
+      {
+        "name": "arteriole (vp_micro_noI_visco)",
+        "file": "arteriole_vp_micro_noI_visco_modules.cellml",
+        "path": "modules/vessels/microvasculature/arteriole/versions/vp_micro_noI_visco/arteriole_vp_micro_noI_visco_modules.cellml"
       },
       {
         "name": "arteriole (vv_micro)",
@@ -1553,24 +1353,9 @@
         "path": "modules/vessels/microvasculature/arteriole/versions/vv_micro/arteriole_vv_micro_modules.cellml"
       },
       {
-        "name": "arteriole_Min (vp_micro)",
-        "file": "arteriole_Min_vp_micro_modules.cellml",
-        "path": "modules/vessels/microvasculature/arteriole_Min/versions/vp_micro/arteriole_Min_vp_micro_modules.cellml"
-      },
-      {
-        "name": "arteriole_Minlet (pv_micro)",
-        "file": "arteriole_Minlet_pv_micro_modules.cellml",
-        "path": "modules/vessels/microvasculature/arteriole_Minlet/versions/pv_micro/arteriole_Minlet_pv_micro_modules.cellml"
-      },
-      {
-        "name": "arteriole_Nout (pv_micro)",
-        "file": "arteriole_Nout_pv_micro_modules.cellml",
-        "path": "modules/vessels/microvasculature/arteriole_Nout/versions/pv_micro/arteriole_Nout_pv_micro_modules.cellml"
-      },
-      {
-        "name": "arteriole_Noutlet (vp_micro)",
-        "file": "arteriole_Noutlet_vp_micro_modules.cellml",
-        "path": "modules/vessels/microvasculature/arteriole_Noutlet/versions/vp_micro/arteriole_Noutlet_vp_micro_modules.cellml"
+        "name": "arteriole (vv_micro_noI_visco)",
+        "file": "arteriole_vv_micro_noI_visco_modules.cellml",
+        "path": "modules/vessels/microvasculature/arteriole/versions/vv_micro_noI_visco/arteriole_vv_micro_noI_visco_modules.cellml"
       },
       {
         "name": "artery (pp_micro)",
@@ -1593,81 +1378,6 @@
         "path": "modules/vessels/microvasculature/artery/versions/vv_micro/artery_vv_micro_modules.cellml"
       },
       {
-        "name": "artery_inlet (pp_micro)",
-        "file": "artery_inlet_pp_micro_modules.cellml",
-        "path": "modules/vessels/microvasculature/artery_inlet/versions/pp_micro/artery_inlet_pp_micro_modules.cellml"
-      },
-      {
-        "name": "artery_inlet (pv_micro)",
-        "file": "artery_inlet_pv_micro_modules.cellml",
-        "path": "modules/vessels/microvasculature/artery_inlet/versions/pv_micro/artery_inlet_pv_micro_modules.cellml"
-      },
-      {
-        "name": "artery_Min (vp_micro)",
-        "file": "artery_Min_vp_micro_modules.cellml",
-        "path": "modules/vessels/microvasculature/artery_Min/versions/vp_micro/artery_Min_vp_micro_modules.cellml"
-      },
-      {
-        "name": "artery_Min (vv_micro)",
-        "file": "artery_Min_vv_micro_modules.cellml",
-        "path": "modules/vessels/microvasculature/artery_Min/versions/vv_micro/artery_Min_vv_micro_modules.cellml"
-      },
-      {
-        "name": "artery_Minlet (pv_micro)",
-        "file": "artery_Minlet_pv_micro_modules.cellml",
-        "path": "modules/vessels/microvasculature/artery_Minlet/versions/pv_micro/artery_Minlet_pv_micro_modules.cellml"
-      },
-      {
-        "name": "artery_MinNout (vv_micro)",
-        "file": "artery_MinNout_vv_micro_modules.cellml",
-        "path": "modules/vessels/microvasculature/artery_MinNout/versions/vv_micro/artery_MinNout_vv_micro_modules.cellml"
-      },
-      {
-        "name": "artery_Nout (pv_micro)",
-        "file": "artery_Nout_pv_micro_modules.cellml",
-        "path": "modules/vessels/microvasculature/artery_Nout/versions/pv_micro/artery_Nout_pv_micro_modules.cellml"
-      },
-      {
-        "name": "artery_Nout (vv_micro)",
-        "file": "artery_Nout_vv_micro_modules.cellml",
-        "path": "modules/vessels/microvasculature/artery_Nout/versions/vv_micro/artery_Nout_vv_micro_modules.cellml"
-      },
-      {
-        "name": "artery_Noutlet (vp_micro)",
-        "file": "artery_Noutlet_vp_micro_modules.cellml",
-        "path": "modules/vessels/microvasculature/artery_Noutlet/versions/vp_micro/artery_Noutlet_vp_micro_modules.cellml"
-      },
-      {
-        "name": "artery_outlet (pp_micro)",
-        "file": "artery_outlet_pp_micro_modules.cellml",
-        "path": "modules/vessels/microvasculature/artery_outlet/versions/pp_micro/artery_outlet_pp_micro_modules.cellml"
-      },
-      {
-        "name": "artery_outlet (vp_micro)",
-        "file": "artery_outlet_vp_micro_modules.cellml",
-        "path": "modules/vessels/microvasculature/artery_outlet/versions/vp_micro/artery_outlet_vp_micro_modules.cellml"
-      },
-      {
-        "name": "capillary_Min (vp_micro)",
-        "file": "capillary_Min_vp_micro_modules.cellml",
-        "path": "modules/vessels/microvasculature/capillary_Min/versions/vp_micro/capillary_Min_vp_micro_modules.cellml"
-      },
-      {
-        "name": "capillary_Minlet (pv_micro)",
-        "file": "capillary_Minlet_pv_micro_modules.cellml",
-        "path": "modules/vessels/microvasculature/capillary_Minlet/versions/pv_micro/capillary_Minlet_pv_micro_modules.cellml"
-      },
-      {
-        "name": "capillary_Nout (pv_micro)",
-        "file": "capillary_Nout_pv_micro_modules.cellml",
-        "path": "modules/vessels/microvasculature/capillary_Nout/versions/pv_micro/capillary_Nout_pv_micro_modules.cellml"
-      },
-      {
-        "name": "capillary_Noutlet (vp_micro)",
-        "file": "capillary_Noutlet_vp_micro_modules.cellml",
-        "path": "modules/vessels/microvasculature/capillary_Noutlet/versions/vp_micro/capillary_Noutlet_vp_micro_modules.cellml"
-      },
-      {
         "name": "P_outlet (micro)",
         "file": "P_outlet_micro_modules.cellml",
         "path": "modules/vessels/microvasculature/P_outlet/versions/micro/P_outlet_micro_modules.cellml"
@@ -1678,9 +1388,24 @@
         "path": "modules/vessels/microvasculature/vein/versions/pp_micro/vein_pp_micro_modules.cellml"
       },
       {
+        "name": "vein (pp_micro_noI_visco)",
+        "file": "vein_pp_micro_noI_visco_modules.cellml",
+        "path": "modules/vessels/microvasculature/vein/versions/pp_micro_noI_visco/vein_pp_micro_noI_visco_modules.cellml"
+      },
+      {
         "name": "vein (pv_micro)",
         "file": "vein_pv_micro_modules.cellml",
         "path": "modules/vessels/microvasculature/vein/versions/pv_micro/vein_pv_micro_modules.cellml"
+      },
+      {
+        "name": "vein (pv_micro_noI)",
+        "file": "vein_pv_micro_noI_modules.cellml",
+        "path": "modules/vessels/microvasculature/vein/versions/pv_micro_noI/vein_pv_micro_noI_modules.cellml"
+      },
+      {
+        "name": "vein (pv_micro_noI_visco)",
+        "file": "vein_pv_micro_noI_visco_modules.cellml",
+        "path": "modules/vessels/microvasculature/vein/versions/pv_micro_noI_visco/vein_pv_micro_noI_visco_modules.cellml"
       },
       {
         "name": "vein (vp_micro)",
@@ -1688,29 +1413,24 @@
         "path": "modules/vessels/microvasculature/vein/versions/vp_micro/vein_vp_micro_modules.cellml"
       },
       {
+        "name": "vein (vp_micro_noI)",
+        "file": "vein_vp_micro_noI_modules.cellml",
+        "path": "modules/vessels/microvasculature/vein/versions/vp_micro_noI/vein_vp_micro_noI_modules.cellml"
+      },
+      {
+        "name": "vein (vp_micro_noI_visco)",
+        "file": "vein_vp_micro_noI_visco_modules.cellml",
+        "path": "modules/vessels/microvasculature/vein/versions/vp_micro_noI_visco/vein_vp_micro_noI_visco_modules.cellml"
+      },
+      {
         "name": "vein (vv_micro)",
         "file": "vein_vv_micro_modules.cellml",
         "path": "modules/vessels/microvasculature/vein/versions/vv_micro/vein_vv_micro_modules.cellml"
       },
       {
-        "name": "vein_Min (vp_micro)",
-        "file": "vein_Min_vp_micro_modules.cellml",
-        "path": "modules/vessels/microvasculature/vein_Min/versions/vp_micro/vein_Min_vp_micro_modules.cellml"
-      },
-      {
-        "name": "vein_Minlet (pv_micro)",
-        "file": "vein_Minlet_pv_micro_modules.cellml",
-        "path": "modules/vessels/microvasculature/vein_Minlet/versions/pv_micro/vein_Minlet_pv_micro_modules.cellml"
-      },
-      {
-        "name": "vein_Nout (pv_micro)",
-        "file": "vein_Nout_pv_micro_modules.cellml",
-        "path": "modules/vessels/microvasculature/vein_Nout/versions/pv_micro/vein_Nout_pv_micro_modules.cellml"
-      },
-      {
-        "name": "vein_Noutlet (vp_micro)",
-        "file": "vein_Noutlet_vp_micro_modules.cellml",
-        "path": "modules/vessels/microvasculature/vein_Noutlet/versions/vp_micro/vein_Noutlet_vp_micro_modules.cellml"
+        "name": "vein (vv_micro_noI_visco)",
+        "file": "vein_vv_micro_noI_visco_modules.cellml",
+        "path": "modules/vessels/microvasculature/vein/versions/vv_micro_noI_visco/vein_vv_micro_noI_visco_modules.cellml"
       },
       {
         "name": "venule (pp_micro)",
@@ -1718,9 +1438,24 @@
         "path": "modules/vessels/microvasculature/venule/versions/pp_micro/venule_pp_micro_modules.cellml"
       },
       {
+        "name": "venule (pp_micro_noI_visco)",
+        "file": "venule_pp_micro_noI_visco_modules.cellml",
+        "path": "modules/vessels/microvasculature/venule/versions/pp_micro_noI_visco/venule_pp_micro_noI_visco_modules.cellml"
+      },
+      {
         "name": "venule (pv_micro)",
         "file": "venule_pv_micro_modules.cellml",
         "path": "modules/vessels/microvasculature/venule/versions/pv_micro/venule_pv_micro_modules.cellml"
+      },
+      {
+        "name": "venule (pv_micro_noI)",
+        "file": "venule_pv_micro_noI_modules.cellml",
+        "path": "modules/vessels/microvasculature/venule/versions/pv_micro_noI/venule_pv_micro_noI_modules.cellml"
+      },
+      {
+        "name": "venule (pv_micro_noI_visco)",
+        "file": "venule_pv_micro_noI_visco_modules.cellml",
+        "path": "modules/vessels/microvasculature/venule/versions/pv_micro_noI_visco/venule_pv_micro_noI_visco_modules.cellml"
       },
       {
         "name": "venule (vp_micro)",
@@ -1728,29 +1463,24 @@
         "path": "modules/vessels/microvasculature/venule/versions/vp_micro/venule_vp_micro_modules.cellml"
       },
       {
+        "name": "venule (vp_micro_noI)",
+        "file": "venule_vp_micro_noI_modules.cellml",
+        "path": "modules/vessels/microvasculature/venule/versions/vp_micro_noI/venule_vp_micro_noI_modules.cellml"
+      },
+      {
+        "name": "venule (vp_micro_noI_visco)",
+        "file": "venule_vp_micro_noI_visco_modules.cellml",
+        "path": "modules/vessels/microvasculature/venule/versions/vp_micro_noI_visco/venule_vp_micro_noI_visco_modules.cellml"
+      },
+      {
         "name": "venule (vv_micro)",
         "file": "venule_vv_micro_modules.cellml",
         "path": "modules/vessels/microvasculature/venule/versions/vv_micro/venule_vv_micro_modules.cellml"
       },
       {
-        "name": "venule_Min (vp_micro)",
-        "file": "venule_Min_vp_micro_modules.cellml",
-        "path": "modules/vessels/microvasculature/venule_Min/versions/vp_micro/venule_Min_vp_micro_modules.cellml"
-      },
-      {
-        "name": "venule_Minlet (pv_micro)",
-        "file": "venule_Minlet_pv_micro_modules.cellml",
-        "path": "modules/vessels/microvasculature/venule_Minlet/versions/pv_micro/venule_Minlet_pv_micro_modules.cellml"
-      },
-      {
-        "name": "venule_Nout (pv_micro)",
-        "file": "venule_Nout_pv_micro_modules.cellml",
-        "path": "modules/vessels/microvasculature/venule_Nout/versions/pv_micro/venule_Nout_pv_micro_modules.cellml"
-      },
-      {
-        "name": "venule_Noutlet (vp_micro)",
-        "file": "venule_Noutlet_vp_micro_modules.cellml",
-        "path": "modules/vessels/microvasculature/venule_Noutlet/versions/vp_micro/venule_Noutlet_vp_micro_modules.cellml"
+        "name": "venule (vv_micro_noI_visco)",
+        "file": "venule_vv_micro_noI_visco_modules.cellml",
+        "path": "modules/vessels/microvasculature/venule/versions/vv_micro_noI_visco/venule_vv_micro_noI_visco_modules.cellml"
       },
       {
         "name": "material_prop_const (Olufsen2000_v01)",
@@ -1905,6 +1635,11 @@
     ],
     "configs": [
       {
+        "name": "breathing_linear (ArgusUNPUBLISHED_v01)",
+        "file": "breathing_linear_ArgusUNPUBLISHED_v01_modules_config.json",
+        "path": "modules/benchmarks/breathing_linear/versions/ArgusUNPUBLISHED_v01/breathing_linear_ArgusUNPUBLISHED_v01_modules_config.json"
+      },
+      {
         "name": "delay_test (ArgusUNPUBLISHED_v01)",
         "file": "delay_test_ArgusUNPUBLISHED_v01_modules_config.json",
         "path": "modules/benchmarks/delay_test/versions/ArgusUNPUBLISHED_v01/delay_test_ArgusUNPUBLISHED_v01_modules_config.json"
@@ -1915,9 +1650,39 @@
         "path": "modules/benchmarks/FitzHugh_Nagumo/versions/FitzHugh1961_v01/FitzHugh_Nagumo_FitzHugh1961_v01_modules_config.json"
       },
       {
+        "name": "hopf_limit_cycle (ArgusUNPUBLISHED_v01)",
+        "file": "hopf_limit_cycle_ArgusUNPUBLISHED_v01_modules_config.json",
+        "path": "modules/benchmarks/hopf_limit_cycle/versions/ArgusUNPUBLISHED_v01/hopf_limit_cycle_ArgusUNPUBLISHED_v01_modules_config.json"
+      },
+      {
+        "name": "input_bilinear (ArgusUNPUBLISHED_v01)",
+        "file": "input_bilinear_ArgusUNPUBLISHED_v01_modules_config.json",
+        "path": "modules/benchmarks/input_bilinear/versions/ArgusUNPUBLISHED_v01/input_bilinear_ArgusUNPUBLISHED_v01_modules_config.json"
+      },
+      {
+        "name": "linear_periodic (ArgusUNPUBLISHED_v01)",
+        "file": "linear_periodic_ArgusUNPUBLISHED_v01_modules_config.json",
+        "path": "modules/benchmarks/linear_periodic/versions/ArgusUNPUBLISHED_v01/linear_periodic_ArgusUNPUBLISHED_v01_modules_config.json"
+      },
+      {
+        "name": "linear_rule (ArgusUNPUBLISHED_v01)",
+        "file": "linear_rule_ArgusUNPUBLISHED_v01_modules_config.json",
+        "path": "modules/benchmarks/linear_rule/versions/ArgusUNPUBLISHED_v01/linear_rule_ArgusUNPUBLISHED_v01_modules_config.json"
+      },
+      {
         "name": "Lotka_Volterra (Lotka1925_v01)",
         "file": "Lotka_Volterra_Lotka1925_v01_modules_config.json",
         "path": "modules/benchmarks/Lotka_Volterra/versions/Lotka1925_v01/Lotka_Volterra_Lotka1925_v01_modules_config.json"
+      },
+      {
+        "name": "quadratic_oscillator (ArgusUNPUBLISHED_v01)",
+        "file": "quadratic_oscillator_ArgusUNPUBLISHED_v01_modules_config.json",
+        "path": "modules/benchmarks/quadratic_oscillator/versions/ArgusUNPUBLISHED_v01/quadratic_oscillator_ArgusUNPUBLISHED_v01_modules_config.json"
+      },
+      {
+        "name": "Simple_ODE_Benchmark (ArgusUNPUBLISHED_v01)",
+        "file": "Simple_ODE_Benchmark_ArgusUNPUBLISHED_v01_modules_config.json",
+        "path": "modules/benchmarks/Simple_ODE_Benchmark/versions/ArgusUNPUBLISHED_v01/Simple_ODE_Benchmark_ArgusUNPUBLISHED_v01_modules_config.json"
       },
       {
         "name": "TwoMinima (ArgusUNPUBLISHED_v01)",
@@ -1970,11 +1735,6 @@
         "path": "modules/boundary_conditions/inlet_flow/versions/constant/inlet_flow_constant_modules_config.json"
       },
       {
-        "name": "inlet_flow (constant_2)",
-        "file": "inlet_flow_constant_2_modules_config.json",
-        "path": "modules/boundary_conditions/inlet_flow/versions/constant_2/inlet_flow_constant_2_modules_config.json"
-      },
-      {
         "name": "inlet_flow (constant_flow_port)",
         "file": "inlet_flow_constant_flow_port_modules_config.json",
         "path": "modules/boundary_conditions/inlet_flow/versions/constant_flow_port/inlet_flow_constant_flow_port_modules_config.json"
@@ -1998,6 +1758,11 @@
         "name": "muscle_pressure (constant)",
         "file": "muscle_pressure_constant_modules_config.json",
         "path": "modules/boundary_conditions/muscle_pressure/versions/constant/muscle_pressure_constant_modules_config.json"
+      },
+      {
+        "name": "muscle_pressure (cosine_EllweinFix2018_v01)",
+        "file": "muscle_pressure_cosine_EllweinFix2018_v01_modules_config.json",
+        "path": "modules/boundary_conditions/muscle_pressure/versions/cosine_EllweinFix2018_v01/muscle_pressure_cosine_EllweinFix2018_v01_modules_config.json"
       },
       {
         "name": "outlet_flow (constant)",
@@ -2405,6 +2170,11 @@
         "path": "modules/control/afferent_to_vagal_efferent/versions/Ursino1998_v01/afferent_to_vagal_efferent_Ursino1998_v01_modules_config.json"
       },
       {
+        "name": "ans_linear (ArgusUNPUBLISHED_v01)",
+        "file": "ans_linear_ArgusUNPUBLISHED_v01_modules_config.json",
+        "path": "modules/control/ans_linear/versions/ArgusUNPUBLISHED_v01/ans_linear_ArgusUNPUBLISHED_v01_modules_config.json"
+      },
+      {
         "name": "baroreceptor (Ursino1998_v01)",
         "file": "baroreceptor_Ursino1998_v01_modules_config.json",
         "path": "modules/control/baroreceptor/versions/Ursino1998_v01/baroreceptor_Ursino1998_v01_modules_config.json"
@@ -2635,6 +2405,16 @@
         "path": "modules/heart/versions/nonstiff_Argus2026_v01/heart_nonstiff_Argus2026_v01_modules_config.json"
       },
       {
+        "name": "heart (pp_elastance_cosine_ArgusUNPUBLISHED_v01)",
+        "file": "heart_pp_elastance_cosine_ArgusUNPUBLISHED_v01_modules_config.json",
+        "path": "modules/heart/versions/pp_elastance_cosine_ArgusUNPUBLISHED_v01/heart_pp_elastance_cosine_ArgusUNPUBLISHED_v01_modules_config.json"
+      },
+      {
+        "name": "heart (pp_starling_cosine_ArgusUNPUBLISHED_v01)",
+        "file": "heart_pp_starling_cosine_ArgusUNPUBLISHED_v01_modules_config.json",
+        "path": "modules/heart/versions/pp_starling_cosine_ArgusUNPUBLISHED_v01/heart_pp_starling_cosine_ArgusUNPUBLISHED_v01_modules_config.json"
+      },
+      {
         "name": "heart (vp)",
         "file": "heart_vp_modules_config.json",
         "path": "modules/heart/versions/vp/heart_vp_modules_config.json"
@@ -2685,9 +2465,24 @@
         "path": "modules/heart/versions/vp_wCont_ASD/heart_vp_wCont_ASD_modules_config.json"
       },
       {
+        "name": "heart (vp_wCont_mitral)",
+        "file": "heart_vp_wCont_mitral_modules_config.json",
+        "path": "modules/heart/versions/vp_wCont_mitral/heart_vp_wCont_mitral_modules_config.json"
+      },
+      {
+        "name": "heart (vp_wCont_mitral_smoothfloor)",
+        "file": "heart_vp_wCont_mitral_smoothfloor_modules_config.json",
+        "path": "modules/heart/versions/vp_wCont_mitral_smoothfloor/heart_vp_wCont_mitral_smoothfloor_modules_config.json"
+      },
+      {
         "name": "heart (vp_wCont_nonstiff)",
         "file": "heart_vp_wCont_nonstiff_modules_config.json",
         "path": "modules/heart/versions/vp_wCont_nonstiff/heart_vp_wCont_nonstiff_modules_config.json"
+      },
+      {
+        "name": "heart (vp_wCont_smoothfloor)",
+        "file": "heart_vp_wCont_smoothfloor_modules_config.json",
+        "path": "modules/heart/versions/vp_wCont_smoothfloor/heart_vp_wCont_smoothfloor_modules_config.json"
       },
       {
         "name": "cardiac_clock (controlled)",
@@ -2778,6 +2573,11 @@
         "name": "lung_mechanics (ArgusUNPUBLISHED_v01)",
         "file": "lung_mechanics_ArgusUNPUBLISHED_v01_modules_config.json",
         "path": "modules/respiratory/lung_mechanics/versions/ArgusUNPUBLISHED_v01/lung_mechanics_ArgusUNPUBLISHED_v01_modules_config.json"
+      },
+      {
+        "name": "lung_mechanics (driven_ArgusUNPUBLISHED_v01)",
+        "file": "lung_mechanics_driven_ArgusUNPUBLISHED_v01_modules_config.json",
+        "path": "modules/respiratory/lung_mechanics/versions/driven_ArgusUNPUBLISHED_v01/lung_mechanics_driven_ArgusUNPUBLISHED_v01_modules_config.json"
       },
       {
         "name": "lung_mechanics (ventilated_ArgusUNPUBLISHED_v01)",
@@ -2925,6 +2725,11 @@
         "path": "modules/vessels/compartments/arterial/versions/vv_nonlinear_visco/arterial_vv_nonlinear_visco_modules_config.json"
       },
       {
+        "name": "arterial (vv_novisco)",
+        "file": "arterial_vv_novisco_modules_config.json",
+        "path": "modules/vessels/compartments/arterial/versions/vv_novisco/arterial_vv_novisco_modules_config.json"
+      },
+      {
         "name": "arterial_simple (pp)",
         "file": "arterial_simple_pp_modules_config.json",
         "path": "modules/vessels/compartments/arterial_simple/versions/pp/arterial_simple_pp_modules_config.json"
@@ -2943,6 +2748,11 @@
         "name": "arterial_simple (vp_nonlinear)",
         "file": "arterial_simple_vp_nonlinear_modules_config.json",
         "path": "modules/vessels/compartments/arterial_simple/versions/vp_nonlinear/arterial_simple_vp_nonlinear_modules_config.json"
+      },
+      {
+        "name": "arterial_simple (vp_usV_C_ctl)",
+        "file": "arterial_simple_vp_usV_C_ctl_modules_config.json",
+        "path": "modules/vessels/compartments/arterial_simple/versions/vp_usV_C_ctl/arterial_simple_vp_usV_C_ctl_modules_config.json"
       },
       {
         "name": "arterial_simple (vv)",
@@ -2965,9 +2775,24 @@
         "path": "modules/vessels/compartments/capillary/versions/pp_micro/capillary_pp_micro_modules_config.json"
       },
       {
+        "name": "capillary (pv)",
+        "file": "capillary_pv_modules_config.json",
+        "path": "modules/vessels/compartments/capillary/versions/pv/capillary_pv_modules_config.json"
+      },
+      {
         "name": "capillary (pv_micro)",
         "file": "capillary_pv_micro_modules_config.json",
         "path": "modules/vessels/compartments/capillary/versions/pv_micro/capillary_pv_micro_modules_config.json"
+      },
+      {
+        "name": "capillary (pv_micro_noI)",
+        "file": "capillary_pv_micro_noI_modules_config.json",
+        "path": "modules/vessels/compartments/capillary/versions/pv_micro_noI/capillary_pv_micro_noI_modules_config.json"
+      },
+      {
+        "name": "capillary (pv_micro_noI_visco)",
+        "file": "capillary_pv_micro_noI_visco_modules_config.json",
+        "path": "modules/vessels/compartments/capillary/versions/pv_micro_noI_visco/capillary_pv_micro_noI_visco_modules_config.json"
       },
       {
         "name": "capillary (vp)",
@@ -2980,9 +2805,19 @@
         "path": "modules/vessels/compartments/capillary/versions/vp_micro/capillary_vp_micro_modules_config.json"
       },
       {
+        "name": "capillary (vp_micro_noI)",
+        "file": "capillary_vp_micro_noI_modules_config.json",
+        "path": "modules/vessels/compartments/capillary/versions/vp_micro_noI/capillary_vp_micro_noI_modules_config.json"
+      },
+      {
         "name": "capillary (vv_micro)",
         "file": "capillary_vv_micro_modules_config.json",
         "path": "modules/vessels/compartments/capillary/versions/vv_micro/capillary_vv_micro_modules_config.json"
+      },
+      {
+        "name": "capillary (vv_micro_noI_visco)",
+        "file": "capillary_vv_micro_noI_visco_modules_config.json",
+        "path": "modules/vessels/compartments/capillary/versions/vv_micro_noI_visco/capillary_vv_micro_noI_visco_modules_config.json"
       },
       {
         "name": "capillary_simple (pp)",
@@ -3025,6 +2860,11 @@
         "path": "modules/vessels/compartments/resistor/versions/pp/resistor_pp_modules_config.json"
       },
       {
+        "name": "resistor (pp_conductance)",
+        "file": "resistor_pp_conductance_modules_config.json",
+        "path": "modules/vessels/compartments/resistor/versions/pp_conductance/resistor_pp_conductance_modules_config.json"
+      },
+      {
         "name": "rigid_vessel (vv)",
         "file": "rigid_vessel_vv_modules_config.json",
         "path": "modules/vessels/compartments/rigid_vessel/versions/vv/rigid_vessel_vv_modules_config.json"
@@ -3063,6 +2903,11 @@
         "name": "simple (vv_noI)",
         "file": "simple_vv_noI_modules_config.json",
         "path": "modules/vessels/compartments/simple/versions/vv_noI/simple_vv_noI_modules_config.json"
+      },
+      {
+        "name": "simple (vv_noI_ext_flow)",
+        "file": "simple_vv_noI_ext_flow_modules_config.json",
+        "path": "modules/vessels/compartments/simple/versions/vv_noI_ext_flow/simple_vv_noI_ext_flow_modules_config.json"
       },
       {
         "name": "simple (vv_noI_SI)",
@@ -3125,349 +2970,14 @@
         "path": "modules/vessels/compartments/venous_Rctl/versions/vp_woCont/venous_Rctl_vp_woCont_modules_config.json"
       },
       {
-        "name": "2in2out_junction (vv)",
-        "file": "2in2out_junction_vv_modules_config.json",
-        "path": "modules/vessels/junctions/2in2out_junction/versions/vv/2in2out_junction_vv_modules_config.json"
-      },
-      {
-        "name": "capillary_merge (vp)",
-        "file": "capillary_merge_vp_modules_config.json",
-        "path": "modules/vessels/junctions/capillary_merge/versions/vp/capillary_merge_vp_modules_config.json"
-      },
-      {
-        "name": "capillary_split (pv)",
-        "file": "capillary_split_pv_modules_config.json",
-        "path": "modules/vessels/junctions/capillary_split/versions/pv/capillary_split_pv_modules_config.json"
-      },
-      {
-        "name": "flow_merge (vp)",
-        "file": "flow_merge_vp_modules_config.json",
-        "path": "modules/vessels/junctions/flow_merge/versions/vp/flow_merge_vp_modules_config.json"
-      },
-      {
-        "name": "flow_split (pv)",
-        "file": "flow_split_pv_modules_config.json",
-        "path": "modules/vessels/junctions/flow_split/versions/pv/flow_split_pv_modules_config.json"
-      },
-      {
-        "name": "flow_sum_2 (Safaei2016_v01)",
-        "file": "flow_sum_2_Safaei2016_v01_modules_config.json",
-        "path": "modules/vessels/junctions/flow_sum_2/versions/Safaei2016_v01/flow_sum_2_Safaei2016_v01_modules_config.json"
-      },
-      {
-        "name": "merge_junction (vp)",
-        "file": "merge_junction_vp_modules_config.json",
-        "path": "modules/vessels/junctions/merge_junction/versions/vp/merge_junction_vp_modules_config.json"
-      },
-      {
-        "name": "merge_junction (vp_nonlinear)",
-        "file": "merge_junction_vp_nonlinear_modules_config.json",
-        "path": "modules/vessels/junctions/merge_junction/versions/vp_nonlinear/merge_junction_vp_nonlinear_modules_config.json"
-      },
-      {
-        "name": "merge_junction (vp_nonlinear_constR)",
-        "file": "merge_junction_vp_nonlinear_constR_modules_config.json",
-        "path": "modules/vessels/junctions/merge_junction/versions/vp_nonlinear_constR/merge_junction_vp_nonlinear_constR_modules_config.json"
-      },
-      {
-        "name": "merge_junction (vp_nonlinear_visco)",
-        "file": "merge_junction_vp_nonlinear_visco_modules_config.json",
-        "path": "modules/vessels/junctions/merge_junction/versions/vp_nonlinear_visco/merge_junction_vp_nonlinear_visco_modules_config.json"
-      },
-      {
-        "name": "merge_junction (vv)",
-        "file": "merge_junction_vv_modules_config.json",
-        "path": "modules/vessels/junctions/merge_junction/versions/vv/merge_junction_vv_modules_config.json"
-      },
-      {
-        "name": "merge_junction (vv_nonlinear)",
-        "file": "merge_junction_vv_nonlinear_modules_config.json",
-        "path": "modules/vessels/junctions/merge_junction/versions/vv_nonlinear/merge_junction_vv_nonlinear_modules_config.json"
-      },
-      {
-        "name": "merge_junction (vv_nonlinear_constR)",
-        "file": "merge_junction_vv_nonlinear_constR_modules_config.json",
-        "path": "modules/vessels/junctions/merge_junction/versions/vv_nonlinear_constR/merge_junction_vv_nonlinear_constR_modules_config.json"
-      },
-      {
-        "name": "merge_junction (vv_nonlinear_visco)",
-        "file": "merge_junction_vv_nonlinear_visco_modules_config.json",
-        "path": "modules/vessels/junctions/merge_junction/versions/vv_nonlinear_visco/merge_junction_vv_nonlinear_visco_modules_config.json"
-      },
-      {
-        "name": "merge_junction_simple (vp)",
-        "file": "merge_junction_simple_vp_modules_config.json",
-        "path": "modules/vessels/junctions/merge_junction_simple/versions/vp/merge_junction_simple_vp_modules_config.json"
-      },
-      {
-        "name": "merge_junction_simple (vv)",
-        "file": "merge_junction_simple_vv_modules_config.json",
-        "path": "modules/vessels/junctions/merge_junction_simple/versions/vv/merge_junction_simple_vv_modules_config.json"
-      },
-      {
-        "name": "Min_junction (vp)",
-        "file": "Min_junction_vp_modules_config.json",
-        "path": "modules/vessels/junctions/Min_junction/versions/vp/Min_junction_vp_modules_config.json"
-      },
-      {
-        "name": "Min_junction (vp_noI)",
-        "file": "Min_junction_vp_noI_modules_config.json",
-        "path": "modules/vessels/junctions/Min_junction/versions/vp_noI/Min_junction_vp_noI_modules_config.json"
-      },
-      {
-        "name": "Min_junction (vp_noI_SI)",
-        "file": "Min_junction_vp_noI_SI_modules_config.json",
-        "path": "modules/vessels/junctions/Min_junction/versions/vp_noI_SI/Min_junction_vp_noI_SI_modules_config.json"
-      },
-      {
-        "name": "Min_junction (vp_nonlinear)",
-        "file": "Min_junction_vp_nonlinear_modules_config.json",
-        "path": "modules/vessels/junctions/Min_junction/versions/vp_nonlinear/Min_junction_vp_nonlinear_modules_config.json"
-      },
-      {
-        "name": "Min_junction (vp_nonlinear_constR)",
-        "file": "Min_junction_vp_nonlinear_constR_modules_config.json",
-        "path": "modules/vessels/junctions/Min_junction/versions/vp_nonlinear_constR/Min_junction_vp_nonlinear_constR_modules_config.json"
-      },
-      {
-        "name": "Min_junction (vp_nonlinear_visco)",
-        "file": "Min_junction_vp_nonlinear_visco_modules_config.json",
-        "path": "modules/vessels/junctions/Min_junction/versions/vp_nonlinear_visco/Min_junction_vp_nonlinear_visco_modules_config.json"
-      },
-      {
-        "name": "Min_junction (vp_simple)",
-        "file": "Min_junction_vp_simple_modules_config.json",
-        "path": "modules/vessels/junctions/Min_junction/versions/vp_simple/Min_junction_vp_simple_modules_config.json"
-      },
-      {
-        "name": "Min_junction (vp_simple_novisco)",
-        "file": "Min_junction_vp_simple_novisco_modules_config.json",
-        "path": "modules/vessels/junctions/Min_junction/versions/vp_simple_novisco/Min_junction_vp_simple_novisco_modules_config.json"
-      },
-      {
-        "name": "Min_junction (vv)",
-        "file": "Min_junction_vv_modules_config.json",
-        "path": "modules/vessels/junctions/Min_junction/versions/vv/Min_junction_vv_modules_config.json"
-      },
-      {
-        "name": "Min_junction (vv_noI)",
-        "file": "Min_junction_vv_noI_modules_config.json",
-        "path": "modules/vessels/junctions/Min_junction/versions/vv_noI/Min_junction_vv_noI_modules_config.json"
-      },
-      {
-        "name": "Min_junction (vv_noI_SI)",
-        "file": "Min_junction_vv_noI_SI_modules_config.json",
-        "path": "modules/vessels/junctions/Min_junction/versions/vv_noI_SI/Min_junction_vv_noI_SI_modules_config.json"
-      },
-      {
-        "name": "Min_junction (vv_nonlinear)",
-        "file": "Min_junction_vv_nonlinear_modules_config.json",
-        "path": "modules/vessels/junctions/Min_junction/versions/vv_nonlinear/Min_junction_vv_nonlinear_modules_config.json"
-      },
-      {
-        "name": "Min_junction (vv_nonlinear_constR)",
-        "file": "Min_junction_vv_nonlinear_constR_modules_config.json",
-        "path": "modules/vessels/junctions/Min_junction/versions/vv_nonlinear_constR/Min_junction_vv_nonlinear_constR_modules_config.json"
-      },
-      {
-        "name": "Min_junction (vv_nonlinear_visco)",
-        "file": "Min_junction_vv_nonlinear_visco_modules_config.json",
-        "path": "modules/vessels/junctions/Min_junction/versions/vv_nonlinear_visco/Min_junction_vv_nonlinear_visco_modules_config.json"
-      },
-      {
-        "name": "Min_junction (vv_simple)",
-        "file": "Min_junction_vv_simple_modules_config.json",
-        "path": "modules/vessels/junctions/Min_junction/versions/vv_simple/Min_junction_vv_simple_modules_config.json"
-      },
-      {
-        "name": "Min_junction_usV_C_ctl (vp_simple)",
-        "file": "Min_junction_usV_C_ctl_vp_simple_modules_config.json",
-        "path": "modules/vessels/junctions/Min_junction_usV_C_ctl/versions/vp_simple/Min_junction_usV_C_ctl_vp_simple_modules_config.json"
-      },
-      {
-        "name": "MinNout_junction (vv)",
-        "file": "MinNout_junction_vv_modules_config.json",
-        "path": "modules/vessels/junctions/MinNout_junction/versions/vv/MinNout_junction_vv_modules_config.json"
-      },
-      {
-        "name": "MinNout_junction (vv_noI)",
-        "file": "MinNout_junction_vv_noI_modules_config.json",
-        "path": "modules/vessels/junctions/MinNout_junction/versions/vv_noI/MinNout_junction_vv_noI_modules_config.json"
-      },
-      {
-        "name": "MinNout_junction (vv_noI_SI)",
-        "file": "MinNout_junction_vv_noI_SI_modules_config.json",
-        "path": "modules/vessels/junctions/MinNout_junction/versions/vv_noI_SI/MinNout_junction_vv_noI_SI_modules_config.json"
-      },
-      {
-        "name": "MinNout_junction (vv_nonlinear)",
-        "file": "MinNout_junction_vv_nonlinear_modules_config.json",
-        "path": "modules/vessels/junctions/MinNout_junction/versions/vv_nonlinear/MinNout_junction_vv_nonlinear_modules_config.json"
-      },
-      {
-        "name": "MinNout_junction (vv_nonlinear_constR)",
-        "file": "MinNout_junction_vv_nonlinear_constR_modules_config.json",
-        "path": "modules/vessels/junctions/MinNout_junction/versions/vv_nonlinear_constR/MinNout_junction_vv_nonlinear_constR_modules_config.json"
-      },
-      {
-        "name": "MinNout_junction (vv_nonlinear_visco)",
-        "file": "MinNout_junction_vv_nonlinear_visco_modules_config.json",
-        "path": "modules/vessels/junctions/MinNout_junction/versions/vv_nonlinear_visco/MinNout_junction_vv_nonlinear_visco_modules_config.json"
-      },
-      {
-        "name": "MinNout_junction (vv_simple)",
-        "file": "MinNout_junction_vv_simple_modules_config.json",
-        "path": "modules/vessels/junctions/MinNout_junction/versions/vv_simple/MinNout_junction_vv_simple_modules_config.json"
-      },
-      {
-        "name": "Nout_junction (pv)",
-        "file": "Nout_junction_pv_modules_config.json",
-        "path": "modules/vessels/junctions/Nout_junction/versions/pv/Nout_junction_pv_modules_config.json"
-      },
-      {
-        "name": "Nout_junction (pv_noI)",
-        "file": "Nout_junction_pv_noI_modules_config.json",
-        "path": "modules/vessels/junctions/Nout_junction/versions/pv_noI/Nout_junction_pv_noI_modules_config.json"
-      },
-      {
-        "name": "Nout_junction (pv_noI_SI)",
-        "file": "Nout_junction_pv_noI_SI_modules_config.json",
-        "path": "modules/vessels/junctions/Nout_junction/versions/pv_noI_SI/Nout_junction_pv_noI_SI_modules_config.json"
-      },
-      {
-        "name": "Nout_junction (pv_nonlinear)",
-        "file": "Nout_junction_pv_nonlinear_modules_config.json",
-        "path": "modules/vessels/junctions/Nout_junction/versions/pv_nonlinear/Nout_junction_pv_nonlinear_modules_config.json"
-      },
-      {
-        "name": "Nout_junction (pv_nonlinear_constR)",
-        "file": "Nout_junction_pv_nonlinear_constR_modules_config.json",
-        "path": "modules/vessels/junctions/Nout_junction/versions/pv_nonlinear_constR/Nout_junction_pv_nonlinear_constR_modules_config.json"
-      },
-      {
-        "name": "Nout_junction (pv_nonlinear_visco)",
-        "file": "Nout_junction_pv_nonlinear_visco_modules_config.json",
-        "path": "modules/vessels/junctions/Nout_junction/versions/pv_nonlinear_visco/Nout_junction_pv_nonlinear_visco_modules_config.json"
-      },
-      {
-        "name": "Nout_junction (pv_simple)",
-        "file": "Nout_junction_pv_simple_modules_config.json",
-        "path": "modules/vessels/junctions/Nout_junction/versions/pv_simple/Nout_junction_pv_simple_modules_config.json"
-      },
-      {
-        "name": "Nout_junction (vv)",
-        "file": "Nout_junction_vv_modules_config.json",
-        "path": "modules/vessels/junctions/Nout_junction/versions/vv/Nout_junction_vv_modules_config.json"
-      },
-      {
-        "name": "Nout_junction (vv_noI)",
-        "file": "Nout_junction_vv_noI_modules_config.json",
-        "path": "modules/vessels/junctions/Nout_junction/versions/vv_noI/Nout_junction_vv_noI_modules_config.json"
-      },
-      {
-        "name": "Nout_junction (vv_noI_SI)",
-        "file": "Nout_junction_vv_noI_SI_modules_config.json",
-        "path": "modules/vessels/junctions/Nout_junction/versions/vv_noI_SI/Nout_junction_vv_noI_SI_modules_config.json"
-      },
-      {
-        "name": "Nout_junction (vv_nonlinear)",
-        "file": "Nout_junction_vv_nonlinear_modules_config.json",
-        "path": "modules/vessels/junctions/Nout_junction/versions/vv_nonlinear/Nout_junction_vv_nonlinear_modules_config.json"
-      },
-      {
-        "name": "Nout_junction (vv_nonlinear_constR)",
-        "file": "Nout_junction_vv_nonlinear_constR_modules_config.json",
-        "path": "modules/vessels/junctions/Nout_junction/versions/vv_nonlinear_constR/Nout_junction_vv_nonlinear_constR_modules_config.json"
-      },
-      {
-        "name": "Nout_junction (vv_nonlinear_visco)",
-        "file": "Nout_junction_vv_nonlinear_visco_modules_config.json",
-        "path": "modules/vessels/junctions/Nout_junction/versions/vv_nonlinear_visco/Nout_junction_vv_nonlinear_visco_modules_config.json"
-      },
-      {
-        "name": "Nout_junction (vv_simple)",
-        "file": "Nout_junction_vv_simple_modules_config.json",
-        "path": "modules/vessels/junctions/Nout_junction/versions/vv_simple/Nout_junction_vv_simple_modules_config.json"
-      },
-      {
-        "name": "split_junction (pv)",
-        "file": "split_junction_pv_modules_config.json",
-        "path": "modules/vessels/junctions/split_junction/versions/pv/split_junction_pv_modules_config.json"
-      },
-      {
-        "name": "split_junction (pv_nonlinear)",
-        "file": "split_junction_pv_nonlinear_modules_config.json",
-        "path": "modules/vessels/junctions/split_junction/versions/pv_nonlinear/split_junction_pv_nonlinear_modules_config.json"
-      },
-      {
-        "name": "split_junction (pv_nonlinear_constR)",
-        "file": "split_junction_pv_nonlinear_constR_modules_config.json",
-        "path": "modules/vessels/junctions/split_junction/versions/pv_nonlinear_constR/split_junction_pv_nonlinear_constR_modules_config.json"
-      },
-      {
-        "name": "split_junction (pv_nonlinear_visco)",
-        "file": "split_junction_pv_nonlinear_visco_modules_config.json",
-        "path": "modules/vessels/junctions/split_junction/versions/pv_nonlinear_visco/split_junction_pv_nonlinear_visco_modules_config.json"
-      },
-      {
-        "name": "split_junction (vv)",
-        "file": "split_junction_vv_modules_config.json",
-        "path": "modules/vessels/junctions/split_junction/versions/vv/split_junction_vv_modules_config.json"
-      },
-      {
-        "name": "split_junction (vv_nonlinear)",
-        "file": "split_junction_vv_nonlinear_modules_config.json",
-        "path": "modules/vessels/junctions/split_junction/versions/vv_nonlinear/split_junction_vv_nonlinear_modules_config.json"
-      },
-      {
-        "name": "split_junction (vv_nonlinear_constR)",
-        "file": "split_junction_vv_nonlinear_constR_modules_config.json",
-        "path": "modules/vessels/junctions/split_junction/versions/vv_nonlinear_constR/split_junction_vv_nonlinear_constR_modules_config.json"
-      },
-      {
-        "name": "split_junction (vv_nonlinear_visco)",
-        "file": "split_junction_vv_nonlinear_visco_modules_config.json",
-        "path": "modules/vessels/junctions/split_junction/versions/vv_nonlinear_visco/split_junction_vv_nonlinear_visco_modules_config.json"
-      },
-      {
-        "name": "split_junction (vv_novisco)",
-        "file": "split_junction_vv_novisco_modules_config.json",
-        "path": "modules/vessels/junctions/split_junction/versions/vv_novisco/split_junction_vv_novisco_modules_config.json"
-      },
-      {
-        "name": "split_junction_simple (pv)",
-        "file": "split_junction_simple_pv_modules_config.json",
-        "path": "modules/vessels/junctions/split_junction_simple/versions/pv/split_junction_simple_pv_modules_config.json"
-      },
-      {
-        "name": "split_junction_simple (vv)",
-        "file": "split_junction_simple_vv_modules_config.json",
-        "path": "modules/vessels/junctions/split_junction_simple/versions/vv/split_junction_simple_vv_modules_config.json"
-      },
-      {
-        "name": "venous_merge_junction (vp_nonlinear)",
-        "file": "venous_merge_junction_vp_nonlinear_modules_config.json",
-        "path": "modules/vessels/junctions/venous_merge_junction/versions/vp_nonlinear/venous_merge_junction_vp_nonlinear_modules_config.json"
-      },
-      {
-        "name": "venous_merge_junction_simple (vp)",
-        "file": "venous_merge_junction_simple_vp_modules_config.json",
-        "path": "modules/vessels/junctions/venous_merge_junction_simple/versions/vp/venous_merge_junction_simple_vp_modules_config.json"
-      },
-      {
-        "name": "venous_merge_junction_simple (vv)",
-        "file": "venous_merge_junction_simple_vv_modules_config.json",
-        "path": "modules/vessels/junctions/venous_merge_junction_simple/versions/vv/venous_merge_junction_simple_vv_modules_config.json"
-      },
-      {
-        "name": "venous_split_junction_simple (vv)",
-        "file": "venous_split_junction_simple_vv_modules_config.json",
-        "path": "modules/vessels/junctions/venous_split_junction_simple/versions/vv/venous_split_junction_simple_vv_modules_config.json"
-      },
-      {
         "name": "arteriole (pp_micro)",
         "file": "arteriole_pp_micro_modules_config.json",
         "path": "modules/vessels/microvasculature/arteriole/versions/pp_micro/arteriole_pp_micro_modules_config.json"
+      },
+      {
+        "name": "arteriole (pp_micro_noI_visco)",
+        "file": "arteriole_pp_micro_noI_visco_modules_config.json",
+        "path": "modules/vessels/microvasculature/arteriole/versions/pp_micro_noI_visco/arteriole_pp_micro_noI_visco_modules_config.json"
       },
       {
         "name": "arteriole (pv_micro)",
@@ -3475,9 +2985,29 @@
         "path": "modules/vessels/microvasculature/arteriole/versions/pv_micro/arteriole_pv_micro_modules_config.json"
       },
       {
+        "name": "arteriole (pv_micro_noI)",
+        "file": "arteriole_pv_micro_noI_modules_config.json",
+        "path": "modules/vessels/microvasculature/arteriole/versions/pv_micro_noI/arteriole_pv_micro_noI_modules_config.json"
+      },
+      {
+        "name": "arteriole (pv_micro_noI_visco)",
+        "file": "arteriole_pv_micro_noI_visco_modules_config.json",
+        "path": "modules/vessels/microvasculature/arteriole/versions/pv_micro_noI_visco/arteriole_pv_micro_noI_visco_modules_config.json"
+      },
+      {
         "name": "arteriole (vp_micro)",
         "file": "arteriole_vp_micro_modules_config.json",
         "path": "modules/vessels/microvasculature/arteriole/versions/vp_micro/arteriole_vp_micro_modules_config.json"
+      },
+      {
+        "name": "arteriole (vp_micro_noI)",
+        "file": "arteriole_vp_micro_noI_modules_config.json",
+        "path": "modules/vessels/microvasculature/arteriole/versions/vp_micro_noI/arteriole_vp_micro_noI_modules_config.json"
+      },
+      {
+        "name": "arteriole (vp_micro_noI_visco)",
+        "file": "arteriole_vp_micro_noI_visco_modules_config.json",
+        "path": "modules/vessels/microvasculature/arteriole/versions/vp_micro_noI_visco/arteriole_vp_micro_noI_visco_modules_config.json"
       },
       {
         "name": "arteriole (vv_micro)",
@@ -3485,24 +3015,9 @@
         "path": "modules/vessels/microvasculature/arteriole/versions/vv_micro/arteriole_vv_micro_modules_config.json"
       },
       {
-        "name": "arteriole_Min (vp_micro)",
-        "file": "arteriole_Min_vp_micro_modules_config.json",
-        "path": "modules/vessels/microvasculature/arteriole_Min/versions/vp_micro/arteriole_Min_vp_micro_modules_config.json"
-      },
-      {
-        "name": "arteriole_Minlet (pv_micro)",
-        "file": "arteriole_Minlet_pv_micro_modules_config.json",
-        "path": "modules/vessels/microvasculature/arteriole_Minlet/versions/pv_micro/arteriole_Minlet_pv_micro_modules_config.json"
-      },
-      {
-        "name": "arteriole_Nout (pv_micro)",
-        "file": "arteriole_Nout_pv_micro_modules_config.json",
-        "path": "modules/vessels/microvasculature/arteriole_Nout/versions/pv_micro/arteriole_Nout_pv_micro_modules_config.json"
-      },
-      {
-        "name": "arteriole_Noutlet (vp_micro)",
-        "file": "arteriole_Noutlet_vp_micro_modules_config.json",
-        "path": "modules/vessels/microvasculature/arteriole_Noutlet/versions/vp_micro/arteriole_Noutlet_vp_micro_modules_config.json"
+        "name": "arteriole (vv_micro_noI_visco)",
+        "file": "arteriole_vv_micro_noI_visco_modules_config.json",
+        "path": "modules/vessels/microvasculature/arteriole/versions/vv_micro_noI_visco/arteriole_vv_micro_noI_visco_modules_config.json"
       },
       {
         "name": "artery (pp_micro)",
@@ -3525,81 +3040,6 @@
         "path": "modules/vessels/microvasculature/artery/versions/vv_micro/artery_vv_micro_modules_config.json"
       },
       {
-        "name": "artery_inlet (pp_micro)",
-        "file": "artery_inlet_pp_micro_modules_config.json",
-        "path": "modules/vessels/microvasculature/artery_inlet/versions/pp_micro/artery_inlet_pp_micro_modules_config.json"
-      },
-      {
-        "name": "artery_inlet (pv_micro)",
-        "file": "artery_inlet_pv_micro_modules_config.json",
-        "path": "modules/vessels/microvasculature/artery_inlet/versions/pv_micro/artery_inlet_pv_micro_modules_config.json"
-      },
-      {
-        "name": "artery_Min (vp_micro)",
-        "file": "artery_Min_vp_micro_modules_config.json",
-        "path": "modules/vessels/microvasculature/artery_Min/versions/vp_micro/artery_Min_vp_micro_modules_config.json"
-      },
-      {
-        "name": "artery_Min (vv_micro)",
-        "file": "artery_Min_vv_micro_modules_config.json",
-        "path": "modules/vessels/microvasculature/artery_Min/versions/vv_micro/artery_Min_vv_micro_modules_config.json"
-      },
-      {
-        "name": "artery_Minlet (pv_micro)",
-        "file": "artery_Minlet_pv_micro_modules_config.json",
-        "path": "modules/vessels/microvasculature/artery_Minlet/versions/pv_micro/artery_Minlet_pv_micro_modules_config.json"
-      },
-      {
-        "name": "artery_MinNout (vv_micro)",
-        "file": "artery_MinNout_vv_micro_modules_config.json",
-        "path": "modules/vessels/microvasculature/artery_MinNout/versions/vv_micro/artery_MinNout_vv_micro_modules_config.json"
-      },
-      {
-        "name": "artery_Nout (pv_micro)",
-        "file": "artery_Nout_pv_micro_modules_config.json",
-        "path": "modules/vessels/microvasculature/artery_Nout/versions/pv_micro/artery_Nout_pv_micro_modules_config.json"
-      },
-      {
-        "name": "artery_Nout (vv_micro)",
-        "file": "artery_Nout_vv_micro_modules_config.json",
-        "path": "modules/vessels/microvasculature/artery_Nout/versions/vv_micro/artery_Nout_vv_micro_modules_config.json"
-      },
-      {
-        "name": "artery_Noutlet (vp_micro)",
-        "file": "artery_Noutlet_vp_micro_modules_config.json",
-        "path": "modules/vessels/microvasculature/artery_Noutlet/versions/vp_micro/artery_Noutlet_vp_micro_modules_config.json"
-      },
-      {
-        "name": "artery_outlet (pp_micro)",
-        "file": "artery_outlet_pp_micro_modules_config.json",
-        "path": "modules/vessels/microvasculature/artery_outlet/versions/pp_micro/artery_outlet_pp_micro_modules_config.json"
-      },
-      {
-        "name": "artery_outlet (vp_micro)",
-        "file": "artery_outlet_vp_micro_modules_config.json",
-        "path": "modules/vessels/microvasculature/artery_outlet/versions/vp_micro/artery_outlet_vp_micro_modules_config.json"
-      },
-      {
-        "name": "capillary_Min (vp_micro)",
-        "file": "capillary_Min_vp_micro_modules_config.json",
-        "path": "modules/vessels/microvasculature/capillary_Min/versions/vp_micro/capillary_Min_vp_micro_modules_config.json"
-      },
-      {
-        "name": "capillary_Minlet (pv_micro)",
-        "file": "capillary_Minlet_pv_micro_modules_config.json",
-        "path": "modules/vessels/microvasculature/capillary_Minlet/versions/pv_micro/capillary_Minlet_pv_micro_modules_config.json"
-      },
-      {
-        "name": "capillary_Nout (pv_micro)",
-        "file": "capillary_Nout_pv_micro_modules_config.json",
-        "path": "modules/vessels/microvasculature/capillary_Nout/versions/pv_micro/capillary_Nout_pv_micro_modules_config.json"
-      },
-      {
-        "name": "capillary_Noutlet (vp_micro)",
-        "file": "capillary_Noutlet_vp_micro_modules_config.json",
-        "path": "modules/vessels/microvasculature/capillary_Noutlet/versions/vp_micro/capillary_Noutlet_vp_micro_modules_config.json"
-      },
-      {
         "name": "P_outlet (micro)",
         "file": "P_outlet_micro_modules_config.json",
         "path": "modules/vessels/microvasculature/P_outlet/versions/micro/P_outlet_micro_modules_config.json"
@@ -3610,9 +3050,24 @@
         "path": "modules/vessels/microvasculature/vein/versions/pp_micro/vein_pp_micro_modules_config.json"
       },
       {
+        "name": "vein (pp_micro_noI_visco)",
+        "file": "vein_pp_micro_noI_visco_modules_config.json",
+        "path": "modules/vessels/microvasculature/vein/versions/pp_micro_noI_visco/vein_pp_micro_noI_visco_modules_config.json"
+      },
+      {
         "name": "vein (pv_micro)",
         "file": "vein_pv_micro_modules_config.json",
         "path": "modules/vessels/microvasculature/vein/versions/pv_micro/vein_pv_micro_modules_config.json"
+      },
+      {
+        "name": "vein (pv_micro_noI)",
+        "file": "vein_pv_micro_noI_modules_config.json",
+        "path": "modules/vessels/microvasculature/vein/versions/pv_micro_noI/vein_pv_micro_noI_modules_config.json"
+      },
+      {
+        "name": "vein (pv_micro_noI_visco)",
+        "file": "vein_pv_micro_noI_visco_modules_config.json",
+        "path": "modules/vessels/microvasculature/vein/versions/pv_micro_noI_visco/vein_pv_micro_noI_visco_modules_config.json"
       },
       {
         "name": "vein (vp_micro)",
@@ -3620,29 +3075,24 @@
         "path": "modules/vessels/microvasculature/vein/versions/vp_micro/vein_vp_micro_modules_config.json"
       },
       {
+        "name": "vein (vp_micro_noI)",
+        "file": "vein_vp_micro_noI_modules_config.json",
+        "path": "modules/vessels/microvasculature/vein/versions/vp_micro_noI/vein_vp_micro_noI_modules_config.json"
+      },
+      {
+        "name": "vein (vp_micro_noI_visco)",
+        "file": "vein_vp_micro_noI_visco_modules_config.json",
+        "path": "modules/vessels/microvasculature/vein/versions/vp_micro_noI_visco/vein_vp_micro_noI_visco_modules_config.json"
+      },
+      {
         "name": "vein (vv_micro)",
         "file": "vein_vv_micro_modules_config.json",
         "path": "modules/vessels/microvasculature/vein/versions/vv_micro/vein_vv_micro_modules_config.json"
       },
       {
-        "name": "vein_Min (vp_micro)",
-        "file": "vein_Min_vp_micro_modules_config.json",
-        "path": "modules/vessels/microvasculature/vein_Min/versions/vp_micro/vein_Min_vp_micro_modules_config.json"
-      },
-      {
-        "name": "vein_Minlet (pv_micro)",
-        "file": "vein_Minlet_pv_micro_modules_config.json",
-        "path": "modules/vessels/microvasculature/vein_Minlet/versions/pv_micro/vein_Minlet_pv_micro_modules_config.json"
-      },
-      {
-        "name": "vein_Nout (pv_micro)",
-        "file": "vein_Nout_pv_micro_modules_config.json",
-        "path": "modules/vessels/microvasculature/vein_Nout/versions/pv_micro/vein_Nout_pv_micro_modules_config.json"
-      },
-      {
-        "name": "vein_Noutlet (vp_micro)",
-        "file": "vein_Noutlet_vp_micro_modules_config.json",
-        "path": "modules/vessels/microvasculature/vein_Noutlet/versions/vp_micro/vein_Noutlet_vp_micro_modules_config.json"
+        "name": "vein (vv_micro_noI_visco)",
+        "file": "vein_vv_micro_noI_visco_modules_config.json",
+        "path": "modules/vessels/microvasculature/vein/versions/vv_micro_noI_visco/vein_vv_micro_noI_visco_modules_config.json"
       },
       {
         "name": "venule (pp_micro)",
@@ -3650,9 +3100,24 @@
         "path": "modules/vessels/microvasculature/venule/versions/pp_micro/venule_pp_micro_modules_config.json"
       },
       {
+        "name": "venule (pp_micro_noI_visco)",
+        "file": "venule_pp_micro_noI_visco_modules_config.json",
+        "path": "modules/vessels/microvasculature/venule/versions/pp_micro_noI_visco/venule_pp_micro_noI_visco_modules_config.json"
+      },
+      {
         "name": "venule (pv_micro)",
         "file": "venule_pv_micro_modules_config.json",
         "path": "modules/vessels/microvasculature/venule/versions/pv_micro/venule_pv_micro_modules_config.json"
+      },
+      {
+        "name": "venule (pv_micro_noI)",
+        "file": "venule_pv_micro_noI_modules_config.json",
+        "path": "modules/vessels/microvasculature/venule/versions/pv_micro_noI/venule_pv_micro_noI_modules_config.json"
+      },
+      {
+        "name": "venule (pv_micro_noI_visco)",
+        "file": "venule_pv_micro_noI_visco_modules_config.json",
+        "path": "modules/vessels/microvasculature/venule/versions/pv_micro_noI_visco/venule_pv_micro_noI_visco_modules_config.json"
       },
       {
         "name": "venule (vp_micro)",
@@ -3660,29 +3125,24 @@
         "path": "modules/vessels/microvasculature/venule/versions/vp_micro/venule_vp_micro_modules_config.json"
       },
       {
+        "name": "venule (vp_micro_noI)",
+        "file": "venule_vp_micro_noI_modules_config.json",
+        "path": "modules/vessels/microvasculature/venule/versions/vp_micro_noI/venule_vp_micro_noI_modules_config.json"
+      },
+      {
+        "name": "venule (vp_micro_noI_visco)",
+        "file": "venule_vp_micro_noI_visco_modules_config.json",
+        "path": "modules/vessels/microvasculature/venule/versions/vp_micro_noI_visco/venule_vp_micro_noI_visco_modules_config.json"
+      },
+      {
         "name": "venule (vv_micro)",
         "file": "venule_vv_micro_modules_config.json",
         "path": "modules/vessels/microvasculature/venule/versions/vv_micro/venule_vv_micro_modules_config.json"
       },
       {
-        "name": "venule_Min (vp_micro)",
-        "file": "venule_Min_vp_micro_modules_config.json",
-        "path": "modules/vessels/microvasculature/venule_Min/versions/vp_micro/venule_Min_vp_micro_modules_config.json"
-      },
-      {
-        "name": "venule_Minlet (pv_micro)",
-        "file": "venule_Minlet_pv_micro_modules_config.json",
-        "path": "modules/vessels/microvasculature/venule_Minlet/versions/pv_micro/venule_Minlet_pv_micro_modules_config.json"
-      },
-      {
-        "name": "venule_Nout (pv_micro)",
-        "file": "venule_Nout_pv_micro_modules_config.json",
-        "path": "modules/vessels/microvasculature/venule_Nout/versions/pv_micro/venule_Nout_pv_micro_modules_config.json"
-      },
-      {
-        "name": "venule_Noutlet (vp_micro)",
-        "file": "venule_Noutlet_vp_micro_modules_config.json",
-        "path": "modules/vessels/microvasculature/venule_Noutlet/versions/vp_micro/venule_Noutlet_vp_micro_modules_config.json"
+        "name": "venule (vv_micro_noI_visco)",
+        "file": "venule_vv_micro_noI_visco_modules_config.json",
+        "path": "modules/vessels/microvasculature/venule/versions/vv_micro_noI_visco/venule_vv_micro_noI_visco_modules_config.json"
       },
       {
         "name": "material_prop_const (Olufsen2000_v01)",
@@ -3832,6 +3292,11 @@
     ],
     "units": [
       {
+        "name": "breathing_linear (ArgusUNPUBLISHED_v01)",
+        "file": "breathing_linear_ArgusUNPUBLISHED_v01_units.cellml",
+        "path": "modules/benchmarks/breathing_linear/versions/ArgusUNPUBLISHED_v01/breathing_linear_ArgusUNPUBLISHED_v01_units.cellml"
+      },
+      {
         "name": "delay_test (ArgusUNPUBLISHED_v01)",
         "file": "delay_test_ArgusUNPUBLISHED_v01_units.cellml",
         "path": "modules/benchmarks/delay_test/versions/ArgusUNPUBLISHED_v01/delay_test_ArgusUNPUBLISHED_v01_units.cellml"
@@ -3842,9 +3307,39 @@
         "path": "modules/benchmarks/FitzHugh_Nagumo/versions/FitzHugh1961_v01/FitzHugh_Nagumo_FitzHugh1961_v01_units.cellml"
       },
       {
+        "name": "hopf_limit_cycle (ArgusUNPUBLISHED_v01)",
+        "file": "hopf_limit_cycle_ArgusUNPUBLISHED_v01_units.cellml",
+        "path": "modules/benchmarks/hopf_limit_cycle/versions/ArgusUNPUBLISHED_v01/hopf_limit_cycle_ArgusUNPUBLISHED_v01_units.cellml"
+      },
+      {
+        "name": "input_bilinear (ArgusUNPUBLISHED_v01)",
+        "file": "input_bilinear_ArgusUNPUBLISHED_v01_units.cellml",
+        "path": "modules/benchmarks/input_bilinear/versions/ArgusUNPUBLISHED_v01/input_bilinear_ArgusUNPUBLISHED_v01_units.cellml"
+      },
+      {
+        "name": "linear_periodic (ArgusUNPUBLISHED_v01)",
+        "file": "linear_periodic_ArgusUNPUBLISHED_v01_units.cellml",
+        "path": "modules/benchmarks/linear_periodic/versions/ArgusUNPUBLISHED_v01/linear_periodic_ArgusUNPUBLISHED_v01_units.cellml"
+      },
+      {
+        "name": "linear_rule (ArgusUNPUBLISHED_v01)",
+        "file": "linear_rule_ArgusUNPUBLISHED_v01_units.cellml",
+        "path": "modules/benchmarks/linear_rule/versions/ArgusUNPUBLISHED_v01/linear_rule_ArgusUNPUBLISHED_v01_units.cellml"
+      },
+      {
         "name": "Lotka_Volterra (Lotka1925_v01)",
         "file": "Lotka_Volterra_Lotka1925_v01_units.cellml",
         "path": "modules/benchmarks/Lotka_Volterra/versions/Lotka1925_v01/Lotka_Volterra_Lotka1925_v01_units.cellml"
+      },
+      {
+        "name": "quadratic_oscillator (ArgusUNPUBLISHED_v01)",
+        "file": "quadratic_oscillator_ArgusUNPUBLISHED_v01_units.cellml",
+        "path": "modules/benchmarks/quadratic_oscillator/versions/ArgusUNPUBLISHED_v01/quadratic_oscillator_ArgusUNPUBLISHED_v01_units.cellml"
+      },
+      {
+        "name": "Simple_ODE_Benchmark (ArgusUNPUBLISHED_v01)",
+        "file": "Simple_ODE_Benchmark_ArgusUNPUBLISHED_v01_units.cellml",
+        "path": "modules/benchmarks/Simple_ODE_Benchmark/versions/ArgusUNPUBLISHED_v01/Simple_ODE_Benchmark_ArgusUNPUBLISHED_v01_units.cellml"
       },
       {
         "name": "TwoMinima (ArgusUNPUBLISHED_v01)",
@@ -3897,11 +3392,6 @@
         "path": "modules/boundary_conditions/inlet_flow/versions/constant/inlet_flow_constant_units.cellml"
       },
       {
-        "name": "inlet_flow (constant_2)",
-        "file": "inlet_flow_constant_2_units.cellml",
-        "path": "modules/boundary_conditions/inlet_flow/versions/constant_2/inlet_flow_constant_2_units.cellml"
-      },
-      {
         "name": "inlet_flow (constant_flow_port)",
         "file": "inlet_flow_constant_flow_port_units.cellml",
         "path": "modules/boundary_conditions/inlet_flow/versions/constant_flow_port/inlet_flow_constant_flow_port_units.cellml"
@@ -3925,6 +3415,11 @@
         "name": "muscle_pressure (constant)",
         "file": "muscle_pressure_constant_units.cellml",
         "path": "modules/boundary_conditions/muscle_pressure/versions/constant/muscle_pressure_constant_units.cellml"
+      },
+      {
+        "name": "muscle_pressure (cosine_EllweinFix2018_v01)",
+        "file": "muscle_pressure_cosine_EllweinFix2018_v01_units.cellml",
+        "path": "modules/boundary_conditions/muscle_pressure/versions/cosine_EllweinFix2018_v01/muscle_pressure_cosine_EllweinFix2018_v01_units.cellml"
       },
       {
         "name": "outlet_flow (constant)",
@@ -4317,6 +3812,11 @@
         "path": "modules/control/afferent_to_vagal_efferent/versions/Ursino1998_v01/afferent_to_vagal_efferent_Ursino1998_v01_units.cellml"
       },
       {
+        "name": "ans_linear (ArgusUNPUBLISHED_v01)",
+        "file": "ans_linear_ArgusUNPUBLISHED_v01_units.cellml",
+        "path": "modules/control/ans_linear/versions/ArgusUNPUBLISHED_v01/ans_linear_ArgusUNPUBLISHED_v01_units.cellml"
+      },
+      {
         "name": "baroreceptor (Ursino1998_v01)",
         "file": "baroreceptor_Ursino1998_v01_units.cellml",
         "path": "modules/control/baroreceptor/versions/Ursino1998_v01/baroreceptor_Ursino1998_v01_units.cellml"
@@ -4532,6 +4032,16 @@
         "path": "modules/coupling/volume_sum/versions/ArgusUNPUBLISHED_v01/volume_sum_ArgusUNPUBLISHED_v01_units.cellml"
       },
       {
+        "name": "heart (pp_elastance_cosine_ArgusUNPUBLISHED_v01)",
+        "file": "heart_pp_elastance_cosine_ArgusUNPUBLISHED_v01_units.cellml",
+        "path": "modules/heart/versions/pp_elastance_cosine_ArgusUNPUBLISHED_v01/heart_pp_elastance_cosine_ArgusUNPUBLISHED_v01_units.cellml"
+      },
+      {
+        "name": "heart (pp_starling_cosine_ArgusUNPUBLISHED_v01)",
+        "file": "heart_pp_starling_cosine_ArgusUNPUBLISHED_v01_units.cellml",
+        "path": "modules/heart/versions/pp_starling_cosine_ArgusUNPUBLISHED_v01/heart_pp_starling_cosine_ArgusUNPUBLISHED_v01_units.cellml"
+      },
+      {
         "name": "heart (vp)",
         "file": "heart_vp_units.cellml",
         "path": "modules/heart/versions/vp/heart_vp_units.cellml"
@@ -4582,9 +4092,24 @@
         "path": "modules/heart/versions/vp_wCont_ASD/heart_vp_wCont_ASD_units.cellml"
       },
       {
+        "name": "heart (vp_wCont_mitral)",
+        "file": "heart_vp_wCont_mitral_units.cellml",
+        "path": "modules/heart/versions/vp_wCont_mitral/heart_vp_wCont_mitral_units.cellml"
+      },
+      {
+        "name": "heart (vp_wCont_mitral_smoothfloor)",
+        "file": "heart_vp_wCont_mitral_smoothfloor_units.cellml",
+        "path": "modules/heart/versions/vp_wCont_mitral_smoothfloor/heart_vp_wCont_mitral_smoothfloor_units.cellml"
+      },
+      {
         "name": "heart (vp_wCont_nonstiff)",
         "file": "heart_vp_wCont_nonstiff_units.cellml",
         "path": "modules/heart/versions/vp_wCont_nonstiff/heart_vp_wCont_nonstiff_units.cellml"
+      },
+      {
+        "name": "heart (vp_wCont_smoothfloor)",
+        "file": "heart_vp_wCont_smoothfloor_units.cellml",
+        "path": "modules/heart/versions/vp_wCont_smoothfloor/heart_vp_wCont_smoothfloor_units.cellml"
       },
       {
         "name": "cardiac_clock (controlled)",
@@ -4675,6 +4200,11 @@
         "name": "lung_mechanics (ArgusUNPUBLISHED_v01)",
         "file": "lung_mechanics_ArgusUNPUBLISHED_v01_units.cellml",
         "path": "modules/respiratory/lung_mechanics/versions/ArgusUNPUBLISHED_v01/lung_mechanics_ArgusUNPUBLISHED_v01_units.cellml"
+      },
+      {
+        "name": "lung_mechanics (driven_ArgusUNPUBLISHED_v01)",
+        "file": "lung_mechanics_driven_ArgusUNPUBLISHED_v01_units.cellml",
+        "path": "modules/respiratory/lung_mechanics/versions/driven_ArgusUNPUBLISHED_v01/lung_mechanics_driven_ArgusUNPUBLISHED_v01_units.cellml"
       },
       {
         "name": "lung_mechanics (ventilated_ArgusUNPUBLISHED_v01)",
@@ -4822,6 +4352,11 @@
         "path": "modules/vessels/compartments/arterial/versions/vv_nonlinear_visco/arterial_vv_nonlinear_visco_units.cellml"
       },
       {
+        "name": "arterial (vv_novisco)",
+        "file": "arterial_vv_novisco_units.cellml",
+        "path": "modules/vessels/compartments/arterial/versions/vv_novisco/arterial_vv_novisco_units.cellml"
+      },
+      {
         "name": "arterial_simple (pp)",
         "file": "arterial_simple_pp_units.cellml",
         "path": "modules/vessels/compartments/arterial_simple/versions/pp/arterial_simple_pp_units.cellml"
@@ -4840,6 +4375,11 @@
         "name": "arterial_simple (vp_nonlinear)",
         "file": "arterial_simple_vp_nonlinear_units.cellml",
         "path": "modules/vessels/compartments/arterial_simple/versions/vp_nonlinear/arterial_simple_vp_nonlinear_units.cellml"
+      },
+      {
+        "name": "arterial_simple (vp_usV_C_ctl)",
+        "file": "arterial_simple_vp_usV_C_ctl_units.cellml",
+        "path": "modules/vessels/compartments/arterial_simple/versions/vp_usV_C_ctl/arterial_simple_vp_usV_C_ctl_units.cellml"
       },
       {
         "name": "arterial_simple (vv)",
@@ -4862,9 +4402,24 @@
         "path": "modules/vessels/compartments/capillary/versions/pp_micro/capillary_pp_micro_units.cellml"
       },
       {
+        "name": "capillary (pv)",
+        "file": "capillary_pv_units.cellml",
+        "path": "modules/vessels/compartments/capillary/versions/pv/capillary_pv_units.cellml"
+      },
+      {
         "name": "capillary (pv_micro)",
         "file": "capillary_pv_micro_units.cellml",
         "path": "modules/vessels/compartments/capillary/versions/pv_micro/capillary_pv_micro_units.cellml"
+      },
+      {
+        "name": "capillary (pv_micro_noI)",
+        "file": "capillary_pv_micro_noI_units.cellml",
+        "path": "modules/vessels/compartments/capillary/versions/pv_micro_noI/capillary_pv_micro_noI_units.cellml"
+      },
+      {
+        "name": "capillary (pv_micro_noI_visco)",
+        "file": "capillary_pv_micro_noI_visco_units.cellml",
+        "path": "modules/vessels/compartments/capillary/versions/pv_micro_noI_visco/capillary_pv_micro_noI_visco_units.cellml"
       },
       {
         "name": "capillary (vp)",
@@ -4877,9 +4432,19 @@
         "path": "modules/vessels/compartments/capillary/versions/vp_micro/capillary_vp_micro_units.cellml"
       },
       {
+        "name": "capillary (vp_micro_noI)",
+        "file": "capillary_vp_micro_noI_units.cellml",
+        "path": "modules/vessels/compartments/capillary/versions/vp_micro_noI/capillary_vp_micro_noI_units.cellml"
+      },
+      {
         "name": "capillary (vv_micro)",
         "file": "capillary_vv_micro_units.cellml",
         "path": "modules/vessels/compartments/capillary/versions/vv_micro/capillary_vv_micro_units.cellml"
+      },
+      {
+        "name": "capillary (vv_micro_noI_visco)",
+        "file": "capillary_vv_micro_noI_visco_units.cellml",
+        "path": "modules/vessels/compartments/capillary/versions/vv_micro_noI_visco/capillary_vv_micro_noI_visco_units.cellml"
       },
       {
         "name": "capillary_simple (pp)",
@@ -4922,6 +4487,11 @@
         "path": "modules/vessels/compartments/resistor/versions/pp/resistor_pp_units.cellml"
       },
       {
+        "name": "resistor (pp_conductance)",
+        "file": "resistor_pp_conductance_units.cellml",
+        "path": "modules/vessels/compartments/resistor/versions/pp_conductance/resistor_pp_conductance_units.cellml"
+      },
+      {
         "name": "rigid_vessel (vv)",
         "file": "rigid_vessel_vv_units.cellml",
         "path": "modules/vessels/compartments/rigid_vessel/versions/vv/rigid_vessel_vv_units.cellml"
@@ -4960,6 +4530,11 @@
         "name": "simple (vv_noI)",
         "file": "simple_vv_noI_units.cellml",
         "path": "modules/vessels/compartments/simple/versions/vv_noI/simple_vv_noI_units.cellml"
+      },
+      {
+        "name": "simple (vv_noI_ext_flow)",
+        "file": "simple_vv_noI_ext_flow_units.cellml",
+        "path": "modules/vessels/compartments/simple/versions/vv_noI_ext_flow/simple_vv_noI_ext_flow_units.cellml"
       },
       {
         "name": "simple (vv_noI_SI)",
@@ -5022,349 +4597,14 @@
         "path": "modules/vessels/compartments/venous_Rctl/versions/vp_woCont/venous_Rctl_vp_woCont_units.cellml"
       },
       {
-        "name": "2in2out_junction (vv)",
-        "file": "2in2out_junction_vv_units.cellml",
-        "path": "modules/vessels/junctions/2in2out_junction/versions/vv/2in2out_junction_vv_units.cellml"
-      },
-      {
-        "name": "capillary_merge (vp)",
-        "file": "capillary_merge_vp_units.cellml",
-        "path": "modules/vessels/junctions/capillary_merge/versions/vp/capillary_merge_vp_units.cellml"
-      },
-      {
-        "name": "capillary_split (pv)",
-        "file": "capillary_split_pv_units.cellml",
-        "path": "modules/vessels/junctions/capillary_split/versions/pv/capillary_split_pv_units.cellml"
-      },
-      {
-        "name": "flow_merge (vp)",
-        "file": "flow_merge_vp_units.cellml",
-        "path": "modules/vessels/junctions/flow_merge/versions/vp/flow_merge_vp_units.cellml"
-      },
-      {
-        "name": "flow_split (pv)",
-        "file": "flow_split_pv_units.cellml",
-        "path": "modules/vessels/junctions/flow_split/versions/pv/flow_split_pv_units.cellml"
-      },
-      {
-        "name": "flow_sum_2 (Safaei2016_v01)",
-        "file": "flow_sum_2_Safaei2016_v01_units.cellml",
-        "path": "modules/vessels/junctions/flow_sum_2/versions/Safaei2016_v01/flow_sum_2_Safaei2016_v01_units.cellml"
-      },
-      {
-        "name": "merge_junction (vp)",
-        "file": "merge_junction_vp_units.cellml",
-        "path": "modules/vessels/junctions/merge_junction/versions/vp/merge_junction_vp_units.cellml"
-      },
-      {
-        "name": "merge_junction (vp_nonlinear)",
-        "file": "merge_junction_vp_nonlinear_units.cellml",
-        "path": "modules/vessels/junctions/merge_junction/versions/vp_nonlinear/merge_junction_vp_nonlinear_units.cellml"
-      },
-      {
-        "name": "merge_junction (vp_nonlinear_constR)",
-        "file": "merge_junction_vp_nonlinear_constR_units.cellml",
-        "path": "modules/vessels/junctions/merge_junction/versions/vp_nonlinear_constR/merge_junction_vp_nonlinear_constR_units.cellml"
-      },
-      {
-        "name": "merge_junction (vp_nonlinear_visco)",
-        "file": "merge_junction_vp_nonlinear_visco_units.cellml",
-        "path": "modules/vessels/junctions/merge_junction/versions/vp_nonlinear_visco/merge_junction_vp_nonlinear_visco_units.cellml"
-      },
-      {
-        "name": "merge_junction (vv)",
-        "file": "merge_junction_vv_units.cellml",
-        "path": "modules/vessels/junctions/merge_junction/versions/vv/merge_junction_vv_units.cellml"
-      },
-      {
-        "name": "merge_junction (vv_nonlinear)",
-        "file": "merge_junction_vv_nonlinear_units.cellml",
-        "path": "modules/vessels/junctions/merge_junction/versions/vv_nonlinear/merge_junction_vv_nonlinear_units.cellml"
-      },
-      {
-        "name": "merge_junction (vv_nonlinear_constR)",
-        "file": "merge_junction_vv_nonlinear_constR_units.cellml",
-        "path": "modules/vessels/junctions/merge_junction/versions/vv_nonlinear_constR/merge_junction_vv_nonlinear_constR_units.cellml"
-      },
-      {
-        "name": "merge_junction (vv_nonlinear_visco)",
-        "file": "merge_junction_vv_nonlinear_visco_units.cellml",
-        "path": "modules/vessels/junctions/merge_junction/versions/vv_nonlinear_visco/merge_junction_vv_nonlinear_visco_units.cellml"
-      },
-      {
-        "name": "merge_junction_simple (vp)",
-        "file": "merge_junction_simple_vp_units.cellml",
-        "path": "modules/vessels/junctions/merge_junction_simple/versions/vp/merge_junction_simple_vp_units.cellml"
-      },
-      {
-        "name": "merge_junction_simple (vv)",
-        "file": "merge_junction_simple_vv_units.cellml",
-        "path": "modules/vessels/junctions/merge_junction_simple/versions/vv/merge_junction_simple_vv_units.cellml"
-      },
-      {
-        "name": "Min_junction (vp)",
-        "file": "Min_junction_vp_units.cellml",
-        "path": "modules/vessels/junctions/Min_junction/versions/vp/Min_junction_vp_units.cellml"
-      },
-      {
-        "name": "Min_junction (vp_noI)",
-        "file": "Min_junction_vp_noI_units.cellml",
-        "path": "modules/vessels/junctions/Min_junction/versions/vp_noI/Min_junction_vp_noI_units.cellml"
-      },
-      {
-        "name": "Min_junction (vp_noI_SI)",
-        "file": "Min_junction_vp_noI_SI_units.cellml",
-        "path": "modules/vessels/junctions/Min_junction/versions/vp_noI_SI/Min_junction_vp_noI_SI_units.cellml"
-      },
-      {
-        "name": "Min_junction (vp_nonlinear)",
-        "file": "Min_junction_vp_nonlinear_units.cellml",
-        "path": "modules/vessels/junctions/Min_junction/versions/vp_nonlinear/Min_junction_vp_nonlinear_units.cellml"
-      },
-      {
-        "name": "Min_junction (vp_nonlinear_constR)",
-        "file": "Min_junction_vp_nonlinear_constR_units.cellml",
-        "path": "modules/vessels/junctions/Min_junction/versions/vp_nonlinear_constR/Min_junction_vp_nonlinear_constR_units.cellml"
-      },
-      {
-        "name": "Min_junction (vp_nonlinear_visco)",
-        "file": "Min_junction_vp_nonlinear_visco_units.cellml",
-        "path": "modules/vessels/junctions/Min_junction/versions/vp_nonlinear_visco/Min_junction_vp_nonlinear_visco_units.cellml"
-      },
-      {
-        "name": "Min_junction (vp_simple)",
-        "file": "Min_junction_vp_simple_units.cellml",
-        "path": "modules/vessels/junctions/Min_junction/versions/vp_simple/Min_junction_vp_simple_units.cellml"
-      },
-      {
-        "name": "Min_junction (vp_simple_novisco)",
-        "file": "Min_junction_vp_simple_novisco_units.cellml",
-        "path": "modules/vessels/junctions/Min_junction/versions/vp_simple_novisco/Min_junction_vp_simple_novisco_units.cellml"
-      },
-      {
-        "name": "Min_junction (vv)",
-        "file": "Min_junction_vv_units.cellml",
-        "path": "modules/vessels/junctions/Min_junction/versions/vv/Min_junction_vv_units.cellml"
-      },
-      {
-        "name": "Min_junction (vv_noI)",
-        "file": "Min_junction_vv_noI_units.cellml",
-        "path": "modules/vessels/junctions/Min_junction/versions/vv_noI/Min_junction_vv_noI_units.cellml"
-      },
-      {
-        "name": "Min_junction (vv_noI_SI)",
-        "file": "Min_junction_vv_noI_SI_units.cellml",
-        "path": "modules/vessels/junctions/Min_junction/versions/vv_noI_SI/Min_junction_vv_noI_SI_units.cellml"
-      },
-      {
-        "name": "Min_junction (vv_nonlinear)",
-        "file": "Min_junction_vv_nonlinear_units.cellml",
-        "path": "modules/vessels/junctions/Min_junction/versions/vv_nonlinear/Min_junction_vv_nonlinear_units.cellml"
-      },
-      {
-        "name": "Min_junction (vv_nonlinear_constR)",
-        "file": "Min_junction_vv_nonlinear_constR_units.cellml",
-        "path": "modules/vessels/junctions/Min_junction/versions/vv_nonlinear_constR/Min_junction_vv_nonlinear_constR_units.cellml"
-      },
-      {
-        "name": "Min_junction (vv_nonlinear_visco)",
-        "file": "Min_junction_vv_nonlinear_visco_units.cellml",
-        "path": "modules/vessels/junctions/Min_junction/versions/vv_nonlinear_visco/Min_junction_vv_nonlinear_visco_units.cellml"
-      },
-      {
-        "name": "Min_junction (vv_simple)",
-        "file": "Min_junction_vv_simple_units.cellml",
-        "path": "modules/vessels/junctions/Min_junction/versions/vv_simple/Min_junction_vv_simple_units.cellml"
-      },
-      {
-        "name": "Min_junction_usV_C_ctl (vp_simple)",
-        "file": "Min_junction_usV_C_ctl_vp_simple_units.cellml",
-        "path": "modules/vessels/junctions/Min_junction_usV_C_ctl/versions/vp_simple/Min_junction_usV_C_ctl_vp_simple_units.cellml"
-      },
-      {
-        "name": "MinNout_junction (vv)",
-        "file": "MinNout_junction_vv_units.cellml",
-        "path": "modules/vessels/junctions/MinNout_junction/versions/vv/MinNout_junction_vv_units.cellml"
-      },
-      {
-        "name": "MinNout_junction (vv_noI)",
-        "file": "MinNout_junction_vv_noI_units.cellml",
-        "path": "modules/vessels/junctions/MinNout_junction/versions/vv_noI/MinNout_junction_vv_noI_units.cellml"
-      },
-      {
-        "name": "MinNout_junction (vv_noI_SI)",
-        "file": "MinNout_junction_vv_noI_SI_units.cellml",
-        "path": "modules/vessels/junctions/MinNout_junction/versions/vv_noI_SI/MinNout_junction_vv_noI_SI_units.cellml"
-      },
-      {
-        "name": "MinNout_junction (vv_nonlinear)",
-        "file": "MinNout_junction_vv_nonlinear_units.cellml",
-        "path": "modules/vessels/junctions/MinNout_junction/versions/vv_nonlinear/MinNout_junction_vv_nonlinear_units.cellml"
-      },
-      {
-        "name": "MinNout_junction (vv_nonlinear_constR)",
-        "file": "MinNout_junction_vv_nonlinear_constR_units.cellml",
-        "path": "modules/vessels/junctions/MinNout_junction/versions/vv_nonlinear_constR/MinNout_junction_vv_nonlinear_constR_units.cellml"
-      },
-      {
-        "name": "MinNout_junction (vv_nonlinear_visco)",
-        "file": "MinNout_junction_vv_nonlinear_visco_units.cellml",
-        "path": "modules/vessels/junctions/MinNout_junction/versions/vv_nonlinear_visco/MinNout_junction_vv_nonlinear_visco_units.cellml"
-      },
-      {
-        "name": "MinNout_junction (vv_simple)",
-        "file": "MinNout_junction_vv_simple_units.cellml",
-        "path": "modules/vessels/junctions/MinNout_junction/versions/vv_simple/MinNout_junction_vv_simple_units.cellml"
-      },
-      {
-        "name": "Nout_junction (pv)",
-        "file": "Nout_junction_pv_units.cellml",
-        "path": "modules/vessels/junctions/Nout_junction/versions/pv/Nout_junction_pv_units.cellml"
-      },
-      {
-        "name": "Nout_junction (pv_noI)",
-        "file": "Nout_junction_pv_noI_units.cellml",
-        "path": "modules/vessels/junctions/Nout_junction/versions/pv_noI/Nout_junction_pv_noI_units.cellml"
-      },
-      {
-        "name": "Nout_junction (pv_noI_SI)",
-        "file": "Nout_junction_pv_noI_SI_units.cellml",
-        "path": "modules/vessels/junctions/Nout_junction/versions/pv_noI_SI/Nout_junction_pv_noI_SI_units.cellml"
-      },
-      {
-        "name": "Nout_junction (pv_nonlinear)",
-        "file": "Nout_junction_pv_nonlinear_units.cellml",
-        "path": "modules/vessels/junctions/Nout_junction/versions/pv_nonlinear/Nout_junction_pv_nonlinear_units.cellml"
-      },
-      {
-        "name": "Nout_junction (pv_nonlinear_constR)",
-        "file": "Nout_junction_pv_nonlinear_constR_units.cellml",
-        "path": "modules/vessels/junctions/Nout_junction/versions/pv_nonlinear_constR/Nout_junction_pv_nonlinear_constR_units.cellml"
-      },
-      {
-        "name": "Nout_junction (pv_nonlinear_visco)",
-        "file": "Nout_junction_pv_nonlinear_visco_units.cellml",
-        "path": "modules/vessels/junctions/Nout_junction/versions/pv_nonlinear_visco/Nout_junction_pv_nonlinear_visco_units.cellml"
-      },
-      {
-        "name": "Nout_junction (pv_simple)",
-        "file": "Nout_junction_pv_simple_units.cellml",
-        "path": "modules/vessels/junctions/Nout_junction/versions/pv_simple/Nout_junction_pv_simple_units.cellml"
-      },
-      {
-        "name": "Nout_junction (vv)",
-        "file": "Nout_junction_vv_units.cellml",
-        "path": "modules/vessels/junctions/Nout_junction/versions/vv/Nout_junction_vv_units.cellml"
-      },
-      {
-        "name": "Nout_junction (vv_noI)",
-        "file": "Nout_junction_vv_noI_units.cellml",
-        "path": "modules/vessels/junctions/Nout_junction/versions/vv_noI/Nout_junction_vv_noI_units.cellml"
-      },
-      {
-        "name": "Nout_junction (vv_noI_SI)",
-        "file": "Nout_junction_vv_noI_SI_units.cellml",
-        "path": "modules/vessels/junctions/Nout_junction/versions/vv_noI_SI/Nout_junction_vv_noI_SI_units.cellml"
-      },
-      {
-        "name": "Nout_junction (vv_nonlinear)",
-        "file": "Nout_junction_vv_nonlinear_units.cellml",
-        "path": "modules/vessels/junctions/Nout_junction/versions/vv_nonlinear/Nout_junction_vv_nonlinear_units.cellml"
-      },
-      {
-        "name": "Nout_junction (vv_nonlinear_constR)",
-        "file": "Nout_junction_vv_nonlinear_constR_units.cellml",
-        "path": "modules/vessels/junctions/Nout_junction/versions/vv_nonlinear_constR/Nout_junction_vv_nonlinear_constR_units.cellml"
-      },
-      {
-        "name": "Nout_junction (vv_nonlinear_visco)",
-        "file": "Nout_junction_vv_nonlinear_visco_units.cellml",
-        "path": "modules/vessels/junctions/Nout_junction/versions/vv_nonlinear_visco/Nout_junction_vv_nonlinear_visco_units.cellml"
-      },
-      {
-        "name": "Nout_junction (vv_simple)",
-        "file": "Nout_junction_vv_simple_units.cellml",
-        "path": "modules/vessels/junctions/Nout_junction/versions/vv_simple/Nout_junction_vv_simple_units.cellml"
-      },
-      {
-        "name": "split_junction (pv)",
-        "file": "split_junction_pv_units.cellml",
-        "path": "modules/vessels/junctions/split_junction/versions/pv/split_junction_pv_units.cellml"
-      },
-      {
-        "name": "split_junction (pv_nonlinear)",
-        "file": "split_junction_pv_nonlinear_units.cellml",
-        "path": "modules/vessels/junctions/split_junction/versions/pv_nonlinear/split_junction_pv_nonlinear_units.cellml"
-      },
-      {
-        "name": "split_junction (pv_nonlinear_constR)",
-        "file": "split_junction_pv_nonlinear_constR_units.cellml",
-        "path": "modules/vessels/junctions/split_junction/versions/pv_nonlinear_constR/split_junction_pv_nonlinear_constR_units.cellml"
-      },
-      {
-        "name": "split_junction (pv_nonlinear_visco)",
-        "file": "split_junction_pv_nonlinear_visco_units.cellml",
-        "path": "modules/vessels/junctions/split_junction/versions/pv_nonlinear_visco/split_junction_pv_nonlinear_visco_units.cellml"
-      },
-      {
-        "name": "split_junction (vv)",
-        "file": "split_junction_vv_units.cellml",
-        "path": "modules/vessels/junctions/split_junction/versions/vv/split_junction_vv_units.cellml"
-      },
-      {
-        "name": "split_junction (vv_nonlinear)",
-        "file": "split_junction_vv_nonlinear_units.cellml",
-        "path": "modules/vessels/junctions/split_junction/versions/vv_nonlinear/split_junction_vv_nonlinear_units.cellml"
-      },
-      {
-        "name": "split_junction (vv_nonlinear_constR)",
-        "file": "split_junction_vv_nonlinear_constR_units.cellml",
-        "path": "modules/vessels/junctions/split_junction/versions/vv_nonlinear_constR/split_junction_vv_nonlinear_constR_units.cellml"
-      },
-      {
-        "name": "split_junction (vv_nonlinear_visco)",
-        "file": "split_junction_vv_nonlinear_visco_units.cellml",
-        "path": "modules/vessels/junctions/split_junction/versions/vv_nonlinear_visco/split_junction_vv_nonlinear_visco_units.cellml"
-      },
-      {
-        "name": "split_junction (vv_novisco)",
-        "file": "split_junction_vv_novisco_units.cellml",
-        "path": "modules/vessels/junctions/split_junction/versions/vv_novisco/split_junction_vv_novisco_units.cellml"
-      },
-      {
-        "name": "split_junction_simple (pv)",
-        "file": "split_junction_simple_pv_units.cellml",
-        "path": "modules/vessels/junctions/split_junction_simple/versions/pv/split_junction_simple_pv_units.cellml"
-      },
-      {
-        "name": "split_junction_simple (vv)",
-        "file": "split_junction_simple_vv_units.cellml",
-        "path": "modules/vessels/junctions/split_junction_simple/versions/vv/split_junction_simple_vv_units.cellml"
-      },
-      {
-        "name": "venous_merge_junction (vp_nonlinear)",
-        "file": "venous_merge_junction_vp_nonlinear_units.cellml",
-        "path": "modules/vessels/junctions/venous_merge_junction/versions/vp_nonlinear/venous_merge_junction_vp_nonlinear_units.cellml"
-      },
-      {
-        "name": "venous_merge_junction_simple (vp)",
-        "file": "venous_merge_junction_simple_vp_units.cellml",
-        "path": "modules/vessels/junctions/venous_merge_junction_simple/versions/vp/venous_merge_junction_simple_vp_units.cellml"
-      },
-      {
-        "name": "venous_merge_junction_simple (vv)",
-        "file": "venous_merge_junction_simple_vv_units.cellml",
-        "path": "modules/vessels/junctions/venous_merge_junction_simple/versions/vv/venous_merge_junction_simple_vv_units.cellml"
-      },
-      {
-        "name": "venous_split_junction_simple (vv)",
-        "file": "venous_split_junction_simple_vv_units.cellml",
-        "path": "modules/vessels/junctions/venous_split_junction_simple/versions/vv/venous_split_junction_simple_vv_units.cellml"
-      },
-      {
         "name": "arteriole (pp_micro)",
         "file": "arteriole_pp_micro_units.cellml",
         "path": "modules/vessels/microvasculature/arteriole/versions/pp_micro/arteriole_pp_micro_units.cellml"
+      },
+      {
+        "name": "arteriole (pp_micro_noI_visco)",
+        "file": "arteriole_pp_micro_noI_visco_units.cellml",
+        "path": "modules/vessels/microvasculature/arteriole/versions/pp_micro_noI_visco/arteriole_pp_micro_noI_visco_units.cellml"
       },
       {
         "name": "arteriole (pv_micro)",
@@ -5372,9 +4612,29 @@
         "path": "modules/vessels/microvasculature/arteriole/versions/pv_micro/arteriole_pv_micro_units.cellml"
       },
       {
+        "name": "arteriole (pv_micro_noI)",
+        "file": "arteriole_pv_micro_noI_units.cellml",
+        "path": "modules/vessels/microvasculature/arteriole/versions/pv_micro_noI/arteriole_pv_micro_noI_units.cellml"
+      },
+      {
+        "name": "arteriole (pv_micro_noI_visco)",
+        "file": "arteriole_pv_micro_noI_visco_units.cellml",
+        "path": "modules/vessels/microvasculature/arteriole/versions/pv_micro_noI_visco/arteriole_pv_micro_noI_visco_units.cellml"
+      },
+      {
         "name": "arteriole (vp_micro)",
         "file": "arteriole_vp_micro_units.cellml",
         "path": "modules/vessels/microvasculature/arteriole/versions/vp_micro/arteriole_vp_micro_units.cellml"
+      },
+      {
+        "name": "arteriole (vp_micro_noI)",
+        "file": "arteriole_vp_micro_noI_units.cellml",
+        "path": "modules/vessels/microvasculature/arteriole/versions/vp_micro_noI/arteriole_vp_micro_noI_units.cellml"
+      },
+      {
+        "name": "arteriole (vp_micro_noI_visco)",
+        "file": "arteriole_vp_micro_noI_visco_units.cellml",
+        "path": "modules/vessels/microvasculature/arteriole/versions/vp_micro_noI_visco/arteriole_vp_micro_noI_visco_units.cellml"
       },
       {
         "name": "arteriole (vv_micro)",
@@ -5382,24 +4642,9 @@
         "path": "modules/vessels/microvasculature/arteriole/versions/vv_micro/arteriole_vv_micro_units.cellml"
       },
       {
-        "name": "arteriole_Min (vp_micro)",
-        "file": "arteriole_Min_vp_micro_units.cellml",
-        "path": "modules/vessels/microvasculature/arteriole_Min/versions/vp_micro/arteriole_Min_vp_micro_units.cellml"
-      },
-      {
-        "name": "arteriole_Minlet (pv_micro)",
-        "file": "arteriole_Minlet_pv_micro_units.cellml",
-        "path": "modules/vessels/microvasculature/arteriole_Minlet/versions/pv_micro/arteriole_Minlet_pv_micro_units.cellml"
-      },
-      {
-        "name": "arteriole_Nout (pv_micro)",
-        "file": "arteriole_Nout_pv_micro_units.cellml",
-        "path": "modules/vessels/microvasculature/arteriole_Nout/versions/pv_micro/arteriole_Nout_pv_micro_units.cellml"
-      },
-      {
-        "name": "arteriole_Noutlet (vp_micro)",
-        "file": "arteriole_Noutlet_vp_micro_units.cellml",
-        "path": "modules/vessels/microvasculature/arteriole_Noutlet/versions/vp_micro/arteriole_Noutlet_vp_micro_units.cellml"
+        "name": "arteriole (vv_micro_noI_visco)",
+        "file": "arteriole_vv_micro_noI_visco_units.cellml",
+        "path": "modules/vessels/microvasculature/arteriole/versions/vv_micro_noI_visco/arteriole_vv_micro_noI_visco_units.cellml"
       },
       {
         "name": "artery (pp_micro)",
@@ -5422,81 +4667,6 @@
         "path": "modules/vessels/microvasculature/artery/versions/vv_micro/artery_vv_micro_units.cellml"
       },
       {
-        "name": "artery_inlet (pp_micro)",
-        "file": "artery_inlet_pp_micro_units.cellml",
-        "path": "modules/vessels/microvasculature/artery_inlet/versions/pp_micro/artery_inlet_pp_micro_units.cellml"
-      },
-      {
-        "name": "artery_inlet (pv_micro)",
-        "file": "artery_inlet_pv_micro_units.cellml",
-        "path": "modules/vessels/microvasculature/artery_inlet/versions/pv_micro/artery_inlet_pv_micro_units.cellml"
-      },
-      {
-        "name": "artery_Min (vp_micro)",
-        "file": "artery_Min_vp_micro_units.cellml",
-        "path": "modules/vessels/microvasculature/artery_Min/versions/vp_micro/artery_Min_vp_micro_units.cellml"
-      },
-      {
-        "name": "artery_Min (vv_micro)",
-        "file": "artery_Min_vv_micro_units.cellml",
-        "path": "modules/vessels/microvasculature/artery_Min/versions/vv_micro/artery_Min_vv_micro_units.cellml"
-      },
-      {
-        "name": "artery_Minlet (pv_micro)",
-        "file": "artery_Minlet_pv_micro_units.cellml",
-        "path": "modules/vessels/microvasculature/artery_Minlet/versions/pv_micro/artery_Minlet_pv_micro_units.cellml"
-      },
-      {
-        "name": "artery_MinNout (vv_micro)",
-        "file": "artery_MinNout_vv_micro_units.cellml",
-        "path": "modules/vessels/microvasculature/artery_MinNout/versions/vv_micro/artery_MinNout_vv_micro_units.cellml"
-      },
-      {
-        "name": "artery_Nout (pv_micro)",
-        "file": "artery_Nout_pv_micro_units.cellml",
-        "path": "modules/vessels/microvasculature/artery_Nout/versions/pv_micro/artery_Nout_pv_micro_units.cellml"
-      },
-      {
-        "name": "artery_Nout (vv_micro)",
-        "file": "artery_Nout_vv_micro_units.cellml",
-        "path": "modules/vessels/microvasculature/artery_Nout/versions/vv_micro/artery_Nout_vv_micro_units.cellml"
-      },
-      {
-        "name": "artery_Noutlet (vp_micro)",
-        "file": "artery_Noutlet_vp_micro_units.cellml",
-        "path": "modules/vessels/microvasculature/artery_Noutlet/versions/vp_micro/artery_Noutlet_vp_micro_units.cellml"
-      },
-      {
-        "name": "artery_outlet (pp_micro)",
-        "file": "artery_outlet_pp_micro_units.cellml",
-        "path": "modules/vessels/microvasculature/artery_outlet/versions/pp_micro/artery_outlet_pp_micro_units.cellml"
-      },
-      {
-        "name": "artery_outlet (vp_micro)",
-        "file": "artery_outlet_vp_micro_units.cellml",
-        "path": "modules/vessels/microvasculature/artery_outlet/versions/vp_micro/artery_outlet_vp_micro_units.cellml"
-      },
-      {
-        "name": "capillary_Min (vp_micro)",
-        "file": "capillary_Min_vp_micro_units.cellml",
-        "path": "modules/vessels/microvasculature/capillary_Min/versions/vp_micro/capillary_Min_vp_micro_units.cellml"
-      },
-      {
-        "name": "capillary_Minlet (pv_micro)",
-        "file": "capillary_Minlet_pv_micro_units.cellml",
-        "path": "modules/vessels/microvasculature/capillary_Minlet/versions/pv_micro/capillary_Minlet_pv_micro_units.cellml"
-      },
-      {
-        "name": "capillary_Nout (pv_micro)",
-        "file": "capillary_Nout_pv_micro_units.cellml",
-        "path": "modules/vessels/microvasculature/capillary_Nout/versions/pv_micro/capillary_Nout_pv_micro_units.cellml"
-      },
-      {
-        "name": "capillary_Noutlet (vp_micro)",
-        "file": "capillary_Noutlet_vp_micro_units.cellml",
-        "path": "modules/vessels/microvasculature/capillary_Noutlet/versions/vp_micro/capillary_Noutlet_vp_micro_units.cellml"
-      },
-      {
         "name": "P_outlet (micro)",
         "file": "P_outlet_micro_units.cellml",
         "path": "modules/vessels/microvasculature/P_outlet/versions/micro/P_outlet_micro_units.cellml"
@@ -5507,9 +4677,24 @@
         "path": "modules/vessels/microvasculature/vein/versions/pp_micro/vein_pp_micro_units.cellml"
       },
       {
+        "name": "vein (pp_micro_noI_visco)",
+        "file": "vein_pp_micro_noI_visco_units.cellml",
+        "path": "modules/vessels/microvasculature/vein/versions/pp_micro_noI_visco/vein_pp_micro_noI_visco_units.cellml"
+      },
+      {
         "name": "vein (pv_micro)",
         "file": "vein_pv_micro_units.cellml",
         "path": "modules/vessels/microvasculature/vein/versions/pv_micro/vein_pv_micro_units.cellml"
+      },
+      {
+        "name": "vein (pv_micro_noI)",
+        "file": "vein_pv_micro_noI_units.cellml",
+        "path": "modules/vessels/microvasculature/vein/versions/pv_micro_noI/vein_pv_micro_noI_units.cellml"
+      },
+      {
+        "name": "vein (pv_micro_noI_visco)",
+        "file": "vein_pv_micro_noI_visco_units.cellml",
+        "path": "modules/vessels/microvasculature/vein/versions/pv_micro_noI_visco/vein_pv_micro_noI_visco_units.cellml"
       },
       {
         "name": "vein (vp_micro)",
@@ -5517,29 +4702,24 @@
         "path": "modules/vessels/microvasculature/vein/versions/vp_micro/vein_vp_micro_units.cellml"
       },
       {
+        "name": "vein (vp_micro_noI)",
+        "file": "vein_vp_micro_noI_units.cellml",
+        "path": "modules/vessels/microvasculature/vein/versions/vp_micro_noI/vein_vp_micro_noI_units.cellml"
+      },
+      {
+        "name": "vein (vp_micro_noI_visco)",
+        "file": "vein_vp_micro_noI_visco_units.cellml",
+        "path": "modules/vessels/microvasculature/vein/versions/vp_micro_noI_visco/vein_vp_micro_noI_visco_units.cellml"
+      },
+      {
         "name": "vein (vv_micro)",
         "file": "vein_vv_micro_units.cellml",
         "path": "modules/vessels/microvasculature/vein/versions/vv_micro/vein_vv_micro_units.cellml"
       },
       {
-        "name": "vein_Min (vp_micro)",
-        "file": "vein_Min_vp_micro_units.cellml",
-        "path": "modules/vessels/microvasculature/vein_Min/versions/vp_micro/vein_Min_vp_micro_units.cellml"
-      },
-      {
-        "name": "vein_Minlet (pv_micro)",
-        "file": "vein_Minlet_pv_micro_units.cellml",
-        "path": "modules/vessels/microvasculature/vein_Minlet/versions/pv_micro/vein_Minlet_pv_micro_units.cellml"
-      },
-      {
-        "name": "vein_Nout (pv_micro)",
-        "file": "vein_Nout_pv_micro_units.cellml",
-        "path": "modules/vessels/microvasculature/vein_Nout/versions/pv_micro/vein_Nout_pv_micro_units.cellml"
-      },
-      {
-        "name": "vein_Noutlet (vp_micro)",
-        "file": "vein_Noutlet_vp_micro_units.cellml",
-        "path": "modules/vessels/microvasculature/vein_Noutlet/versions/vp_micro/vein_Noutlet_vp_micro_units.cellml"
+        "name": "vein (vv_micro_noI_visco)",
+        "file": "vein_vv_micro_noI_visco_units.cellml",
+        "path": "modules/vessels/microvasculature/vein/versions/vv_micro_noI_visco/vein_vv_micro_noI_visco_units.cellml"
       },
       {
         "name": "venule (pp_micro)",
@@ -5547,9 +4727,24 @@
         "path": "modules/vessels/microvasculature/venule/versions/pp_micro/venule_pp_micro_units.cellml"
       },
       {
+        "name": "venule (pp_micro_noI_visco)",
+        "file": "venule_pp_micro_noI_visco_units.cellml",
+        "path": "modules/vessels/microvasculature/venule/versions/pp_micro_noI_visco/venule_pp_micro_noI_visco_units.cellml"
+      },
+      {
         "name": "venule (pv_micro)",
         "file": "venule_pv_micro_units.cellml",
         "path": "modules/vessels/microvasculature/venule/versions/pv_micro/venule_pv_micro_units.cellml"
+      },
+      {
+        "name": "venule (pv_micro_noI)",
+        "file": "venule_pv_micro_noI_units.cellml",
+        "path": "modules/vessels/microvasculature/venule/versions/pv_micro_noI/venule_pv_micro_noI_units.cellml"
+      },
+      {
+        "name": "venule (pv_micro_noI_visco)",
+        "file": "venule_pv_micro_noI_visco_units.cellml",
+        "path": "modules/vessels/microvasculature/venule/versions/pv_micro_noI_visco/venule_pv_micro_noI_visco_units.cellml"
       },
       {
         "name": "venule (vp_micro)",
@@ -5557,29 +4752,24 @@
         "path": "modules/vessels/microvasculature/venule/versions/vp_micro/venule_vp_micro_units.cellml"
       },
       {
+        "name": "venule (vp_micro_noI)",
+        "file": "venule_vp_micro_noI_units.cellml",
+        "path": "modules/vessels/microvasculature/venule/versions/vp_micro_noI/venule_vp_micro_noI_units.cellml"
+      },
+      {
+        "name": "venule (vp_micro_noI_visco)",
+        "file": "venule_vp_micro_noI_visco_units.cellml",
+        "path": "modules/vessels/microvasculature/venule/versions/vp_micro_noI_visco/venule_vp_micro_noI_visco_units.cellml"
+      },
+      {
         "name": "venule (vv_micro)",
         "file": "venule_vv_micro_units.cellml",
         "path": "modules/vessels/microvasculature/venule/versions/vv_micro/venule_vv_micro_units.cellml"
       },
       {
-        "name": "venule_Min (vp_micro)",
-        "file": "venule_Min_vp_micro_units.cellml",
-        "path": "modules/vessels/microvasculature/venule_Min/versions/vp_micro/venule_Min_vp_micro_units.cellml"
-      },
-      {
-        "name": "venule_Minlet (pv_micro)",
-        "file": "venule_Minlet_pv_micro_units.cellml",
-        "path": "modules/vessels/microvasculature/venule_Minlet/versions/pv_micro/venule_Minlet_pv_micro_units.cellml"
-      },
-      {
-        "name": "venule_Nout (pv_micro)",
-        "file": "venule_Nout_pv_micro_units.cellml",
-        "path": "modules/vessels/microvasculature/venule_Nout/versions/pv_micro/venule_Nout_pv_micro_units.cellml"
-      },
-      {
-        "name": "venule_Noutlet (vp_micro)",
-        "file": "venule_Noutlet_vp_micro_units.cellml",
-        "path": "modules/vessels/microvasculature/venule_Noutlet/versions/vp_micro/venule_Noutlet_vp_micro_units.cellml"
+        "name": "venule (vv_micro_noI_visco)",
+        "file": "venule_vv_micro_noI_visco_units.cellml",
+        "path": "modules/vessels/microvasculature/venule/versions/vv_micro_noI_visco/venule_vv_micro_noI_visco_units.cellml"
       },
       {
         "name": "material_prop_const (Olufsen2000_v01)",

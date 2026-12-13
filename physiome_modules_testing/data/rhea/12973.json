@@ -1,0 +1,37 @@
+{
+ "equation": "AMP + ATP = 2 ADP",
+ "id": "12973",
+ "is_transport": false,
+ "participants": [
+  {
+   "charge": -4,
+   "chebi": "CHEBI:30616",
+   "coefficient": "1",
+   "formula": "C10H12N5O13P3",
+   "location": null,
+   "name": "ATP",
+   "polymer_index": null,
+   "side": "L"
+  },
+  {
+   "charge": -2,
+   "chebi": "CHEBI:456215",
+   "coefficient": "1",
+   "formula": "C10H12N5O7P",
+   "location": null,
+   "name": "AMP",
+   "polymer_index": null,
+   "side": "L"
+  },
+  {
+   "charge": -3,
+   "chebi": "CHEBI:456216",
+   "coefficient": "2",
+   "formula": "C10H12N5O10P2",
+   "location": null,
+   "name": "ADP",
+   "polymer_index": null,
+   "side": "R"
+  }
+ ]
+}
