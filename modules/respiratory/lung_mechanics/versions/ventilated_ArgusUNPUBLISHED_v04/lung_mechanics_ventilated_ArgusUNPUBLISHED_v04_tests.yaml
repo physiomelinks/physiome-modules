@@ -13,7 +13,8 @@ notes: 'Mechanically-ventilated lung (author''s model): ventilator pressure P_ve
   exp(1 - s/tau_G) and s = t_floor - T_I (zero at T_I, 1 at s = tau_G, then decaying), slowing early expiration; R_tb stays
   R_mt_0, and a_G = 0 gives ventilated_ArgusUNPUBLISHED_v02. ventilated_ArgusUNPUBLISHED_v04 is ventilated_ArgusUNPUBLISHED_v03 with the
   pleural junction''s flow balance as its bond graph has it: dq_pl/dt = v_plwall + v_twall + v_bwall + v_bA (v01 to v03
-  subtract the three lung wall flows), so the chest-wall resistance R_plwall adds to the airway resistance. With q_str in m3, a receptor gain G_al of about 1e4-1.5e4 per_m3_s
+  subtract the three lung wall flows), so the chest-wall resistance R_plwall adds to the airway resistance. Its P_mus spline basis is half-open, phi_k_0 = 1 for k k_w <= t_floor < (k+1) k_w, so P_mus is continuous at
+  the knots (v01 to v03''s open intervals give P_mus = 0 at each knot). With q_str in m3, a receptor gain G_al of about 1e4-1.5e4 per_m3_s
   gives f_ls of about 6-12 Hz in quiet breathing (M. Shafizadegan, control_parasymp). ALL VALUES ARE PROPOSED PLACEHOLDERS
   so the component can be verified; they are not a calibrated patient.
 

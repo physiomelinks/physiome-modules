@@ -727,7 +727,7 @@
                         <apply>
                             <and/>
                             <apply>
-                                <lt/>
+                                <leq/>
                                 <apply>
                                     <times/>
                                     <cn cellml:units="dimensionless">0</cn>
@@ -760,7 +760,7 @@
                         <apply>
                             <and/>
                             <apply>
-                                <lt/>
+                                <leq/>
                                 <apply>
                                     <times/>
                                     <cn cellml:units="dimensionless">1</cn>
@@ -793,7 +793,7 @@
                         <apply>
                             <and/>
                             <apply>
-                                <lt/>
+                                <leq/>
                                 <apply>
                                     <times/>
                                     <cn cellml:units="dimensionless">2</cn>
@@ -826,7 +826,7 @@
                         <apply>
                             <and/>
                             <apply>
-                                <lt/>
+                                <leq/>
                                 <apply>
                                     <times/>
                                     <cn cellml:units="dimensionless">3</cn>
@@ -859,7 +859,7 @@
                         <apply>
                             <and/>
                             <apply>
-                                <lt/>
+                                <leq/>
                                 <apply>
                                     <times/>
                                     <cn cellml:units="dimensionless">4</cn>
@@ -892,7 +892,7 @@
                         <apply>
                             <and/>
                             <apply>
-                                <lt/>
+                                <leq/>
                                 <apply>
                                     <times/>
                                     <cn cellml:units="dimensionless">5</cn>
@@ -925,7 +925,7 @@
                         <apply>
                             <and/>
                             <apply>
-                                <lt/>
+                                <leq/>
                                 <apply>
                                     <times/>
                                     <cn cellml:units="dimensionless">6</cn>
@@ -958,7 +958,7 @@
                         <apply>
                             <and/>
                             <apply>
-                                <lt/>
+                                <leq/>
                                 <apply>
                                     <times/>
                                     <cn cellml:units="dimensionless">7</cn>
@@ -991,7 +991,7 @@
                         <apply>
                             <and/>
                             <apply>
-                                <lt/>
+                                <leq/>
                                 <apply>
                                     <times/>
                                     <cn cellml:units="dimensionless">8</cn>
@@ -1024,7 +1024,7 @@
                         <apply>
                             <and/>
                             <apply>
-                                <lt/>
+                                <leq/>
                                 <apply>
                                     <times/>
                                     <cn cellml:units="dimensionless">9</cn>
