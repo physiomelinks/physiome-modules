@@ -4,30 +4,25 @@ reviewed: false
 notes: As GE_capillary, with two inflows (v_in = v_in_1 + v_in_2) whose contents are flow-weighted (|v| weights, eps = 1e-28
   m3/s guard).
 expected_failures:
-  run_test: 'the component cannot be generated: (1) its config lists d_1, d_2, r_1, r_2, s_1, s_2 twice (J_per_m3/J2_per_m6
-    and mmHg/mmHg2), so libcuflynx declares them twice (libcellml VARIABLE_NAME_UNIQUE); (2) the CellML uses the global saturation_cap
+  run_test: 'the component cannot be generated: the CellML uses the global saturation_cap
     without declaring it, and C_O2_a_capped/C_CO2_a_capped whose equations are commented out. Evidence: in a patched copy
-    of the library (duplicates removed, saturation_cap declared and added to the config as global_constant, C_O2_a_capped/C_CO2_a_capped
+    of the library (saturation_cap declared and added to the config as global_constant, C_O2_a_capped/C_CO2_a_capped
     equations restored) it generates and runs.'
-  verification_test_invariants: 'the component cannot be generated: (1) its config lists d_1, d_2, r_1, r_2, s_1, s_2 twice
-    (J_per_m3/J2_per_m6 and mmHg/mmHg2), so libcuflynx declares them twice (libcellml VARIABLE_NAME_UNIQUE); (2) the CellML
+  verification_test_invariants: 'the component cannot be generated: the CellML
     uses the global saturation_cap without declaring it, and C_O2_a_capped/C_CO2_a_capped whose equations are commented out.
-    Evidence: in a patched copy of the library (duplicates removed, saturation_cap declared and added to the config as global_constant,
+    Evidence: in a patched copy of the library (saturation_cap declared and added to the config as global_constant,
     C_O2_a_capped/C_CO2_a_capped equations restored) it generates and runs.'
-  verification_test_BC: 'the component cannot be generated: (1) its config lists d_1, d_2, r_1, r_2, s_1, s_2 twice (J_per_m3/J2_per_m6
-    and mmHg/mmHg2), so libcuflynx declares them twice (libcellml VARIABLE_NAME_UNIQUE); (2) the CellML uses the global saturation_cap
+  verification_test_BC: 'the component cannot be generated: the CellML uses the global saturation_cap
     without declaring it, and C_O2_a_capped/C_CO2_a_capped whose equations are commented out. Evidence: in a patched copy
-    of the library (duplicates removed, saturation_cap declared and added to the config as global_constant, C_O2_a_capped/C_CO2_a_capped
+    of the library (saturation_cap declared and added to the config as global_constant, C_O2_a_capped/C_CO2_a_capped
     equations restored) it generates and runs.'
-  verification_test_timestep: 'the component cannot be generated: (1) its config lists d_1, d_2, r_1, r_2, s_1, s_2 twice
-    (J_per_m3/J2_per_m6 and mmHg/mmHg2), so libcuflynx declares them twice (libcellml VARIABLE_NAME_UNIQUE); (2) the CellML
+  verification_test_timestep: 'the component cannot be generated: the CellML
     uses the global saturation_cap without declaring it, and C_O2_a_capped/C_CO2_a_capped whose equations are commented out.
-    Evidence: in a patched copy of the library (duplicates removed, saturation_cap declared and added to the config as global_constant,
+    Evidence: in a patched copy of the library (saturation_cap declared and added to the config as global_constant,
     C_O2_a_capped/C_CO2_a_capped equations restored) it generates and runs.'
-  stability_test: 'the component cannot be generated: (1) its config lists d_1, d_2, r_1, r_2, s_1, s_2 twice (J_per_m3/J2_per_m6
-    and mmHg/mmHg2), so libcuflynx declares them twice (libcellml VARIABLE_NAME_UNIQUE); (2) the CellML uses the global saturation_cap
+  stability_test: 'the component cannot be generated: the CellML uses the global saturation_cap
     without declaring it, and C_O2_a_capped/C_CO2_a_capped whose equations are commented out. Evidence: in a patched copy
-    of the library (duplicates removed, saturation_cap declared and added to the config as global_constant, C_O2_a_capped/C_CO2_a_capped
+    of the library (saturation_cap declared and added to the config as global_constant, C_O2_a_capped/C_CO2_a_capped
     equations restored) it generates and runs.'
 reference_proposals:
   k_1:

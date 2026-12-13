@@ -3,7 +3,7 @@ Import circulatory_autogen's system models (resources/<model>_module_array.csv a
 _parameters.json, plus obs_data / params_for_id when present) into
 
     system_models/<category>/<model>/
-        <model>_module_array.json, <model>_parameters.json the model, using the module library;
+        <model>_module_array.json, parameterisations/default/default_parameters.json the model, using the module library;
                                                            a heart is split into clock/chambers/valves
         reference/<model>_module_array.json, _parameters.json circulatory_autogen's original (module array as JSON),
                                                            for the equivalence test
@@ -34,10 +34,13 @@ import sys
 import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from cam_testing import module_array  # noqa: E402
+from physiome_modules_testing import module_array  # noqa: E402
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rekey_bib  # noqa: E402  (tools/rekey_bib.py)
-from cam_testing.library import read_config  # noqa: E402
+from physiome_modules_testing.library import read_config  # noqa: E402
+from physiome_modules_testing.system import parameters_path  # noqa: E402
+from physiome_modules_testing.heart_renames import (  # noqa: E402
+    HEART_OUTPUT_MAP, HEART_PARAM_TARGETS, LVPROP, NO_SPLIT_OUTPUT)
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SYSTEM_DIR = os.path.join(REPO, 'system_models')
@@ -61,46 +64,20 @@ CHAMBERS = {'ra': 'a', 'la': 'a', 'rv': 'v', 'lv': 'v'}     # atrial / ventricul
 VALVES = {'trv': ('ra', 'rv'), 'puv': ('rv', None), 'miv': ('la', 'lv'), 'aov': ('lv', None)}
 VALVE_BC = {'heart_nonstiff': 'pp_linear', 'heart_new_valve': 'pp_rmod'}
 CONTROLLED_BC = ('vp_wCont',)
-HEART_OUTPUT_MAP = {   # heart variable -> (new vessel, variable), for the equivalence test
-    'u_ra': ('ra', 'u'), 'u_rv': ('rv', 'u'), 'u_la': ('la', 'u'), 'u_lv': ('lv', 'u'),
-    'q_ra': ('ra', 'q'), 'q_rv': ('rv', 'q'), 'q_la': ('la', 'q'), 'q_lv': ('lv', 'q'),
-    'v_trv': ('trv', 'v'), 'v_puv': ('puv', 'v'), 'v_miv': ('miv', 'v'), 'v_aov': ('aov', 'v'),
-    'zeta_trv': ('trv', 'zeta'), 'zeta_puv': ('puv', 'zeta'), 'zeta_miv': ('miv', 'zeta'), 'zeta_aov': ('aov', 'zeta'),
-    'zeta_trv_pre': ('trv', 'zeta_pre'), 'zeta_puv_pre': ('puv', 'zeta_pre'),
-    'zeta_miv_pre': ('miv', 'zeta_pre'), 'zeta_aov_pre': ('aov', 'zeta_pre'),
-    'e_a': ('ra', 'e'), 'e_v': ('lv', 'e'), 's': ('heart_clock', 's'), 'mt': ('heart_clock', 'mt'),
-    'chi_a': ('ra', 'chi'), 'chi_v': ('lv', 'chi'), 'v_asd': ('asd_shunt', 'v'),
-    'T_wCont': ('heart_clock', 'T_eff'),
-    'chi_afloor': ('ra', 'chi_floor'), 'chi_vfloor': ('lv', 'chi_floor'),
-    'chi_afloor_final': ('ra', 'chi_floor_final'), 'chi_vfloor_final': ('lv', 'chi_floor_final'),
-    'R_lin_trv': ('trv', 'R_lin'), 'R_lin_puv': ('puv', 'R_lin'), 'R_lin_miv': ('miv', 'R_lin'), 'R_lin_aov': ('aov', 'R_lin'),
-    'vel_trv': ('trv', 'vel'), 'vel_puv': ('puv', 'vel'), 'vel_miv': ('miv', 'vel'), 'vel_aov': ('aov', 'vel'),
-    'E_lv_A_wCont': ('lv', 'E_A_eff'), 'E_rv_A_wCont': ('rv', 'E_A_eff'),
-    'T_ac_wCont': ('ra', 'T_c_eff'), 'T_ar_wCont': ('ra', 'T_r_eff'),
-    'T_vc_wCont': ('lv', 'T_c_eff'), 'T_vr_wCont': ('lv', 'T_r_eff'),
-}
-for _v in ('trv', 'puv', 'miv', 'aov'):
-    for _k in ('A_eff', 'B', 'L'):
-        HEART_OUTPUT_MAP[f'{_k}_{_v}'] = (_v, _k)
-# not single variables in the split heart, or not model outputs
-EQUIVALENCE_IGNORE = {'q_heart': 'sum of the four chambers (no single variable after the split)',
-                      'q': 'sum of the four chambers (no single variable after the split)'}
 # the valves' opening state is stiff near closure: at rtol 1e-10 the split and original hearts differ by up to
 # ~5e-5 in valve internals (solver error, converging to < 3e-7 at rtol 1e-12)
 HEART_SOLVER_INFO = {'rtol': 1e-12, 'atol': 1e-14}
 EQUIVALENCE_WRAPPED = {'mt': 1.0, 'chi_afloor': 1.0, 'chi_vfloor': 1.0,   # sawtooth outputs: compare modulo the period
                        'chi_afloor_final': 1.0, 'chi_vfloor_final': 1.0}
-LVPROP = {'E_A_rv': ('E_lv_A', 0.8), 'E_A_ra': ('E_lv_A', 0.02), 'E_A_la': ('E_lv_A', 0.02),
-          'E_B_la': ('E_lv_B', 0.9), 'E_B_ra': ('E_lv_B', 0.9), 'E_B_rv': ('E_lv_B', 0.6)}
 
 
 def load_configs():
     '''(module_type, version) -> config entry, also under circulatory_autogen's old pair where the move to
     versions renamed it (the CA models this imports use the old pairs).'''
-    from cam_testing.library import legacy_renames
+    from physiome_modules_testing.library import legacy_renames
     configs = {}
     for path in glob.glob(os.path.join(REPO, 'modules', '**', '*_modules_config.json'), recursive=True):
-        for e in read_config(path):   # internal names (cam_testing.library.PHLYNX_KEYS)
+        for e in read_config(path):   # internal names (physiome_modules_testing.library.PHLYNX_KEYS)
             configs[(e['vessel_type'], e['BC_type'])] = e
     for old, new in legacy_renames().items():
         if new in configs:
@@ -292,23 +269,10 @@ def split_heart(rows, params, configs, notes):
     if missing:
         notes.append(f'no original value for {missing}')
     mapping = {f'{hname}/{k}': f'{v[0]}/{v[1]}' for k, v in HEART_OUTPUT_MAP.items()}
-    mapping['__ignore__'] = {f'{hname}/{k}': why for k, why in EQUIVALENCE_IGNORE.items()}
+    mapping['__ignore__'] = {f'{hname}/{k}': why for k, why in NO_SPLIT_OUTPUT.items()}
     mapping['__wrapped__'] = {f'{hname}/{k}': p for k, p in EQUIVALENCE_WRAPPED.items()}
     mapping['__reciprocal__'] = [f'{hname}/{k}_{v}' for k in ('L', 'B') for v in ('trv', 'puv', 'miv', 'aov')]
     return rows, kept + newp, mapping
-
-
-# heart parameters (circulatory_autogen global constants) -> (vessels, parameter) after the split
-HEART_PARAM_TARGETS = {}
-for _c in ('ra', 'rv', 'la', 'lv'):
-    HEART_PARAM_TARGETS.update({f'E_{_c}_A': (_c, 'E_A'), f'E_{_c}_B': (_c, 'E_B'), f'q_{_c}_us': (_c, 'q_us'),
-                                f'q_{_c}_init': (_c, 'q_init'), f'q_{_c}_0': (_c, 'q_us')})
-HEART_PARAM_TARGETS.update({'T_ac': ('ra la', 'T_c'), 'T_ar': ('ra la', 'T_r'), 't_astart': ('ra la', 't_start'),
-                            'T_vc': ('rv lv', 'T_c'), 'T_vr': ('rv lv', 'T_r'), 't_vstart': ('rv lv', 't_start'),
-                            'R_ASD': ('asd_shunt', 'R')})
-for _v in ('trv', 'puv', 'miv', 'aov'):
-    for _k in ('K_vo', 'K_vc', 'M_rg', 'M_st', 'A_nn', 'v_ref', 'Rmod_valve'):
-        HEART_PARAM_TARGETS[f'{_k}_{_v}'] = (_v, _k)
 
 
 def convert_params_for_id(src, dst, heart_name, notes):
@@ -377,7 +341,8 @@ def import_model(ca_dir, model, category, configs):
     # this library's (module_type, version) names, each record with its default parameterisation
     module_array.write_records(os.path.join(dest, f'{model}_module_array.json'), module_array.to_library_versions(rows))
     if os.path.isfile(pa):
-        pf.write_parameter_rows(os.path.join(dest, f'{model}_parameters.json'), params)
+        os.makedirs(os.path.dirname(parameters_path(dest)), exist_ok=True)
+        pf.write_parameter_rows(parameters_path(dest), params)
     for extra in ('obs_data.json', 'params_for_id.json'):
         src = os.path.join(res, f'{model}_{extra}')
         if not os.path.isfile(src):
