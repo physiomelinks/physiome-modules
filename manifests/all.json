@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T17:36:59Z",
+  "generatedAt": "2026-12-13T23:10:02Z",
   "collections": {
     "modules": [
       {
@@ -931,6 +931,11 @@
         "name": "lung_mechanics (ventilated_ArgusUNPUBLISHED_v03)",
         "file": "lung_mechanics_ventilated_ArgusUNPUBLISHED_v03_modules.cellml",
         "path": "modules/respiratory/lung_mechanics/versions/ventilated_ArgusUNPUBLISHED_v03/lung_mechanics_ventilated_ArgusUNPUBLISHED_v03_modules.cellml"
+      },
+      {
+        "name": "lung_mechanics (ventilated_ArgusUNPUBLISHED_v04)",
+        "file": "lung_mechanics_ventilated_ArgusUNPUBLISHED_v04_modules.cellml",
+        "path": "modules/respiratory/lung_mechanics/versions/ventilated_ArgusUNPUBLISHED_v04/lung_mechanics_ventilated_ArgusUNPUBLISHED_v04_modules.cellml"
       },
       {
         "name": "pulmonary_GE (5_lobe)",
@@ -2595,6 +2600,11 @@
         "path": "modules/respiratory/lung_mechanics/versions/ventilated_ArgusUNPUBLISHED_v03/lung_mechanics_ventilated_ArgusUNPUBLISHED_v03_modules_config.json"
       },
       {
+        "name": "lung_mechanics (ventilated_ArgusUNPUBLISHED_v04)",
+        "file": "lung_mechanics_ventilated_ArgusUNPUBLISHED_v04_modules_config.json",
+        "path": "modules/respiratory/lung_mechanics/versions/ventilated_ArgusUNPUBLISHED_v04/lung_mechanics_ventilated_ArgusUNPUBLISHED_v04_modules_config.json"
+      },
+      {
         "name": "pulmonary_GE (5_lobe)",
         "file": "pulmonary_GE_5_lobe_modules_config.json",
         "path": "modules/respiratory/pulmonary_GE/versions/5_lobe/pulmonary_GE_5_lobe_modules_config.json"
@@ -4220,6 +4230,11 @@
         "name": "lung_mechanics (ventilated_ArgusUNPUBLISHED_v03)",
         "file": "lung_mechanics_ventilated_ArgusUNPUBLISHED_v03_units.cellml",
         "path": "modules/respiratory/lung_mechanics/versions/ventilated_ArgusUNPUBLISHED_v03/lung_mechanics_ventilated_ArgusUNPUBLISHED_v03_units.cellml"
+      },
+      {
+        "name": "lung_mechanics (ventilated_ArgusUNPUBLISHED_v04)",
+        "file": "lung_mechanics_ventilated_ArgusUNPUBLISHED_v04_units.cellml",
+        "path": "modules/respiratory/lung_mechanics/versions/ventilated_ArgusUNPUBLISHED_v04/lung_mechanics_ventilated_ArgusUNPUBLISHED_v04_units.cellml"
       },
       {
         "name": "pulmonary_GE (5_lobe)",
