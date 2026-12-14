@@ -15,6 +15,7 @@ modules/
   <category>/[<subcategory>/...]    physiological grouping only: subcategories and module_types, no files
     <module_type>/                  a directory with versions/ is a module_type (it may also sit directly in modules/)
       <module_type>.html            report across the versions (generated)
+      parameters.json               values and sources its versions share, read by the tool that writes them (optional)
       <nested module_type>/         a module_type that only exists within this one, laid out the same way
                                     (its own versions/, and possibly module_types nested in it)
       versions/
