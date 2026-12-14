@@ -25,6 +25,7 @@
  * Needs node >= 22.15 (module.registerHooks) and jsdom, installed next to this script
  * (npm ci in physiome_modules_testing/bridges/phlynx: make pipeline-setup) or found from JSDOM_DIR.
  */
+import { existsSync } from 'node:fs'
 import { readFile, writeFile } from 'node:fs/promises'
 import { createRequire, registerHooks } from 'node:module'
 import path from 'node:path'
@@ -55,6 +56,17 @@ async function load(req, name) {
   const entry = pkg.exports?.['.']?.import?.default ?? pkg.exports?.['.']?.import ?? pkg.module ?? pkg.main
   const base = pathToFileURL(pkgPath)
   return import(typeof entry === 'string' ? new URL(entry, base).href : pathToFileURL(req.resolve(name)).href)
+}
+
+// The first of PhLynx's modules (paths under PHLYNX_DIR, newest layout first) that exists and exports `name`:
+// PhLynx moves code between files, and the bridge runs against main and older checkouts.
+async function firstModule(paths, name) {
+  for (const rel of paths) {
+    if (!existsSync(`${PHLYNX_DIR}/${rel}`)) continue
+    const mod = await import(`${PHLYNX_DIR}/${rel}`)
+    if (mod[name]) return mod
+  }
+  throw new Error(`no PhLynx module exports ${name} (looked in ${paths.join(', ')})`)
 }
 
 // PhLynx is a Vite app with extensionless relative imports; add '.js' when Node can't resolve.
@@ -98,10 +110,13 @@ try {
   const libcellml = await createLibCellML({ locateFile: (f, prefix) => (f.endsWith('.wasm') ? wasm : prefix + f) })
 
   const cellml = await import(`${PHLYNX_DIR}/src/utils/cellml.js`)
-  cellml.initLibCellML(libcellml)
+  // PhLynx main binds libCellML in src/utils/cellml/libcellml.js; older checkouts through cellml.js
+  const { initLibCellML } = await firstModule(['src/utils/cellml/libcellml.js', 'src/utils/cellml.js'], 'initLibCellML')
+  initLibCellML(libcellml)
   const { useLibraryStore } = await import(`${PHLYNX_DIR}/src/stores/libraryStore.js`)
   const { buildWorkflowGraph } = await import(`${PHLYNX_DIR}/src/services/import/buildWorkflow.js`)
-  const { generateOmexArchive } = await import(`${PHLYNX_DIR}/src/services/compress.js`)
+  const { generateOmexArchive } = await firstModule(['src/services/export/omex.js', 'src/services/compress.js'],
+    'generateOmexArchive')
   const JSZip = (await load(fromPhlynx, 'jszip')).default
 
   const job = JSON.parse(await readFile(jobPath, 'utf8'))
@@ -141,25 +156,29 @@ try {
   report.multiport_warnings = warnings.filter((w) => /multi.?port/i.test(w) && !w.startsWith('[buildEdges]')
     && wanted.some((ref) => w.includes(`"${ref}"`)))
 
-  // --- parameters: PhLynx's own applyParametersToNodes (src/utils/parameters.js) where it exists,
-  // else a mirror of loadParametersData for older PhLynx checkouts ---
+  // --- parameters: PhLynx's own applyParametersToNodes where it exists (src/utils/parameters/applyValues.js
+  // on main, src/utils/parameters.js before), else a mirror of loadParametersData for older PhLynx checkouts ---
   report.stage = 'apply parameters'
-  let phlynxParameters = null
-  try {
-    phlynxParameters = await import(`${PHLYNX_DIR}/src/utils/parameters.js`)
-  } catch {
-    phlynxParameters = null
-  }
-  if (phlynxParameters?.applyParametersToNodes) {
-    // As PhLynx's loadParametersData (src/views/WorkspaceArea.vue) does: the rows set values, the
-    // global constants are loaded separately, and a row for a variable a connection supplies is skipped.
+  const phlynxParameters = await firstModule(['src/utils/parameters/applyValues.js', 'src/utils/parameters.js'],
+    'applyParametersToNodes').catch(() => null)
+  if (phlynxParameters) {
+    // As PhLynx's loadParameterRows (src/composables/useLibraryLoaders.js) does: the rows set the nodes' values,
+    // then the global constants are set (loadGlobalParameters); a row for a variable a connection supplies is skipped.
     const content = job.parameters || []
-    const catalogue = new Set(nodes.flatMap((node) => node.data.variables.map((v) => v.name.trim())))
     const { variablesById, updated, skipped } = phlynxParameters.applyParametersToNodes(nodes, content)
     for (const node of nodes) if (variablesById.has(node.id)) node.data.variables = variablesById.get(node.id)
-    const globals = content.filter((e) => catalogue.has(e.variable_name.trimEnd()))
-    for (const e of globals) library.assignGlobalConstant(e.variable_name.trimEnd(), String(e.value), e.units, e.data_reference)
-    report.parameters_applied = updated + globals.length
+    let globalsUpdated
+    if (phlynxParameters.loadGlobalParameters) {
+      const globals = phlynxParameters.loadGlobalParameters(nodes, content, library)
+      skipped.push(...globals.skipped)
+      globalsUpdated = globals.updated
+    } else {
+      const catalogue = new Set(nodes.flatMap((node) => node.data.variables.map((v) => v.name.trim())))
+      const globals = content.filter((e) => catalogue.has(e.variable_name.trimEnd()))
+      for (const e of globals) library.assignGlobalConstant(e.variable_name.trimEnd(), String(e.value), e.units, e.data_reference)
+      globalsUpdated = globals.length
+    }
+    report.parameters_applied = updated + globalsUpdated
     report.parameters_skipped = skipped
     report.parameters_via = 'PhLynx applyParametersToNodes (main API)'
   } else {
@@ -178,7 +197,7 @@ try {
   const dt = Number(job.dt ?? 0.01)
   // The same CellML as text: Node's Blob isn't a type JSZip reads (CUFLynx's bridge does the same).
   const returned = await generateOmexArchive(
-    { blob: Object.assign(new TextEncoder().encode(modelText), { text: async () => modelText }) },
+    { blob: Object.assign(new TextEncoder().encode(modelText), { text: async () => modelText }), flat: modelText },
     JSON.stringify({ nodeData: nodes, edgeData: edges, mathLibrary: {} }),
     { simulationSettings: { initialPoint: 0, startingPoint: 0, endingPoint: simTime, pointInterval: dt },
       plotConfig: [], parameterScanConfig: {} },
