@@ -1,5 +1,5 @@
 """
-Parameter derivations (cam_testing.derivations): the data_sources_test's derivation checks on a version, the
+Parameter derivations (physiome_modules_testing.derivations): the data_sources_test's derivation checks on a version, the
 system_derivations_test on a system model, and the "Derived parameters" table on both pages.
 
 The toy (tests/fixtures/derivations/derivations/): alpha = births / N by a CellML model, births an obs_data
@@ -14,8 +14,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from cam_testing import checks, derivations, paths, report, sources, system as systems
-from cam_testing.library import load_version
+from physiome_modules_testing import checks, derivations, paths, report, sources, system as systems
+from physiome_modules_testing.library import load_version
 
 pytest.importorskip('libcuflynx.derivations', reason='libcuflynx has no derivations '
                     '(physiomelinks/circulatory_autogen#621)')
@@ -35,29 +35,29 @@ def obs_data(name):
             'data_items': [{'data_item_name': 'N_hares', 'data_type': 'constant', 'operation': 'mean',
                             'operands': ['Lotka_Volterra/x'], 'unit': 'dimensionless', 'value': 30.0, 'std': 5.0,
                             'weight': 1.0}],
-            'input_items': [{'data_item_name': 'births', 'value': 16.35, 'std': 2.0, 'unit': 'dimensionless',
-                             'source': 'pelt counts', 'data_reference': 'hewitt1921conservation'},
+            'input_items': [{'data_item_name': 'births', 'value': 16.35, 'std': 2.0, 'unit': 'dimensionless', 'comment': 'pelt counts',
+                             'data_reference': 'hewitt1921conservation'},
                             {'data_item_name': 'd0', 'value': 0.258, 'unit': 'dimensionless',
                              'data_reference': REF}]}
 
 
-def derivations_doc(prefix=''):
+def derivations_doc(prefix='', folder='derivations/'):
     return {'derivations': [
         {'name': 'gamma', 'inputs': {'d0': {'input_item': 'd0'}, 'alpha': {'parameter': f'{prefix}alpha'}},
-         'outputs': {'gamma': f'{prefix}gamma'}, 'python': 'derivations/derivation_funcs.py:death_rate'},
+         'outputs': {'gamma': f'{prefix}gamma'}, 'python': f'{folder}derivation_funcs.py:death_rate'},
         {'name': 'alpha', 'inputs': {'births': {'input_item': 'births'}, 'N': {'data_item': 'N_hares'}},
-         'outputs': {'alpha': f'{prefix}alpha'}, 'cellml': 'derivations/birth_rate.cellml',
+         'outputs': {'alpha': f'{prefix}alpha'}, 'cellml': f'{folder}birth_rate.cellml',
          'comment': 'births per hare'}]}
 
 
 def leaves():
     leaf = {'units': 'dimensionless', 'data_reference': REF}
     return {'x_init': dict(leaf, value=33.956), 'y_init': dict(leaf, value=5.933),
-            'alpha': {'value': 0.545, 'units': 'dimensionless', 'data_reference': 'derived; derivation alpha',
+            'alpha': {'value': 0.545, 'units': 'dimensionless', 'data_reference': 'derived; derivation alpha', 'origin': 'derived',
                       'derivation': 'alpha'},
             'beta': dict(leaf, value=0.028),
             'delta': dict(leaf, value=0.024),
-            'gamma': {'value': 0.803, 'units': 'dimensionless', 'data_reference': 'derived; derivation gamma',
+            'gamma': {'value': 0.803, 'units': 'dimensionless', 'data_reference': 'derived; derivation gamma', 'origin': 'derived',
                       'derivation': 'gamma'}}
 
 
@@ -85,29 +85,24 @@ def repo(tmp_path):
     _write(pdir / f'{P}_derivations.json', derivations_doc())
     shutil.copytree(FIXTURE, pdir / 'derivations', ignore=shutil.ignore_patterns('__pycache__'))
     (pdir / 'SOURCES.md').write_text(SOURCES_MD)
-    # the copied version's own data, sourced, so only the toy decides the tests
-    obs_path = vdir / 'parameterisations' / 'hudson_bay_lynx_hare' / 'hudson_bay_lynx_hare_obs_data.json'
-    obs = _read(obs_path)
-    for it in obs['data_items'] + obs['prediction_items']:
-        it['data_reference'] = 'hewitt1921conservation'
-    _write(obs_path, obs)
-    (vdir / 'parameterisations' / 'carpenter2018' / 'SOURCES.md').write_text(
-        '## Hare\n\n- Kind: measured\n- Source: x\n\n## Lynx\n\n- Kind: measured\n- Source: x\n')
-    # a system model with the same toy, its parameters under an instance
+    # a system model with the same toy, its parameters under an instance in its default parameter set, the
+    # derivations and their files beside them, its obs_data and SOURCES.md in the model's directory (no workflow)
     sdir = root / 'system_models' / 'demo' / 'chain'
-    sdir.mkdir(parents=True)
+    ddir = sdir / 'parameterisations' / 'default'
+    ddir.mkdir(parents=True)
     _write(sdir / 'chain_module_array.json', [])
     (sdir / 'chain_system.yaml').write_text('model: chain\ncategory: demo\nreviewed: true\n')
-    _write(sdir / 'chain_parameters.json', {'schema_version': 1, 'lv': leaves()})
+    _write(ddir / 'default_parameters.json', {'schema_version': 1, 'lv': leaves()})
     _write(sdir / 'chain_obs_data.json', obs_data('chain'))
-    _write(sdir / 'chain_derivations.json', derivations_doc('lv/'))
-    shutil.copytree(FIXTURE, sdir / 'derivations', ignore=shutil.ignore_patterns('__pycache__'))
+    _write(ddir / 'default_derivations.json', derivations_doc('lv/', folder=''))
+    for f in ('birth_rate.cellml', 'derivation_funcs.py'):
+        shutil.copy(os.path.join(FIXTURE, f), ddir / f)
     (sdir / 'SOURCES.md').write_text(SOURCES_MD)
     report._index_cache.clear()
     report._contents_cache.clear()
     paths.configure(repo_root=str(root), library_dirs=[], export=False)
     try:
-        yield SimpleNamespace(root=root, pdir=pdir, sdir=sdir,
+        yield SimpleNamespace(root=root, pdir=pdir, sdir=sdir, ddir=ddir,
                               version=lambda: load_version('Lotka_Volterra', 'Lotka1925_v01'),
                               system=lambda: systems.load_system('demo/chain'))
     finally:
@@ -141,7 +136,7 @@ def test_an_input_item_without_a_source_fails(repo, where):
     _edit(path, lambda d: d['input_items'][1].pop('data_reference'))
     if where == 'version':
         r = sources.check(repo.version())
-        assert r.status == checks.FAILED and r.message.startswith('1 of ') and r.message.endswith(' data items have no source')
+        assert r.status == checks.FAILED and r.message.startswith('1 of ') and '1 no source' in r.message
         assert any(d.startswith(f'{P}: d0: source missing') for d in r.details)
     else:
         status, msg, details = derivations.system_check(repo.system())
@@ -156,7 +151,7 @@ def test_an_input_item_without_a_source_fails(repo, where):
 @pytest.mark.parametrize('where', ['version', 'system'])
 def test_a_stale_cache_fails(repo, where):
     path, key = ((repo.pdir / f'{P}_parameters.json', None) if where == 'version'
-                 else (repo.sdir / 'chain_parameters.json', 'lv'))
+                 else (repo.ddir / 'default_parameters.json', 'lv'))
     _edit(path, lambda d: (d[key] if key else d)['gamma'].update(value=0.81))
     if where == 'version':
         r = sources.check(repo.version())
@@ -194,7 +189,7 @@ def test_a_derived_parameter_without_a_derivation_warns_in_a_reviewed_version_on
                                      f'to {P}_derivations.json)']
     assert f'warning: {r.metrics["warnings"][0]}' in r.details
     # the suite test passes and warns
-    from cam_testing.suite.test_modules import data_sources_test
+    from physiome_modules_testing.suite.test_modules import data_sources_test
     with pytest.warns(UserWarning, match='beta: data_reference says "derived"'):
         data_sources_test(('Lotka_Volterra', 'Lotka1925_v01'))
     spec = repo.version().spec_path
@@ -215,7 +210,7 @@ def test_without_libcuflynx_derivations_the_check_is_skipped(repo, monkeypatch):
 
 
 def test_a_system_without_derivations_is_not_applicable(repo):
-    os.remove(repo.sdir / 'chain_derivations.json')
+    os.remove(repo.ddir / 'default_derivations.json')
     assert derivations.system_check(repo.system())[0] == 'not_applicable'
 
 
@@ -252,7 +247,7 @@ def test_version_page_shows_the_derived_parameters_table(repo):
 def test_system_page_shows_the_derived_parameters_table(repo):
     ctx = report.system_context(repo.system())
     _check_table(ctx['derived'])
-    assert ctx['derived']['file'] == 'chain_derivations.json'
+    assert ctx['derived']['file'] == 'parameterisations/default/default_derivations.json'
     assert [r['role'] for r in ctx['sources']['rows']] == ['target', 'input', 'input']
     html = report._env().get_template('system_model.html').render(**ctx)
     assert 'id="derived-h"' in html and 'tex-svg.js' in html and 'id="derivation-gamma"' in html
