@@ -228,7 +228,7 @@ def generate(system, work_dir, reference=False, quiet=True):
         'resources_dir': resources, 'generated_models_dir': out_dir, 'DEBUG': False,
     }
     if not reference:
-        config.update({'module_library_dirs': library_dirs(), 'use_builtin_modules': False})
+        config.update({'module_library_dirs': library_dirs()})
     log = io.StringIO()
     try:
         with contextlib.redirect_stdout(log) if quiet else contextlib.nullcontext():

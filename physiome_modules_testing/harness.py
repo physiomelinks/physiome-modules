@@ -5,8 +5,7 @@ A version is instantiated alone, as one vessel with no connections, so every
 boundary_condition variable becomes a parameter the tests can set. Its parameter values are
 those of a parameterisation (by default the version's default parameterisation), written to the model's
 parameters file. Models are generated from this repo's modules (and the extra libraries of
-physiome_modules_testing.paths, which a harness may use) only (``use_builtin_modules: false``), never
-libcuflynx's bundled copies.
+physiome_modules_testing.paths, which a harness may use) only.
 """
 import contextlib
 import functools
@@ -288,7 +287,7 @@ def _supermodule_instances(array, records, path):
         return pf.new_document()
     from libcuflynx.utilities.module_library import ModuleSources
     from libcuflynx.utilities.supermodules import write_instance_parameters
-    registry = ModuleSources({'module_library_dirs': library_dirs(), 'use_builtin_modules': False}).supermodule_registry()
+    registry = ModuleSources({'module_library_dirs': library_dirs()}).supermodule_registry()
     pf.write_parameters_file(path, pf.new_document())
     write_instance_parameters(array, registry, replace=True, parameters=path)
     return pf.read_parameters_file(path)
@@ -333,7 +332,6 @@ def generate(component, work_dir, overrides=None, quiet=True, model_type='cellml
         'resources_dir': resources_dir,
         'generated_models_dir': generated_dir,
         'module_library_dirs': library_dirs(),     # this repo's modules/, then the extra libraries
-        'use_builtin_modules': False,
         'DEBUG': False,
     }
     log = io.StringIO()
