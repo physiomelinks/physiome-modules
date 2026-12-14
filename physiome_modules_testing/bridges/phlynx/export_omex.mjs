@@ -25,11 +25,11 @@
  * Needs node >= 22.15 (module.registerHooks) and jsdom, installed next to this script
  * (npm ci in physiome_modules_testing/bridges/phlynx: make pipeline-setup) or found from JSDOM_DIR.
  */
-import { existsSync } from 'node:fs'
+import { existsSync, globSync, readFileSync } from 'node:fs'
 import { readFile, writeFile } from 'node:fs/promises'
 import { createRequire, registerHooks } from 'node:module'
 import path from 'node:path'
-import { pathToFileURL } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const PHLYNX_DIR = process.env.PHLYNX_DIR
 const JSDOM_DIR = process.env.JSDOM_DIR || path.dirname(new URL(import.meta.url).pathname)
@@ -69,9 +69,36 @@ async function firstModule(paths, name) {
   throw new Error(`no PhLynx module exports ${name} (looked in ${paths.join(', ')})`)
 }
 
-// PhLynx is a Vite app with extensionless relative imports; add '.js' when Node can't resolve.
+// Vite's import.meta.glob for PhLynx's modules: files matching a pattern relative to the importing module
+// (`?raw` gives the text, .json the parsed object, anything else the text), keyed by the pattern-relative path.
+globalThis.__bridgeGlob = (moduleUrl, pattern, { eager = false, query, import: name } = {}) => {
+  const dir = path.dirname(fileURLToPath(moduleUrl))
+  const entries = globSync(pattern, { cwd: dir }).sort().map((rel) => {
+    const file = path.join(dir, rel)
+    const text = readFileSync(file, 'utf8')
+    const value = !String(query ?? '').includes('raw') && file.endsWith('.json') ? JSON.parse(text) : text
+    const exported = name === 'default' ? value : { default: value }
+    return [pattern.startsWith('.') && !rel.startsWith('.') ? `./${rel}` : rel, eager ? exported : async () => exported]
+  })
+  return Object.fromEntries(entries)
+}
+
+// PhLynx is a Vite app: relative imports are extensionless (add '.js' when Node can't resolve), JSON is
+// imported without `with { type: 'json' }` (add it) and modules call import.meta.glob (see __bridgeGlob).
+const phlynxSrc = pathToFileURL(`${PHLYNX_DIR}/src/`).href
 registerHooks({
+  load(url, context, nextLoad) {
+    const result = nextLoad(url, context)
+    if (!url.startsWith(phlynxSrc) || result.format !== 'module') return result
+    const source = String(result.source)
+    if (!source.includes('import.meta.glob(')) return result
+    return { ...result, source: source.replaceAll('import.meta.glob(', 'globalThis.__bridgeGlob(import.meta.url, ') }
+  },
   resolve(specifier, context, nextResolve) {
+    if (/\.json$/.test(specifier) && !context.importAttributes?.type) {
+      const importAttributes = { ...context.importAttributes, type: 'json' }
+      return { ...nextResolve(specifier, { ...context, importAttributes }), importAttributes }
+    }
     try {
       return nextResolve(specifier, context)
     } catch (err) {
