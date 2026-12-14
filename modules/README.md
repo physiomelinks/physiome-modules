@@ -26,15 +26,20 @@ modules/
           <module_type>_<version>_tests.yaml             review and record-keeping (see "The version spec")
           <module_type>_<version>_references.bib         BibTeX entries its parameters and its required_citations cite
           <module_type>_<version>_references_proposed.bib   citations proposed for review (optional)
+          <module_type>_<version>_bondgraph.svg          its bond graph as a CellDL document (optional; see "Versions", "Sources")
+          <module_type>_<version>_bondgraph.ttl          that document's BG-RDF, the same graph (optional)
+          <module_type>_<version>_annotations.ttl        PhLynx's annotation sidecar for the component, OMEX-Metadata Turtle (optional)
           <module_type>_<version>.html                   version report (generated)
           risk/                                          joint failure-risk analysis (make risk; committed)
+          figures/                                       figures shown in the version report (tests.yaml "figures"; optional)
           plots/  results/                               written by the tests (not committed)
           parameterisations/
             <p>/                                         a parameterisation; p == its obs_data_name
               <p>_parameters.json                        nested values (see "Parameterisations")
               <p>_obs_data.json                          calibration and held-out validation data (optional)
+              <p>_derivations.json, *.cellml             parameters calculated from others (optional, see "Parameterisations")
               <p>_params_for_id.json                      parameters to calibrate, with bounds (optional)
-              <p>_calibrated_parameters.json             written by calibration (committed)
+              <p>_calibrated_parameters.json             a calibration's result (committed with calibrate keep)
               <p>_calibration.json                       calibration summary: method, cost, values, date (committed)
               SOURCES.md, raw data files                 where the data came from (e.g. hudson_bay_lynx_hare.csv)
               source_figures/                            screenshots of the publication figures/tables the data came from
@@ -186,7 +191,7 @@ libcuflynx writes itself in 1D-coupled models. `tests/test_structure.py` checks 
 
 **Superseded.** The earlier "most specific place covering its uses" rule (which nested the SN parts
 in soma and varicosity) and the `cell/cardiomyocytes` category. `tools/restructure_modules_renames.json`
-lists every old (module_type, version) and its new pair; `cam_testing.library.legacy_renames()` reads
+lists every old (module_type, version) and its new pair; `physiome_modules_testing.library.legacy_renames()` reads
 it, so circulatory_autogen's own models and older module arrays still resolve.
 
 **Renaming a version later** (e.g. in a review, to follow the naming rule) is module content: the
@@ -195,12 +200,26 @@ to `modules/version_renames.json` (`[{"from": [module_type, old version], "to": 
 version], "reason": "..."}]`, in order). `legacy_renames()` applies these last, following each old name
 (circulatory_autogen's included) to the newest, and `tests/test_structure.py` checks that every target
 exists, that no renamed-from version is left, and that each entry gives its reason.
+`modules/renames.json`, which libcuflynx reads, is written from `legacy_renames()`
+(`python -m physiome_modules_testing.release renames`; README "Releases"): rewrite it in the same module PR.
 
 ## Versions
 
 A version is one piece of math for a module_type: one CellML component and one config entry. **The
 version's name is the config entry's `module_subtype`**, so a model picks a version with
 `"module_subtype"`.
+
+**Sources.** A version's math is written in one of two places, its source:
+- its CellML, `<module_type>_<version>_modules.cellml`, edited directly or exported from PhLynx; or
+- its CellDL document, `<module_type>_<version>_bondgraph.svg`, a bond graph drawn in the CellDL editor, with its
+  BG-RDF also in `_bondgraph.ttl`. The CellML is then the one PhLynx's converter (`@physiomelinks/bg2cellml`) makes
+  from the document, saved as `_modules.cellml`.
+
+Every version has its CellML: libcuflynx, PhLynx and CUFLynx load it. A version with both is tested to be one model
+(`bondgraph_cellml_test`): the CellML the converter makes from the document must simulate as the saved CellML does.
+Where they differ, the saved CellML is the one used and the CellDL test fails, until one is changed to match the
+other. Neither is written by a script: a tool may help (a check, a conversion), but its output is not the place to
+edit.
 - **Names** follow "Placement and naming", rule 4: `<Source><Year>_vXX` (`Paci2013_v01`,
   `Tao2011_v01`, `ArgusUNPUBLISHED_v01`), with `<system>_` and `<compartment>_` in front where they
   tell versions apart (`SN_soma_Argus2026_v01`, `cardiomyocyte_Paci2013_v01`), `_SI` and `_OLD`
@@ -227,7 +246,7 @@ version's name is the config entry's `module_subtype`**, so a model picks a vers
   | `heart_simple_OLD`, `vp` | `vp_simple_OLD` |
 
   Their CellML components keep their names (`heart_new_valve`, `heart_nonstiff`, ...), so generated
-  models are unchanged. `cam_testing.library.legacy_renames()` maps circulatory_autogen's old pairs
+  models are unchanged. `physiome_modules_testing.library.legacy_renames()` maps circulatory_autogen's old pairs
   to these (`HEART_VERSION_RENAMES`).
 - **Shared components.** libcuflynx finds CellML components by name across the whole library, so two
   versions can't define components with the same name. A component that several old entries shared
@@ -238,7 +257,7 @@ version's name is the config entry's `module_subtype`**, so a model picks a vers
 **Licence and creator.** Every config entry has two record-keeping keys, after `default_parameterisation`:
 - `"licence"`: the SPDX id of the licence the version is published under. It is one of `CC0-1.0`
   (the default, chosen as the most open), `CC-BY-4.0`, `MIT`, `Apache-2.0` and `0BSD`
-  (`cam_testing.library.LICENCES`). The version page links it to its SPDX page.
+  (`physiome_modules_testing.library.LICENCES`). The version page links it to its SPDX page.
 - `"creator"`: a list of the names of the people who created the version, e.g. `["A. Author"]`. It is `[]`
   until the creators are given in review, and the version page shows "creator: not set (to be given in
   review)" until then.
@@ -277,13 +296,67 @@ entries leave `required_citations` out, and the structure test fails until it is
 **BibTeX keys.** Every key is `<first author's surname><year><first significant title word>`, all
 lowercase ASCII: `belluzzi1986quantitative`, `vanderpol1926relaxation` (particles join the surname),
 `hernandezcruz1997ca` (accents and hyphens dropped); stopwords (a, an, the, on, of, in, for, to, and,
-at, by, with, from, is, are) are skipped (`cam_testing.bib.convention_key`). One key per paper,
+at, by, with, from, is, are) are skipped (`physiome_modules_testing.bib.convention_key`). One key per paper,
 library-wide: the same paper has the same key in every version's .bib. Two different papers with the
 same key take further title words (`<surname><year><first word><second word>`). Undated web pages have no year in
 their key and are listed in `UNDATED_BIB_KEYS` in `tests/test_structure.py`. The library was rekeyed
 to this convention on 2026-10-06 by `tools/rekey_bib.py` (old -> new in `tools/bib_rekey_map.json`;
 four papers that had two keys each now have one). `tests/test_structure.py` checks the
 convention, one key per DOI, and every version's required citations.
+
+## Reduced versions
+
+A version made by reducing another version (fewer states, fewer terms, a fitted surrogate) says what it was reduced
+from and how, in its verification config, and `reduction_test` compares it with every version it names
+(`physiome_modules_testing/reduction.py`):
+
+```json
+"reduction_method": "symbolic_steady_state",
+"reduced_from": [
+  {"module_type": "SGLT1", "version": "kinetic_Ai2025_v01",
+   "outputs": {"v_SGLT1": "v_r6"},
+   "points": [{"c_Glc_o": 1.0}, {"c_Glc_o": 10.0}],
+   "rtol": 1e-6}
+]
+```
+
+**`reduction_method`** is one of:
+
+| Method | What it is | Compared by default |
+|---|---|---|
+| `symbolic_steady_state` | the parent's equations solved symbolically at steady state (some or all of its states at equilibrium) | `steady_state` |
+| `operator_inference` | a low-dimensional model fitted to the parent's simulated trajectories | `time_course` |
+| `manual_term_removal` | terms of the parent's equations removed by hand | `time_course` |
+| `manual_term_grouping` | terms or parameters of the parent's equations grouped by hand into fewer | `time_course` |
+
+Another method is written `{"name": "<method>", "description": "<what was done>"}`; the description is required.
+
+**`reduced_from`** has one entry for each version it was reduced from. A version reduced in two steps names the
+version of each step it should still match (the one before it, and the original if it should match that too).
+A parent may have several entries, one per range of operating points, each with its own tolerance: where a
+reduction is safe at a tight one, and where it is poor at a stated wide one.
+
+| Key | Meaning |
+|---|---|
+| `module_type`, `version` | the version it was reduced from (the parent) |
+| `description` | which points the entry covers and why its tolerance; shown above the entry's panels in the report's plot |
+| `parameterisation` | the parent's parameterisation the reduction was made from (default: its default) |
+| `reduced_parameterisation` | this version's parameterisation that corresponds to it (default: its default) |
+| `compare` | `steady_state`: the outputs at the end of each run, both models settled; `time_course`: the outputs at every output time. Default: the method's (table above), `time_course` for an unlisted method |
+| `outputs` | what is compared: `{this version's variable: the parent's}`, or a list of variables named the same in both. Each must be among its version's `outputs` |
+| `parameters` | `{this version's parameter: the parent's}`, for the parameters of `points` and `sweep` whose names differ |
+| `points` | operating points, `[{parameter: value}]`, each added to this version's `run_parameters` (default: one point, the `run_parameters` alone) |
+| `sweep` | `{"ranges": {parameter: [min, max] or {min, max, points, scale} or {values}}}`: more points, one parameter at a time from the first point (the forms of `bc_sweep.ranges`) |
+| `sim_time`, `pre_time`, `dt` | run settings for both models (default: each version's own; a `time_course` uses this version's for both, so they share a time grid) |
+| `rtol`, `atol` | the two agree when \|reduced - parent\| <= atol + rtol x scale, the scale being \|parent\| (`steady_state`) or the largest \|parent\| of the run (`time_course`). `rtol` is required: how close a reduction must be is the modeller's decision, so it has no default |
+| `settled_rtol` | `steady_state`: each output's change over the last tenth of the run, relative to its final value, must be at most this (default 1e-6) plus `atol`, in both models |
+
+The test fails when any output at any point differs from any parent by more than its tolerance, when a `steady_state`
+run has not settled, and when the annotations are incomplete (a method without a parent or the reverse, a parent or
+parameterisation that does not exist, a version reduced from itself or in a cycle, no `rtol`, no `outputs`); the
+structure test reports those too. The parameters of the two versions are not mapped by the test: where the reduced
+version's values follow from the parent's (lumped constants), give each a parameterisation that holds the matching
+values and name them in the entry.
 
 ## Parameterisations
 
@@ -302,6 +375,14 @@ A parameterisation is **a parameter set of a version: only the parameters change
 
   `global`, `value` and `schema_version` are reserved: no instance or variable has those names.
   `cuflynx-upgrade parameters <file or directory>` converts the older CSVs.
+- **Derivations.** A parameterisation may calculate some of its parameters from others:
+  `<p>_derivations.json` beside its parameters is libcuflynx's derivations file (tutorial "Parameter
+  derivations", section "In a module library"), with the CellML files its derivations name. Its parameter
+  paths are the parameterisation's own (`lv/E_A` in a supermodule's). Each derivation's own constants are
+  under the top key `"derivation_<name>"` of `<p>_parameters.json` (`{"derivation_la_E_A": {"ratio": {...}}}`),
+  and each value it sets is in the file with `"origin": "derived"` and `"derivation": "<name>"`. libcuflynx
+  embeds the derivations in every model that uses the parameterisation, once per instance, so a model
+  that changes `lv/E_A` changes the derived values too. Example: heart `Argus2026_v01`'s `LVprop`.
 - **Naming.** A parameterisation is named by its data set: its obs_data carries
   `"obs_data_name": "<p>"`, which must equal the directory's name.
 - **One data file.** `<p>_obs_data.json` holds all of a parameterisation's data. Its `data_items`
@@ -315,22 +396,25 @@ A parameterisation is **a parameter set of a version: only the parameters change
   (`include_prediction_items` in `sa_options` / `emulator_settings`; only items with an operation,
   i.e. a scalar, are used). libcuflynx validates the calibrated model against these items
   (`validation_results.json`), and CUFLynx shows the result.
-  `python -m cam_testing.calibrate from-csv ... --window 0 15 --validation-window 0 20` makes one
+  `python -m physiome_modules_testing.calibrate from-csv ... --window 0 15 --validation-window 0 20` makes one
   (with the max / min / mean features; `--validation-features` chooses them).
 - **The default parameterisation.** Every version has `default` (named in the config's
   `"default_parameterisation"`): the values an instance has unless its record names another
   parameterisation. The verification tests run at the default parameterisation's parameters.
 - **Data parameterisations.** They currently hold the version's default values, plus their data, e.g.
-  `benchmarks/Lotka_Volterra/versions/Lotka1925_v01/parameterisations/hudson_bay_lynx_hare/`. Calibration
-  writes `<p>_calibrated_parameters.json` (the same form) and `<p>_calibration.json` beside them.
+  `benchmarks/Lotka_Volterra/versions/Lotka1925_v01/parameterisations/hudson_bay_lynx_hare/`. A kept
+  calibration adds `<p>_calibrated_parameters.json` (the same form) and `<p>_calibration.json` beside them.
 - **Recalibrating, and applying a calibration.** A calibration to data is always a libcuflynx run on
   a committed obs_data, never a hand calculation, so anyone can change the data and redo it:
   1. edit `<p>_obs_data.json` (values, std, protocol) or `<p>_params_for_id.json`;
   2. run the parameterisation's calibration test,
      `pytest tests/test_modules.py --component <module_type>/<version> -k 'calibrate and <p>' --include-unreviewed`
-     (it rewrites `<p>_calibrated_parameters.json` and `<p>_calibration.json`);
-  3. to make the calibrated values the defaults, run
-     `python -m cam_testing.calibrate apply <module_type>/<version> <p>` (`--dry-run` lists the changes first).
+     (it writes `<p>_calibrated_parameters.json` and `<p>_calibration.json` to the version's
+     `results/parameterisations/<p>/`, never into the library, so test runs leave it unchanged);
+  3. to keep that calibration, run `python -m physiome_modules_testing.calibrate keep <module_type>/<version> <p>`: it copies
+     both files into the parameterisation, to commit;
+  4. to make the calibrated values the defaults, run
+     `python -m physiome_modules_testing.calibrate apply <module_type>/<version> <p>` (`--dry-run` lists the changes first).
 
   `apply` copies the parameters of `<p>_params_for_id.json`, at their calibrated values, into every
   place that uses the version, whatever value it had there (no value-equality checks):
@@ -340,8 +424,10 @@ A parameterisation is **a parameter set of a version: only the parameters change
     `i_M/rho_M`; the heart: `lv`, `ra`, `rv` and `la` alike for a chamber calibration), and
     `<instance>/<path>/<var>` through an instance of a supermodule over it (the neuron:
     `soma/i_M/rho_M`);
-  - the system models with an instance of the version or of such a supermodule: in the model's
-    parameters file, `<vessel>[/<submodule path>]/<var>` (`heart/lv/E_A`, `SN/soma/i_M/rho_M`);
+  - the system models with an instance of the version or of such a supermodule:
+    `<vessel>[/<submodule path>]/<var>` (`heart/lv/E_A`, `SN/soma/i_M/rho_M`) in the model's default set,
+    or, for a model with a calibration workflow, in its uncalibrated set (but a value that set gives its
+    own `origin`), and `apply` reports the workflow stale (see "How system models use versions and parameterisations");
   - the monolithic counterparts named by a supermodule's `supermodule.equivalent` output_map
     (`<vessel>/<var>` in the `reproduces` system model, e.g. `soma_SN/rho_M`, and `<var>` in that
     vessel's version's default parameterisation).
@@ -402,6 +488,96 @@ extraction and the fit against the original.
 - **Copyright:** a cropped figure or table with its citation, kept for checking the extracted
   values, is the intent; don't include whole pages or more than the extraction needs.
 
+### Data sources
+
+**Rule: every calibration and validation data item says where it came from.** The items are a
+parameterisation's obs_data `data_items` and `prediction_items`, and the validation baseline's scalar
+`targets` and data columns (`validation.<p>.baseline` with a status other than pending, skipped or
+not_applicable). An item's source combines two places, and `SOURCES.md` is the extension of the
+`data_reference`:
+
+1. its **`data_reference`** key in its data file: a string, `<BibTeX key>; <short note>`, never an object
+   (as in libcuflynx, whose obs_data schema takes a string or null on data and prediction items:
+   physiomelinks/circulatory_autogen#618, on CA master). The same holds for baseline targets and blocks.
+   Everything else about the item (figure, how obtained, species, kind, sigma, ...) goes in its SOURCES.md
+   section. An object `data_reference` fails `data_sources_test`, naming the item and its file. On a
+   baseline with a data file, the baseline's own `data_reference` sources its columns.
+2. its **section in `SOURCES.md`** beside the data (`parameterisations/<p>/SOURCES.md`, or a
+   system model's directory). A Markdown heading of any level is the item's `data_item_name` (a target's
+   `name`, a data column's name), exactly; a trailing ` — <value>` or `(note)` on the heading is ignored.
+   The section runs to the next heading. Under it, optional labelled lines, then free prose (shown in the
+   table's source cell). A heading with nothing under it is not a source:
+   ```markdown
+   ## c_Na_rest
+
+   - Kind: assumed (not measured in an enterocyte)
+   - Role: target
+   - Source: ion-selective microelectrode reviews: cytosolic Na 10–20 mM in mammalian epithelia
+   - Species/preparation: mammalian epithelial and cardiac cells
+   - Primary read: 10–20 mM
+   - Sigma: ± 4 mM covers that range.
+
+   The weakest datum in the step, and the one to replace if an enterocyte measurement can be found.
+
+   ## u_e_with_sugar
+
+   - Kind: derived: term of u_e_depolarisation_with_sugar
+   - Role: term
+
+   ## mod/x
+
+   - Kind: measured (pelt counts, thousands, a proxy for the hare population)
+   - Data reference: hewitt1921conservation; via carpenter2018predator, the Stan example hudson-bay-lynx-hare.csv
+   ```
+   The two combine: the row takes the section's fields, and the `data_reference` is its source (it wins
+   over a section's `Source`). An item with a `data_reference` and a section repeats
+   it in the section as `- Data reference: <the identical string>`, not as
+   `- Source:`; when that line is missing or the two strings differ, `data_sources_test` fails, naming the
+   item and both files. An item with a section and no `data_reference` needs no such line.
+   The table says where a row came from: `data_reference`, `SOURCES.md` or `data_reference + SOURCES.md`.
+   Labels (`- Label: text` or `- **Label:** text`, case-insensitive): `Kind` (measured | assumed (why) |
+   derived | synthetic | derived: term of <item>, each with an optional detail), `Role` (target | prediction | held out | term), `Data reference`
+   (the item's `data_reference` string, repeated exactly), `Source` (or `Citation`) for an item without one,
+   `Figure` / `Table`, `Obtained`, `Species/preparation` (or `Species`, `Preparation`, `Conditions`),
+   `Primary read`, `Sigma` (why sigma was set or widened), `Note`. Value and sigma are always read from
+   the data file, never from SOURCES.md. Headings that name no item (e.g. data proposed but not in the
+   obs_data yet) are listed on the page and in the test's details, and don't fail. Text before the first
+   item heading is ignored. The item's free-text `comment` is not a source: the table shows it beside
+   "source missing".
+
+**Kind** (what the number is) is read only from the section's `Kind` label:
+
+- **measured**: read from an experiment (a paper's figure or table, a dataset);
+- **assumed**: chosen without a measurement of this quantity, with the reason (`assumed (why)`);
+- **derived**: calculated from other data, including a term of another item (`derived: term of <item>`);
+- **synthetic**: model output used as data, e.g. a published model's simulated curves or a synthetic
+  benchmark series.
+ **Role** (how it is used) is the item's place in the data: a
+`data_item` with weight > 0 is a target; a `prediction_item` with a value is held out, one without is a
+prediction; a `data_item` with weight 0 is a term (below), never a target; a baseline item is validation.
+A `Role` label that disagrees is flagged. **An item is used without being scored only by weight = 0**; a
+std of very large order never marks it (a weight-1 item with std 1e20 is still a target). So every
+`data_item` with weight 0 is a **term** of another item, usually one whose `operation_kwargs` names it
+(x1/x2 of a subtraction or division): the page says "term of <item>, not a measurement", and its source must say so explicitly
+(`Kind: derived: term of <item>`): it is not exempt. `term of <item>` without `derived:` fails, and when
+another item's `operation_kwargs` names the term, `<item>` must be that item (the failure names it). A measurement kept out of the fit is a
+`prediction_item`, not a weight-0 `data_item`.
+
+- **The table:** each version page has a "Data sources" block (one table per parameterisation with
+  data items: item with variable and operation, value, sigma with its rationale, source with figure,
+  how obtained and primary read, species/preparation/conditions, kind, role; BibTeX keys link to the
+  References) and a count in its header; a system-model page has one for its obs_data. The headers,
+  tables and site index count each kind of problem: no source, Data reference mismatch/missing,
+  data_reference not a string, term not labelled.
+- **Checked by** `data_sources_test` (`tests/test_modules.py`, per version, no model run): it fails when
+  any item has no source, a `data_reference` that is not a string, a term lacks its `derived: term of <item>` kind or names the wrong item, or an
+  item's SOURCES.md section lacks or differs from its `data_reference`, and lists each item and where to
+  add its source. It runs for unreviewed versions too; in CI their failures are warnings
+  (`tools/ci_reviewed_failures.py`), so it gates reviewed versions and new sign-offs.
+- **System models** are checked the same way by `system_data_sources_test` (`tests/test_systems.py`,
+  `make system-sources`, in CI's structure job): a failure blocks a system model whose
+  `<model>_system.yaml` has `reviewed: true` and warns for one not reviewed yet.
+
 ## How system models use versions and parameterisations
 
 System models live in `../system_models/<category>/<model>/` (not in `modules/`; they are not
@@ -415,10 +591,70 @@ version and the parameterisation it uses:
 
 libcuflynx loads `<config dir>/parameterisations/<p>/<p>_parameters.json` for the record. With no
 `"parameterisation"`, it uses the config's `default_parameterisation` if that file exists. **The
-model's own `<model>_parameters.json` wins** over the parameterisation's values, so a model only lists
+model's own parameter set wins** over the parameterisation's values, so a model only lists
 what it changes. It is libcuflynx's nested JSON with the model's instances at the top
 (`{"aortic_root": {"C": {...}}, "heart": {"lv": {"E_A": {...}}}, "global": {...}}`). Every record in `system_models/` names `"parameterisation": "default"`, and the version specs'
 harness networks do the same.
+
+A system model's directory:
+
+```
+system_models/<category>/<model>/
+  <model>_module_array.json      its instances and connections (required)
+  <model>_system.yaml            its spec: description or notes, sim_time, solver_info, equivalence, invariants (required)
+  parameterisations/
+    default/                     the model's values, which win over the parameterisations' (required)
+      default_parameters.json
+      default_calibration.json   with a workflow: the inputs default was calibrated from (written with it)
+      <model>_calibration_workflow.json, <model>_operation_funcs.py (its functions file, optional),
+      its obs_data and params_for_id, protocols/, SOURCES.md, notes   a model with a calibration workflow
+    uncalibrated/                only for a model with a calibration workflow
+      uncalibrated_parameters.json   the values the workflow starts from
+  <model>_obs_data.json, <model>_params_for_id.json, SOURCES.md   a model without a workflow (optional)
+  <model>_parameters_unfinished.json   (optional)
+  <model>_phlynx.png             a screenshot of the model's root canvas in PhLynx (optional; the page's figure)
+  <model>_phlynx_nodes.json      each PhLynx node's instance and pixel box in that screenshot (with the png)
+  <model>.html                   its page (generated)
+  reference/                     what it must reproduce (circulatory_autogen's original, with <model>.cellml generated from it, or a ready CellML model)
+  plots/  results/               written by the system tests (not committed)
+```
+
+**Parameter sets.** `default` is what generation, the tests and users get, unless the spec's
+`parameterisation` names another set. A model with a calibration workflow keeps the workflow, with
+its functions file, obs_data, params_for_id, protocols/ and SOURCES.md, in `default/`, beside its
+result; only the values it starts from are in `uncalibrated/uncalibrated_parameters.json` (the
+workflow's `target.parameters`: `../uncalibrated/uncalibrated_parameters.json`). Its result is the
+default set, written with `python -m physiome_modules_testing.system write-default <category>/<model> <run dir>`
+(from a complete, current run; it also writes `default_calibration.json`, the sha256 of each input: the
+files in `default/` but the result and notes, and `../uncalibrated/uncalibrated_parameters.json`).
+Nothing else writes that default set. A module recalibration (`calibrate apply`) writes into
+`uncalibrated` and leaves the workflow stale: `system_workflow_current_test` fails, and the model's
+page says so, until the workflow is run again and its result written. Until then the default set keeps
+the values fitted together, so it stays self-consistent. A model without a workflow has only `default`,
+and `calibrate apply` writes into it.
+
+**Every system model has a page**, as every version has its version page: `<model>.html`, generated by
+`python -m physiome_modules_testing.report` beside the model (gitignored) and, with `--site`, at
+`site/system_models/<category>/<model>/<model>.html`, listed under "System models" in `site/index.html`. It
+is built from the module array, the parameter set it is generated with, the spec and the system tests' results, and holds:
+
+- the model's name, description (the spec's `description`, else its first note) and notes;
+- its figure. With `<model>_phlynx.png` and `<model>_phlynx_nodes.json`
+  (`{"width", "height", "source", "nodes": [{"instance", "box": [x, y, w, h]}]}`, pixels of the png) it
+  is the PhLynx screenshot, with a link over each node to that instance's version page. Without them,
+  the page draws a diagram from the module array's connections (Mermaid), each node linked the same way;
+- a table of its instances: module type and version (linked to the version page; a supermodule instance
+  lists its submodules, each linked), parameterisation, inputs and outputs;
+- its connections, that set's values per instance (collapsible; with a note when its calibration workflow is stale), and the system tests
+  (run, invariants, equivalence) with their results and plots.
+
+Links are relative, so the page works opened from disk and in the site. In the site, the pages of
+another library's versions that a system model uses (e.g. this library's heart in another repo's model)
+are built too, at their own library's paths. `system_page_test` (`tests/test_systems.py`, from
+`physiome_modules_testing.suite.test_systems`, so a repo using physiome_modules_testing runs it too) builds every system model's
+page and fails when one does not build, an instance is missing from it, a screenshot node names no
+instance or lies outside the image, or the site index does not list it. `--zip PATH` zips the site
+with a README.txt, to send.
 
 ## Supermodule versions
 
@@ -451,13 +687,13 @@ same module_type:
   entry is an instance whose values are variables of its version (not its globals) and that its globals
   are declared (`supermodule.globals`).
 - **A model's instances.** Each supermodule instance of a model has its values in the model's parameters
-  file, under its name (`system_models/closed_loop_cvs/3compartment/3compartment_parameters.json`:
+  file, under its name (`system_models/closed_loop_cvs/3compartment/parameterisations/default/default_parameters.json`:
   `"heart": {"lv": {"E_A": ...}, ...}`). They are written once from the version's template, with a
   nested supermodule's values written out in full (`SN` holds every soma and varicosity value,
   `SN/soma/i_M/rho_M`):
 
   ```
-  cuflynx-upgrade supermodule-instances system_models/<category>/<model>/<model>_module_array.json --module-library-dir modules --no-builtin-modules
+  cuflynx-upgrade supermodule-instances system_models/<category>/<model>/<model>_module_array.json --parameters system_models/<category>/<model>/parameterisations/default/default_parameters.json --module-library-dir modules --no-builtin-modules
   ```
 
   Generation refuses an instance the file has no entry for. The test harness writes a new instance's
@@ -542,9 +778,11 @@ parameterisation's parameters. Every version runs them, component or supermodule
 | `verification_test_invariants` | the spec's invariants hold at the run parameters |
 | `verification_test_BC` | each boundary condition / constant swept over its tested range; runs finite, invariants hold. Points outside a valid range are skipped; failures are classified and a solver setting recommended (below) |
 | `verification_test_timestep` | fixed-step integration converges at the scheme's order and matches CVODE (N/A for a version driven by a `protocol`, below) |
+| `verification_test_rhs` | the generated right-hand side equals the spec's `rhs_reference` values at its points (N/A without one); runs for unreviewed versions too |
 | `stability_test` | the solver/tolerance/step matrix; the declared-supported configurations work |
 | `phlynx_export_test`, `cuflynx_simulate_test`, `phlynx_equivalence_test` | the PhLynx → CUFLynx pipeline (`tests/test_phlynx.py`) |
 | `supermodule_structure_test`, `supermodule_equivalence_test` | supermodule versions, in addition to the above |
+| `data_sources_test` | every calibration and validation data item has a source ("Data sources" above); no model run |
 
 **Supermodule versions** run the same verification and validation tests as a component. The
 supermodule is generated alone as the vessel `mod`: libcuflynx expands it into `mod__<submodule>`
@@ -594,7 +832,7 @@ How the boundary-condition sweep treats impossible values and failures:
   mean run time, failures n/N), which you may adopt into the version's `solver_info`.
 
 **The report's test overview has the same columns for every version**, component or supermodule,
-in this order: Reviewed, Run, Invariants, BC sweep, Timestep, Stability, Calibration (the version's),
+in this order: Reviewed, Run, Invariants, BC sweep, Timestep, RHS reference, Stability, Calibration (the version's),
 PhLynx export, CUFLynx simulate, PhLynx equivalence, Supermodule structure, Supermodule reproduces,
 Coupled; then the parameterisation columns Baseline, Calibrate and CUFLynx archive. The module_type
 page uses the same layout, and the status counts count every cell.
@@ -673,7 +911,7 @@ pytest tests/test_modules.py --module neuron                  # neuron and the m
 pytest tests/test_modules.py --module cell                    # every module_type in a category
 pytest tests/test_modules.py --component Lotka_Volterra/Lotka1925_v01    # one version (and its parameterisations)
 pytest tests/test_modules.py --module Lotka_Volterra -m slow  # calibration
-python -m cam_testing.report --module Lotka_Volterra          # Lotka_Volterra.html + the version pages
+python -m physiome_modules_testing.report --module Lotka_Volterra          # Lotka_Volterra.html + the version pages
 ```
 
 ### Protocol-driven tests
@@ -768,13 +1006,17 @@ exactly one file. A key in the wrong file, or a key in neither list, fails
 | `invariants` | verification_config | numpy expressions (`expr`, with `description` and `applies`) that must hold |
 | `bc_sweep` | verification_config | the parameter sweep: `sweep` (`all`, a component's default: every boundary condition and constant; `bcs`: the boundary conditions; `globals_and_bcs`, a supermodule's default: its globals and open boundary conditions), `factors`, `points`, `ranges` (`[min, max]` or `{min, max, points, scale}` or `{values}`), `bounds` (`{param: [min, max]}`, `null` for no limit: the valid range; values outside it are skipped), `constraints` (numpy expressions of the parameters by variable name, e.g. `B_Ca_init < B_Ca_total`; a point that breaks one is skipped), `exclude`, `extra_parameters`, `plot_output`, `rationale` |
 | `timestep` | verification_config | the convergence test: `scheme`, `dts`, `pre_time` (a warm-up before the compared window, default the spec's `pre_time`), `t_end`, `min_order`, `tol`, `cvode_tol`, `roundoff`, `wrapped`. Partial (not a failure) when the solutions converge monotonically and agree with CVODE but slower than the scheme's order or above `tol` (e.g. a piecewise right-hand side) |
+| `rhs_reference` | verification_config | reference values of the right-hand side, e.g. from the code a module was written from: `source` (where they come from, with its commit), `states` (every state, by variable name), `parameters` (variable names set at each point), `observed` (other variables to compare, optional), `rtol`, `atol` (default 1e-12 each), and `points`, each `{t, states, parameters, rates, observed}` with values in those orders |
 | `stability` | verification_config | the solver matrix: `supported` (must work), `cvode`, `solve_ivp`, `fixed_step`, `max_step_start`, `min_step`, `time_budget` (s a run may take: default 20 s per state, at most `max_run_seconds`, 60 s; a run still going is stopped), `total_time_budget` (s for all the matrix's runs, 420 s; families not reached are skipped), `t_end`, `tol` |
 | `parameter_ranges` | verification_config | published parameter intervals, `{parameter: [lo, hi]}` (reported as validated values; usually inside a baseline block) |
 | `validation` | verification_config | per parameterisation, `validation.<p>.harness` (the parameterisation's own test network, see `harness`) and `validation.<p>.baseline` / `.calibrate`: `status`, `source`, `source_kind` (`publication` default / `dataset` / `synthetic`; see Source figures), data references relative to the version directory (`data: parameterisations/<p>/<file>.csv`, `obs_data`, `params_for_id`; a baseline's `obs_data` is run through its protocol, see Protocol-driven tests), variables, targets, metric, threshold, optimiser settings |
+| `reduction_method` | verification_config | how a version reduced from others was reduced: a listed method (`symbolic_steady_state`, `operator_inference`, `manual_term_removal`, `manual_term_grouping`), or `{"name": ..., "description": ...}` for another (see Reduced versions) |
+| `reduced_from` | verification_config | the versions it was reduced from, each with how the two are compared: `module_type`, `version`, `description`, `parameterisation`, `reduced_parameterisation`, `compare`, `outputs`, `parameters`, `points`, `sweep`, `sim_time`, `pre_time`, `dt`, `rtol`, `atol`, `settled_rtol` (see Reduced versions) |
 | `supermodule` | verification_config | supermodule versions: `globals` (parameters that name no submodule) and `equivalent` (system models it must reproduce: `model`, `reproduces`, `instance` (the supermodule's record name in `model`), `tol`, `solver_info`, `output_map`, `ignore`, and `wrapped` / `reciprocal` as in a system model's equivalence) |
 | `reviewed` | tests | whether the version has been reviewed (unreviewed versions run in CI without blocking it) |
 | `description` | tests | what the version is (supermodule versions) |
 | `notes` | tests | notes on the version, shown in its report |
+| `figures` | tests | figures of the module shown in its report: `[{"file": "bond_graph.svg", "caption": "..."}]`, files directly in the version's `figures/` (SVG, PNG or JPG; a bare file name is a figure with no caption, which the structure test reports). Every figure needs a caption: a figure with none tells a reader nothing. `figures/` stays flat, which keeps the structure check and the page simple |
 | `skip` | tests | a reason not to run the version's tests |
 | `known_issues` | tests | substrings of structure problems that are known (xfail) |
 | `expected_failures` | tests | `{test: reason}`: known failures, recorded as failed and xfail in pytest. A parameterisation's test may be keyed `<test>[<parameterisation>]` (e.g. `validation_test_baseline[aov]`) so that only that parameterisation's failure is known; a bare `<test>` covers every parameterisation |
@@ -787,7 +1029,7 @@ exactly one file. A key in the wrong file, or a key in neither list, fails
 
 Every parameterisation can be opened in CUFLynx as one file: `parameterisations/<p>/<module_type>_<version>_<p>.omex`, a COMBINE archive.
 
-The archive is **generated** from the files above by `make omex` (`tools/build_parameterisation_omex.py`; `cam_testing/omex.py`). It is never edited, and it isn't committed (it's gitignored). So there is only ever one place to change anything: the version's CellML, config, units or verification config, or the parameterisation's parameters and data. Rebuild with `make omex MODULE=<module_type or category>`. CI builds the archives, and the version report links each parameterisation's archive for download.
+The archive is **generated** from the files above by `make omex` (`tools/build_parameterisation_omex.py`; `physiome_modules_testing/omex.py`). It is never edited, and it isn't committed (it's gitignored). So there is only ever one place to change anything: the version's source (its CellML or its CellDL document: "Versions", "Sources"), config, units or verification config, or the parameterisation's parameters and data. Rebuild with `make omex MODULE=<module_type or category>`. CI builds the archives, and the version report links each parameterisation's archive for download.
 
 What an archive holds, in this order:
 
@@ -796,13 +1038,17 @@ What an archive holds, in this order:
 | `<module_type>_<version>_<p>.cellml` | **Master model** (marked in `manifest.xml`): the flattened model of the version's test network (the version alone, or its `harness` network) with this parameterisation's parameters, as libcuflynx generates it. This is what CUFLynx opens and simulates. |
 | `<p>_obs_data.json` | The parameterisation's data, if it has any (CUFLynx's observations): calibration data, and held-out validation data as `prediction_items`. |
 | `<p>_params_for_id.json` | The parameters to identify, if any (CUFLynx's calibration setup). |
-| `<p>_parameters.json`, raw data files, `SOURCES.md`, `<p>_calibrated_parameters.json`, `<p>_calibration.json` | The parameterisation's own files, unchanged. |
+| `<p>_parameters.json` | The parameterisation's parameters, unchanged. |
+| `<p>_calibration.json`, `<p>_calibrated_parameters.json` | The calibration result, if the parameterisation has been calibrated (`validation_test_calibrate`): `_calibration.json` is an object with `calibrated_parameters` (and the cost and date), `_calibrated_parameters.json` the parameters with those values. |
+| raw data files, `SOURCES.md` | The parameterisation's other files, unchanged. |
 | `<module_type>_<version>_modules.cellml`, `_modules_config.json`, `_units.cellml` | The version's math, unchanged. |
 | `<module_type>_<version>_verification_config.json` | The version's verification settings, in preparation for CUFLynx running them. |
 | `<module_type>_<version>_<p>_module_array.json`, `_model_parameters.json` | The test network and the parameters file the model was generated from (with its supermodule instances' values). |
 | `<module_type>_<version>_default_parameters.json` | A supermodule's template (its default parameterisation) when `<p>` is another, and its nested supermodules' templates. |
 
-CUFLynx picks members by name: the first `.json` with "obs" in its name is the obs_data, and the params_for_id is the first `.csv` with "param" in its name, else the first `.json` with it (`<p>_parameters.json` has it too). So the study members come first, and the library has no `.csv` named "param".
+CUFLynx picks members by name: the first `.json` with "obs" in its name is the obs_data, and the params_for_id is the first `.csv` with "param" in its name, else the first `.json` with it (`<p>_parameters.json` has it too). So the study members come first, then the parameters, and the calibration result after them (its names hold "param"); the library has no `.csv` named "param", and CUFLynx recognises the calibration result by its names.
+
+The version report's "Open in CUFLynx" link, beside each archive's download, opens it in the CUFLynx app as `cuflynx://open?url=<the archive's absolute URL, percent-encoded>`, the URL worked out by the page itself, so it works on the published site and from disk. It needs a CUFLynx that handles `cuflynx://` links.
 
 A parameterisation with no obs_data or params_for_id still loads and simulates, but CUFLynx then tries other members in those roles and shows two harmless "could not read" notes. That limitation is noted for a future change.
 
@@ -833,12 +1079,15 @@ A parameterisation with no obs_data or params_for_id still loads and simulates, 
 - every system-model record (instance) names an existing version and parameterisation.
 
 `tests/test_structure.py` walks `modules/` and `system_models/` and checks all of this. It also checks
-each version's CellML, config and units, and validates the JSON files against libcuflynx's schemas.
+each version's CellML, config and units, and validates the module configs, module arrays and parameters files
+against the [physiome_schemas](https://github.com/physiomelinks/physiome_schemas) release pinned in
+`physiome_modules_testing/data/physiome_schemas/pin.json` (obs_data files against libcuflynx's schema). To pin a
+newer release: `python -m physiome_modules_testing.physiome_schemas update <tag>`.
 
-`cam_testing/data/directory_schema.json` is a copy of this file, shipped with the package for repos
-that use `cam_testing` without a schema of their own (`tests/test_paths.py` checks the two are
+`physiome_modules_testing/data/directory_schema.json` is a copy of this file, shipped with the package for repos
+that use `physiome_modules_testing` without a schema of their own (`tests/test_paths.py` checks the two are
 equal): change both together. Another repo's `modules/` is checked against its own
-`directory_schema.json` when it has one (README.md, "Using cam_testing in another repository").
+`directory_schema.json` when it has one (README.md, "Using physiome_modules_testing in another repository").
 
 ## Adding things
 
@@ -943,11 +1192,15 @@ whether that source was checked:
 `definitional; ...` (follows from other values), or `unreferenced_placeholder; ...` (no source yet:
 `sourced` no). Prefer primary sources to model papers that copied a value; write a large departure
 from the literature in **bold** (`**...**`). A value fitted to data never comes from a hand
-calculation: it comes from a calibration (step 6) and `python -m cam_testing.calibrate apply`.
+calculation: it comes from a calibration (step 6) and `python -m physiome_modules_testing.calibrate apply`.
+A variable summed over a multi_port `"sum"` port is a boundary condition too, and its value here is
+the one it has with nothing connected, usually 0 (`definitional; 0 when nothing is connected to
+this sum: ...`); a model that connects the port sums its neighbours instead
+(`tests/test_multiport_sum_outputs.py` checks every summed variable has one).
 
 **6. A parameterisation from data** (optional): `parameterisations/<name>/` with
 `<name>_parameters.json` (only the parameters that differ), the data (`<name>_obs_data.json`, its
-`"obs_data_name": "<name>"`; build it from a CSV with `python -m cam_testing.calibrate from-csv`),
+`"obs_data_name": "<name>"`; build it from a CSV with `python -m physiome_modules_testing.calibrate from-csv`),
 `<name>_params_for_id.json` when it is calibrated, and, for data read off a publication's figure,
 `source_figures/` with the cropped screenshot and `source_figures.json` (shown beside the
 validation plots; its `items` pairs each figure with the plots of the data items it holds, one overlaid plot when it holds several). Then a `validation.<name>` block in the verification config (`baseline` and/or
@@ -965,7 +1218,7 @@ table above lists every key. `_tests.yaml` starts as `module_type`, `version`, `
 ```bash
 make structure                                                     # layout, config <-> CellML, units, names
 pytest tests/test_modules.py --component i_b_Na/Smith2020_v01      # V&V of the version and its parameterisations
-python -m cam_testing.report --module i_b_Na                       # then open .../i_b_Na/versions/Smith2020_v01/*.html
+python -m physiome_modules_testing.report --module i_b_Na                       # then open .../i_b_Na/versions/Smith2020_v01/*.html
 make manifests                                                     # so PhLynx lists it
 ```
 

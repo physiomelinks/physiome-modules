@@ -15,4 +15,3 @@ equivalence:
     atol: 1.0e-12
 invariants: []
 notes: []
-skip: uses circulatory_autogen's test/tutorial modules, which aren't part of this library
