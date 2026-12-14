@@ -89,7 +89,7 @@ def _supermodule_registry():
     '''libcuflynx's supermodule registry of every library, as a model is generated with.'''
     from libcuflynx.utilities.module_library import ModuleSources
     from physiome_modules_testing.library import library_dirs
-    return ModuleSources({'module_library_dirs': library_dirs(), 'use_builtin_modules': False}).supermodule_registry()
+    return ModuleSources({'module_library_dirs': library_dirs()}).supermodule_registry()
 
 
 VERSION_KEYS = [v.key for v in _versions()]

@@ -179,7 +179,7 @@ def test_libcuflynx_gets_every_library(two_libraries, monkeypatch, tmp_path):
     version = library.load_version('own', 'v1')
     harness.generate(version, str(tmp_path / 'work'))
     assert seen['module_library_dirs'] == [str(repo / 'modules'), str(lib / 'modules')]
-    assert seen['use_builtin_modules'] is False
+    assert 'use_builtin_modules' not in seen   # libcuflynx refuses the key
 
     from physiome_modules_testing import system as systems
     s = systems.System('m', 'c', str(tmp_path / 'sys'), {})
