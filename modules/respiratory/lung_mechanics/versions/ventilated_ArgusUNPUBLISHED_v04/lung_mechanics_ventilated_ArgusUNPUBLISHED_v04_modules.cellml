@@ -680,8 +680,9 @@
         <!-- TODO turn the below b-spline calculation into a separate module-->
         <variable name="P_d" public_interface="out" units="J_per_m3"/>
         <variable name="P_d_multiplier" public_interface="in" units="dimensionless"/>
-        <!-- muscle transient after inspiration: P_d gains P_d_tr = A_mus exp(-(t_floor - T_I)/tau_mus) for t_floor >= T_I
- (0 before), the inspiratory effort decaying after the end of inspiration. A_mus = 0 turns it off.-->
+        <!-- muscle transient after inspiration: P_d gains P_d_tr = A_mus (1 - exp(-s/tau_on)) exp(-s/tau_mus) with
+ s = t_floor - T_I >= 0 (0 before), the inspiratory effort decaying after the end of inspiration. The onset time tau_on
+ is fixed at 0.02 s so P_d_tr starts continuously from 0. A_mus = 0 turns it off.-->
         <variable name="A_mus" public_interface="in" units="J_per_m3"/>
         <variable name="tau_mus" public_interface="in" units="second"/>
         <variable name="P_d_tr" public_interface="out" units="J_per_m3"/>
@@ -1876,6 +1877,25 @@
                         <apply>
                             <times/>
                             <ci>A_mus</ci>
+                            <apply>
+                                <minus/>
+                                <cn cellml:units="dimensionless">1</cn>
+                                <apply>
+                                    <exp/>
+                                    <apply>
+                                        <minus/>
+                                        <apply>
+                                            <divide/>
+                                            <apply>
+                                                <minus/>
+                                                <ci>t_floor</ci>
+                                                <ci>T_I</ci>
+                                            </apply>
+                                            <cn cellml:units="second">0.02</cn>
+                                        </apply>
+                                    </apply>
+                                </apply>
+                            </apply>
                             <apply>
                                 <exp/>
                                 <apply>

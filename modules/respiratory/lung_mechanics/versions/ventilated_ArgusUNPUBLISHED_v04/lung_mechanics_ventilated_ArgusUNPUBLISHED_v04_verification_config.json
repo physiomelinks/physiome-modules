@@ -72,12 +72,16 @@
       "expr": "np.max(R_mt/R_mt_0) >= 1 + 0.99*a_G and np.min(g_G) == 0"
     },
     {
-      "description": "muscle transient: P_d_tr has the sign of A_mus and |P_d_tr| <= |A_mus|; it is 0 during inspiration and starts near A_mus at the end of inspiration (0.8 allows one sample of decay at tau_mus = 0.005 s)",
-      "expr": "np.all(P_d_tr*A_mus >= 0) and np.max(np.abs(P_d_tr)) <= abs(A_mus)*(1 + 1e-12) and np.min(np.abs(P_d_tr)) == 0 and np.max(np.abs(P_d_tr)) >= 0.8*abs(A_mus)"
+      "description": "muscle transient: P_d_tr has the sign of A_mus and |P_d_tr| <= |A_mus|, and is 0 during inspiration",
+      "expr": "np.all(P_d_tr*A_mus >= 0) and np.max(np.abs(P_d_tr)) <= abs(A_mus)*(1 + 1e-12) and np.min(np.abs(P_d_tr)) == 0"
     },
     {
-      "description": "the muscle transient decays: one tau_mus after it starts, |P_d_tr| has fallen below 0.4 |A_mus|",
-      "expr": "np.all(np.abs(P_d_tr[np.searchsorted(t, t[np.argmax(np.abs(P_d_tr))] + tau_mus):][:1]) <= 0.4*abs(A_mus))"
+      "description": "the muscle transient starts continuously (onset tau_on = 0.02 s): P_d_tr changes by at most 5% of |A_mus| between samples",
+      "expr": "np.max(np.abs(np.diff(P_d_tr))) <= 0.05*abs(A_mus) + 1e-12"
+    },
+    {
+      "description": "the muscle transient decays: 0.1 s + 3 tau_mus after its peak, |P_d_tr| is below 0.1 of its peak",
+      "expr": "np.all(np.abs(P_d_tr[np.searchsorted(t, t[np.argmax(np.abs(P_d_tr))] + 0.1 + 3*tau_mus):][:1]) <= 0.1*np.max(np.abs(P_d_tr)) + 1e-12)"
     }
   ],
   "bc_sweep": {

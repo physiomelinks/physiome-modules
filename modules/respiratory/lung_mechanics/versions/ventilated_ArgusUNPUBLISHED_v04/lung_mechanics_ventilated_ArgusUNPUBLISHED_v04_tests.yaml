@@ -12,7 +12,8 @@ notes: 'Mechanically-ventilated lung (author''s model): ventilator pressure P_ve
   (t_floor >= T_I) the mouth-trachea resistance R_mt is its unbraked value R_mt_0 times 1 + a_G g_G, with g_G = (s/tau_G)
   exp(1 - s/tau_G) and s = t_floor - T_I (zero at T_I, 1 at s = tau_G, then decaying), slowing early expiration; R_tb stays
   R_mt_0, and a_G = 0 gives ventilated_ArgusUNPUBLISHED_v02. This version adds a muscle transient to ventilated_ArgusUNPUBLISHED_v03:
-  after inspiration (t_floor >= T_I) the effort P_d gains P_d_tr = A_mus exp(-(t_floor - T_I)/tau_mus) (0 before T_I), the
+  after inspiration the effort P_d gains P_d_tr = A_mus (1 - exp(-s/tau_on)) exp(-s/tau_mus), s = t_floor - T_I >= 0 (0 before
+  T_I), with the onset tau_on fixed at 0.02 s so it starts continuously, the
   inspiratory effort decaying after the end of inspiration (A_mus < 0); it is scaled with the spline by P_d_multiplier and
   alpha_P_mus, and A_mus = 0 gives ventilated_ArgusUNPUBLISHED_v03. With q_str in m3, a receptor gain G_al of about 1e4-1.5e4 per_m3_s
   gives f_ls of about 6-12 Hz in quiet breathing (M. Shafizadegan, control_parasymp). ALL VALUES ARE PROPOSED PLACEHOLDERS
