@@ -32,11 +32,10 @@ Three words name what a model is built from:
 - a **parameterisation** is the same maths with other values: one named parameter set of a version, with its data, calibration and source figures, in `versions/<version>/parameterisations/<name>/`. The config's `default_parameterisation` names the one used by default;
 - an **instance** is one use of a version in a network: a module-array record (or a supermodule's submodule, a record of its own module array, which names no parameterisation). It names the parameterisation it uses with `"parameterisation"` (default: the version's `default_parameterisation`); several instances may share one parameterisation.
 
-To use the library from libcuflynx, set these in `user_inputs.yaml` (on circulatory_autogen master; not yet in a release):
+To use the library from libcuflynx, set this in `user_inputs.yaml` (on circulatory_autogen master; not yet in a release):
 
 ```yaml
 module_library_dirs: [/path/to/physiome-modules/modules]
-use_builtin_modules: false
 ```
 
 ## Reports

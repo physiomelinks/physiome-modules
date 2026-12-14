@@ -29,16 +29,14 @@ def write_model_parameters(path, rows, module_array=None, module_library_dirs=()
     """Write ``rows`` as the model's nested parameters file ``path``. A name without a ``/`` is
     first read as a global; with ``module_array`` given, a ``{variable}_{vessel}`` name of one of
     its vessels is then rewritten ``<vessel>/<variable>`` (``cuflynx-upgrade parameter-names``,
-    checked against the modules of ``module_library_dirs``, without libcuflynx's built-in
-    ones)."""
+    checked against the modules of ``module_library_dirs``)."""
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     pf.write_parameter_rows(path, rows, pf.MODEL)
     if module_array is not None:
         from libcuflynx.scripts.migrate_parameter_names import main as parameter_names
         args = ['--module-array', str(module_array), '--parameters', str(path)]
         for directory in module_library_dirs:
-            # the library has its own copies of libcuflynx's built-in modules
-            args += ['--module-library-dir', str(directory), '--no-builtin-modules']
+            args += ['--module-library-dir', str(directory)]
         with contextlib.redirect_stdout(io.StringIO()):
             parameter_names(args)
     return path

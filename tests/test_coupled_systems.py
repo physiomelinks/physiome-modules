@@ -57,7 +57,7 @@ def generate_cpp(name, work):
     spec = s.spec
     cfg = {'file_prefix': name, 'input_param_file': os.path.relpath(s.parameters_path, s.dir), 'model_type': 'cpp',
            'resources_dir': s.dir, 'generated_models_dir': str(work), 'DEBUG': False, 'couple_to_1d': False,
-           'module_library_dirs': [MODULES_DIR], 'use_builtin_modules': False,
+           'module_library_dirs': [MODULES_DIR],
            'pre_time': spec.get('pre_time', 0.0), 'sim_time': spec['sim_time'], 'dt': spec['dt'],
            'solver_info': {'solver': 'CVODE', 'dt_solver': spec['dt'], 'MaximumNumberOfSteps': 100000,
                            'rtol': spec['solver_info']['rtol'], 'atol': spec['solver_info']['atol']}}
