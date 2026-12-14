@@ -1,0 +1,6 @@
+[
+ {"from": ["Simple_ODE_Benchmark", "nn"], "to": ["Simple_ODE_Benchmark", "ArgusUNPUBLISHED_v01"],
+  "reason": "circulatory_autogen's module_config_user Simple_ODE_Benchmark, added as a library version when libcuflynx 0.8.1 stopped shipping modules"},
+ {"from": ["volume_sum_2", "nn"], "to": ["volume_sum", "ArgusUNPUBLISHED_v01"],
+  "reason": "circulatory_autogen's built-in volume_sum_2 was folded into volume_sum (same ports: summed q in, q_sum out)"}
+]

@@ -1,0 +1,7 @@
+{
+ "schema_version": 1,
+ "x_init": {"value": 0, "units": "dimensionless", "data_reference": "Simple_ODE_Benchmark definition (circulatory_autogen module_config_user)", "sourced": "yes"},
+ "y_init": {"value": 0, "units": "dimensionless", "data_reference": "Simple_ODE_Benchmark definition (circulatory_autogen module_config_user)", "sourced": "yes"},
+ "p": {"value": 1, "units": "dimensionless", "data_reference": "Simple_ODE_Benchmark definition (circulatory_autogen module_config_user)", "sourced": "yes"},
+ "q": {"value": 1, "units": "dimensionless", "data_reference": "Simple_ODE_Benchmark definition (circulatory_autogen module_config_user)", "sourced": "yes"}
+}
