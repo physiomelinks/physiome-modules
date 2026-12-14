@@ -76,7 +76,6 @@ Point libcuflynx at the library in your `user_inputs.yaml`:
 
 ```yaml
 module_library_dirs: [/path/to/physiome-modules/modules]
-use_builtin_modules: false
 ```
 
 Then name library versions in your model's module array. Each record is an instance; give it
