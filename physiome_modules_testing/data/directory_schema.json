@@ -121,7 +121,7 @@
       "min_children": 1
     },
     "parameterisation": {
-      "description": "One parameter set of the version (never different math). Named by its obs_data's obs_data_name; 'default' is the parameters a version has unless a model names another parameterisation. It may calculate some of its parameters from others: {parameterisation}_derivations.json (libcuflynx's derivations) beside its parameters, with the CellML files the derivations name, and each derivation's own constants under the top key \"derivation_<name>\" of its parameters file. A model using the parameterisation gets its derivations (libcuflynx embeds them per instance).",
+      "description": "One parameter set of the version (never different math). Named by its obs_data's obs_data_name; 'default' is the parameters a version has unless a model names another parameterisation. It may calculate some of its parameters from others: {parameterisation}_derivations.json (libcuflynx's derivations) beside its parameters, with the CellML files the derivations name (beside it, or in derivations/ with any Python derivation functions), and each derivation's own constants under the top key \"derivation_<name>\" of its parameters file. A model using the parameterisation gets its derivations (libcuflynx embeds them per instance).",
       "name_pattern": "^[A-Za-z0-9][A-Za-z0-9_]*$",
       "files": {
         "required": [
@@ -173,6 +173,10 @@
             ],
             "items_note": "items: the names of the data items the figure holds (an obs_data data_items/prediction_items data_item_name, or a CSV baseline's compared model output); a figure overlaying several experiments lists all their items and gets one validation and one calibration plot overlaying them; the report shows the figure beside those items' plots. Without items, the only figure pairs with every item."
           }
+        },
+        "derivations": {
+          "description": "The CellML derivation models and Python derivation functions {parameterisation}_derivations.json names (modules/README.md, 'Derived parameters').",
+          "file_pattern": "^([A-Za-z0-9][A-Za-z0-9_.-]*\\.(cellml|py)|__pycache__)$"
         }
       }
     },
@@ -271,20 +275,21 @@
       }
     },
     "system_default": {
-      "description": "The model's main values, and its calibration workflow when it has one. With a workflow the values are its result, written with python -m physiome_modules_testing.system write-default, and nothing else writes them; default_calibration.json records the sha256 of each workflow input (each file here but the result and notes, and ../uncalibrated/uncalibrated_parameters.json) they were calibrated from, and the model's workflow is stale when those differ (system_workflow_current_test). The workflow {model}_calibration_workflow.json (libcuflynx's; its target.parameters is ../uncalibrated/uncalibrated_parameters.json) sits beside them with its functions file {model}_operation_funcs.py (the operations, cost and modifier functions its steps name; the name libcuflynx's WorkflowBuilder writes), its obs_data and params_for_id, the obs_data files its steps name (prediction and figure protocols) under protocols/, their data sources in SOURCES.md, and notes. Without a workflow they are the model's values, and a module recalibration (python -m physiome_modules_testing.calibrate apply) writes into them.",
+      "description": "The model's main values, and its calibration workflow when it has one. With a workflow the values are its result, written with python -m physiome_modules_testing.system write-default, and nothing else writes them; default_calibration.json records the sha256 of each workflow input (each file here but the result and notes, and ../uncalibrated/uncalibrated_parameters.json) they were calibrated from, and the model's workflow is stale when those differ (system_workflow_current_test). The workflow {model}_calibration_workflow.json (libcuflynx's; its target.parameters is ../uncalibrated/uncalibrated_parameters.json) sits beside them (as do default_derivations.json, libcuflynx's parameter derivations, and the CellML files they name) with its functions file {model}_operation_funcs.py (the operations, cost and modifier functions its steps name; the name libcuflynx's WorkflowBuilder writes), its obs_data and params_for_id, the obs_data files its steps name (prediction and figure protocols) under protocols/, their data sources in SOURCES.md, and notes. Without a workflow they are the model's values, and a module recalibration (python -m physiome_modules_testing.calibrate apply) writes into them.",
       "files": {
         "required": [
           "default_parameters.json"
         ],
         "optional": [
           "default_calibration.json",
+          "default_derivations.json",
           "{model}_calibration_workflow.json",
           "{model}_obs_data.json",
           "{model}_params_for_id.json",
           "{model}_operation_funcs.py",
           "SOURCES.md"
         ],
-        "data_file_pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*\\.(csv|json|txt|md)$"
+        "data_file_pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*\\.(csv|json|txt|md|cellml)$"
       },
       "directories": [
         "protocols"

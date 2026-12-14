@@ -579,6 +579,29 @@ another item's `operation_kwargs` names the term, `<item>` must be that item (th
   `make system-sources`, in CI's structure job): a failure blocks a system model whose
   `<model>_system.yaml` has `reviewed: true` and warns for one not reviewed yet.
 
+### Derived parameters
+
+A parameter calculated from experimental data (a resistance from a pressure drop and a flow, say) is
+recorded by a **derivations file**, `<p>_derivations.json` beside `<p>_parameters.json` (a system model:
+`parameterisations/default/default_derivations.json`), with the CellML derivation models it names beside it
+(a version may instead keep them, with any Python derivation functions, in `derivations/`). The format is
+libcuflynx's (`tutorial/docs/parameter-derivations.md` in circulatory_autogen): inputs are obs_data
+`input_items` (numbers never scored), `data_items` or other parameters, and fixed constants take their values
+from the parameters file's `derivation_<name>` entry; each derived parameter keeps its `value` as a cache, has
+`"origin": "derived"` and names its `derivation`. Update the cached values with `cuflynx-derive <p>_derivations.json --obs <p>_obs_data.json --write`.
+
+- **Sources:** an `input_item` is sourced as a data item is (above): a `data_reference`, or its section
+  in `SOURCES.md`; its `comment` is shown in the table. Its role in the Data sources table is
+  *input*.
+- **Checked by** `data_sources_test` (a version) and `system_derivations_test` (a system model,
+  `tests/test_systems.py`): every input resolves and is sourced, every CellML derivation model validates
+  (libCellML, units included), and every derived parameter's cached value is the derived one (rtol 1e-9).
+  In a reviewed version or system model, a parameter whose `data_reference` starts with "derived" but
+  names no `derivation` is a warning. With a libcuflynx without derivations, the check is skipped.
+- **The table:** version and system-model pages have a "Derived parameters" table: each derivation's
+  equation (LaTeX from its CellML model; a Python function shows its name and first docstring line and is
+  flagged *not declarative*), its inputs with value, std, units and source, and the parameters it sets.
+
 ## How system models use versions and parameterisations
 
 System models live in `../system_models/<category>/<model>/` (not in `modules/`; they are not
