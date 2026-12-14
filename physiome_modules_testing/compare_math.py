@@ -3,7 +3,7 @@ Compares the maths of module versions in two module libraries, pair by pair: the
 version's CellML component defines, compared symbolically with parameters as symbols, so two
 libraries can parameterise a module differently and still be checked for the same equations.
 
-    python -m physiome_modules_testing.compare_math --pairs counterparts.yaml --a-root CAM --b-root OTHER \\
+    python -m physiome_modules_testing.compare_math --pairs counterparts.yaml --a-root A --b-root B \\
         [--markdown report.md] [--json report.json] [--strict]
 
 The pairs file (YAML) lists the counterparts, how the second library's names map to the first's, and
