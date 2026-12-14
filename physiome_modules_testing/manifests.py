@@ -65,18 +65,24 @@ def build(versions):
     return {'generatedAt': datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'collections': collections}
 
 
+def expected():
+    '''{manifest file name: (its manifest, number of versions)} as main() writes them.'''
+    versions = sorted(all_versions(), key=lambda v: (v.mtype.relpath.lower(), v.name.lower()))
+    return {filename: (build(chosen), len(chosen))
+            for filename, prefixes in manifest_selection().items()
+            for chosen in [_selected(versions, prefixes)]}
+
+
 def main(argv=None):
     import argparse
     argparse.ArgumentParser(description='Rewrite manifests/*.json for the repo under test').parse_args(argv)
     manifests_dir = paths.roots().manifests_dir
     os.makedirs(manifests_dir, exist_ok=True)
-    versions = sorted(all_versions(), key=lambda v: (v.mtype.relpath.lower(), v.name.lower()))
-    for filename, prefixes in manifest_selection().items():
-        chosen = _selected(versions, prefixes)
+    for filename, (manifest, count) in expected().items():
         with open(os.path.join(manifests_dir, filename), 'w') as f:
-            json.dump(build(chosen), f, indent=2)
+            json.dump(manifest, f, indent=2)
             f.write('\n')
-        print(f'wrote {_rel(os.path.join(manifests_dir, filename))} ({len(chosen)} versions)')
+        print(f'wrote {_rel(os.path.join(manifests_dir, filename))} ({count} versions)')
 
 
 if __name__ == '__main__':

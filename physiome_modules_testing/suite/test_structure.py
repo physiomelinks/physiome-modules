@@ -769,6 +769,21 @@ def test_manifest_paths_exist(manifest):
     assert not missing, f'missing: {missing}'
 
 
+def test_manifests_up_to_date():
+    '''manifests/*.json list what ``python -m physiome_modules_testing.manifests`` writes now (their
+    generatedAt aside): a module version added or removed without regenerating them fails here.'''
+    from physiome_modules_testing import manifests
+    stale = []
+    for filename, (manifest, _) in manifests.expected().items():
+        path = os.path.join(ROOTS.manifests_dir, filename)
+        if not os.path.isfile(path):
+            continue
+        with open(path) as f:
+            if json.load(f)['collections'] != manifest['collections']:
+                stale.append(filename)
+    assert not stale, f'stale manifests {stale}: run python -m physiome_modules_testing.manifests'
+
+
 # ----------------------------------------------------------------------------------------------
 # JSON files against the pinned physiome_schemas release (physiome_modules_testing/data/physiome_schemas), and
 # obs_data files, which physiome_schemas does not cover yet, against libcuflynx's (libcuflynx/schemas)
