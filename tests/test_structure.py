@@ -78,6 +78,16 @@ def test_version_may_hold_a_phlynx_annotations_sidecar(tmp_path):
         'unexpected file chamber_v1_notes.ttl']
 
 
+def test_module_type_may_hold_shared_parameters(tmp_path):
+    """A module_type may hold parameters.json, the values and sources its versions share; another file is
+    refused."""
+    for f in ('parameters.json', 'cell_parameters.json'):
+        (tmp_path / f).write_text('{}')
+    problems = []
+    structure._check_files('module_type', str(tmp_path), {'module_type': 'cell'}, problems)
+    assert [p.split(': ', 1)[1].split(' (')[0] for p in problems] == ['unexpected file cell_parameters.json']
+
+
 def test_parameterisation_may_hold_derivations(tmp_path):
     """A parameterisation may hold libcuflynx derivations beside its parameters: {parameterisation}_derivations.json
     and the CellML files it names; other code is refused."""

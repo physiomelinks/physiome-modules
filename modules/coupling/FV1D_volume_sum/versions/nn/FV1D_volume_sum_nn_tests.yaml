@@ -9,3 +9,6 @@ known_issues:
 expected_failures:
   cuflynx_simulate_test: placeholder with no equations (it only holds q_sum for a C++ 1D model), so CUFLynx has nothing to
     simulate and returns no outputs
+  phlynx_export_test: 'PhLynx stops at flattening (the type of variable t in component mod is unknown) because it has no
+    equations, so t is unconnected. PhLynx #861 was closed as not planned: CUFLynx is to support models without a
+    variable of integration instead.'
