@@ -16,3 +16,8 @@ notes: 'Copied verbatim from the owner''s SN_soma (now soma sympathetic_monolith
 review: reviews/ion_channel_review.yaml
 review_scope: The review of the whole ion_channel module (47 entries) before the move to versions; only the parts about this
   version apply.
+expected_failures:
+  cuflynx_simulate_test: 'instantaneous (no ODE), so the network PhLynx exports has no variable of integration, and
+    CUFLynx v0.7.1 (the release the pipeline tests use) has no variable bound to time to simulate
+    (MissingTimeVariableError). Algebraic models run in CUFLynx with libcuflynx 0.8.1 (circulatory_autogen #765), once
+    released (CUFLynx #511).'

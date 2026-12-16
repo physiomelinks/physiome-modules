@@ -109,8 +109,7 @@ def test_libcuflynx_warns_about_a_global_its_modules_set_differently(tmp_path):
     path = str(tmp_path / 'm_module_array.json')
     with open(path, 'w') as f:
         json.dump(records, f)
-    files = ModuleSources({'module_library_dirs': [MODULES_DIR],
-                           'use_builtin_modules': False}).config_files
+    files = ModuleSources({'module_library_dirs': [MODULES_DIR]}).config_files
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter('always')
         _, rows = load_expanded_vessel_records(path, load_supermodule_registry(files),
