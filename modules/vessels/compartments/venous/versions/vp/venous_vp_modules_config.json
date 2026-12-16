@@ -6,6 +6,7 @@
     "component_file": "venous_vp_modules.cellml",
     "component_type": "vp_ven_simple_type__venous_vp",
     "default_parameterisation": "default",
+    "boundary_condition_defaults": ["u_ext", "Delta_C"],
     "licence": "CC0-1.0",
     "creator": [],
     "required_citations": [

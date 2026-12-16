@@ -6,6 +6,7 @@
     "component_file": "heart_vp_wCont_mitral_modules.cellml",
     "component_type": "heart_simple_wCont__heart_vp_wCont_mitral",
     "default_parameterisation": "default",
+    "boundary_condition_defaults": ["u_intraThor"],
     "licence": "CC0-1.0",
     "creator": [],
     "required_citations": [

@@ -6,6 +6,7 @@
     "component_file": "single_terminal_vp_R1CR2_wCont_modules.cellml",
     "component_type": "vp_T_R1CR2_wCont_type",
     "default_parameterisation": "default",
+    "boundary_condition_defaults": ["u_ext", "Delta_R", "R_local_multiplier"],
     "licence": "CC0-1.0",
     "creator": [],
     "required_citations": [

@@ -6,6 +6,7 @@
     "component_file": "terminal_pp_wLocal_modules.cellml",
     "component_type": "pp_T_wCont_type__terminal_pp_wLocal",
     "default_parameterisation": "default",
+    "boundary_condition_defaults": ["Delta_R", "u_ext"],
     "licence": "CC0-1.0",
     "creator": [],
     "required_citations": [

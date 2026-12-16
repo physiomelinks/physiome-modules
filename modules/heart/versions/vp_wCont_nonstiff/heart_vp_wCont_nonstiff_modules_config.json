@@ -6,6 +6,7 @@
     "component_file": "heart_vp_wCont_nonstiff_modules.cellml",
     "component_type": "heart_nonstiff",
     "default_parameterisation": "default",
+    "boundary_condition_defaults": ["Delta_T", "u_intraThor", "Delta_E_rv", "Delta_E_lv"],
     "licence": "CC0-1.0",
     "creator": [],
     "required_citations": [

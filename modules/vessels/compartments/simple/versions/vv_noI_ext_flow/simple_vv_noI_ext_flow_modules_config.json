@@ -6,6 +6,7 @@
     "component_file": "simple_vv_noI_ext_flow_modules.cellml",
     "component_type": "vv_simple_noI_ext_flow_type",
     "default_parameterisation": "default",
+    "boundary_condition_defaults": ["Delta_q_us", "Delta_C"],
     "licence": "CC0-1.0",
     "creator": [],
     "required_citations": [

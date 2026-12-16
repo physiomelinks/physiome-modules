@@ -6,6 +6,7 @@
     "component_file": "lung_mechanics_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "simple_lung_bond_graph_type",
     "default_parameterisation": "default",
+    "boundary_condition_defaults": ["Delta_RR_resp", "Delta_P_mus"],
     "licence": "CC0-1.0",
     "creator": [],
     "required_citations": [
