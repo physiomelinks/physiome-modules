@@ -13,7 +13,7 @@ through tools/ci_reviewed_failures.py).
 import numpy as np
 import pytest
 
-from physiome_modules_testing import checks, report, sources, system as systems
+from physiome_modules_testing import checks, derivations, report, sources, system as systems
 
 pytestmark = pytest.mark.system_model
 
@@ -93,6 +93,23 @@ def system_invariants_test(system, tmp_path):
                         '; '.join(failures) if failures else f'all {len(invariants)} invariants hold')
     if failures:
         _known(system, 'system_invariants_test', '; '.join(failures))
+
+
+@pytest.mark.parametrize('system', [pytest.param(s, id=s.id) for s in SYSTEMS])
+def system_derivations_test(system):
+    '''The model's parameter derivations (<model>_derivations.json) check: inputs resolve and are sourced,
+    CellML derivation models validate, cached values are the derived ones (physiome_modules_testing.derivations). Nothing is
+    generated or simulated, so it runs for a skipped model too.'''
+    import warnings
+    status, msg, details = derivations.system_check(system)
+    systems.save_result(system, 'system_derivations_test', status, msg, details=details)
+    for d in details:
+        if d.startswith('warning: '):
+            warnings.warn(f'system_derivations_test: {d[len("warning: "):]}')
+    if status in ('not_applicable', 'skipped'):
+        pytest.skip(msg)
+    if status == 'failed':
+        _known(system, 'system_derivations_test', msg + '\n' + '\n'.join(details[:20]))
 
 
 @pytest.mark.parametrize('system', [pytest.param(s, id=s.id) for s in SYSTEMS])

@@ -92,7 +92,7 @@
    "E_B": {"value": 10664000, "units": "J_per_m6", "data_reference": "Liang_2009_Table_2"},
    "Delta_E": {"value": 0, "units": "J_per_m6", "data_reference": "no elastance control"},
    "q_us": {"value": 0.000005, "units": "m3", "data_reference": "Korakianitis_2006_Table_1"},
-   "q_init": {"value": 0.002, "units": "m3", "data_reference": "to_be_identified"},
+   "q_init": {"value": 0.001, "units": "m3", "data_reference": "to_be_identified"},
    "u_ext": {"value": 0, "units": "J_per_m3", "data_reference": "no intrathoracic pressure"}
   },
   "trv": {

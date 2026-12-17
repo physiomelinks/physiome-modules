@@ -249,6 +249,13 @@ def test_the_cache_holds_the_tests_reactions():
     assert rhea.load('18353')['is_transport'] and not rhea.load('17825')['is_transport']
 
 
+def test_the_cache_holds_creatine_and_adenylate_kinase():
+    ck, ak = rhea.load('17157'), rhea.load('12973')
+    assert ck['equation'] == 'creatine + ATP = N-phosphocreatine + ADP + H(+)'
+    assert {p['chebi']: p['coefficient'] for p in ak['participants']} == {
+        'CHEBI:30616': '1', 'CHEBI:456215': '1', 'CHEBI:456216': '2'}
+
+
 def test_rheas_equation_and_chebi_list_give_its_participants():
     # the REST API's form: the distinct compounds' ChEBI terms in the order the equation names them
     parts = rhea.parse_equation('2 K(+)(out) + 3 Na(+)(in) + ATP + H2O = 2 K(+)(in) + 3 Na(+)(out) + ADP + phosphate + H(+)',

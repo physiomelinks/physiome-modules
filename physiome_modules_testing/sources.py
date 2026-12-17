@@ -16,10 +16,10 @@ exactly; a missing or different line is a problem. A section with nothing
 under its heading is not a source.
 
 Value and sigma always come from the data file, never from SOURCES.md. Kind (measured / assumed /
-derived / synthetic) is read only from the labels; role (target / prediction / held out / term / validation) is the
-item's place in the data: a data_item with weight > 0 is a target, a prediction_item with a value is held
-out, one without is a prediction, a data_item with weight 0 is a term (never a target), a baseline target or
-data column is validation. Weight 0 is the only way an item is used without being scored (a large sigma
+derived / synthetic) is read only from the labels; role (target / prediction / held out / term / input / validation) is
+the item's place in the data: a data_item with weight > 0 is a target, a prediction_item with a value is held
+out, one without is a prediction, a data_item with weight 0 is a term (never a target), an input_item (a number
+a parameter derivation reads) is an input, a baseline target or data column is validation. Weight 0 is the only way an item is used without being scored (a large sigma
 never marks one): a weight-0 data_item is a term of another item, usually one whose operation_kwargs names
 it (x1/x2 of a subtraction or division), and its source must say "derived: term of <item>", naming that item
 when one does.
@@ -245,8 +245,8 @@ def _row(name, *, variable='', operation='', value=None, sigma=None, unit='', ro
 
 
 def obs_data_rows(obs, sections, data_file=None, sources_md=None):
-    '''One row per data_item and prediction_item of an obs_data dict, with sections its SOURCES.md's
-    (data_file and sources_md: the two files as problems name them).'''
+    '''One row per data_item, prediction_item and input_item of an obs_data dict, with sections its
+    SOURCES.md's (data_file and sources_md: the two files as problems name them).'''
     data, preds = obs.get('data_items') or [], obs.get('prediction_items') or []
     referenced = _referenced_by(data + preds)
     rows = []
@@ -265,6 +265,13 @@ def obs_data_rows(obs, sections, data_file=None, sources_md=None):
                              comment=it.get('comment') or '', reference=it.get('data_reference'),
                              section=sections.get(name), term_users=referenced.get(name, ()), structural_term=term,
                              data_file=data_file, sources_md=sources_md))
+    # input_items: numbers a parameter derivation reads, never scored (physiome_modules_testing.derivations).
+    # Sourced as a data item is.
+    for it in obs.get('input_items') or []:
+        name = it.get('data_item_name') or '?'
+        rows.append(_row(name, value=it.get('value'), sigma=it.get('std'), unit=it.get('unit') or '', role='input',
+                         comment=it.get('comment') or '', reference=it.get('data_reference'), section=sections.get(name),
+                         data_file=data_file, sources_md=sources_md))
     return rows
 
 
@@ -379,29 +386,45 @@ def version_problems(version):
     return problems
 
 
-def _result(tables, problems, extra):
-    '''The data_sources_test result of data tables, their problems and extra-heading notes.'''
+def _result(tables, problems, extra, der=None):
+    '''The data_sources_test result of data tables, their problems and extra-heading notes, and of a
+    derivations.check result (der: its problems fail the test, its warnings never do).'''
     from physiome_modules_testing import checks
+    der = der or {'n_files': 0, 'problems': [], 'warnings': []}
     n = sum(len(t['rows']) for t in tables)
-    if not n:
-        return checks.Result('data_sources_test', checks.NOT_APPLICABLE, 'no calibration or validation data items')
+    warns = [f'warning: {w}' for w in der['warnings']]
+    if not n and not der['n_files']:
+        return checks.Result('data_sources_test', checks.NOT_APPLICABLE, 'no calibration or validation data items',
+                             {'n_items': 0, 'n_derivation_files': 0, 'warnings': der['warnings']}, details=warns)
     counts = add_counts(t['problems'] for t in tables)
-    metrics = {'n_items': n, 'n_problems': len(problems), **{f'n_{k}': v for k, v in counts.items()}}
-    if problems:
-        return checks.Result('data_sources_test', checks.FAILED,
-                             f'{len(problems)} of {n} data items have a problem: {summary(counts)}', metrics,
-                             details=problems + extra)
-    return checks.Result('data_sources_test', checks.PASSED, f'all {n} data items have a source', metrics,
-                         details=extra)
+    metrics = {'n_items': n, 'n_problems': len(problems), **{f'n_{k}': v for k, v in counts.items()},
+               'n_derivation_files': der['n_files'], 'warnings': der['warnings']}
+    if problems or der['problems']:
+        msg = '; '.join(filter(None, [
+            f'{len(problems)} of {n} data items have a problem: {summary(counts)}' if problems else '',
+            f'{len(der["problems"])} derivation problems' if der['problems'] else '']))
+        return checks.Result('data_sources_test', checks.FAILED, msg, metrics,
+                             details=problems + der['problems'] + warns + extra)
+    if der.get('skipped'):
+        return checks.Result('data_sources_test', checks.SKIPPED,
+                             f'all {n} data items have a source; derivations not checked: {der["skipped"]}',
+                             metrics, details=warns + extra)
+    msg = f'all {n} data items have a source' + (f'; {der["n_files"]} derivations files check'
+                                                 if der['n_files'] else '')
+    return checks.Result('data_sources_test', checks.PASSED, msg, metrics, details=warns + extra)
 
 
 def check(version):
     '''The data_sources_test result: passed when every calibration and validation data item of the version
     has a source (a data_reference and/or its SOURCES.md section, their data reference strings identical),
-    weight-0 terms saying "derived: term of <item>"; not applicable without data items.'''
+    weight-0 terms saying "derived: term of <item>", and every parameterisation's derivations check
+    (physiome_modules_testing.derivations); not applicable without data items or derivations. Derivation
+    warnings are in details ("warning: ...") and metrics['warnings'], and never fail the test.'''
+    from physiome_modules_testing import derivations
     tables = version_tables(version)
     extra = [f'{i.name}: SOURCES.md heading "{h}" names no data item' for i, t in tables for h in t['extra_headings']]
-    return _result([t for _, t in tables], version_problems(version), extra)
+    der = derivations.check(derivations.version_sets(version), version.reviewed)
+    return _result([t for _, t in tables], version_problems(version), extra, der)
 
 
 def system_table(system):

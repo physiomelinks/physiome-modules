@@ -15,6 +15,7 @@ modules/
   <category>/[<subcategory>/...]    physiological grouping only: subcategories and module_types, no files
     <module_type>/                  a directory with versions/ is a module_type (it may also sit directly in modules/)
       <module_type>.html            report across the versions (generated)
+      parameters.json               values and sources its versions share, read by the tool that writes them (optional)
       <nested module_type>/         a module_type that only exists within this one, laid out the same way
                                     (its own versions/, and possibly module_types nested in it)
       versions/
@@ -37,6 +38,7 @@ modules/
             <p>/                                         a parameterisation; p == its obs_data_name
               <p>_parameters.json                        nested values (see "Parameterisations")
               <p>_obs_data.json                          calibration and held-out validation data (optional)
+              <p>_derivations.json, *.cellml             parameters calculated from others (optional, see "Parameterisations")
               <p>_params_for_id.json                      parameters to calibrate, with bounds (optional)
               <p>_calibrated_parameters.json             a calibration's result (committed with calibrate keep)
               <p>_calibration.json                       calibration summary: method, cost, values, date (committed)
@@ -374,6 +376,14 @@ A parameterisation is **a parameter set of a version: only the parameters change
 
   `global`, `value` and `schema_version` are reserved: no instance or variable has those names.
   `cuflynx-upgrade parameters <file or directory>` converts the older CSVs.
+- **Derivations.** A parameterisation may calculate some of its parameters from others:
+  `<p>_derivations.json` beside its parameters is libcuflynx's derivations file (tutorial "Parameter
+  derivations", section "In a module library"), with the CellML files its derivations name. Its parameter
+  paths are the parameterisation's own (`lv/E_A` in a supermodule's). Each derivation's own constants are
+  under the top key `"derivation_<name>"` of `<p>_parameters.json` (`{"derivation_la_E_A": {"ratio": {...}}}`),
+  and each value it sets is in the file with `"origin": "derived"` and `"derivation": "<name>"`. libcuflynx
+  embeds the derivations in every model that uses the parameterisation, once per instance, so a model
+  that changes `lv/E_A` changes the derived values too. Example: heart `Argus2026_v01`'s `LVprop`.
 - **Naming.** A parameterisation is named by its data set: its obs_data carries
   `"obs_data_name": "<p>"`, which must equal the directory's name.
 - **One data file.** `<p>_obs_data.json` holds all of a parameterisation's data. Its `data_items`
@@ -567,6 +577,29 @@ another item's `operation_kwargs` names the term, `<item>` must be that item (th
 - **System models** are checked the same way by `system_data_sources_test` (`tests/test_systems.py`,
   `make system-sources`, in CI's structure job): a failure blocks a system model whose
   `<model>_system.yaml` has `reviewed: true` and warns for one not reviewed yet.
+
+### Derived parameters
+
+A parameter calculated from experimental data (a resistance from a pressure drop and a flow, say) is
+recorded by a **derivations file**, `<p>_derivations.json` beside `<p>_parameters.json` (a system model:
+`parameterisations/default/default_derivations.json`), with the CellML derivation models it names beside it
+(a version may instead keep them, with any Python derivation functions, in `derivations/`). The format is
+libcuflynx's (`tutorial/docs/parameter-derivations.md` in circulatory_autogen): inputs are obs_data
+`input_items` (numbers never scored), `data_items` or other parameters, and fixed constants take their values
+from the parameters file's `derivation_<name>` entry; each derived parameter keeps its `value` as a cache, has
+`"origin": "derived"` and names its `derivation`. Update the cached values with `cuflynx-derive <p>_derivations.json --obs <p>_obs_data.json --write`.
+
+- **Sources:** an `input_item` is sourced as a data item is (above): a `data_reference`, or its section
+  in `SOURCES.md`; its `comment` is shown in the table. Its role in the Data sources table is
+  *input*.
+- **Checked by** `data_sources_test` (a version) and `system_derivations_test` (a system model,
+  `tests/test_systems.py`): every input resolves and is sourced, every CellML derivation model validates
+  (libCellML, units included), and every derived parameter's cached value is the derived one (rtol 1e-9).
+  In a reviewed version or system model, a parameter whose `data_reference` starts with "derived" but
+  names no `derivation` is a warning. With a libcuflynx without derivations, the check is skipped.
+- **The table:** version and system-model pages have a "Derived parameters" table: each derivation's
+  equation (LaTeX from its CellML model; a Python function shows its name and first docstring line and is
+  flagged *not declarative*), its inputs with value, std, units and source, and the parameters it sets.
 
 ## How system models use versions and parameterisations
 

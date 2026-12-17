@@ -32,11 +32,10 @@ Three words name what a model is built from:
 - a **parameterisation** is the same maths with other values: one named parameter set of a version, with its data, calibration and source figures, in `versions/<version>/parameterisations/<name>/`. The config's `default_parameterisation` names the one used by default;
 - an **instance** is one use of a version in a network: a module-array record (or a supermodule's submodule, a record of its own module array, which names no parameterisation). It names the parameterisation it uses with `"parameterisation"` (default: the version's `default_parameterisation`); several instances may share one parameterisation.
 
-To use the library from libcuflynx, set these in `user_inputs.yaml` (on circulatory_autogen master; not yet in a release):
+To use the library from libcuflynx, set this in `user_inputs.yaml` (on circulatory_autogen master; not yet in a release):
 
 ```yaml
 module_library_dirs: [/path/to/physiome-modules/modules]
-use_builtin_modules: false
 ```
 
 ## Reports
@@ -303,13 +302,14 @@ libcuflynx release fetches one yet: users point `module_library_dirs` at a check
   `tests/test_release.py` and `tests/test_structure.py`, builds `physiome-modules-<tag>.tar.gz` and its
   `.sha256` (`python -m physiome_modules_testing.release asset <tag>`), and publishes them as the GitHub release. The
   asset is `modules/` without the test specs (`*_tests.yaml`, `*_verification_config.json`), reports,
-  figures, risk analyses, proposed citations and Markdown, plus `manifests/`, `LICENSE` and
+  figures, risk analyses, proposed citations and Markdown; `system_models/` without `reference/` (circulatory_autogen's
+  originals) and the test specs (`*_system.yaml`), so the examples come with the download; plus `manifests/`, `LICENSE` and
   `physiome_modules_release.json` (tag, commit, the libcuflynx it needs and every file's sha256), under one
   directory `physiome-modules-<tag>/`. The same commit always builds the same bytes, so a published sha256 can be
   checked by rebuilding. A manual run of the workflow (`workflow_dispatch`) builds the asset of a
   branch as a workflow artifact without publishing it.
 - **The libcuflynx it needs.** `[tool.physiome_modules_testing.release] libcuflynx` in `pyproject.toml` (e.g.
-  `">=1.0.0"`) goes into the release file, for a reader to check against its libcuflynx.
+  `">=0.8.1"`, the first libcuflynx that downloads the library) goes into the release file, for a reader to check against its libcuflynx.
   Raise it in the PR that makes the library depend on a newer libcuflynx (a new config key, a format
   change), to the first libcuflynx release that has it.
 - **Renames.** `modules/renames.json` lists every (module_type, module_subtype) the library no longer has

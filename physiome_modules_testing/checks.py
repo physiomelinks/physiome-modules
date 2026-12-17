@@ -575,7 +575,7 @@ def cpp_generation_check(cm, couple_to_1d=True):
                'solver': 'RK4', 'couple_to_1d': couple_to_1d, 'resources_dir': res,
                'generated_models_dir': os.path.join(work, 'generated_models'),
                'cpp_generated_models_dir': os.path.join(work, 'cpp_out'), 'cpp_1d_model_config_path': None,
-               'module_library_dirs': library_dirs(), 'use_builtin_modules': False, 'DEBUG': False,
+               'module_library_dirs': library_dirs(), 'DEBUG': False,
                'dt': float(cm.spec.get('dt', 1e-3)),
                'solver_info': {'dt_solver': 1e-4, 'MaximumNumberOfSteps': 5000, 'solver': 'RK4'}}
         log = io.StringIO()

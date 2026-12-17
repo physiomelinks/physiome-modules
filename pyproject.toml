@@ -14,6 +14,7 @@ dependencies = [
     "numpy>=2.0",   # np.trapezoid in verification invariants
     "pytest",
     "jsonschema>=4.18",  # module files against the pinned physiome_schemas JSON Schemas
+    "sympy",  # compare_math: equations compared symbolically
     "rdflib>=6",    # the bond-graph tests read a CellDL document's BG-RDF (physiome_modules_testing/bondgraph.py)
     "tomli; python_version < '3.11'",  # [tool.physiome_modules_testing] in a repo's pyproject.toml
 ]
@@ -38,7 +39,7 @@ physiome_modules_testing = ["templates/*.html", "templates/*.js", "data/*.json",
 # the libcuflynx a release's modules need: written into the release asset's physiome_modules_release.json
 # (README "Releases"). Raise it when the library starts using a newer libcuflynx.
 [tool.physiome_modules_testing.release]
-libcuflynx = ">=1.0.0"
+libcuflynx = ">=0.8.1"
 
 [tool.physiome_modules_testing.manifests]
 "index.json" = ["vessels", "heart"]

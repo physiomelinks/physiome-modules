@@ -90,3 +90,8 @@ notes: 'Membrane of the SN varicosity: it has no dynamics of its own (the axon s
 review: reviews/cell_review.yaml
 review_scope: The review of the whole neurons module (11 entries) before the move to versions; only the parts about this version
   apply.
+expected_failures:
+  cuflynx_simulate_test: 'no dynamics of its own (no ODE), so the network PhLynx exports has no variable of integration,
+    and CUFLynx v0.7.1 (the release the pipeline tests use) has no variable bound to time to simulate
+    (MissingTimeVariableError). Algebraic models run in CUFLynx with libcuflynx 0.8.1 (circulatory_autogen #765), once
+    released (CUFLynx #511).'

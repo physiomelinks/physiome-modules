@@ -3,12 +3,13 @@ itself, and a reproducible slim release asset (physiome_modules_testing.release)
 import hashlib
 import json
 import os
+import re
 import subprocess
 import tarfile
 
 import pytest
 
-from physiome_modules_testing import library, release
+from physiome_modules_testing import heart_renames, library, release
 
 ROOT = release.repo_root()
 
@@ -58,6 +59,14 @@ def test_junction_entries_say_how_to_convert():
     assert renames[('inlet_flow', 'nn_constant_2')]['split'] == junctions[('inlet_flow', 'constant_2')]['split']
 
 
+def test_a_viscoelastic_junction_converts_to_a_viscoelastic_version():
+    '''A junction with a viscoelastic wall (K_tube_visco) keeps it: its replacement is a _visco version.'''
+    rows = [r for r in release.junction_renames().values() if r['from'][1].endswith('_visco') and r['to']]
+    assert rows
+    lost = [(r['from'], r['to']) for r in rows if not r['to'][1].endswith('_visco')]
+    assert not lost, f'junctions converted to a version without the viscoelastic wall: {lost}'
+
+
 def test_builtin_same_maths_versions_keep_the_builtin_component():
     '''The versions BUILTIN_SAME_MATHS maps circulatory_autogen's built-ins to are where renames.json
     sends them, and each is a version of its own (its component named <built-in>_OLD).'''
@@ -69,6 +78,99 @@ def test_builtin_same_maths_versions_keep_the_builtin_component():
             entry = json.load(f)[0]
         assert entry['component_type'] == f'{old[0]}_OLD'
 
+
+def _heart_targets(split, flat_pair):
+    '''{(where, name): (constants, CellML variable names, boundary conditions)} of the instances a split
+    heart version's parameters and outputs go to: ("submodule", <name>) under the heart, ("instance",
+    <added instance>).'''
+    targets = {('submodule', name): v for name, v in heart_renames.submodule_versions(split).items()}
+    for inst in heart_renames.ADDED_INSTANCES.get(flat_pair, []):
+        targets[('instance', inst['name'])] = library.load_version(inst['module_type'], inst['module_subtype'])
+    out = {}
+    for key, v in targets.items():
+        kinds = {c[0]: c[3] for c in v.config['variables_and_units']}
+        constants = {n for n, k in kinds.items() if k in ('constant', 'global_constant')}
+        with open(v.cellml_path) as f:
+            variables = set(re.findall(r'<variable[^>]*\bname="([^"]+)"', f.read()))
+        out[key] = (constants, variables, {n for n, k in kinds.items() if k == 'boundary_condition'})
+    return out
+
+
+def _where(target):
+    return ('instance', target['instance']) if 'instance' in target else ('submodule', target['submodule'])
+
+
+@pytest.mark.parametrize('flat_pair', sorted(heart_renames.HEART_VERSIONS), ids=lambda p: '/'.join(p))
+def test_heart_section_targets_exist(flat_pair):
+    '''Every global constant and variable of a flat heart version maps, in renames.json's heart_parameters
+    section, to a constant or CellML variable of the split version's submodule or added instance (or to
+    null, for an output with no single variable); every control input to a boundary condition there.'''
+    section = heart_renames.section()
+    targets = _heart_targets(heart_renames.HEART_VERSIONS[flat_pair], flat_pair)
+    flat = library.load_version(*flat_pair)
+    kinds = {c[0]: c[3] for c in flat.config['variables_and_units']}
+    params = {r['old']: r['new'] for r in section['parameters']}
+    outputs = {r['old']: r['new'] for r in section['outputs']}
+    derived = [r for r in section['derived'] if list(flat_pair) in r['heart_versions']]
+    problems = []
+    for name, kind in kinds.items():
+        if kind == 'global_constant' and name not in heart_renames.SHARED_GLOBALS:
+            for t in params.get(name) or [None]:
+                if t is None or t['param'] not in targets[_where(t)][0]:
+                    problems.append(f'constant {name} -> {t}')
+        elif kind == 'boundary_condition' and name not in heart_renames.CONNECTED_PORTS:
+            for t in params.get(name) or [None]:
+                if t is None or t['param'] not in targets[_where(t)][2]:
+                    problems.append(f'control input {name} -> {t}')
+        elif kind == 'variable':
+            t = outputs.get(name, 'missing')
+            if t == 'missing' or (t is not None and t['variable'] not in targets[_where(t)][1]):
+                problems.append(f'variable {name} -> {t}')
+    for r in derived:
+        problems += [f'derived {r["old"]} -> {t}' for t in r['new'] if t['param'] not in targets[_where(t)][0]]
+    assert not problems, '\n'.join(problems)
+
+
+def test_heart_section_rows():
+    section = heart_renames.section()
+    params = {r['old']: r['new'] for r in section['parameters']}
+    outputs = {r['old']: r['new'] for r in section['outputs']}
+    assert params['T_ac'] == [{'submodule': 'ra', 'param': 'T_c', 'factor': 1.0},
+                              {'submodule': 'la', 'param': 'T_c', 'factor': 1.0}]
+    assert params['R_ASD'] == [{'instance': 'asd_shunt', 'param': 'R', 'factor': 1.0}]
+    rv = [r for r in section['derived'] if r['new'] == [{'submodule': 'rv', 'param': 'E_A', 'factor': 0.8}]]
+    assert [(r['old'], r['heart_versions']) for r in rv] == [('E_lv_A', [['heart', 'vp_LVprop']])]
+    lvprop = {c[0] for c in library.load_version('heart', 'vp_LVprop').config['variables_and_units']}
+    assert not {'E_ra_A', 'E_rv_A', 'E_la_A'} & lvprop
+    assert outputs['mt'] == {'submodule': 'clock', 'variable': 'mt'}
+    assert outputs['q_heart'] is None
+    assert params['u_intraThor'] == [{'submodule': c, 'param': 'u_ext', 'factor': 1.0} for c in ('ra', 'rv', 'la', 'lv')]
+    assert params['Delta_T'] == [{'submodule': 'clock', 'param': 'Delta_T', 'factor': 1.0}]
+    asd = {tuple(r['from']): r for r in section['heart_versions']}[('heart', 'vp_wCont_ASD')]
+    assert asd['to'] == ['heart', 'controlled_Argus2026_v01']
+    assert [i['name'] for i in asd['add_instances']] == ['asd_shunt']
+
+    lvprop_entry = {tuple(r['from']): r for r in section['heart_versions']}[('heart', 'vp_LVprop')]
+    assert lvprop_entry['parameterisation'] == 'LVprop'
+
+
+@pytest.mark.parametrize('flat_pair', sorted(heart_renames.PARAMETERISATIONS), ids=lambda p: '/'.join(p))
+def test_heart_section_parameterisation_derives_the_derived_rows(flat_pair):
+    '''A flat version's named parameterisation exists in its split version, and its derivations set
+    exactly the parameters the section's "derived" rows set for that version, from the same parameter.'''
+    section = heart_renames.section()
+    name = heart_renames.PARAMETERISATIONS[flat_pair]
+    split = library.load_version('heart', heart_renames.HEART_VERSIONS[flat_pair])
+    folder = os.path.join(split.dir, 'parameterisations', name)
+    assert os.path.isfile(os.path.join(folder, f'{name}_parameters.json'))
+    with open(os.path.join(folder, f'{name}_derivations.json')) as f:
+        derivations = json.load(f)['derivations']
+    lv = {'E_lv_A': 'lv/E_A', 'E_lv_B': 'lv/E_B'}
+    rows = {(lv[r['old']], f"{t['submodule']}/{t['param']}") for r in section['derived']
+            if list(flat_pair) in r['heart_versions'] for t in r['new']}
+    made = {(next(iter(d['inputs'].values()))['parameter'], out) for d in derivations
+            for out in d['outputs'].values()}
+    assert made == rows
 
 @pytest.mark.parametrize('pair', LIBCUFLYNX_PAIRS, ids=lambda p: '/'.join(p))
 def test_libcuflynx_pairs_exist(pair):
@@ -105,7 +207,12 @@ def test_tags_are_calendar_tags(tag, ok):
     ('modules/heart/versions/vp/figures/f.png', False),
     ('modules/README.md', False),
     ('physiome_modules_testing/release.py', False),
-    ('system_models/cellular/SN_simple/SN_simple_module_array.json', False),
+    ('system_models/cellular/SN_simple/SN_simple_module_array.json', True),
+    ('system_models/cellular/SN_simple/SN_simple_obs_data.json', True),
+    ('system_models/closed_loop_cvs/3compartment/parameterisations/default/default_parameters.json', True),
+    ('system_models/cellular/SN_simple/SN_simple_system.yaml', False),
+    ('system_models/cellular/SN_simple/reference/SN_simple.cellml', False),
+    ('system_models/cellular/SN_simple/reference/SN_simple_module_array.json', False),
 ])
 def test_asset_content(path, ok):
     assert release.in_asset(path) is ok
@@ -131,6 +238,7 @@ def test_asset_is_reproducible_and_complete(tmp_path):
     assert meta['files'] == len(files) == len(meta['sha256'])
     assert all(hashlib.sha256(files[p]).hexdigest() == h for p, h in meta['sha256'].items())
     assert 'modules/renames.json' in files and 'LICENSE' in files
+    assert 'system_models/closed_loop_cvs/3compartment/3compartment_module_array.json' in files
     assert all(release.in_asset(p) for p in files)
     # every version's config, CellML and units are in it
     for v in library.version_index().values():
@@ -139,6 +247,13 @@ def test_asset_is_reproducible_and_complete(tmp_path):
             p = os.path.relpath(v.path(kind), ROOT)
             if committed(p):
                 assert p in files, f'{p} missing from the asset ({rel_dir})'
+
+
+def test_libcuflynx_requirement_admits_the_first_downloading_libcuflynx():
+    '''libcuflynx 0.8.1 is the first that downloads the library (Q-0309): the requirement must not warn it.'''
+    from packaging.specifiers import SpecifierSet
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    assert SpecifierSet(release.libcuflynx_requirement(root)).contains('0.8.1')
 
 
 def test_libcuflynx_requirement_is_the_built_commits(tmp_path):

@@ -22,3 +22,8 @@ def test_origin_and_reason_are_allowed(tmp_path):
 def test_other_keys_are_not(tmp_path):
     problems = _parameters_file_problems(_write(tmp_path, {'note': 'x'}))
     assert len(problems) == 1 and "['note']" in problems[0]
+
+
+def test_a_derived_value_names_its_derivation(tmp_path):
+    assert _parameters_file_problems(_write(tmp_path, {'origin': 'derived', 'derivation': 'd',
+                                                       'fixed_constants': '[]'})) == []
