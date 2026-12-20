@@ -21,7 +21,7 @@ else
 endif
 
 structure:
-	$(PYTHON) -m pytest tests/test_structure.py tests/test_pr_scope.py tests/test_ci_setup.py tests/test_release.py
+	$(PYTHON) -m pytest tests/test_structure.py tests/test_manifests.py tests/test_pr_scope.py tests/test_ci_setup.py tests/test_release.py
 
 # the cardiac clocks' phase computed from the beat phase (docs/heart/cardiac_clock_phase.md): the closed form against
 # the integrated law, both forms of each heart family simulated, the onset's insensitivity to round-off (a few minutes)
