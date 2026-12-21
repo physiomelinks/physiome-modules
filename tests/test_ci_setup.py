@@ -77,3 +77,25 @@ def test_only_the_setup_cache_job_saves_the_setup_caches():
             assert with_.get('save') == 'false', name
             assert 'setup-cache.outputs.debs-key' in with_['debs-key'], name
             assert 'setup-cache.outputs.venv-key' in with_['venv-key'], name
+
+
+def _pin_libcuflynx(tmp_path, freeze):
+    import subprocess
+    (tmp_path / 'cached.txt').write_text(freeze)
+    out = subprocess.run(['bash', os.path.join(ROOT, 'ci', 'pin_libcuflynx.sh'), str(tmp_path / 'cached.txt'),
+                          os.path.join(ROOT, 'requirements.txt')], capture_output=True, text=True, check=True)
+    return out.stdout.splitlines()
+
+
+def test_the_fresh_install_takes_libcuflynx_at_the_cached_commit(tmp_path):
+    '''setup-check compares a fresh install with the cache of this run's key: libcuflynx's branch moving in
+    between must not count as a difference, so the fresh install takes the cached commit.'''
+    cached = 'libcuflynx @ git+https://github.com/physiomelinks/circulatory_autogen@' + 'e7d1764f' * 5
+    with open(os.path.join(ROOT, 'requirements.txt')) as f:
+        requirements = f.read().splitlines()
+    lines = _pin_libcuflynx(tmp_path, f'numpy==2.4.6\n{cached}\n')
+    assert [l for l in lines if l.startswith('libcuflynx')] == [cached]
+    assert [l for l in lines if not l.startswith('libcuflynx')] == [l for l in requirements if not l.startswith('libcuflynx')]
+    assert _pin_libcuflynx(tmp_path, 'numpy==2.4.6\n') == requirements
+    with open(os.path.join(ROOT, 'ci', 'setup_check.sh')) as f:
+        assert 'pin_libcuflynx.sh cached.txt requirements.txt > fresh-requirements.txt' in f.read()
