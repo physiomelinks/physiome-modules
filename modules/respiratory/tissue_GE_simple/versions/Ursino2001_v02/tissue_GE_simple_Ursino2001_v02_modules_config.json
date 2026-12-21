@@ -2,6 +2,15 @@
   {
     "module_type": "tissue_GE_simple",
     "module_subtype": "Ursino2001_v02",
+    "title": "Tissue gas exchange compartment, Ursino 2001 (v02)",
+    "description": "As v01, with an added exit gas flux port giving outflow and the O2 and CO2 fluxes it carries, for flow-weighted venous mixing. Couples via flow, gas, O2 and gas flux ports.",
+    "keywords": [
+      "tissue gas exchange",
+      "oxygen consumption",
+      "carbon dioxide",
+      "venous mixing",
+      "blood gas"
+    ],
     "module_format": "cellml",
     "component_file": "tissue_GE_simple_Ursino2001_v02_modules.cellml",
     "component_type": "tissue_GE_simple_Ursino2001_v02",
