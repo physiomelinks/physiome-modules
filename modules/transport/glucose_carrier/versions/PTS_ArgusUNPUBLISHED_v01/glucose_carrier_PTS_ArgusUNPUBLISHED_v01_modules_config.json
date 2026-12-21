@@ -2,6 +2,16 @@
   {
     "module_type": "glucose_carrier",
     "module_subtype": "PTS_ArgusUNPUBLISHED_v01",
+    "title": "Phosphotransferase system (PTS) glucose carrier",
+    "description": "Group-translocating glucose carrier that takes glucose from the medium and delivers glucose 6-phosphate, with the phosphoryl charged as one ATP. Couples via medium, G6P, ATP hydrolysis, area and expression ports.",
+    "keywords": [
+      "glucose transport",
+      "phosphotransferase system",
+      "pts",
+      "glucose 6-phosphate",
+      "bacteria",
+      "membrane transport"
+    ],
     "module_format": "cellml",
     "component_file": "glucose_carrier_PTS_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "glucose_carrier_PTS",

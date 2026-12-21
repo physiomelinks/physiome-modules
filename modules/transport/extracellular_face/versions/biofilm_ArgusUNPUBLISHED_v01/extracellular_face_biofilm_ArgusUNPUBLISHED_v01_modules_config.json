@@ -2,6 +2,17 @@
   {
     "module_type": "extracellular_face",
     "module_subtype": "biofilm_ArgusUNPUBLISHED_v01",
+    "title": "Biofilm diffusion face between extracellular volumes",
+    "description": "Diffusion of glucose, lactate, H+ and O2 through the gap between neighbouring cells, each half slowed by the matrix, with open water as a fixed boundary when one side is unconnected. Couples via extracellular face ports.",
+    "keywords": [
+      "biofilm",
+      "diffusion",
+      "extracellular",
+      "glucose",
+      "lactate",
+      "oxygen",
+      "mass transport"
+    ],
     "module_format": "cellml",
     "component_file": "extracellular_face_biofilm_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "extracellular_face",

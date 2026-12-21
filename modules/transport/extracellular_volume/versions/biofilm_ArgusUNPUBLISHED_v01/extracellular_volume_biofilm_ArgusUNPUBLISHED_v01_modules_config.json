@@ -2,6 +2,17 @@
   {
     "module_type": "extracellular_volume",
     "module_subtype": "biofilm_ArgusUNPUBLISHED_v01",
+    "title": "Biofilm extracellular finite volume",
+    "description": "One finite volume of water between cells in a prokaryote biofilm holding glucose, lactate, H+, O2 and matrix, updated by summed face fluxes and cell exchange; H+ is buffered. Couples via extracellular face and exchange ports.",
+    "keywords": [
+      "biofilm",
+      "extracellular",
+      "finite volume",
+      "diffusion",
+      "glucose",
+      "lactate",
+      "proton buffering"
+    ],
     "module_format": "cellml",
     "component_file": "extracellular_volume_biofilm_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "extracellular_volume",
