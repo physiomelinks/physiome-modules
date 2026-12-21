@@ -2,6 +2,15 @@
   {
     "module_type": "inlet_flow",
     "module_subtype": "adan_2",
+    "title": "Aortic inflow, ADAN56 benchmark, interpolated",
+    "description": "Prescribed periodic inflow: piecewise-linear interpolation of 22 knots of the ADAN56 aortic-root inflow (Boileau 2015 benchmark data). Complete only for a period of 1 s. Connects to a vessel_port.",
+    "keywords": [
+      "aortic inflow",
+      "adan56",
+      "arterial network",
+      "inlet flow",
+      "interpolation"
+    ],
     "module_format": "cellml",
     "component_file": "inlet_flow_adan_2_modules.cellml",
     "component_type": "adan_flow_interp_BC_type",

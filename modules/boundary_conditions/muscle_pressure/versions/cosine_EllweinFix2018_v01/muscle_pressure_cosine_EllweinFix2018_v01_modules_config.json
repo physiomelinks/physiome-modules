@@ -2,6 +2,15 @@
   {
     "module_type": "muscle_pressure",
     "module_subtype": "cosine_EllweinFix2018_v01",
+    "title": "Raised-cosine respiratory muscle pressure, Ellwein Fix",
+    "description": "Respiratory muscle pressure as a raised cosine from 0 to -A at a fixed breathing frequency, written as a phase oscillator; same shape as Ellwein Fix et al. (2018) eq. 13. On muscle_pressure_port.",
+    "keywords": [
+      "respiratory muscle pressure",
+      "breathing",
+      "cosine",
+      "phase oscillator",
+      "respiratory mechanics"
+    ],
     "module_format": "cellml",
     "component_file": "muscle_pressure_cosine_EllweinFix2018_v01_modules.cellml",
     "component_type": "muscle_pressure_cosine_EllweinFix2018_v01",
