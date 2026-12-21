@@ -2,6 +2,15 @@
   {
     "module_type": "afferent_to_sympathetic_efferent",
     "module_subtype": "Ursino1998_v01",
+    "title": "Sympathetic efferent activity, Ursino 1998",
+    "description": "Exponential map from baroreceptor and chemoreceptor firing rates to sympathetic efferent firing rate (Ursino 1998 form, no offset term). Takes baroreceptor and chemoreceptor firing rate ports; outputs sympathetic efferent firing.",
+    "keywords": [
+      "sympathetic activity",
+      "baroreflex",
+      "autonomic control",
+      "chemoreflex",
+      "efferent firing rate"
+    ],
     "module_format": "cellml",
     "component_file": "afferent_to_sympathetic_efferent_Ursino1998_v01_modules.cellml",
     "component_type": "afferent_to_sympathetic_efferent_type",

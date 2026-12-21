@@ -2,6 +2,15 @@
   {
     "module_type": "efferent_venous_us_volume_and_compliance_effector",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Venous unstressed volume and compliance effector",
+    "description": "Saturating sympathetic effector giving changes in venous unstressed volume and compliance via two first-order filters. The spec notes a bug: the unstressed-volume delta uses the compliance gain.",
+    "keywords": [
+      "venous compliance",
+      "unstressed volume",
+      "sympathetic effector",
+      "venous tone",
+      "baroreflex"
+    ],
     "module_format": "cellml",
     "component_file": "efferent_venous_us_volume_and_compliance_effector_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "efferent_venous_us_volume_and_compliance_effector_Argus_type",

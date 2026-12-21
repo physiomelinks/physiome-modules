@@ -2,6 +2,15 @@
   {
     "module_type": "efferent_heart_elastance_effector",
     "module_subtype": "lv",
+    "title": "Ventricular elastance effector, left (Ursino 1998)",
+    "description": "Ursino 1998 left-ventricular Emax effector: log-law response to sympathetic firing above a threshold, first-order filtered (delay omitted). Takes sympathetic efferent firing; outputs an elastance change for the left ventricle.",
+    "keywords": [
+      "ventricular elastance",
+      "contractility",
+      "sympathetic effector",
+      "left ventricle",
+      "baroreflex"
+    ],
     "module_format": "cellml",
     "component_file": "efferent_heart_elastance_effector_lv_modules.cellml",
     "component_type": "efferent_heart_elastance_effector_type__efferent_heart_elastance_effector_nn_lv",

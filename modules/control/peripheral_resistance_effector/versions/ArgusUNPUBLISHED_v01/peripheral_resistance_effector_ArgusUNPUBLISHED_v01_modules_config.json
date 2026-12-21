@@ -2,6 +2,15 @@
   {
     "module_type": "peripheral_resistance_effector",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Peripheral resistance effector (Gee 2023)",
+    "description": "Sympathetic effector for peripheral resistance (Gee 2023, Ursino 1998 form): log response to sympathetic firing above a threshold, first-order filtered, no pure delay. Outputs a resistance delta.",
+    "keywords": [
+      "peripheral resistance",
+      "sympathetic effector",
+      "vasoconstriction",
+      "baroreflex",
+      "autonomic control"
+    ],
     "module_format": "cellml",
     "component_file": "peripheral_resistance_effector_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "peripheral_resistance_effector_Gee2023",
