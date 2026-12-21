@@ -2,6 +2,17 @@
   {
     "module_type": "BG_volume_control",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Blood volume control, whole-body water and sodium",
+    "description": "Self-contained blood-volume-control model with no ports: water in arteries, veins, gut lumen and proximal tubule, and sodium in blood, gut, tubule and the two epithelia, with osmotic pressures.",
+    "keywords": [
+      "blood volume",
+      "volume control",
+      "sodium balance",
+      "kidney",
+      "gut",
+      "osmotic pressure",
+      "bond graph"
+    ],
     "module_format": "cellml",
     "component_file": "BG_volume_control_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "BG_volume_control_main_type",

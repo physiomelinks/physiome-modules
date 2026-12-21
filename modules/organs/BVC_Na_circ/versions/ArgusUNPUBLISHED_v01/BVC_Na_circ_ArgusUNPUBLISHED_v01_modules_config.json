@@ -2,6 +2,15 @@
   {
     "module_type": "BVC_Na_circ",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Blood volume control, circulating sodium pool",
+    "description": "Circulating blood sodium pool of the blood-volume-control system: gains sodium pumped from gut and tubule epithelia, loses glomerular filtration. Exports blood sodium to the gut and kidney modules through sodium flux ports.",
+    "keywords": [
+      "blood volume",
+      "sodium balance",
+      "circulating sodium",
+      "kidney",
+      "gut"
+    ],
     "module_format": "cellml",
     "component_file": "BVC_Na_circ_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "BVC_Na_circ_main_type",

@@ -2,6 +2,16 @@
   {
     "module_type": "BVC_Kidney_right",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Blood volume control, right kidney",
+    "description": "One kidney of the blood-volume-control system (glomerulus, proximal tubule, tubular epithelium): water and sodium filtration, osmotic reabsorption and a simplified Na/K-ATPase. Right-side flux ports plus blood, capillary and osmotic ports.",
+    "keywords": [
+      "kidney",
+      "glomerular filtration",
+      "proximal tubule",
+      "blood volume",
+      "sodium balance",
+      "right kidney"
+    ],
     "module_format": "cellml",
     "component_file": "BVC_Kidney_right_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "BVC_Kidney_main_type__BVC_Kidney_right_nn",
