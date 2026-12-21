@@ -10,7 +10,7 @@ are relative to the repo). Curated manifests list the versions under some paths 
     [tool.physiome_modules_testing.manifests]
     "index.json" = ["vessels", "heart"]
 
-Each version contributes its CellML file, config and units file, named "<module_type> (<version>)";
+Each version contributes the CellML file its config's component_file names, its config and units file, named "<module_type> (<version>)";
 a supermodule version has only its config. The PhLynx templates file
 (manifests/template_modules.cellml), where there is one, is listed under "templates".
 
@@ -63,8 +63,8 @@ def build(versions):
     collections = {'modules': [], 'configs': [], 'units': []}
     for v in versions:
         name = f'{v.vessel_type} ({v.name})'
-        for key, path in (('modules', v.cellml_path), ('configs', v.config_path), ('units', v.units_path)):
-            if os.path.isfile(path) and not (key != 'configs' and v.is_supermodule):
+        for key, path in (('modules', v.component_path), ('configs', v.config_path), ('units', v.units_path)):
+            if path and os.path.isfile(path) and not (key != 'configs' and v.is_supermodule):
                 collections[key].append({'name': name, 'file': os.path.basename(path), 'path': _rel(path)})
     template = os.path.join(paths.roots().manifests_dir, TEMPLATE_NAME)
     if os.path.isfile(template):
@@ -81,8 +81,8 @@ def entry_v2(v):
     description is the config's "description", else empty.'''
     config = v.raw_entry or v.config
     files = {'config': _rel(v.config_path)}
-    for key, path in (('cellml', v.cellml_path), ('units', v.units_path), ('annotations', v.path('annotations.ttl'))):
-        if os.path.isfile(path):
+    for key, path in (('cellml', v.component_path), ('units', v.units_path), ('annotations', v.path('annotations.ttl'))):
+        if path and os.path.isfile(path):
             files[key] = _rel(path)
     return {
         'id': v.key,

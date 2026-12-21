@@ -2,6 +2,15 @@
   {
     "module_type": "RyR",
     "module_subtype": "HernandezCruz1997_v01",
+    "title": "Ryanodine receptor CICR, rat SCG neuron (HC 1997)",
+    "description": "Ryanodine receptor Ca-induced Ca release model of cultured rat superior cervical ganglion neurons after Hernandez-Cruz, Escobar & Jimenez 1997. Couples to internal Ca, ER Ca, Ca flux and ER membrane area.",
+    "keywords": [
+      "ryanodine receptor",
+      "calcium-induced calcium release",
+      "endoplasmic reticulum",
+      "sympathetic neuron",
+      "calcium signalling"
+    ],
     "module_format": "cellml",
     "component_file": "RyR_HernandezCruz1997_v01_modules.cellml",
     "component_type": "RyR_HernandezCruz1997",

@@ -2,6 +2,15 @@
   {
     "module_type": "i_leak_H",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Proton leak current",
+    "description": "Proton leak across the membrane (lipid permeability and unspecific pathways), ohmic in V - E_H per membrane area. Couples to the H Nernst potential, H flux, voltage and membrane area.",
+    "keywords": [
+      "proton leak",
+      "leak current",
+      "ph regulation",
+      "proton motive force",
+      "membrane"
+    ],
     "module_format": "cellml",
     "component_file": "i_leak_H_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "i_leak_H",
