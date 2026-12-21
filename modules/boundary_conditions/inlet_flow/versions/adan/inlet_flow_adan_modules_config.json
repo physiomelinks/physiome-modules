@@ -2,6 +2,15 @@
   {
     "module_type": "inlet_flow",
     "module_subtype": "adan",
+    "title": "Aortic inflow, ADAN56 benchmark, Fourier series",
+    "description": "Prescribed periodic inflow: a 21-harmonic Fourier fit of the ADAN56 aortic-root inflow from the Boileau 2015 benchmark study (about 7% peak deviation). Connects to a vessel_port; downstream pressure is unused.",
+    "keywords": [
+      "aortic inflow",
+      "fourier series",
+      "adan56",
+      "arterial network",
+      "inlet flow"
+    ],
     "module_format": "cellml",
     "component_file": "inlet_flow_adan_modules.cellml",
     "component_type": "adan_flow_fourier_BC_type",
