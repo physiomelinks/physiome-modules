@@ -2,6 +2,15 @@
   {
     "module_type": "lung_stretch_receptor",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Lung stretch receptor, Gee 2023",
+    "description": "Slowly adapting lung stretch receptor (Gee 2023 eq. S.43): first-order low-pass filter of the lung stretch volume gives a firing rate. Ports: volume stretch in, lung stretch firing rate out.",
+    "keywords": [
+      "lung stretch receptor",
+      "pulmonary stretch",
+      "hering-breuer",
+      "afferent firing rate",
+      "respiration"
+    ],
     "module_format": "cellml",
     "component_file": "lung_stretch_receptor_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "lung_stretch_receptor_Gee2023",

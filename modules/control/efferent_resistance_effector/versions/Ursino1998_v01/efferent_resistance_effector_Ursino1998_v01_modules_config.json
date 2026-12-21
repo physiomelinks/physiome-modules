@@ -2,6 +2,15 @@
   {
     "module_type": "efferent_resistance_effector",
     "module_subtype": "Ursino1998_v01",
+    "title": "Resistance effector, logarithmic (Ursino 1998)",
+    "description": "Ursino 1998 resistance effector: log-law response to sympathetic firing above a threshold, first-order filtered (delay omitted). Takes sympathetic firing; outputs a resistance delta.",
+    "keywords": [
+      "vascular resistance",
+      "sympathetic effector",
+      "vasoconstriction",
+      "baroreflex",
+      "autonomic control"
+    ],
     "module_format": "cellml",
     "component_file": "efferent_resistance_effector_Ursino1998_v01_modules.cellml",
     "component_type": "efferent_resistance_effector_Ursino_type",

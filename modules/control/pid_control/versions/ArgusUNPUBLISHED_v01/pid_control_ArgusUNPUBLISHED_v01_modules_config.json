@@ -2,6 +2,15 @@
   {
     "module_type": "pid_control",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "PID controller for vagal nerve stimulation",
+    "description": "PID controller from arterial pressure and its derivative to a nerve-stimulation frequency, saturating at a maximum and switching to high-frequency block when demand is low. Ports: pressure and derivative in, stimulation frequency out.",
+    "keywords": [
+      "pid controller",
+      "vagal nerve stimulation",
+      "blood pressure control",
+      "neuromodulation",
+      "nerve block"
+    ],
     "module_format": "cellml",
     "component_file": "pid_control_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "pid_control_type",
