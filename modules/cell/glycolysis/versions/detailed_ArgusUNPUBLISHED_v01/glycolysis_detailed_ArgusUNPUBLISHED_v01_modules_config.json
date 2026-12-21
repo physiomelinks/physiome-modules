@@ -2,6 +2,16 @@
   {
     "module_type": "glycolysis",
     "module_subtype": "detailed_ArgusUNPUBLISHED_v01",
+    "title": "Glycolysis to lactate, step-by-step bond graph",
+    "description": "Glycolysis from glucose to lactate (homolactic fermentation) as a bond graph: metabolites as stores, enzymes as reactions, each balanced in C, H, O, N, P and charge. Couples to the cytosol_metabolites port.",
+    "keywords": [
+      "glycolysis",
+      "bond graph",
+      "fermentation",
+      "lactate",
+      "carbohydrate metabolism",
+      "enzyme kinetics"
+    ],
     "module_format": "cellml",
     "component_file": "glycolysis_detailed_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "glycolysis_detailed",

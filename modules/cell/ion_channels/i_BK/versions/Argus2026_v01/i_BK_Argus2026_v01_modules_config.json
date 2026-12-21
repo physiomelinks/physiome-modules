@@ -2,6 +2,15 @@
   {
     "module_type": "i_BK",
     "module_subtype": "Argus2026_v01",
+    "title": "BK Ca-activated K current, sympathetic neuron soma",
+    "description": "Large-conductance Ca- and voltage-activated K current (BK) of the sympathetic-neuron soma, with Khaliq 2003 kinetics. Couples to membrane voltage, internal Ca, E_K and the K flux.",
+    "keywords": [
+      "bk channel",
+      "calcium-activated potassium",
+      "potassium channel",
+      "sympathetic neuron",
+      "ion channel"
+    ],
     "module_format": "cellml",
     "component_file": "i_BK_Argus2026_v01_modules.cellml",
     "component_type": "i_BK_SN",

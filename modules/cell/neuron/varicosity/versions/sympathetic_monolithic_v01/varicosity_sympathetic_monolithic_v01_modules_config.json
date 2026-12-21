@@ -2,6 +2,16 @@
   {
     "module_type": "varicosity",
     "module_subtype": "sympathetic_monolithic_v01",
+    "title": "Sympathetic varicosity, monolithic single model",
+    "description": "Sympathetic varicosity in one model: N-type Ca current, NCX, four-compartment Ca handling as in the soma, and phenomenological NE release and reuptake driven by Ca above baseline. Voltage comes from the axon.",
+    "keywords": [
+      "sympathetic neuron",
+      "varicosity",
+      "noradrenaline",
+      "calcium handling",
+      "neurotransmitter release",
+      "neuron"
+    ],
     "module_format": "cellml",
     "component_file": "varicosity_sympathetic_monolithic_v01_modules.cellml",
     "component_type": "SN_varicosity",

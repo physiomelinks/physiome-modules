@@ -2,6 +2,16 @@
   {
     "module_type": "gluconeogenesis",
     "module_subtype": "detailed_ArgusUNPUBLISHED_v01",
+    "title": "Gluconeogenesis bypass steps (bond graph)",
+    "description": "Gluconeogenic steps glycolysis cannot reverse (fructose 1,6-bisphosphatase, glucose 6-phosphatase) and glycerol's entry, from the designer's CarbohydrateMetabolism.cellml. Couples to the cytosol_metabolites port.",
+    "keywords": [
+      "gluconeogenesis",
+      "bond graph",
+      "carbohydrate metabolism",
+      "fructose bisphosphatase",
+      "glucose 6-phosphatase",
+      "glycerol"
+    ],
     "module_format": "cellml",
     "component_file": "gluconeogenesis_detailed_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "gluconeogenesis_detailed",

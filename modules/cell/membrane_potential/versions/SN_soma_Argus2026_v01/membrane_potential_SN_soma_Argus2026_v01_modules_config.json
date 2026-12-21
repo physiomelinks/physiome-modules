@@ -2,6 +2,16 @@
   {
     "module_type": "membrane_potential",
     "module_subtype": "SN_soma_Argus2026_v01",
+    "title": "Membrane with electrode stage, sympathetic neuron soma",
+    "description": "Sympathetic-neuron soma membrane with a recording-electrode stage: dV/dt from summed channel current, delayed injected current and axial current to the axon. Couples to channels, VI_port and stimulus.",
+    "keywords": [
+      "membrane potential",
+      "sympathetic neuron",
+      "soma",
+      "electrode",
+      "membrane capacitance",
+      "neuron"
+    ],
     "module_format": "cellml",
     "component_file": "membrane_potential_SN_soma_Argus2026_v01_modules.cellml",
     "component_type": "SN_membrane_soma",

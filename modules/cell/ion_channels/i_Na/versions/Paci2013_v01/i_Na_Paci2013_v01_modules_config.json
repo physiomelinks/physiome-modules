@@ -2,6 +2,15 @@
   {
     "module_type": "i_Na",
     "module_subtype": "Paci2013_v01",
+    "title": "Fast Na current I_Na, hiPSC-CM (Paci 2013)",
+    "description": "Fast sodium current I_Na = g_Na m^3 h j (Vm - E_Na) of the ventricular-like hiPSC-cardiomyocyte model of Paci 2013. Takes the m, h, j gates, Na potential and voltage as inputs.",
+    "keywords": [
+      "sodium channel",
+      "fast sodium current",
+      "action potential",
+      "ipsc cardiomyocyte",
+      "ion channel"
+    ],
     "module_format": "cellml",
     "component_file": "i_Na_Paci2013_v01_modules.cellml",
     "component_type": "i_Na_Paci_2013",

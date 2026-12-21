@@ -2,6 +2,16 @@
   {
     "module_type": "generic_adaptive_cell",
     "module_subtype": "empty_membrane",
+    "title": "Adaptive cell base: general mechanisms, no transporters",
+    "keywords": [
+      "adaptive cell",
+      "cell model",
+      "membrane potential",
+      "ion concentrations",
+      "energy metabolism",
+      "protein synthesis",
+      "adaptordeity"
+    ],
     "module_format": "supermodule",
     "default_parameterisation": "default",
     "licence": "CC0-1.0",

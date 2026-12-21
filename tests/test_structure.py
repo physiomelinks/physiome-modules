@@ -113,3 +113,19 @@ def test_a_config_row_twice_or_missing_from_the_cellml_is_an_error():
     name = config['variables_and_units'][0][0]
     assert errors == [f'{version.key}: variable {name} listed more than once in variables_and_units',
                       f'{version.key}: config variable not_in_cellml is not in CellML component {config["module_type"]}']
+
+
+def test_a_component_file_off_the_naming_rule_or_missing_is_an_error():
+    """The config's component_file must be <module_type>_<version>_modules.cellml and exist: the manifests list
+    the file it names."""
+    import dataclasses
+    from physiome_modules_testing.library import load_version
+    version = load_version('efferent_respiratory_effector', 'Albanese2016_v01')
+    assert version.component_file_problem() is None
+    renamed = dataclasses.replace(version, config={**version.config, 'module_file': 'other_modules.cellml'})
+    assert structure.version_problems(renamed)[0] == [
+        f'{version.key}: component_file is other_modules.cellml, not {os.path.basename(version.cellml_path)}']
+    missing = dataclasses.replace(version, name='no_such_version')
+    missing = dataclasses.replace(missing, config={**version.config, 'module_file': os.path.basename(missing.cellml_path)})
+    assert structure.version_problems(missing)[0] == [
+        f'{missing.key}: component_file {os.path.basename(missing.cellml_path)} does not exist']

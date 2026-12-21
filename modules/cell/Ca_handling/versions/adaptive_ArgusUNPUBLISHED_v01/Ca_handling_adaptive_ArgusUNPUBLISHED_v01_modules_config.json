@@ -2,6 +2,15 @@
   {
     "module_type": "Ca_handling",
     "module_subtype": "adaptive_ArgusUNPUBLISHED_v01",
+    "title": "Cytosolic calcium, prokaryote (fermenter) cell",
+    "description": "Cytosolic Ca of a cell without an ER: one free Ca pool with a fixed buffer, driven by the summed Ca flux. Stiff (buffer equilibrates in about 1 us). Couples to Ca_flux, compartment_volume and internal_Ca ports.",
+    "keywords": [
+      "calcium handling",
+      "calcium buffer",
+      "prokaryote",
+      "cytosolic calcium",
+      "adaptive cell"
+    ],
     "module_format": "cellml",
     "component_file": "Ca_handling_adaptive_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "Ca_fermenter",

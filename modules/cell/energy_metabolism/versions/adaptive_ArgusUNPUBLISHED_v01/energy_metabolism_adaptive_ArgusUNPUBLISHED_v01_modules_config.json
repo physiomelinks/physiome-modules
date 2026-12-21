@@ -2,6 +2,17 @@
   {
     "module_type": "energy_metabolism",
     "module_subtype": "adaptive_ArgusUNPUBLISHED_v01",
+    "title": "Fermenter cytosol energy metabolism (bond graph)",
+    "description": "Cytosol of a fermenting prokaryote-grade cell as a concentration-form bond graph: glucose, lactate, ATP, ADP and Pi stores joined by homolactic glycolysis reactions, with maintenance ATPase and glycogen coupling.",
+    "keywords": [
+      "energy metabolism",
+      "glycolysis",
+      "bond graph",
+      "fermentation",
+      "atp",
+      "lactate",
+      "prokaryote"
+    ],
     "module_format": "cellml",
     "component_file": "energy_metabolism_adaptive_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "energy_metabolism_fermenter",

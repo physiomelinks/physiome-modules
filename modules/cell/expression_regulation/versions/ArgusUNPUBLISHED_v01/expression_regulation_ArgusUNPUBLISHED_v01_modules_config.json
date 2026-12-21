@@ -2,6 +2,16 @@
   {
     "module_type": "expression_regulation",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Metabolite-driven expression regulation, stringent",
+    "description": "A simplified stringent response: falling metabolites lower an adaptive cell's protein expression, growth and maintenance targets, as in bacteria cutting ribosome synthesis when energy and carbon fall. Reads metabolite levels and internal H.",
+    "keywords": [
+      "stringent response",
+      "gene expression",
+      "growth regulation",
+      "ribosome synthesis",
+      "adaptive cell",
+      "metabolite sensing"
+    ],
     "module_format": "cellml",
     "component_file": "expression_regulation_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "expression_regulation",
