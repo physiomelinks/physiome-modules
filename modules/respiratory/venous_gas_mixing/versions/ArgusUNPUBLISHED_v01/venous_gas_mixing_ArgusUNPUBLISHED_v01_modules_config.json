@@ -2,6 +2,16 @@
   {
     "module_type": "venous_gas_mixing",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Venous gas mixing of regional O2 and CO2 contents",
+    "description": "Mixes venous blood from connected regions, weighting each region's O2 and CO2 content by its flow; outputs the mixed contents and flow. Couples via flux, gas and flow ports to tissue gas exchange modules.",
+    "keywords": [
+      "venous blood",
+      "gas mixing",
+      "oxygen",
+      "carbon dioxide",
+      "flow-weighted",
+      "blood gas"
+    ],
     "module_format": "cellml",
     "component_file": "venous_gas_mixing_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "venous_gas_mixing_ArgusUNPUBLISHED_v01",

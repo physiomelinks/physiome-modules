@@ -2,6 +2,15 @@
   {
     "module_type": "respiratory_gas_transport",
     "module_subtype": "Albanese2016_v01",
+    "title": "Dead-space and alveolar gas fractions, Albanese 2016",
+    "description": "Dead-space and alveolar gas fractions with upwinded convective exchange driven by lung airflows and removal of gas taken up by the blood; alveolar partial pressures follow from the fractions. Couples to the lung mechanics and pulmonary gas exchange ports.",
+    "keywords": [
+      "alveolar gas",
+      "dead space",
+      "ventilation",
+      "gas fractions",
+      "partial pressure"
+    ],
     "module_format": "cellml",
     "component_file": "respiratory_gas_transport_Albanese2016_v01_modules.cellml",
     "component_type": "respiratory_gas_transport_type",

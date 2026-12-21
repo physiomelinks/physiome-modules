@@ -2,6 +2,17 @@
   {
     "module_type": "lung_mechanics",
     "module_subtype": "ventilated_ArgusUNPUBLISHED_v01",
+    "title": "Ventilated lung bond graph, v01 (alpha_LR, q_str fixed)",
+    "description": "Ventilator pressure loop with PI control, tube and mouth compliance, then trachea, bronchi and alveoli, with a B-spline muscle pressure. Couples via lung flow/volume, muscle, rate and thoracic pressure ports. Here alpha_LR and q_str are hard-coded to 1.",
+    "keywords": [
+      "mechanical ventilation",
+      "lung mechanics",
+      "ventilator",
+      "respiratory mechanics",
+      "bond graph",
+      "compliance",
+      "breathing"
+    ],
     "module_format": "cellml",
     "component_file": "lung_mechanics_ventilated_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "lung_bond_graph_Argus_Chase_type",

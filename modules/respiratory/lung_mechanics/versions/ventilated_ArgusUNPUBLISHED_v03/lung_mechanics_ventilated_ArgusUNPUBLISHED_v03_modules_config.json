@@ -2,6 +2,18 @@
   {
     "module_type": "lung_mechanics",
     "module_subtype": "ventilated_ArgusUNPUBLISHED_v03",
+    "title": "Ventilated lung, with post-inspiratory glottal braking",
+    "description": "Ventilator pressure loop with PI control, tube and mouth compliance, then trachea, bronchi and alveoli, with a B-spline muscle pressure; the stretch volume is the alveolar volume above unstressed. Adds glottal braking: the mouth-trachea resistance rises after inspiration and decays (a_G = 0 turns it off).",
+    "keywords": [
+      "mechanical ventilation",
+      "lung mechanics",
+      "ventilator",
+      "respiratory mechanics",
+      "bond graph",
+      "compliance",
+      "breathing",
+      "glottis"
+    ],
     "module_format": "cellml",
     "component_file": "lung_mechanics_ventilated_ArgusUNPUBLISHED_v03_modules.cellml",
     "component_type": "lung_bond_graph_Argus_Chase_type__lung_mechanics_ventilated_ArgusUNPUBLISHED_v03",

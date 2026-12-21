@@ -2,6 +2,17 @@
   {
     "module_type": "lung_mechanics",
     "module_subtype": "driven_ArgusUNPUBLISHED_v01",
+    "title": "Lung mechanics with ventilator loop, muscle pressure input",
+    "description": "Mouth with a ventilator pressure loop, trachea, bronchi and alveoli as compliances referenced to pleural pressure, plus a pleural compliance. Muscle pressure is an input, not generated internally. Couples via muscle, lung flow/volume and thoracic pressure ports.",
+    "keywords": [
+      "mechanical ventilation",
+      "lung mechanics",
+      "ventilator",
+      "respiratory mechanics",
+      "bond graph",
+      "compliance",
+      "breathing"
+    ],
     "module_format": "cellml",
     "component_file": "lung_mechanics_driven_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "lung_mechanics_driven_ArgusUNPUBLISHED_v01",
