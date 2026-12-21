@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-21T21:23:11Z",
+  "generatedAt": "2026-12-21T21:45:54Z",
   "modules": [
     {
       "id": "breathing_linear/ArgusUNPUBLISHED_v01",
@@ -6021,9 +6021,17 @@
       "module_type": "cell_membrane_face",
       "version": "adaptive_ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Fermenter cell membrane: glucose and lactate carriers",
+      "description": "Plasma membrane of a fermenter cell between medium and cytosol: a glucose facilitator and an electroneutral lactate/H+ symporter, each a symmetric saturating carrier per membrane area. Couples via medium, cytosol, proton flux and membrane area ports.",
+      "keywords": [
+        "membrane transport",
+        "glucose uptake",
+        "lactate",
+        "proton",
+        "facilitated diffusion",
+        "fermentation",
+        "bacteria"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -6041,9 +6049,17 @@
       "module_type": "extracellular_face",
       "version": "biofilm_ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Biofilm diffusion face between extracellular volumes",
+      "description": "Diffusion of glucose, lactate, H+ and O2 through the gap between neighbouring cells, each half slowed by the matrix, with open water as a fixed boundary when one side is unconnected. Couples via extracellular face ports.",
+      "keywords": [
+        "biofilm",
+        "diffusion",
+        "extracellular",
+        "glucose",
+        "lactate",
+        "oxygen",
+        "mass transport"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished",
@@ -6062,9 +6078,17 @@
       "module_type": "extracellular_volume",
       "version": "biofilm_ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Biofilm extracellular finite volume",
+      "description": "One finite volume of water between cells in a prokaryote biofilm holding glucose, lactate, H+, O2 and matrix, updated by summed face fluxes and cell exchange; H+ is buffered. Couples via extracellular face and exchange ports.",
+      "keywords": [
+        "biofilm",
+        "extracellular",
+        "finite volume",
+        "diffusion",
+        "glucose",
+        "lactate",
+        "proton buffering"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished",
@@ -6083,9 +6107,16 @@
       "module_type": "glucose_carrier",
       "version": "ATP_ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "ATP-driven glucose carrier",
+      "description": "Glucose carrier powered by hydrolysis of n_P ATP, between medium and cytosol, with Michaelis-Menten uptake saturating in ATP and zero rate at equilibrium. Couples via medium, cytosol, ATP hydrolysis, area and expression ports.",
+      "keywords": [
+        "glucose transport",
+        "atp-driven transport",
+        "abc transporter",
+        "bacteria",
+        "membrane transport",
+        "thermodynamics"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -6103,9 +6134,16 @@
       "module_type": "glucose_carrier",
       "version": "H_symport_ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Glucose/H+ symporter (major facilitator type)",
+      "description": "Glucose/proton symporter between medium and cytosol, driven by the proton motive force, with Michaelis-Menten uptake. Protons go to the cytosolic pool. Couples via medium, cytosol, proton flux, voltage and area ports.",
+      "keywords": [
+        "glucose transport",
+        "proton symport",
+        "proton motive force",
+        "major facilitator superfamily",
+        "membrane transport",
+        "bacteria"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -6123,9 +6161,16 @@
       "module_type": "glucose_carrier",
       "version": "PTS_ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Phosphotransferase system (PTS) glucose carrier",
+      "description": "Group-translocating glucose carrier that takes glucose from the medium and delivers glucose 6-phosphate, with the phosphoryl charged as one ATP. Couples via medium, G6P, ATP hydrolysis, area and expression ports.",
+      "keywords": [
+        "glucose transport",
+        "phosphotransferase system",
+        "pts",
+        "glucose 6-phosphate",
+        "bacteria",
+        "membrane transport"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -6143,9 +6188,15 @@
       "module_type": "heat_conduction_face",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Heat conduction face between thermal volumes",
+      "description": "Fourier heat conduction between two thermal volumes, the thermal counterpart of the tissue diffusion face; conserves heat and has non-negative entropy production. Couples via heat face ports.",
+      "keywords": [
+        "heat conduction",
+        "thermal",
+        "fourier",
+        "heat transfer",
+        "temperature"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -6163,9 +6214,16 @@
       "module_type": "membrane_carrier_face",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Facilitated-diffusion carrier membrane face",
+      "description": "Membrane between two volumes with a symmetric Michaelis-Menten carrier that always runs down the gradient with no energy input. Instances: GLUT1 glucose and MCT1 lactate. Couples via diffusion face ports.",
+      "keywords": [
+        "facilitated diffusion",
+        "glut1",
+        "mct1",
+        "glucose",
+        "lactate",
+        "membrane transport"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -6183,9 +6241,15 @@
       "module_type": "thermal_volume",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Thermal volume with heat capacity",
+      "description": "One well-mixed volume of given heat capacity whose temperature follows summed conductive heat flows plus an internal heat source. Thermal counterpart of the tissue diffusion volume. Couples via heat face and heat source ports.",
+      "keywords": [
+        "thermal",
+        "heat capacity",
+        "temperature",
+        "heat conduction",
+        "metabolic heat"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -6203,9 +6267,16 @@
       "module_type": "tissue_diffusion_face",
       "version": "Fang2008_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Tissue diffusion face between finite volumes",
+      "description": "Diffusive face between an upstream and downstream volume on any 2D or 3D mesh, with conductance from face area and centre distances and an open/closed flag; conserves mass. Couples via diffusion face ports.",
+      "keywords": [
+        "diffusion",
+        "finite volume",
+        "tissue",
+        "oxygen transport",
+        "mesh",
+        "mass transport"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "fang2008oxygen",
@@ -6224,9 +6295,16 @@
       "module_type": "tissue_diffusion_FEniCS",
       "version": "box_v01",
       "format": "external_api",
-      "title": "",
+      "title": "Tissue diffusion in a 3D box, FEniCSx solver",
       "description": "Diffusion of one solute in a 3D box of tissue, solved with FEniCSx, exchanging a source flux and the local concentration with each connected 0D module (e.g. GE_capillary, varicosity NEexchange_v01) through capillary_to_flux_port, the port of the finite-volume CellML cell tissue_diffusion_volume.",
-      "keywords": [],
+      "keywords": [
+        "tissue diffusion",
+        "fenics",
+        "3d diffusion",
+        "finite element",
+        "oxygen transport",
+        "capillary exchange"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "fang2008oxygen",
@@ -6245,9 +6323,16 @@
       "module_type": "tissue_diffusion_volume",
       "version": "Fang2008_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Tissue diffusion finite-volume cell",
+      "description": "One finite-volume tissue cell of one solute, intended for dissolved O2, with summed face fluxes, capillary exchange flux and Michaelis-Menten consumption. Couples via diffusion face and capillary-to-flux ports.",
+      "keywords": [
+        "diffusion",
+        "finite volume",
+        "tissue",
+        "oxygen consumption",
+        "oxygen transport",
+        "capillary exchange"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "fang2008oxygen",

@@ -2,6 +2,16 @@
   {
     "module_type": "tissue_diffusion_volume",
     "module_subtype": "Fang2008_v01",
+    "title": "Tissue diffusion finite-volume cell",
+    "description": "One finite-volume tissue cell of one solute, intended for dissolved O2, with summed face fluxes, capillary exchange flux and Michaelis-Menten consumption. Couples via diffusion face and capillary-to-flux ports.",
+    "keywords": [
+      "diffusion",
+      "finite volume",
+      "tissue",
+      "oxygen consumption",
+      "oxygen transport",
+      "capillary exchange"
+    ],
     "module_format": "cellml",
     "component_file": "tissue_diffusion_volume_Fang2008_v01_modules.cellml",
     "component_type": "diffusion_volume",

@@ -2,6 +2,15 @@
   {
     "module_type": "tissue_diffusion_FEniCS",
     "module_subtype": "box_v01",
+    "title": "Tissue diffusion in a 3D box, FEniCSx solver",
+    "keywords": [
+      "tissue diffusion",
+      "fenics",
+      "3d diffusion",
+      "finite element",
+      "oxygen transport",
+      "capillary exchange"
+    ],
     "module_format": "external_api",
     "component_file": "tissue_diffusion_FEniCS_box_v01_modules.cellml",
     "component_type": "tissue_diffusion_FEniCS_box",

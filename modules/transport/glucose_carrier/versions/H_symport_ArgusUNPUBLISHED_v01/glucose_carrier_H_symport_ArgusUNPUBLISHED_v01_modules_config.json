@@ -2,6 +2,16 @@
   {
     "module_type": "glucose_carrier",
     "module_subtype": "H_symport_ArgusUNPUBLISHED_v01",
+    "title": "Glucose/H+ symporter (major facilitator type)",
+    "description": "Glucose/proton symporter between medium and cytosol, driven by the proton motive force, with Michaelis-Menten uptake. Protons go to the cytosolic pool. Couples via medium, cytosol, proton flux, voltage and area ports.",
+    "keywords": [
+      "glucose transport",
+      "proton symport",
+      "proton motive force",
+      "major facilitator superfamily",
+      "membrane transport",
+      "bacteria"
+    ],
     "module_format": "cellml",
     "component_file": "glucose_carrier_H_symport_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "glucose_carrier_H_symport",
