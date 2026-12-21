@@ -2,6 +2,16 @@
   {
     "module_type": "neurotransmitter_release",
     "module_subtype": "SN_varicosity_Tao2011_v01",
+    "title": "Noradrenaline release, Tao 2011 Ca-triggered model",
+    "description": "Tao et al. 2011 Ca-triggered NE release at a sympathetic varicosity: Ca entry into an active-zone volume with clearance, and a five-site Ca-binding scheme for vesicle fusion after Schneggenburger and Neher 2000.",
+    "keywords": [
+      "noradrenaline",
+      "neurotransmitter release",
+      "vesicle fusion",
+      "sympathetic neuron",
+      "calcium binding",
+      "neuron"
+    ],
     "module_format": "cellml",
     "component_file": "neurotransmitter_release_SN_varicosity_Tao2011_v01_modules.cellml",
     "component_type": "NE_release_Tao_2011",

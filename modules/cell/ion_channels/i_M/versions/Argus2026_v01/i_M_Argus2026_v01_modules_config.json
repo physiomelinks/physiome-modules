@@ -2,6 +2,15 @@
   {
     "module_type": "i_M",
     "module_subtype": "Argus2026_v01",
+    "title": "M-type (KCNQ2/3) K current, sympathetic neuron soma",
+    "description": "M-type (KCNQ2/3) potassium current of the sympathetic-neuron soma, with w_inf from Martin & Pedersen 2023 and conductance from an XE-991-sensitive fit. Couples to E_K, K flux, voltage and membrane area.",
+    "keywords": [
+      "m current",
+      "kcnq",
+      "potassium channel",
+      "sympathetic neuron",
+      "ion channel"
+    ],
     "module_format": "cellml",
     "component_file": "i_M_Argus2026_v01_modules.cellml",
     "component_type": "i_M_SN",

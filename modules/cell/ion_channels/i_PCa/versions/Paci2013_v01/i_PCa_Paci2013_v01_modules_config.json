@@ -2,6 +2,15 @@
   {
     "module_type": "i_PCa",
     "module_subtype": "Paci2013_v01",
+    "title": "Sarcolemmal Ca pump I_PCa, hiPSC-CM (Paci 2013)",
+    "description": "Sarcolemmal calcium pump current I_PCa = g_PCa Cai/(Cai + KPCa) of the ventricular-like hiPSC-cardiomyocyte model of Paci 2013. Takes internal Ca as input.",
+    "keywords": [
+      "calcium pump",
+      "pmca",
+      "calcium extrusion",
+      "ipsc cardiomyocyte",
+      "ion transporter"
+    ],
     "module_format": "cellml",
     "component_file": "i_PCa_Paci2013_v01_modules.cellml",
     "component_type": "i_PCa_Paci_2013",

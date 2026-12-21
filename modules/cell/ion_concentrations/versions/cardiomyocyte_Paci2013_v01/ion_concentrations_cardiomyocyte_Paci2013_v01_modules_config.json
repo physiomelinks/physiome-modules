@@ -2,6 +2,16 @@
   {
     "module_type": "ion_concentrations",
     "module_subtype": "cardiomyocyte_Paci2013_v01",
+    "title": "Intracellular sodium, Paci 2013 hiPSC cardiomyocyte",
+    "description": "Paci 2013 intracellular Na: the rate of change of Nai from the Na, background Na, Na/K pump and Na/Ca exchanger currents. Couples to those currents; outputs internal_Na.",
+    "keywords": [
+      "sodium concentration",
+      "cardiomyocyte",
+      "hipsc-cm",
+      "ion concentration",
+      "na/k pump",
+      "ncx"
+    ],
     "module_format": "cellml",
     "component_file": "ion_concentrations_cardiomyocyte_Paci2013_v01_modules.cellml",
     "component_type": "Na_dynamics_Paci_2013",

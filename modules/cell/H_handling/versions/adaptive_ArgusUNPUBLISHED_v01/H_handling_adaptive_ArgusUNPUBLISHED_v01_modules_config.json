@@ -2,6 +2,16 @@
   {
     "module_type": "H_handling",
     "module_subtype": "adaptive_ArgusUNPUBLISHED_v01",
+    "title": "Cytosolic protons and pH buffering, prokaryote cell",
+    "description": "Cytosolic H+ of a prokaryote: free protons with a fixed linear buffer in rapid equilibrium, changed by membrane H+ flux and reaction proton production. Gives pH and the H+ Nernst potential.",
+    "keywords": [
+      "ph",
+      "proton",
+      "h+ buffering",
+      "prokaryote",
+      "nernst potential",
+      "adaptive cell"
+    ],
     "module_format": "cellml",
     "component_file": "H_handling_adaptive_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "H_fermenter",

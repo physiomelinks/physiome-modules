@@ -2,6 +2,15 @@
   {
     "module_type": "i_Ks",
     "module_subtype": "Paci2013_v01",
+    "title": "Slow delayed rectifier I_Ks, hiPSC-CM (Paci 2013)",
+    "description": "Slow delayed rectifier potassium current I_Ks of the ventricular-like hiPSC-cardiomyocyte model of Paci 2013, with Ca-dependent enhancement. Takes the Xs gate, E_Ks, internal Ca and voltage as inputs.",
+    "keywords": [
+      "delayed rectifier",
+      "potassium current",
+      "iks",
+      "ipsc cardiomyocyte",
+      "ion channel"
+    ],
     "module_format": "cellml",
     "component_file": "i_Ks_Paci2013_v01_modules.cellml",
     "component_type": "i_Ks_Paci_2013",

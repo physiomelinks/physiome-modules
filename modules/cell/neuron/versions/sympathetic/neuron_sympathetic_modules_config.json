@@ -2,6 +2,16 @@
   {
     "module_type": "neuron",
     "module_subtype": "sympathetic",
+    "title": "Sympathetic neuron: soma, axon and varicosity",
+    "keywords": [
+      "sympathetic neuron",
+      "neuron",
+      "soma",
+      "axon",
+      "varicosity",
+      "stellate ganglion",
+      "noradrenaline"
+    ],
     "module_format": "supermodule",
     "default_parameterisation": "default",
     "licence": "CC0-1.0",

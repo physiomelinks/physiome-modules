@@ -2,6 +2,15 @@
   {
     "module_type": "RyR",
     "module_subtype": "Argus2026_v01",
+    "title": "Ryanodine receptor Ca release, sympathetic neuron soma",
+    "description": "Ryanodine receptor Ca release from the ER in the sympathetic-neuron soma, copied from the owner's SN_soma model. Couples to internal Ca, ER Ca, Ca flux and ER membrane area.",
+    "keywords": [
+      "ryanodine receptor",
+      "calcium release",
+      "endoplasmic reticulum",
+      "sympathetic neuron",
+      "calcium signalling"
+    ],
     "module_format": "cellml",
     "component_file": "RyR_Argus2026_v01_modules.cellml",
     "component_type": "RyR_SN",

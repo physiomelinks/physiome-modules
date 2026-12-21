@@ -2,6 +2,15 @@
   {
     "module_type": "i_b_Ca",
     "module_subtype": "Paci2013_v01",
+    "title": "Background Ca current, hiPSC-CM (Paci 2013)",
+    "description": "Background calcium current I_bCa = g_bCa (Vm - E_Ca) of the ventricular-like hiPSC-cardiomyocyte model of Paci 2013. Algebraic; takes membrane voltage and Ca potential as inputs.",
+    "keywords": [
+      "background current",
+      "calcium current",
+      "ipsc cardiomyocyte",
+      "ion channel",
+      "leak current"
+    ],
     "module_format": "cellml",
     "component_file": "i_b_Ca_Paci2013_v01_modules.cellml",
     "component_type": "i_b_Ca_Paci_2013",

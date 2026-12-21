@@ -2,6 +2,14 @@
   {
     "module_type": "i_KV",
     "module_subtype": "Tao2011_v01",
+    "title": "Delayed-rectifier K current, rat sympathetic (Tao 2011)",
+    "description": "Delayed-rectifier potassium current I_KV of the rat sympathetic neuron, kinetics from Belluzzi & Sacchi as used in Tao 2011. Couples to membrane voltage and the KV current port.",
+    "keywords": [
+      "delayed rectifier",
+      "potassium channel",
+      "sympathetic neuron",
+      "ion channel"
+    ],
     "module_format": "cellml",
     "component_file": "i_KV_Tao2011_v01_modules.cellml",
     "component_type": "i_KV_Tao_2011",

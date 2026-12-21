@@ -2,6 +2,15 @@
   {
     "module_type": "i_NaK",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Na/K-ATPase four-state bond-graph cycle",
+    "description": "Four-state bond-graph Na+/K+-ATPase cycle, a lumped Post-Albers scheme like the Smith & Crampin 2004 / Terkildsen 2007 reductions. The record lists no ports.",
+    "keywords": [
+      "na/k-atpase",
+      "na/k pump",
+      "bond graph",
+      "post-albers",
+      "ion transporter"
+    ],
     "module_format": "cellml",
     "component_file": "i_NaK_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "NKE_pump",
