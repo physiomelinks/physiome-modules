@@ -2,6 +2,14 @@
   {
     "module_type": "lung_vol_generator",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Prescribed sinusoidal lung volume generator",
+    "description": "Prescribed lung volume, sinusoidal in time, for driving lung stretch receptors; breathing period and amplitude can be rescaled in time windows. Volume jumps at window edges. On volume_stretch_port.",
+    "keywords": [
+      "lung volume",
+      "breathing",
+      "stretch receptor",
+      "respiration"
+    ],
     "module_format": "cellml",
     "component_file": "lung_vol_generator_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "lung_Vol_generator_type",

@@ -2,6 +2,14 @@
   {
     "module_type": "inlet_flow",
     "module_subtype": "constant_flow_port",
+    "title": "Constant inlet flow on a flow port",
+    "description": "Constant flow v supplied on a single-variable flow_port, for closing a module's multi-port flow sum in a test network. Same CellML component as the constant outlet flow; pressure is unused.",
+    "keywords": [
+      "constant flow",
+      "flow port",
+      "inlet flow",
+      "test network"
+    ],
     "module_format": "cellml",
     "component_file": "inlet_flow_constant_flow_port_modules.cellml",
     "component_type": "constant_flow_BC_type__inlet_flow_nn_constant_flow_port",

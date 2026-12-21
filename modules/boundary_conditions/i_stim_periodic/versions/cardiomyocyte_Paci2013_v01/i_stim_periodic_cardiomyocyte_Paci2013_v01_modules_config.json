@@ -2,6 +2,15 @@
   {
     "module_type": "i_stim_periodic",
     "module_subtype": "cardiomyocyte_Paci2013_v01",
+    "title": "Periodic stimulus current density, Paci 2013 cardiomyocyte",
+    "description": "Paci et al. (2013) stimulus current density (A/F), applied for a pulse at the start of each period between start and end times. Algebraic, on the stim_current port; a negative amplitude paces.",
+    "keywords": [
+      "stimulus current",
+      "periodic pacing",
+      "cardiomyocyte",
+      "ipsc-cm",
+      "electrophysiology"
+    ],
     "module_format": "cellml",
     "component_file": "i_stim_periodic_cardiomyocyte_Paci2013_v01_modules.cellml",
     "component_type": "stim_mode_Paci_2013",
