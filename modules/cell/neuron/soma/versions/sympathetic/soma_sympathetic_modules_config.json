@@ -2,6 +2,15 @@
   {
     "module_type": "soma",
     "module_subtype": "sympathetic",
+    "title": "Sympathetic neuron soma built from submodules",
+    "keywords": [
+      "sympathetic neuron",
+      "soma",
+      "ion channels",
+      "calcium handling",
+      "neuron",
+      "stellate ganglion"
+    ],
     "module_format": "supermodule",
     "default_parameterisation": "default",
     "licence": "CC0-1.0",

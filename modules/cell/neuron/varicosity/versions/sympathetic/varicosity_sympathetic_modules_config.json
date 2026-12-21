@@ -2,6 +2,15 @@
   {
     "module_type": "varicosity",
     "module_subtype": "sympathetic",
+    "title": "Sympathetic varicosity built from submodules",
+    "keywords": [
+      "sympathetic neuron",
+      "varicosity",
+      "noradrenaline",
+      "calcium handling",
+      "neurotransmitter release",
+      "neuron"
+    ],
     "module_format": "supermodule",
     "default_parameterisation": "default",
     "licence": "CC0-1.0",

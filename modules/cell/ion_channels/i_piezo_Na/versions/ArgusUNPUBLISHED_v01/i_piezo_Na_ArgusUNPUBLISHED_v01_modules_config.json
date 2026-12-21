@@ -2,6 +2,15 @@
   {
     "module_type": "i_piezo_Na",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Piezo-type stretch-activated Na current",
+    "description": "Stretch-activated (Piezo-type) sodium current I = g m_r m_V (Vm - E_Na) with first-order stretch and voltage gates. Couples to Na Nernst potential, membrane voltage and a stretch ratio port.",
+    "keywords": [
+      "piezo",
+      "stretch-activated channel",
+      "mechanosensitive",
+      "sodium current",
+      "ion channel"
+    ],
     "module_format": "cellml",
     "component_file": "i_piezo_Na_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "i_piezo_Na_Argus_unpublished",

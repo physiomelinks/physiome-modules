@@ -2,6 +2,16 @@
   {
     "module_type": "Ca_handling",
     "module_subtype": "SN_varicosity_Argus2026_v01",
+    "title": "Four-compartment calcium, sympathetic varicosity",
+    "description": "Ca handling of a sympathetic-neuron varicosity: sub-membrane and bulk cytosol, pre-ER and ER, fixed buffer, SERCA and leak; also gives E_Ca. Like the soma version except the ER leak enters the sub-membrane pool.",
+    "keywords": [
+      "calcium handling",
+      "sympathetic neuron",
+      "varicosity",
+      "endoplasmic reticulum",
+      "calcium buffer",
+      "neuron"
+    ],
     "module_format": "cellml",
     "component_file": "Ca_handling_SN_varicosity_Argus2026_v01_modules.cellml",
     "component_type": "SN_Ca_handling_varicosity",

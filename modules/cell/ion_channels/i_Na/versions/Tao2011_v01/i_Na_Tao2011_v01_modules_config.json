@@ -2,6 +2,15 @@
   {
     "module_type": "i_Na",
     "module_subtype": "Tao2011_v01",
+    "title": "Na current, rat sympathetic neuron (Tao 2011)",
+    "description": "Sodium current of the rat sympathetic neuron after Belluzzi & Sacchi 1991, as used in Tao 2011. Couples to membrane voltage and the Na current port.",
+    "keywords": [
+      "sodium channel",
+      "sodium current",
+      "sympathetic neuron",
+      "action potential",
+      "ion channel"
+    ],
     "module_format": "cellml",
     "component_file": "i_Na_Tao2011_v01_modules.cellml",
     "component_type": "i_Na_Tao_2011",

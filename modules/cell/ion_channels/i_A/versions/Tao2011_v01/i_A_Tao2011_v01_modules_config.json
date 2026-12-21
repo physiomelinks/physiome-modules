@@ -2,6 +2,15 @@
   {
     "module_type": "i_A",
     "module_subtype": "Tao2011_v01",
+    "title": "A-type K current, rat sympathetic neuron (Tao 2011)",
+    "description": "Transient outward (A-type) potassium current of the rat sympathetic neuron, with kinetics from Belluzzi & Sacchi as used in Tao 2011. Couples to membrane voltage and the A current port.",
+    "keywords": [
+      "a-type current",
+      "potassium channel",
+      "sympathetic neuron",
+      "transient outward current",
+      "ion channel"
+    ],
     "module_format": "cellml",
     "component_file": "i_A_Tao2011_v01_modules.cellml",
     "component_type": "i_A_Tao_2011",

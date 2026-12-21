@@ -2,6 +2,16 @@
   {
     "module_type": "i_NaH",
     "module_subtype": "NhaA_ArgusUNPUBLISHED_v01",
+    "title": "NhaA Na+/H+ antiporter (E. coli)",
+    "description": "NhaA Na+/H+ antiporter of E. coli: 1 Na+ out for 2 H+ in, electrogenic, driven by the proton motive force. Couples to H and Na Nernst potentials and fluxes, voltage, membrane area and protein expression.",
+    "keywords": [
+      "nhaa",
+      "na+/h+ antiporter",
+      "e. coli",
+      "ph regulation",
+      "sodium homeostasis",
+      "proton motive force"
+    ],
     "module_format": "cellml",
     "component_file": "i_NaH_NhaA_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "i_NaH_NhaA",

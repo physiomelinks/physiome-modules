@@ -2,6 +2,16 @@
   {
     "module_type": "i_CaL",
     "module_subtype": "Argus2026_v01",
+    "title": "L-type Ca current, sympathetic neuron soma",
+    "description": "High-voltage-activated L-type calcium current of the sympathetic-neuron soma, a GHK flux with cAMP-dependent permeability and voltage-dependent inactivation. Couples to voltage, internal Ca and the Ca flux.",
+    "keywords": [
+      "l-type calcium channel",
+      "calcium current",
+      "sympathetic neuron",
+      "camp",
+      "ion channel",
+      "ghk"
+    ],
     "module_format": "cellml",
     "component_file": "i_CaL_Argus2026_v01_modules.cellml",
     "component_type": "i_CaL_SN",

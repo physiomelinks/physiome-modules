@@ -2,6 +2,15 @@
   {
     "module_type": "PMCA",
     "module_subtype": "Colegrove2000_v01",
+    "title": "PMCA Ca pump, bullfrog sympathetic neuron (Colegrove 2000)",
+    "description": "Plasma-membrane Ca-ATPase as an instantaneous Hill pump after Colegrove, Albrecht & Friel 2000 (bullfrog sympathetic neurons). Couples to internal Ca, Ca flux and membrane area.",
+    "keywords": [
+      "pmca",
+      "calcium pump",
+      "calcium extrusion",
+      "sympathetic neuron",
+      "hill equation"
+    ],
     "module_format": "cellml",
     "component_file": "PMCA_Colegrove2000_v01_modules.cellml",
     "component_type": "PMCA_Colegrove2000",

@@ -2,6 +2,15 @@
   {
     "module_type": "i_Kv1_5",
     "module_subtype": "Argus2026_v01",
+    "title": "Kv1.5 K current, sympathetic neuron soma",
+    "description": "Slowly inactivating Kv1.5 delayed-rectifier potassium current of the sympathetic-neuron soma, with Channelpedia model 21 kinetics. Couples to E_K, K flux, voltage and membrane area.",
+    "keywords": [
+      "kv1.5",
+      "delayed rectifier",
+      "potassium channel",
+      "sympathetic neuron",
+      "ion channel"
+    ],
     "module_format": "cellml",
     "component_file": "i_Kv1_5_Argus2026_v01_modules.cellml",
     "component_type": "i_Kv1_5_SN",
