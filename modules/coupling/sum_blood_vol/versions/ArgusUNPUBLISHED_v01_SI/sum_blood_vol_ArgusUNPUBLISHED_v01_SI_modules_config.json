@@ -2,6 +2,15 @@
   {
     "module_type": "sum_blood_vol",
     "module_subtype": "ArgusUNPUBLISHED_v01_SI",
+    "title": "Total blood volume sum (SI, m3)",
+    "description": "Total blood volume q = q_sum, the sum over volume ports of all compartments in a network. SI variant, cubic metres. Needs compartments connected to generate.",
+    "keywords": [
+      "blood volume",
+      "volume sum",
+      "mass conservation",
+      "circulation",
+      "diagnostic"
+    ],
     "module_format": "cellml",
     "component_file": "sum_blood_vol_ArgusUNPUBLISHED_v01_SI_modules.cellml",
     "component_type": "sum_blood_vol_type2",
