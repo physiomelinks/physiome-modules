@@ -2,6 +2,16 @@
   {
     "module_type": "BVC_GI",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Blood volume control, gut lumen and epithelium",
+    "description": "Gut lumen and epithelium of the blood-volume-control system: osmotic water flux, sodium exchange and a simplified Na/K-ATPase flux to blood. Couples through sodium flux, blood uptake, circulation sodium and osmotic volume ports.",
+    "keywords": [
+      "gut",
+      "blood volume",
+      "sodium balance",
+      "osmosis",
+      "na/k-atpase",
+      "epithelium"
+    ],
     "module_format": "cellml",
     "component_file": "BVC_GI_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "BVC_GI_main_type",
