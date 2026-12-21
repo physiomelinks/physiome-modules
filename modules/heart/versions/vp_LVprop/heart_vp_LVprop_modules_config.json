@@ -2,6 +2,15 @@
   {
     "module_type": "heart",
     "module_subtype": "vp_LVprop",
+    "title": "Four-chamber heart, atria and RV scaled from LV (LVprop)",
+    "description": "Heart vp with atrial and right-ventricular elastances tied to the left-ventricular ones; used by the circulatory_autogen neonatal model. Couples through vessel and volume ports.",
+    "keywords": [
+      "four-chamber heart",
+      "elastance",
+      "heart valves",
+      "neonatal",
+      "left ventricle"
+    ],
     "module_format": "cellml",
     "component_file": "heart_vp_LVprop_modules.cellml",
     "component_type": "heart_simple_LVprop",

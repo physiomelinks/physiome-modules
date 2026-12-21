@@ -2,6 +2,15 @@
   {
     "module_type": "heart",
     "module_subtype": "vp_new_valve",
+    "title": "Four-chamber heart, modified valve loss (new_valve)",
+    "description": "Heart vp with a modified valve loss B = Rmod rho / (A_eff + eps) and valve velocity outputs. Couples through vessel and volume ports.",
+    "keywords": [
+      "four-chamber heart",
+      "elastance",
+      "heart valves",
+      "valve loss",
+      "valve velocity"
+    ],
     "module_format": "cellml",
     "component_file": "heart_vp_new_valve_modules.cellml",
     "component_type": "heart_new_valve",

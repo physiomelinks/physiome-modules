@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-21T00:38:21Z",
+  "generatedAt": "2026-12-21T02:23:43Z",
   "modules": [
     {
       "id": "breathing_linear/ArgusUNPUBLISHED_v01",
@@ -3640,9 +3640,15 @@
       "module_type": "heart",
       "version": "Argus2026_v01",
       "format": "supermodule",
-      "title": "",
+      "title": "Four-chamber heart, clock + chambers + valves",
       "description": "Four-chamber heart built from heart's nested module_types (modules/heart/cardiac_clock, chamber, valve): a cardiac clock, one generic chamber per chamber (ra, rv, la, lv) and a Mynard valve between each chamber and its outflow (trv, puv, miv, aov). In a model, each submodule is named <instance>__<submodule> (e.g. heart__ra), and the host vessels that couple to it are given in the instance's per_submodule_inputs / per_submodule_outputs: typically systemic venous return into ra, pulmonary venous return into la, puv and aov out to the pulmonary and systemic arteries, and the chambers' volumes out to a volume_sum. A chamber's vessel ports sum their flows (chamber Liang2009NoVisco_v02), so an atrium takes any number of inflows (both venae cavae into ra) and a chamber any number of outflows (an ASD shunt from la), with no junction.",
-      "keywords": [],
+      "keywords": [
+        "four-chamber heart",
+        "cardiac clock",
+        "elastance",
+        "heart valves",
+        "circulation"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -3658,9 +3664,15 @@
       "module_type": "heart",
       "version": "controlled_Argus2026_v01",
       "format": "supermodule",
-      "title": "",
+      "title": "Four-chamber heart, controlled clock",
       "description": "Four-chamber heart with a controlled cardiac clock (cardiac_clock controlled: its period takes a Delta_T from a heart-period effector), four generic chambers and four Mynard valves (pp). In a model, each submodule is named <instance>__<submodule> (e.g. heart__ra), and the host vessels that couple to it are given in the instance's per_submodule_inputs / per_submodule_outputs: typically systemic venous return into ra, pulmonary venous return into la, puv and aov out to the pulmonary and systemic arteries, and the chambers' volumes out to a volume_sum. A chamber's vessel ports sum their flows (chamber Liang2009NoVisco_v02), so an atrium takes any number of inflows (both venae cavae into ra) and a chamber any number of outflows (an ASD shunt from la), with no junction.",
-      "keywords": [],
+      "keywords": [
+        "four-chamber heart",
+        "cardiac clock",
+        "heart rate control",
+        "elastance",
+        "heart valves"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -3676,9 +3688,15 @@
       "module_type": "heart",
       "version": "nonstiff_Argus2026_v01",
       "format": "supermodule",
-      "title": "",
+      "title": "Four-chamber heart, controlled clock, linear valves",
       "description": "Four-chamber heart with a controlled cardiac clock (cardiac_clock controlled), four generic chambers and four Mynard valves with a linearised pressure drop (pp_linear), which keeps the model non-stiff (circulatory_autogen's heart vp_wCont_nonstiff split into submodules). In a model, each submodule is named <instance>__<submodule> (e.g. heart__ra), and the host vessels that couple to it are given in the instance's per_submodule_inputs / per_submodule_outputs: typically systemic venous return into ra, pulmonary venous return into la, puv and aov out to the pulmonary and systemic arteries, and the chambers' volumes out to a volume_sum. A chamber's vessel ports sum their flows (chamber Liang2009NoVisco_v02), so an atrium takes any number of inflows (both venae cavae into ra) and a chamber any number of outflows (an ASD shunt from la), with no junction.",
-      "keywords": [],
+      "keywords": [
+        "four-chamber heart",
+        "non-stiff",
+        "linearised valve",
+        "cardiac clock",
+        "heart rate control"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -3694,9 +3712,16 @@
       "module_type": "heart",
       "version": "pp_elastance_cosine_ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Single ventricle, cosine elastance, smooth valves",
+      "description": "One ventricle with a raised-cosine time-varying elastance and smooth sigmoid inlet and outlet valves. Couples through vessel, flow, pressure, volume, heart frequency and heart strength ports.",
+      "keywords": [
+        "ventricle",
+        "time-varying elastance",
+        "heart valves",
+        "heart pump",
+        "heart strength",
+        "heart rate"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished",
@@ -3715,9 +3740,16 @@
       "module_type": "heart",
       "version": "pp_starling_cosine_ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Valveless Starling pump, cosine-gated",
+      "description": "Valveless preload-driven pulsatile pump between an inlet (venous) and outlet (arterial) vessel, giving a linear Frank-Starling relation. Couples through vessel, flow, heart frequency and heart strength ports.",
+      "keywords": [
+        "frank-starling",
+        "heart pump",
+        "preload",
+        "cardiac output",
+        "heart strength",
+        "heart rate"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished",
@@ -3736,9 +3768,14 @@
       "module_type": "heart",
       "version": "vp",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Four-chamber heart, fixed-period elastance (vp)",
+      "description": "Four-chamber elastance heart with Mynard valves, fixed period and no control inputs or external pressure. Couples to vessels and volume sum through vessel and volume ports.",
+      "keywords": [
+        "four-chamber heart",
+        "elastance",
+        "heart valves",
+        "fixed period"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "liang2009multi",
@@ -3757,9 +3794,14 @@
       "module_type": "heart",
       "version": "vp_Ca",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Four-chamber heart, vp without unused variable (Ca)",
+      "description": "Same equations as heart vp without its unused sum variable q; results are identical to vp. Despite the name it has no calcium input. Couples through vessel and volume ports.",
+      "keywords": [
+        "four-chamber heart",
+        "elastance",
+        "heart valves",
+        "simple heart"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "liang2009multi",
@@ -3778,9 +3820,15 @@
       "module_type": "heart",
       "version": "vp_devel",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Four-chamber heart, patient-specific aortic valve (devel)",
+      "description": "Heart vp with a patient-specific aortic valve law based on measured valve area and saturating valve loss coefficients; marked unvalidated and cannot currently be generated. Couples through vessel and volume ports.",
+      "keywords": [
+        "four-chamber heart",
+        "elastance",
+        "heart valves",
+        "aortic valve",
+        "unvalidated"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "liang2009multi",
@@ -3799,9 +3847,15 @@
       "module_type": "heart",
       "version": "vp_LVprop",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Four-chamber heart, atria and RV scaled from LV (LVprop)",
+      "description": "Heart vp with atrial and right-ventricular elastances tied to the left-ventricular ones; used by the circulatory_autogen neonatal model. Couples through vessel and volume ports.",
+      "keywords": [
+        "four-chamber heart",
+        "elastance",
+        "heart valves",
+        "neonatal",
+        "left ventricle"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "liang2009multi",
@@ -3820,9 +3874,15 @@
       "module_type": "heart",
       "version": "vp_new_valve",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Four-chamber heart, modified valve loss (new_valve)",
+      "description": "Heart vp with a modified valve loss B = Rmod rho / (A_eff + eps) and valve velocity outputs. Couples through vessel and volume ports.",
+      "keywords": [
+        "four-chamber heart",
+        "elastance",
+        "heart valves",
+        "valve loss",
+        "valve velocity"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "liang2009multi",
@@ -3841,9 +3901,15 @@
       "module_type": "heart",
       "version": "vp_simple",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Four-chamber heart, simple elastance, ideal-diode valves",
+      "description": "Four-chamber time-varying-elastance heart in litre/kPa: ventricle elastance with a held plateau, passive atria and ideal-diode valves with resistance. Couples through vessel and volume ports.",
+      "keywords": [
+        "four-chamber heart",
+        "elastance",
+        "heart valves",
+        "ideal diode",
+        "simple heart"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -3861,9 +3927,13 @@
       "module_type": "heart",
       "version": "vp_simple_OLD",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Four-chamber heart, simple type (stale entry, removed)",
+      "description": "Stale config entry for a removed simple heart type, kept so the spec mirrors the config. Has a vessel port.",
+      "keywords": [
+        "heart",
+        "simple heart",
+        "deprecated"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -3881,9 +3951,15 @@
       "module_type": "heart",
       "version": "vp_simple_SI",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Four-chamber heart, simple elastance, SI-style variant",
+      "description": "Four-chamber time-varying-elastance heart in litre/kPa, with ideal-diode valves and passive atria, as heart vp_simple. Couples through vessel and volume ports.",
+      "keywords": [
+        "four-chamber heart",
+        "elastance",
+        "heart valves",
+        "ideal diode",
+        "simple heart"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -3901,9 +3977,15 @@
       "module_type": "heart",
       "version": "vp_wCont",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Four-chamber heart, controlled period and elastance (wCont)",
+      "description": "Four-chamber elastance heart with Liang 2009 chamber timing and Mynard 2012 valves, controllable heart period and elastance, and external pressure input. Couples through vessel, volume, external pressure, period and elastance delta ports.",
+      "keywords": [
+        "four-chamber heart",
+        "elastance",
+        "heart valves",
+        "heart rate control",
+        "controller"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "liang2009multi",
@@ -3922,9 +4004,16 @@
       "module_type": "heart",
       "version": "vp_wCont_ASD",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Four-chamber controlled heart with atrial septal defect",
+      "description": "Heart vp_wCont plus an atrial septal defect: a linear shunt from left to right atrium through resistance R_ASD. Couples through vessel, volume, external pressure, period and elastance delta ports.",
+      "keywords": [
+        "four-chamber heart",
+        "elastance",
+        "heart valves",
+        "atrial septal defect",
+        "shunt",
+        "congenital heart disease"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "liang2009multi",
@@ -3943,9 +4032,15 @@
       "module_type": "heart",
       "version": "vp_wCont_mitral",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Controlled heart with mitral regurgitation input",
+      "description": "Heart vp_wCont with the mitral regurgitant fraction as an input through mitral_regurgitation_port, so another module can set it; at 0 it equals vp_wCont. Also uses vessel, volume, pressure, period and elastance ports.",
+      "keywords": [
+        "four-chamber heart",
+        "elastance",
+        "heart valves",
+        "mitral regurgitation",
+        "valve disease"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "liang2009multi",
@@ -3965,9 +4060,15 @@
       "module_type": "heart",
       "version": "vp_wCont_mitral_smoothfloor",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Controlled heart, mitral regurgitation, smooth period floor",
+      "description": "Heart vp_wCont_mitral with a smooth replacement of the heart-period floor max(T, T_min), with a mitral regurgitation input port. Also uses vessel, volume, pressure, period and elastance ports.",
+      "keywords": [
+        "four-chamber heart",
+        "elastance",
+        "heart valves",
+        "mitral regurgitation",
+        "smooth period floor"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "liang2009multi",
@@ -3987,9 +4088,15 @@
       "module_type": "heart",
       "version": "vp_wCont_nonstiff",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Controlled heart with linearised valve losses (non-stiff)",
+      "description": "Heart vp_wCont with the valve loss B v|v| replaced by a linear resistance, tangent to it at a reference flow, to reduce stiffness. Couples through vessel, volume, pressure, period and elastance ports.",
+      "keywords": [
+        "four-chamber heart",
+        "elastance",
+        "heart valves",
+        "non-stiff",
+        "linearised valve"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "liang2009multi",
@@ -4008,9 +4115,14 @@
       "module_type": "heart",
       "version": "vp_wCont_smoothfloor",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Controlled heart with smooth period floor (wCont)",
+      "description": "Four-chamber controlled elastance heart (as vp_wCont) with a smooth heart-period floor. Couples through vessel, volume, pressure, period and elastance delta ports.",
+      "keywords": [
+        "four-chamber heart",
+        "elastance",
+        "heart valves",
+        "smooth period floor"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "liang2009multi",
@@ -4029,9 +4141,15 @@
       "module_type": "cardiac_clock",
       "version": "controlled",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Cardiac clock with heart-period control",
+      "description": "Cardiac clock whose period takes a Delta_T from a heart-period effector; outputs cycle time, effective period and beat phase to chambers through the cardiac clock port.",
+      "keywords": [
+        "cardiac clock",
+        "heart rate",
+        "heart period",
+        "beat phase",
+        "heart rate control"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "liang2009multi",
@@ -4050,9 +4168,15 @@
       "module_type": "cardiac_clock",
       "version": "Liang2009_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Cardiac clock, Liang 2009 beat phase",
+      "description": "Cardiac clock with fixed period, outputting cycle time, effective period and beat phase through the cardiac clock port for chambers to compute their phase.",
+      "keywords": [
+        "cardiac clock",
+        "heart rate",
+        "beat phase",
+        "pacemaker",
+        "cardiac cycle"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "liang2009multi",
@@ -4071,9 +4195,15 @@
       "module_type": "chamber",
       "version": "Liang2009_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Heart chamber, Liang 2009 with viscoelastic term",
+      "description": "Heart chamber with Liang 2009 elastance plus a viscoelastic term P = E(V - V0) + S dV/dt. Takes clock, elastance delta and external pressure ports; couples to vessels and volume.",
+      "keywords": [
+        "heart chamber",
+        "time-varying elastance",
+        "viscoelasticity",
+        "ventricle",
+        "atrium"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "liang2009multi"
@@ -4091,9 +4221,15 @@
       "module_type": "chamber",
       "version": "Liang2009NoVisco_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Heart chamber, Liang 2009 elastance, no viscoelasticity",
+      "description": "Heart chamber with the time-varying elastance of Liang et al. 2009, activated by the cardiac clock beat phase. Takes clock, elastance delta and external pressure ports; couples to vessels and volume.",
+      "keywords": [
+        "heart chamber",
+        "time-varying elastance",
+        "ventricle",
+        "atrium",
+        "cardiac cycle"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "liang2009multi"
@@ -4111,9 +4247,15 @@
       "module_type": "chamber",
       "version": "Liang2009NoVisco_v02",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Heart chamber, Liang 2009 elastance, summing vessel ports",
+      "description": "Chamber Liang2009NoVisco_v01 with summing vessel ports, so an atrium takes any number of veins and a chamber any number of outflows without a junction.",
+      "keywords": [
+        "heart chamber",
+        "time-varying elastance",
+        "atrium",
+        "ventricle",
+        "flow summing"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "liang2009multi"
@@ -4131,9 +4273,15 @@
       "module_type": "valve",
       "version": "pp",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Heart valve, Mynard 2012 pressure-driven leaflet",
+      "description": "Heart valve between two pressures with leaflet state, stenosis and regurgitation fractions and opening and closing rates. Couples through a vessel port.",
+      "keywords": [
+        "heart valve",
+        "mynard valve",
+        "valve stenosis",
+        "valve regurgitation",
+        "cardiac valve"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "mynard2012simple"
@@ -4151,9 +4299,14 @@
       "module_type": "valve",
       "version": "pp_ideal_diode",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Heart valve, ideal diode",
+      "description": "Ideal-diode valve: flow (u_in - u_out)/R while the pressure drop is positive, else zero; no leaflet state, inertance or backflow. Couples through a vessel port.",
+      "keywords": [
+        "heart valve",
+        "ideal diode",
+        "resistance",
+        "cardiac valve"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -4171,9 +4324,14 @@
       "module_type": "valve",
       "version": "pp_linear",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Heart valve, linearised pressure drop",
+      "description": "Heart valve with leaflet-state variables, whose pressure drop is linearised; used in the non-stiff heart. Couples through a vessel port.",
+      "keywords": [
+        "heart valve",
+        "linearised valve",
+        "non-stiff",
+        "cardiac valve"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -4191,9 +4349,13 @@
       "module_type": "valve",
       "version": "pp_rmod",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Heart valve, modified valve loss (Rmod)",
+      "description": "Heart valve with leaflet-state variables, apparently with the modified loss B = Rmod rho/(A_eff+eps) as in heart vp_new_valve. Couples through a vessel port.",
+      "keywords": [
+        "heart valve",
+        "valve loss",
+        "cardiac valve"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "mynard2012simple"

@@ -2,6 +2,16 @@
   {
     "module_type": "heart",
     "module_subtype": "vp_wCont_ASD",
+    "title": "Four-chamber controlled heart with atrial septal defect",
+    "description": "Heart vp_wCont plus an atrial septal defect: a linear shunt from left to right atrium through resistance R_ASD. Couples through vessel, volume, external pressure, period and elastance delta ports.",
+    "keywords": [
+      "four-chamber heart",
+      "elastance",
+      "heart valves",
+      "atrial septal defect",
+      "shunt",
+      "congenital heart disease"
+    ],
     "module_format": "cellml",
     "component_file": "heart_vp_wCont_ASD_modules.cellml",
     "component_type": "heart_simple_wCont_ASD",

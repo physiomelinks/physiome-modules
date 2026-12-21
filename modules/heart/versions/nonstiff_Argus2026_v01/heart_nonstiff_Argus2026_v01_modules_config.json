@@ -2,6 +2,14 @@
   {
     "module_type": "heart",
     "module_subtype": "nonstiff_Argus2026_v01",
+    "title": "Four-chamber heart, controlled clock, linear valves",
+    "keywords": [
+      "four-chamber heart",
+      "non-stiff",
+      "linearised valve",
+      "cardiac clock",
+      "heart rate control"
+    ],
     "module_format": "supermodule",
     "default_parameterisation": "default",
     "licence": "CC0-1.0",
