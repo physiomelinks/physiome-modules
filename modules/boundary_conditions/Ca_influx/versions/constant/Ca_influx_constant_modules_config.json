@@ -2,6 +2,14 @@
   {
     "module_type": "Ca_influx",
     "module_subtype": "constant",
+    "title": "Constant calcium influx, boundary condition",
+    "description": "Prescribed calcium flux, positive into the cell, on the Ca_flux port. Used as a tonic Ca entry or a brief Ca load when calibrating Ca extrusion (PMCA).",
+    "keywords": [
+      "calcium influx",
+      "calcium flux",
+      "calcium handling",
+      "pmca calibration"
+    ],
     "module_format": "cellml",
     "component_file": "Ca_influx_constant_modules.cellml",
     "component_type": "Ca_influx_constant",
