@@ -2,6 +2,15 @@
   {
     "module_type": "quadratic_oscillator",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Quadratic oscillator benchmark with optional feedback",
+    "description": "A damped linear oscillator (y1, y2) driving z quadratically, with z fed back into y1 by back (0 by default, 0.5 in back_coupled). Reference right-hand-side values are checked. No ports.",
+    "keywords": [
+      "oscillator",
+      "quadratic",
+      "feedback",
+      "operator inference",
+      "verification"
+    ],
     "module_format": "cellml",
     "component_file": "quadratic_oscillator_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "quadratic_oscillator",

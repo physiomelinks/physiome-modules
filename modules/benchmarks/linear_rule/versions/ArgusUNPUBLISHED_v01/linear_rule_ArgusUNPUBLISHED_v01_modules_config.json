@@ -2,6 +2,14 @@
   {
     "module_type": "linear_rule",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Linear autonomous benchmark with state-set beat length",
+    "description": "Three-state benchmark: linear and autonomous, dx/dt = A x + f0, where the next beat length depends on the state. Reference right-hand-side values at 20 points are checked. No ports.",
+    "keywords": [
+      "linear system",
+      "beat length",
+      "operator inference",
+      "verification"
+    ],
     "module_format": "cellml",
     "component_file": "linear_rule_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "linear_rule",

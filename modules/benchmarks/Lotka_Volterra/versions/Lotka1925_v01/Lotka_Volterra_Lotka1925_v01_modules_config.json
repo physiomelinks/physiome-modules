@@ -2,6 +2,14 @@
   {
     "module_type": "Lotka_Volterra",
     "module_subtype": "Lotka1925_v01",
+    "title": "Lotka-Volterra predator-prey model, Lotka 1925",
+    "description": "Lotka-Volterra predator-prey model with prey x and predator y and parameters alpha, beta, delta, gamma, after Lotka's 1925 Elements of Physical Biology. No ports.",
+    "keywords": [
+      "lotka-volterra",
+      "predator-prey",
+      "population dynamics",
+      "oscillator"
+    ],
     "module_format": "cellml",
     "component_file": "Lotka_Volterra_Lotka1925_v01_modules.cellml",
     "component_type": "Lotka_Volterra",

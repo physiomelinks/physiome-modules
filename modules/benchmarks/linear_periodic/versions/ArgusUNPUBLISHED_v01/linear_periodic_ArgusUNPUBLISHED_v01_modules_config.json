@@ -2,6 +2,15 @@
   {
     "module_type": "linear_periodic",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Linear time-periodic benchmark with beat inputs",
+    "description": "Three-state benchmark: linear and time-periodic, dx/dt = (A0 + A1 cos theta) x + B u + g sin theta, with per-beat inputs. Reference right-hand-side values at 20 points are checked. No ports.",
+    "keywords": [
+      "linear system",
+      "periodic",
+      "per-beat input",
+      "operator inference",
+      "verification"
+    ],
     "module_format": "cellml",
     "component_file": "linear_periodic_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "linear_periodic",

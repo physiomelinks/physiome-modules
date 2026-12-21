@@ -2,6 +2,14 @@
   {
     "module_type": "VanDerPol",
     "module_subtype": "VanDerPol1926_v01",
+    "title": "Van der Pol oscillator, stiff form (Hairer-Wanner)",
+    "description": "Time-scaled stiff Van der Pol oscillator as in the Hairer and Wanner VDPOL benchmark, dy/dt = mu((1 - x^2)y - x) with mu = 1/epsilon. Relaxation period is about 1.94 at mu = 100. No ports.",
+    "keywords": [
+      "van der pol",
+      "relaxation oscillator",
+      "stiff ode",
+      "limit cycle"
+    ],
     "module_format": "cellml",
     "component_file": "VanDerPol_VanDerPol1926_v01_modules.cellml",
     "component_type": "VanDerPol",

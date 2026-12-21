@@ -2,6 +2,15 @@
   {
     "module_type": "breathing_linear",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Linear periodic benchmark with breathing forcing",
+    "description": "Three-state benchmark: a linear, time-periodic system with a breathing forcing including a second harmonic. Reference right-hand-side values at 20 points are checked. No ports.",
+    "keywords": [
+      "linear system",
+      "periodic forcing",
+      "breathing",
+      "operator inference",
+      "verification"
+    ],
     "module_format": "cellml",
     "component_file": "breathing_linear_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "breathing_linear",
