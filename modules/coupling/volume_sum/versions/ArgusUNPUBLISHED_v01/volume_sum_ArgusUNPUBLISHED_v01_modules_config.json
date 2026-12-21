@@ -2,6 +2,15 @@
   {
     "module_type": "volume_sum",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Volume sum of connected vessels",
+    "description": "Sums the volumes of connected vessels to track total blood volume, and exposes the total q_sum on an optional exit volume port for other components.",
+    "keywords": [
+      "blood volume",
+      "volume sum",
+      "mass conservation",
+      "circulation",
+      "diagnostic"
+    ],
     "module_format": "cellml",
     "component_file": "volume_sum_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "volume_sum",
