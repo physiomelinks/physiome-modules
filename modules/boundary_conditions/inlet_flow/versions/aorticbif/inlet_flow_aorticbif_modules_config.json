@@ -2,6 +2,15 @@
   {
     "module_type": "inlet_flow",
     "module_subtype": "aorticbif",
+    "title": "Aortic bifurcation inflow, benchmark sine series",
+    "description": "Prescribed periodic inflow: a 22-harmonic sine series with a mean of 7.9853e-6 m3/s reproducing the iliac-bifurcation benchmark inflow (Boileau 2015) when T = 1.1 s. Connects to a vessel_port.",
+    "keywords": [
+      "aortic bifurcation",
+      "inlet flow",
+      "sine series",
+      "arterial network",
+      "benchmark"
+    ],
     "module_format": "cellml",
     "component_file": "inlet_flow_aorticbif_modules.cellml",
     "component_type": "aorticbif_flow_BC_type",

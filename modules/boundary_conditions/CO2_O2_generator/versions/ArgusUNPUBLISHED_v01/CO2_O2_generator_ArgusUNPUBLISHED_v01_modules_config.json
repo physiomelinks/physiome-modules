@@ -2,6 +2,15 @@
   {
     "module_type": "CO2_O2_generator",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Prescribed arterial O2/CO2 content generator",
+    "description": "Prescribed arterial O2 and CO2 contents for driving the chemoreceptor: baseline values stepped by a multiplier inside a time window, with the CO2 derivative fixed at 0. Exposes gas_and_C_CO2_deriv_port.",
+    "keywords": [
+      "blood gas",
+      "arterial oxygen",
+      "arterial co2",
+      "chemoreceptor",
+      "hypoxia"
+    ],
     "module_format": "cellml",
     "component_file": "CO2_O2_generator_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "CO2_O2_generator_type",

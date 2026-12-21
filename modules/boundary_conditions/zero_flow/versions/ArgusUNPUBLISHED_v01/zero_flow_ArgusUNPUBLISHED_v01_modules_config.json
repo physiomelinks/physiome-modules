@@ -2,6 +2,14 @@
   {
     "module_type": "zero_flow",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Zero-flow closure with pressure on a vessel port",
+    "description": "Zero flow at a vessel port that still exposes the pressure u, closing a vessel end such as a heart inlet. Provides a vessel_port (v_zero, u).",
+    "keywords": [
+      "zero flow",
+      "closed end",
+      "vessel port",
+      "heart inlet"
+    ],
     "module_format": "cellml",
     "component_file": "zero_flow_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "zero_flow",
