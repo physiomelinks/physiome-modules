@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-21T02:22:37Z",
+  "generatedAt": "2026-12-21T03:31:10Z",
   "modules": [
     {
       "id": "breathing_linear/ArgusUNPUBLISHED_v01",
@@ -315,9 +315,14 @@
       "module_type": "Ca_influx",
       "version": "constant",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Constant calcium influx, boundary condition",
+      "description": "Prescribed calcium flux, positive into the cell, on the Ca_flux port. Used as a tonic Ca entry or a brief Ca load when calibrating Ca extrusion (PMCA).",
+      "keywords": [
+        "calcium influx",
+        "calcium flux",
+        "calcium handling",
+        "pmca calibration"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -335,9 +340,15 @@
       "module_type": "CO2_O2_generator",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Prescribed arterial O2/CO2 content generator",
+      "description": "Prescribed arterial O2 and CO2 contents for driving the chemoreceptor: baseline values stepped by a multiplier inside a time window, with the CO2 derivative fixed at 0. Exposes gas_and_C_CO2_deriv_port.",
+      "keywords": [
+        "blood gas",
+        "arterial oxygen",
+        "arterial co2",
+        "chemoreceptor",
+        "hypoxia"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -355,9 +366,14 @@
       "module_type": "i_stim_periodic",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Periodic stimulus current, rectangular pulses (nA)",
+      "description": "Rectangular stimulus current in nA, applied at the start of each period between t_start and t_end; a positive amplitude gives an inward (negative) current. Algebraic, on the i_stim port.",
+      "keywords": [
+        "stimulus current",
+        "periodic pacing",
+        "electrophysiology",
+        "pulse train"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -375,9 +391,15 @@
       "module_type": "i_stim_periodic",
       "version": "cardiomyocyte_Paci2013_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Periodic stimulus current density, Paci 2013 cardiomyocyte",
+      "description": "Paci et al. (2013) stimulus current density (A/F), applied for a pulse at the start of each period between start and end times. Algebraic, on the stim_current port; a negative amplitude paces.",
+      "keywords": [
+        "stimulus current",
+        "periodic pacing",
+        "cardiomyocyte",
+        "ipsc-cm",
+        "electrophysiology"
+      ],
       "licence": "CC-BY-4.0",
       "required_citations": [
         "paci2013computational"
@@ -395,9 +417,15 @@
       "module_type": "inlet_flow",
       "version": "adan",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Aortic inflow, ADAN56 benchmark, Fourier series",
+      "description": "Prescribed periodic inflow: a 21-harmonic Fourier fit of the ADAN56 aortic-root inflow from the Boileau 2015 benchmark study (about 7% peak deviation). Connects to a vessel_port; downstream pressure is unused.",
+      "keywords": [
+        "aortic inflow",
+        "fourier series",
+        "adan56",
+        "arterial network",
+        "inlet flow"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "boileau2015benchmark",
@@ -416,9 +444,15 @@
       "module_type": "inlet_flow",
       "version": "adan_2",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Aortic inflow, ADAN56 benchmark, interpolated",
+      "description": "Prescribed periodic inflow: piecewise-linear interpolation of 22 knots of the ADAN56 aortic-root inflow (Boileau 2015 benchmark data). Complete only for a period of 1 s. Connects to a vessel_port.",
+      "keywords": [
+        "aortic inflow",
+        "adan56",
+        "arterial network",
+        "inlet flow",
+        "interpolation"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "boileau2015benchmark",
@@ -437,9 +471,15 @@
       "module_type": "inlet_flow",
       "version": "aorticbif",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Aortic bifurcation inflow, benchmark sine series",
+      "description": "Prescribed periodic inflow: a 22-harmonic sine series with a mean of 7.9853e-6 m3/s reproducing the iliac-bifurcation benchmark inflow (Boileau 2015) when T = 1.1 s. Connects to a vessel_port.",
+      "keywords": [
+        "aortic bifurcation",
+        "inlet flow",
+        "sine series",
+        "arterial network",
+        "benchmark"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "boileau2015benchmark",
@@ -458,9 +498,14 @@
       "module_type": "inlet_flow",
       "version": "constant",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Constant inlet flow into a vessel",
+      "description": "Constant flow v imposed at the inlet of a vessel, which supplies the pressure through the vessel_port. Tested upstream of an arterial_simple vessel draining to a constant outlet pressure.",
+      "keywords": [
+        "constant flow",
+        "inlet flow",
+        "vessel",
+        "hemodynamics"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -478,9 +523,14 @@
       "module_type": "inlet_flow",
       "version": "constant_flow_port",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Constant inlet flow on a flow port",
+      "description": "Constant flow v supplied on a single-variable flow_port, for closing a module's multi-port flow sum in a test network. Same CellML component as the constant outlet flow; pressure is unused.",
+      "keywords": [
+        "constant flow",
+        "flow port",
+        "inlet flow",
+        "test network"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -498,9 +548,15 @@
       "module_type": "inlet_flow",
       "version": "fourier_8",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Periodic inlet flow, 8-harmonic Fourier series",
+      "description": "Periodic inflow from an 8-harmonic Fourier series with the heart period T, on a vessel_port. The library amplitudes are test values and give a large reverse flow, so it is not an aortic waveform.",
+      "keywords": [
+        "fourier series",
+        "periodic inflow",
+        "inlet flow",
+        "test waveform",
+        "hemodynamics"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -518,9 +574,14 @@
       "module_type": "inlet_pressure",
       "version": "constant",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Constant inlet pressure on a vessel",
+      "description": "Constant pressure P imposed at the inlet of a vessel, which supplies the flow through the vessel_port. Tested upstream of an arterial_simple vessel draining into a constant outflow.",
+      "keywords": [
+        "constant pressure",
+        "inlet pressure",
+        "vessel",
+        "hemodynamics"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -538,9 +599,14 @@
       "module_type": "lung_vol_generator",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Prescribed sinusoidal lung volume generator",
+      "description": "Prescribed lung volume, sinusoidal in time, for driving lung stretch receptors; breathing period and amplitude can be rescaled in time windows. Volume jumps at window edges. On volume_stretch_port.",
+      "keywords": [
+        "lung volume",
+        "breathing",
+        "stretch receptor",
+        "respiration"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -558,9 +624,14 @@
       "module_type": "muscle_pressure",
       "version": "constant",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Constant respiratory muscle pressure",
+      "description": "Constant pressure P on a thoracic_pressure_port, consumed by the lung thoracic cavity as pleural pressure or by the parasympathetic cardiopulmonary receptor as muscle pressure.",
+      "keywords": [
+        "constant pressure",
+        "thoracic pressure",
+        "pleural pressure",
+        "respiratory mechanics"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -578,9 +649,15 @@
       "module_type": "muscle_pressure",
       "version": "cosine_EllweinFix2018_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Raised-cosine respiratory muscle pressure, Ellwein Fix",
+      "description": "Respiratory muscle pressure as a raised cosine from 0 to -A at a fixed breathing frequency, written as a phase oscillator; same shape as Ellwein Fix et al. (2018) eq. 13. On muscle_pressure_port.",
+      "keywords": [
+        "respiratory muscle pressure",
+        "breathing",
+        "cosine",
+        "phase oscillator",
+        "respiratory mechanics"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "ellweinfix2018theoretical"
@@ -598,9 +675,14 @@
       "module_type": "outlet_flow",
       "version": "constant",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Constant outlet flow from a vessel",
+      "description": "Constant flow v drawn from the outlet of a vessel, which supplies the pressure through the vessel_port. Tested downstream of a constant inlet pressure and an arterial_simple vessel.",
+      "keywords": [
+        "constant flow",
+        "outlet flow",
+        "vessel",
+        "hemodynamics"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -618,9 +700,14 @@
       "module_type": "outlet_flow",
       "version": "constant_flow_port",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Constant outlet flow on a flow port",
+      "description": "Constant flow v taken on a single-variable flow_port, for closing a module's multi-port flow sum in a test network. Same CellML component as the constant inlet flow; pressure is unused.",
+      "keywords": [
+        "constant flow",
+        "flow port",
+        "outlet flow",
+        "test network"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -638,9 +725,14 @@
       "module_type": "outlet_pressure",
       "version": "constant",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Constant outlet pressure on a vessel",
+      "description": "Constant pressure P imposed at the outlet of a vessel, which supplies the flow through the vessel_port. Computes nothing alone; tested downstream of a constant inflow and a vessel.",
+      "keywords": [
+        "constant pressure",
+        "outlet pressure",
+        "vessel",
+        "hemodynamics"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -658,9 +750,14 @@
       "module_type": "voltage_change",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Prescribed membrane voltage ramp",
+      "description": "Prescribed membrane-voltage ramp, Vm = -0.08 + 0.01 t volts (from -80 mV at 10 mV/s), as a test input for voltage-dependent components. On membrane_voltage; no parameters or states.",
+      "keywords": [
+        "membrane voltage",
+        "voltage ramp",
+        "test input",
+        "electrophysiology"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -678,9 +775,14 @@
       "module_type": "zero_flow",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Zero-flow closure with pressure on a vessel port",
+      "description": "Zero flow at a vessel port that still exposes the pressure u, closing a vessel end such as a heart inlet. Provides a vessel_port (v_zero, u).",
+      "keywords": [
+        "zero flow",
+        "closed end",
+        "vessel port",
+        "heart inlet"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"

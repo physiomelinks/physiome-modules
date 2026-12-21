@@ -2,6 +2,14 @@
   {
     "module_type": "outlet_pressure",
     "module_subtype": "constant",
+    "title": "Constant outlet pressure on a vessel",
+    "description": "Constant pressure P imposed at the outlet of a vessel, which supplies the flow through the vessel_port. Computes nothing alone; tested downstream of a constant inflow and a vessel.",
+    "keywords": [
+      "constant pressure",
+      "outlet pressure",
+      "vessel",
+      "hemodynamics"
+    ],
     "module_format": "cellml",
     "component_file": "outlet_pressure_constant_modules.cellml",
     "component_type": "constant_pressure_BC_type__outlet_pressure_nn_constant",

@@ -2,6 +2,14 @@
   {
     "module_type": "outlet_flow",
     "module_subtype": "constant",
+    "title": "Constant outlet flow from a vessel",
+    "description": "Constant flow v drawn from the outlet of a vessel, which supplies the pressure through the vessel_port. Tested downstream of a constant inlet pressure and an arterial_simple vessel.",
+    "keywords": [
+      "constant flow",
+      "outlet flow",
+      "vessel",
+      "hemodynamics"
+    ],
     "module_format": "cellml",
     "component_file": "outlet_flow_constant_modules.cellml",
     "component_type": "constant_flow_BC_type__outlet_flow_nn_constant",

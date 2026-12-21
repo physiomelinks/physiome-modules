@@ -2,6 +2,14 @@
   {
     "module_type": "inlet_flow",
     "module_subtype": "constant",
+    "title": "Constant inlet flow into a vessel",
+    "description": "Constant flow v imposed at the inlet of a vessel, which supplies the pressure through the vessel_port. Tested upstream of an arterial_simple vessel draining to a constant outlet pressure.",
+    "keywords": [
+      "constant flow",
+      "inlet flow",
+      "vessel",
+      "hemodynamics"
+    ],
     "module_format": "cellml",
     "component_file": "inlet_flow_constant_modules.cellml",
     "component_type": "constant_flow_BC_type__inlet_flow_nn_constant",
