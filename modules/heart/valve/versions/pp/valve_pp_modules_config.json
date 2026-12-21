@@ -2,6 +2,15 @@
   {
     "module_type": "valve",
     "module_subtype": "pp",
+    "title": "Heart valve, Mynard 2012 pressure-driven leaflet",
+    "description": "Heart valve between two pressures with leaflet state, stenosis and regurgitation fractions and opening and closing rates. Couples through a vessel port.",
+    "keywords": [
+      "heart valve",
+      "mynard valve",
+      "valve stenosis",
+      "valve regurgitation",
+      "cardiac valve"
+    ],
     "module_format": "cellml",
     "component_file": "valve_pp_modules.cellml",
     "component_type": "valve_type",

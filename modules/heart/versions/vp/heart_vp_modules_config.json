@@ -2,6 +2,14 @@
   {
     "module_type": "heart",
     "module_subtype": "vp",
+    "title": "Four-chamber heart, fixed-period elastance (vp)",
+    "description": "Four-chamber elastance heart with Mynard valves, fixed period and no control inputs or external pressure. Couples to vessels and volume sum through vessel and volume ports.",
+    "keywords": [
+      "four-chamber heart",
+      "elastance",
+      "heart valves",
+      "fixed period"
+    ],
     "module_format": "cellml",
     "component_file": "heart_vp_modules.cellml",
     "component_type": "heart_simple",

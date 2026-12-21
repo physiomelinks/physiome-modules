@@ -2,6 +2,15 @@
   {
     "module_type": "heart",
     "module_subtype": "vp_simple_SI",
+    "title": "Four-chamber heart, simple elastance, SI-style variant",
+    "description": "Four-chamber time-varying-elastance heart in litre/kPa, with ideal-diode valves and passive atria, as heart vp_simple. Couples through vessel and volume ports.",
+    "keywords": [
+      "four-chamber heart",
+      "elastance",
+      "heart valves",
+      "ideal diode",
+      "simple heart"
+    ],
     "module_format": "cellml",
     "component_file": "heart_vp_simple_SI_modules.cellml",
     "component_type": "heart_simplesimple_type2",
