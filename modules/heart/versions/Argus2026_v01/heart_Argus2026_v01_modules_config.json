@@ -2,6 +2,14 @@
   {
     "module_type": "heart",
     "module_subtype": "Argus2026_v01",
+    "title": "Four-chamber heart, clock + chambers + valves",
+    "keywords": [
+      "four-chamber heart",
+      "cardiac clock",
+      "elastance",
+      "heart valves",
+      "circulation"
+    ],
     "module_format": "supermodule",
     "default_parameterisation": "default",
     "licence": "CC0-1.0",

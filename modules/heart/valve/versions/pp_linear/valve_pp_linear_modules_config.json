@@ -2,6 +2,14 @@
   {
     "module_type": "valve",
     "module_subtype": "pp_linear",
+    "title": "Heart valve, linearised pressure drop",
+    "description": "Heart valve with leaflet-state variables, whose pressure drop is linearised; used in the non-stiff heart. Couples through a vessel port.",
+    "keywords": [
+      "heart valve",
+      "linearised valve",
+      "non-stiff",
+      "cardiac valve"
+    ],
     "module_format": "cellml",
     "component_file": "valve_pp_linear_modules.cellml",
     "component_type": "valve_linear_type",

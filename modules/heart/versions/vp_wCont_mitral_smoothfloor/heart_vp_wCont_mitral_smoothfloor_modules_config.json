@@ -2,6 +2,15 @@
   {
     "module_type": "heart",
     "module_subtype": "vp_wCont_mitral_smoothfloor",
+    "title": "Controlled heart, mitral regurgitation, smooth period floor",
+    "description": "Heart vp_wCont_mitral with a smooth replacement of the heart-period floor max(T, T_min), with a mitral regurgitation input port. Also uses vessel, volume, pressure, period and elastance ports.",
+    "keywords": [
+      "four-chamber heart",
+      "elastance",
+      "heart valves",
+      "mitral regurgitation",
+      "smooth period floor"
+    ],
     "module_format": "cellml",
     "component_file": "heart_vp_wCont_mitral_smoothfloor_modules.cellml",
     "component_type": "heart_simple_wCont__heart_vp_wCont_mitral_smoothfloor",

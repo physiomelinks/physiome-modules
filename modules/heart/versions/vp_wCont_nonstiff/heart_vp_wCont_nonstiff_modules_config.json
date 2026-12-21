@@ -2,6 +2,15 @@
   {
     "module_type": "heart",
     "module_subtype": "vp_wCont_nonstiff",
+    "title": "Controlled heart with linearised valve losses (non-stiff)",
+    "description": "Heart vp_wCont with the valve loss B v|v| replaced by a linear resistance, tangent to it at a reference flow, to reduce stiffness. Couples through vessel, volume, pressure, period and elastance ports.",
+    "keywords": [
+      "four-chamber heart",
+      "elastance",
+      "heart valves",
+      "non-stiff",
+      "linearised valve"
+    ],
     "module_format": "cellml",
     "component_file": "heart_vp_wCont_nonstiff_modules.cellml",
     "component_type": "heart_nonstiff",

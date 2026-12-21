@@ -2,6 +2,15 @@
   {
     "module_type": "heart",
     "module_subtype": "vp_devel",
+    "title": "Four-chamber heart, patient-specific aortic valve (devel)",
+    "description": "Heart vp with a patient-specific aortic valve law based on measured valve area and saturating valve loss coefficients; marked unvalidated and cannot currently be generated. Couples through vessel and volume ports.",
+    "keywords": [
+      "four-chamber heart",
+      "elastance",
+      "heart valves",
+      "aortic valve",
+      "unvalidated"
+    ],
     "module_format": "cellml",
     "component_file": "heart_vp_devel_modules.cellml",
     "component_type": "heart_devel",

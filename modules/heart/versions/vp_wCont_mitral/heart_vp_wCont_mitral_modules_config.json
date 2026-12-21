@@ -2,6 +2,15 @@
   {
     "module_type": "heart",
     "module_subtype": "vp_wCont_mitral",
+    "title": "Controlled heart with mitral regurgitation input",
+    "description": "Heart vp_wCont with the mitral regurgitant fraction as an input through mitral_regurgitation_port, so another module can set it; at 0 it equals vp_wCont. Also uses vessel, volume, pressure, period and elastance ports.",
+    "keywords": [
+      "four-chamber heart",
+      "elastance",
+      "heart valves",
+      "mitral regurgitation",
+      "valve disease"
+    ],
     "module_format": "cellml",
     "component_file": "heart_vp_wCont_mitral_modules.cellml",
     "component_type": "heart_simple_wCont__heart_vp_wCont_mitral",

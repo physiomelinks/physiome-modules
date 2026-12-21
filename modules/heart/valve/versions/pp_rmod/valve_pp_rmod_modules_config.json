@@ -2,6 +2,13 @@
   {
     "module_type": "valve",
     "module_subtype": "pp_rmod",
+    "title": "Heart valve, modified valve loss (Rmod)",
+    "description": "Heart valve with leaflet-state variables, apparently with the modified loss B = Rmod rho/(A_eff+eps) as in heart vp_new_valve. Couples through a vessel port.",
+    "keywords": [
+      "heart valve",
+      "valve loss",
+      "cardiac valve"
+    ],
     "module_format": "cellml",
     "component_file": "valve_pp_rmod_modules.cellml",
     "component_type": "valve_rmod_type",

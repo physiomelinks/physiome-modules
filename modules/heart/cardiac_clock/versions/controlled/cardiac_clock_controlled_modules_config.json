@@ -2,6 +2,15 @@
   {
     "module_type": "cardiac_clock",
     "module_subtype": "controlled",
+    "title": "Cardiac clock with heart-period control",
+    "description": "Cardiac clock whose period takes a Delta_T from a heart-period effector; outputs cycle time, effective period and beat phase to chambers through the cardiac clock port.",
+    "keywords": [
+      "cardiac clock",
+      "heart rate",
+      "heart period",
+      "beat phase",
+      "heart rate control"
+    ],
     "module_format": "cellml",
     "component_file": "cardiac_clock_controlled_modules.cellml",
     "component_type": "cardiac_clock_controlled_type",
