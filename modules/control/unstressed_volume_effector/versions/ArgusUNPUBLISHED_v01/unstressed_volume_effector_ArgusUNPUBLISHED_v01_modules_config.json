@@ -2,6 +2,15 @@
   {
     "module_type": "unstressed_volume_effector",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Unstressed volume effector (Gee 2023)",
+    "description": "Sympathetic effector for venous unstressed volume (Gee 2023, Ursino 1998 form): log response to venous sympathetic firing above a threshold, first-order filtered, no pure delay.",
+    "keywords": [
+      "unstressed volume",
+      "venous tone",
+      "sympathetic effector",
+      "baroreflex",
+      "autonomic control"
+    ],
     "module_format": "cellml",
     "component_file": "unstressed_volume_effector_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "unstressed_volume_effector_Gee2023",

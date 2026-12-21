@@ -2,6 +2,15 @@
   {
     "module_type": "efferent_respiratory_effector",
     "module_subtype": "Albanese2016_v01",
+    "title": "Respiratory effector, additive form (Albanese 2016)",
+    "description": "Chemoreflex respiratory effector, additive form: respiratory rate and muscle pressure respond first-order to central and peripheral drives, with switched gains and time constants, then clamped.",
+    "keywords": [
+      "respiratory rate",
+      "respiratory muscle pressure",
+      "chemoreflex",
+      "ventilatory control",
+      "respiratory effector"
+    ],
     "module_format": "cellml",
     "component_file": "efferent_respiratory_effector_Albanese2016_v01_modules.cellml",
     "component_type": "efferent_respiratory_effector_type",

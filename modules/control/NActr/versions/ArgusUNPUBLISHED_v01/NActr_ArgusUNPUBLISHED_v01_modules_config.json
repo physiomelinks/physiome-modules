@@ -2,6 +2,15 @@
   {
     "module_type": "NActr",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Nucleus ambiguus, contractility population (Gee 2023)",
+    "description": "Nucleus ambiguus population controlling cardiac contractility (Gee 2023 eq. 3), an algebraic sigmoid of the NA frequency. Ports: NA frequency in, NActr frequency out.",
+    "keywords": [
+      "nucleus ambiguus",
+      "contractility",
+      "brainstem",
+      "vagal",
+      "cardiac nervous system"
+    ],
     "module_format": "cellml",
     "component_file": "NActr_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "NActr_Gee2023",

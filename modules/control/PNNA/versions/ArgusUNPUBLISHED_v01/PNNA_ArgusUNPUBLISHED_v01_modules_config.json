@@ -2,6 +2,15 @@
   {
     "module_type": "PNNA",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "ICN principal neurons, NA input (Gee 2023)",
+    "description": "Intrinsic cardiac principal neurons receiving nucleus ambiguus and LCN input (Gee 2023), with an additive vagal stimulation term. Algebraic; parameters re-identified by the author. Outputs vagal efferent firing.",
+    "keywords": [
+      "intrinsic cardiac nervous system",
+      "nucleus ambiguus",
+      "vagal efferent",
+      "vagal nerve stimulation",
+      "autonomic control"
+    ],
     "module_format": "cellml",
     "component_file": "PNNA_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "PNNA_Gee2023",

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-21T00:38:21Z",
+  "generatedAt": "2026-12-21T02:23:26Z",
   "modules": [
     {
       "id": "breathing_linear/ArgusUNPUBLISHED_v01",
@@ -2660,9 +2660,15 @@
       "module_type": "afferent_to_respiratory_efferent",
       "version": "Albanese2016_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Respiratory drive from chemoreceptors (Albanese 2016)",
+      "description": "Linear central (from arterial PCO2) and peripheral (from chemoreceptor firing rate) respiratory drives, purely algebraic. Takes chemoreceptor firing and partial pressure; outputs the efferent respiratory drives.",
+      "keywords": [
+        "respiratory drive",
+        "chemoreflex",
+        "ventilatory control",
+        "chemoreceptor",
+        "central chemoreceptor"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "albanese2016integrated",
@@ -2681,9 +2687,15 @@
       "module_type": "afferent_to_sympathetic_efferent",
       "version": "Ursino1998_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Sympathetic efferent activity, Ursino 1998",
+      "description": "Exponential map from baroreceptor and chemoreceptor firing rates to sympathetic efferent firing rate (Ursino 1998 form, no offset term). Takes baroreceptor and chemoreceptor firing rate ports; outputs sympathetic efferent firing.",
+      "keywords": [
+        "sympathetic activity",
+        "baroreflex",
+        "autonomic control",
+        "chemoreflex",
+        "efferent firing rate"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "ursino1998interaction",
@@ -2702,9 +2714,15 @@
       "module_type": "afferent_to_vagal_efferent",
       "version": "Ursino1998_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Vagal efferent activity, Ursino 1998",
+      "description": "Sigmoidal map from baroreceptor firing, plus a chemoreceptor term, to vagal efferent firing rate (Ursino 1998 with the Ursino and Magosso 2000 chemoreceptor term). Purely algebraic.",
+      "keywords": [
+        "vagal activity",
+        "parasympathetic",
+        "baroreflex",
+        "autonomic control",
+        "efferent firing rate"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "ursino1998interaction",
@@ -2723,9 +2741,15 @@
       "module_type": "ans_linear",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Linear autonomic nervous system model",
+      "description": "One linear autonomic state driven by arterial pressure and terminal O2/CO2 content; sets heart frequency and a terminal conductance change, with an optional additive drug effect. Ports: pressure, gas, drug effect, heart frequency, conductance delta.",
+      "keywords": [
+        "autonomic nervous system",
+        "baroreflex",
+        "heart rate control",
+        "chemoreflex",
+        "linear controller"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -2743,9 +2767,15 @@
       "module_type": "baroreceptor",
       "version": "Ursino1998_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Carotid baroreceptor, Ursino 1998",
+      "description": "Carotid-sinus baroreceptor afferent: a lead-lag filter of systemic pressure followed by a sigmoid giving afferent firing rate. Takes pressure and its derivative; outputs baroreceptor firing rate.",
+      "keywords": [
+        "baroreceptor",
+        "baroreflex",
+        "carotid sinus",
+        "blood pressure control",
+        "afferent firing rate"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "ursino1998interaction"
@@ -2763,9 +2793,15 @@
       "module_type": "cardiopulmonary_receptor",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Cardiopulmonary (low-pressure) receptors, Gee 2023",
+      "description": "Low-pressure receptors after Gee 2023 (from Ursino and Magosso): low-pass filter of transmural pulmonary venous pressure followed by a sigmoid giving firing rate. Takes pressure and thoracic pressure ports.",
+      "keywords": [
+        "cardiopulmonary receptor",
+        "low pressure receptor",
+        "baroreflex",
+        "afferent firing rate",
+        "autonomic control"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "gee2023closed",
@@ -2784,9 +2820,16 @@
       "module_type": "chemoreceptor",
       "version": "Ursino2000_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Peripheral chemoreceptor, Ursino 2000",
+      "description": "Carotid body chemoreceptor responding to arterial O2 and CO2 content with static and dynamic terms, each saturated and low-pass filtered, giving a chemoreceptor firing rate. Ports: gas content and CO2 derivative in, firing rate out.",
+      "keywords": [
+        "chemoreceptor",
+        "carotid body",
+        "chemoreflex",
+        "hypoxia",
+        "hypercapnia",
+        "afferent firing rate"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "ursino2000acute",
@@ -2805,9 +2848,15 @@
       "module_type": "DMV",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Dorsal motor nucleus of the vagus, Gee 2023",
+      "description": "Dorsal motor nucleus of the vagus (Gee 2023 eq. 3), an algebraic sigmoid of the summed NTS lung-stretch and cardiopulmonary outputs. Ports: NTS frequencies in, DMV frequency out.",
+      "keywords": [
+        "dorsal motor nucleus",
+        "vagus",
+        "brainstem",
+        "cardiac nervous system",
+        "autonomic control"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "gee2023closed",
@@ -2826,9 +2875,15 @@
       "module_type": "efferent_heart_elastance_effector",
       "version": "lv",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Ventricular elastance effector, left (Ursino 1998)",
+      "description": "Ursino 1998 left-ventricular Emax effector: log-law response to sympathetic firing above a threshold, first-order filtered (delay omitted). Takes sympathetic efferent firing; outputs an elastance change for the left ventricle.",
+      "keywords": [
+        "ventricular elastance",
+        "contractility",
+        "sympathetic effector",
+        "left ventricle",
+        "baroreflex"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "ursino1998interaction"
@@ -2846,9 +2901,15 @@
       "module_type": "efferent_heart_elastance_effector",
       "version": "rv",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Ventricular elastance effector, right (Ursino 1998)",
+      "description": "Ursino 1998 right-ventricular Emax effector, same law as the left-ventricular one with the right-ventricle gain. Takes sympathetic efferent firing; outputs an elastance change for the right ventricle.",
+      "keywords": [
+        "ventricular elastance",
+        "contractility",
+        "sympathetic effector",
+        "right ventricle",
+        "baroreflex"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "ursino1998interaction"
@@ -2866,9 +2927,15 @@
       "module_type": "efferent_heart_period_effector",
       "version": "Ursino1998_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Heart period effector, Ursino 1998",
+      "description": "Ursino 1998 heart-period effector: sympathetic (log law) and vagal (linear) responses, each first-order filtered and summed into a heart period change. Takes sympathetic and vagal efferent firing rates.",
+      "keywords": [
+        "heart rate control",
+        "heart period",
+        "sympathetic effector",
+        "vagal effector",
+        "baroreflex"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "ursino1998interaction"
@@ -2886,9 +2953,15 @@
       "module_type": "efferent_resistance_effector",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Resistance effector, saturating (Argus variant)",
+      "description": "Saturating resistance effector: filtered sympathetic firing above a threshold gives a fractional resistance change by Michaelis-Menten saturation rather than the Ursino logarithm. Takes sympathetic firing; outputs a resistance delta.",
+      "keywords": [
+        "vascular resistance",
+        "sympathetic effector",
+        "vasoconstriction",
+        "baroreflex",
+        "saturating response"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "ursino1998interaction",
@@ -2907,9 +2980,15 @@
       "module_type": "efferent_resistance_effector",
       "version": "Ursino1998_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Resistance effector, logarithmic (Ursino 1998)",
+      "description": "Ursino 1998 resistance effector: log-law response to sympathetic firing above a threshold, first-order filtered (delay omitted). Takes sympathetic firing; outputs a resistance delta.",
+      "keywords": [
+        "vascular resistance",
+        "sympathetic effector",
+        "vasoconstriction",
+        "baroreflex",
+        "autonomic control"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "ursino1998interaction"
@@ -2927,9 +3006,15 @@
       "module_type": "efferent_respiratory_effector",
       "version": "Albanese2016_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Respiratory effector, additive form (Albanese 2016)",
+      "description": "Chemoreflex respiratory effector, additive form: respiratory rate and muscle pressure respond first-order to central and peripheral drives, with switched gains and time constants, then clamped.",
+      "keywords": [
+        "respiratory rate",
+        "respiratory muscle pressure",
+        "chemoreflex",
+        "ventilatory control",
+        "respiratory effector"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "albanese2016integrated",
@@ -2948,9 +3033,15 @@
       "module_type": "efferent_respiratory_effector",
       "version": "GeeArgus2026_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Respiratory effector, multiplicative form (Gee/Argus 2026)",
+      "description": "Chemoreflex respiratory effector acting additively on respiratory rate and multiplicatively on muscle pressure amplitude, first-order with sign- or threshold-switched time constants, clamped outputs.",
+      "keywords": [
+        "respiratory rate",
+        "respiratory muscle pressure",
+        "chemoreflex",
+        "ventilatory control",
+        "respiratory effector"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "gee2026unpublished",
@@ -2969,9 +3060,15 @@
       "module_type": "efferent_venous_us_volume_and_compliance_effector",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Venous unstressed volume and compliance effector",
+      "description": "Saturating sympathetic effector giving changes in venous unstressed volume and compliance via two first-order filters. The spec notes a bug: the unstressed-volume delta uses the compliance gain.",
+      "keywords": [
+        "venous compliance",
+        "unstressed volume",
+        "sympathetic effector",
+        "venous tone",
+        "baroreflex"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "ursino1998interaction",
@@ -2990,9 +3087,15 @@
       "module_type": "flow_observer",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Flow observer (pass-through)",
+      "description": "Pass-through with no equations: maps a source vessel's flow to every controlled terminal via the flow feedback and feed ports, so a controller can read that flow.",
+      "keywords": [
+        "flow observer",
+        "feedback",
+        "pass-through",
+        "flow signal",
+        "controller input"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -3010,9 +3113,16 @@
       "module_type": "heart_effector",
       "version": "lv_ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Heart effector, left ventricle (Gee 2023)",
+      "description": "Contractility effector in elastance form after Gee 2023: sympathetic log response and vagal linear response, each first-order filtered, scaled into a left-ventricular Emax change.",
+      "keywords": [
+        "heart contractility",
+        "elastance",
+        "left ventricle",
+        "sympathetic",
+        "vagal",
+        "cardiac nervous system"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "gee2023closed",
@@ -3032,9 +3142,15 @@
       "module_type": "heart_effector",
       "version": "rv_ArgusUNPUBLISHED_OLD",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Heart effector, right ventricle, old (broken)",
+      "description": "Older right-ventricle effector intended as the compliance form, but its config points at the elastance module so the inverse variables have no equations and all outputs are zero.",
+      "keywords": [
+        "heart contractility",
+        "elastance",
+        "right ventricle",
+        "deprecated",
+        "cardiac nervous system"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "gee2023closed",
@@ -3054,9 +3170,16 @@
       "module_type": "heart_effector",
       "version": "rv_ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Heart effector, right ventricle (Gee 2023)",
+      "description": "Right-ventricular version of the Gee 2023 elastance-form contractility effector (scale 0.5903): sympathetic and vagal responses, each first-order filtered, give a right-ventricular Emax change.",
+      "keywords": [
+        "heart contractility",
+        "elastance",
+        "right ventricle",
+        "sympathetic",
+        "vagal",
+        "cardiac nervous system"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "gee2023closed",
@@ -3076,9 +3199,15 @@
       "module_type": "LCN",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Local circuit neurons, cardiac nervous system",
+      "description": "Local circuit neurons of the intrinsic cardiac nervous system (Gee 2023): weighted vagal, baroreceptor and cardiopulmonary inputs minus sympathetic drive, clipped and passed through a sigmoid. Algebraic; parameters re-identified by the author.",
+      "keywords": [
+        "intrinsic cardiac nervous system",
+        "local circuit neurons",
+        "vagal",
+        "autonomic control",
+        "heart rate control"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "gee2023closed",
@@ -3097,9 +3226,15 @@
       "module_type": "local_flow_control_brain",
       "version": "Ursino2000_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Local cerebral flow control, Ursino 2000",
+      "description": "Local control of cerebral vascular resistance by O2 (filtered) and CO2 (sigmoid CBF-PaCO2 relation), giving a resistance multiplier. Ports: O2 content and partial pressure in, resistance multiplier out.",
+      "keywords": [
+        "cerebral blood flow",
+        "autoregulation",
+        "local flow control",
+        "cerebrovascular resistance",
+        "co2 reactivity"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "ursino2000acute",
@@ -3118,9 +3253,15 @@
       "module_type": "local_flow_control_muscle",
       "version": "Ursino2000_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Local muscle flow control, Ursino 2000",
+      "description": "Local metabolic control of skeletal-muscle resistance by O2 (Ursino and Magosso 2000) and CO2 (Magosso and Ursino 2001), giving a resistance multiplier. Ports: O2 content and partial pressure in, multiplier out.",
+      "keywords": [
+        "skeletal muscle",
+        "local flow control",
+        "metabolic regulation",
+        "vascular resistance",
+        "co2 reactivity"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "ursino2000acute",
@@ -3139,9 +3280,15 @@
       "module_type": "lung_stretch_receptor",
       "version": "ArgusUNPUBLISHED_OLD",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Lung stretch receptor, old (threshold on lung volume)",
+      "description": "Older lung stretch receptor: first-order response to lung volume above a threshold. Parameters were TODO and proposed values were used for testing.",
+      "keywords": [
+        "lung stretch receptor",
+        "pulmonary stretch",
+        "hering-breuer",
+        "afferent firing rate",
+        "deprecated"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "gee2023closed",
@@ -3160,9 +3307,15 @@
       "module_type": "lung_stretch_receptor",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Lung stretch receptor, Gee 2023",
+      "description": "Slowly adapting lung stretch receptor (Gee 2023 eq. S.43): first-order low-pass filter of the lung stretch volume gives a firing rate. Ports: volume stretch in, lung stretch firing rate out.",
+      "keywords": [
+        "lung stretch receptor",
+        "pulmonary stretch",
+        "hering-breuer",
+        "afferent firing rate",
+        "respiration"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "gee2023closed",
@@ -3181,9 +3334,15 @@
       "module_type": "NA",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Nucleus ambiguus, Gee 2023",
+      "description": "Nucleus ambiguus (Gee 2023): summed NTS outputs, scaled by a respiratory-phase gate during inspiration (respiratory sinus arrhythmia), through an algebraic sigmoid. Ports: NTS frequencies and gating in, NA frequency out.",
+      "keywords": [
+        "nucleus ambiguus",
+        "respiratory sinus arrhythmia",
+        "brainstem",
+        "vagal",
+        "autonomic control"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "gee2023closed",
@@ -3202,9 +3361,15 @@
       "module_type": "NActr",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Nucleus ambiguus, contractility population (Gee 2023)",
+      "description": "Nucleus ambiguus population controlling cardiac contractility (Gee 2023 eq. 3), an algebraic sigmoid of the NA frequency. Ports: NA frequency in, NActr frequency out.",
+      "keywords": [
+        "nucleus ambiguus",
+        "contractility",
+        "brainstem",
+        "vagal",
+        "cardiac nervous system"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "gee2023closed",
@@ -3223,9 +3388,15 @@
       "module_type": "NTS",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Nucleus tractus solitarius, Gee 2023",
+      "description": "NTS neuronal subtypes (Gee 2023, from Park 2020): one sigmoid per afferent input (baroreceptor, lung stretch, cardiopulmonary, chemoreceptor). The chemoreceptor subtype is this library's own addition.",
+      "keywords": [
+        "nucleus tractus solitarius",
+        "brainstem",
+        "baroreflex",
+        "afferent integration",
+        "autonomic control"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "gee2023closed",
@@ -3245,9 +3416,15 @@
       "module_type": "peripheral_resistance_effector",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Peripheral resistance effector (Gee 2023)",
+      "description": "Sympathetic effector for peripheral resistance (Gee 2023, Ursino 1998 form): log response to sympathetic firing above a threshold, first-order filtered, no pure delay. Outputs a resistance delta.",
+      "keywords": [
+        "peripheral resistance",
+        "sympathetic effector",
+        "vasoconstriction",
+        "baroreflex",
+        "autonomic control"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "gee2023closed",
@@ -3267,9 +3444,15 @@
       "module_type": "pid_control",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "PID controller for vagal nerve stimulation",
+      "description": "PID controller from arterial pressure and its derivative to a nerve-stimulation frequency, saturating at a maximum and switching to high-frequency block when demand is low. Ports: pressure and derivative in, stimulation frequency out.",
+      "keywords": [
+        "pid controller",
+        "vagal nerve stimulation",
+        "blood pressure control",
+        "neuromodulation",
+        "nerve block"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -3287,9 +3470,15 @@
       "module_type": "PNDMV",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "ICN principal neurons, DMV input (Gee 2023)",
+      "description": "Intrinsic cardiac neurons receiving DMV input (Gee 2023): sigmoid of DMV, NActr and LCN inputs, then a first-order (muscarinic) filter. Parameters re-identified by the author. Outputs filtered vagal efferent firing.",
+      "keywords": [
+        "intrinsic cardiac nervous system",
+        "dorsal motor nucleus",
+        "vagal efferent",
+        "muscarinic",
+        "autonomic control"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "gee2023closed",
@@ -3308,9 +3497,15 @@
       "module_type": "PNNA",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "ICN principal neurons, NA input (Gee 2023)",
+      "description": "Intrinsic cardiac principal neurons receiving nucleus ambiguus and LCN input (Gee 2023), with an additive vagal stimulation term. Algebraic; parameters re-identified by the author. Outputs vagal efferent firing.",
+      "keywords": [
+        "intrinsic cardiac nervous system",
+        "nucleus ambiguus",
+        "vagal efferent",
+        "vagal nerve stimulation",
+        "autonomic control"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "gee2023closed",
@@ -3329,9 +3524,15 @@
       "module_type": "pressure_observer",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Pressure observer (pass-through)",
+      "description": "Pass-through with no equations: maps a source vessel's pressure to every controlled terminal via the pressure feedback and feed ports, so a controller can read that pressure.",
+      "keywords": [
+        "pressure observer",
+        "feedback",
+        "pass-through",
+        "pressure signal",
+        "controller input"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -3349,9 +3550,15 @@
       "module_type": "sympathetic_afferent",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Sympathetic afferent integration (Gee 2023)",
+      "description": "Linear integration of baroreceptor, lung stretch and cardiopulmonary firing into sympathetic drive for heart, peripheral circulation and veins (Gee 2023 S.46-S.48). Algebraic.",
+      "keywords": [
+        "sympathetic afferent",
+        "baroreflex",
+        "autonomic control",
+        "afferent integration",
+        "lung stretch"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "gee2023closed",
@@ -3371,9 +3578,15 @@
       "module_type": "sympathetic_efferent",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Sympathetic efferent maps (Gee 2023)",
+      "description": "Static exponential maps from sympathetic afferent drive to sympathetic efferent firing for heart, peripheral circulation and veins (Gee 2023 S.49-S.51, Ursino 1998 form). Algebraic and monotonically decreasing.",
+      "keywords": [
+        "sympathetic efferent",
+        "baroreflex",
+        "autonomic control",
+        "efferent firing rate",
+        "heart rate control"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "gee2023closed",
@@ -3393,9 +3606,15 @@
       "module_type": "unstressed_volume_effector",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Unstressed volume effector (Gee 2023)",
+      "description": "Sympathetic effector for venous unstressed volume (Gee 2023, Ursino 1998 form): log response to venous sympathetic firing above a threshold, first-order filtered, no pure delay.",
+      "keywords": [
+        "unstressed volume",
+        "venous tone",
+        "sympathetic effector",
+        "baroreflex",
+        "autonomic control"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "gee2023closed",

@@ -2,6 +2,15 @@
   {
     "module_type": "sympathetic_efferent",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Sympathetic efferent maps (Gee 2023)",
+    "description": "Static exponential maps from sympathetic afferent drive to sympathetic efferent firing for heart, peripheral circulation and veins (Gee 2023 S.49-S.51, Ursino 1998 form). Algebraic and monotonically decreasing.",
+    "keywords": [
+      "sympathetic efferent",
+      "baroreflex",
+      "autonomic control",
+      "efferent firing rate",
+      "heart rate control"
+    ],
     "module_format": "cellml",
     "component_file": "sympathetic_efferent_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "sympathetic_efferent_Gee2023",
