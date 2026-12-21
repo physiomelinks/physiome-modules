@@ -2,6 +2,15 @@
   {
     "module_type": "local_flow_control_muscle",
     "module_subtype": "Ursino2000_v01",
+    "title": "Local muscle flow control, Ursino 2000",
+    "description": "Local metabolic control of skeletal-muscle resistance by O2 (Ursino and Magosso 2000) and CO2 (Magosso and Ursino 2001), giving a resistance multiplier. Ports: O2 content and partial pressure in, multiplier out.",
+    "keywords": [
+      "skeletal muscle",
+      "local flow control",
+      "metabolic regulation",
+      "vascular resistance",
+      "co2 reactivity"
+    ],
     "module_format": "cellml",
     "component_file": "local_flow_control_muscle_Ursino2000_v01_modules.cellml",
     "component_type": "local_flow_control_muscle_type",

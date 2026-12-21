@@ -2,6 +2,15 @@
   {
     "module_type": "sympathetic_afferent",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Sympathetic afferent integration (Gee 2023)",
+    "description": "Linear integration of baroreceptor, lung stretch and cardiopulmonary firing into sympathetic drive for heart, peripheral circulation and veins (Gee 2023 S.46-S.48). Algebraic.",
+    "keywords": [
+      "sympathetic afferent",
+      "baroreflex",
+      "autonomic control",
+      "afferent integration",
+      "lung stretch"
+    ],
     "module_format": "cellml",
     "component_file": "sympathetic_afferent_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "sympathetic_afferent_Gee2023",

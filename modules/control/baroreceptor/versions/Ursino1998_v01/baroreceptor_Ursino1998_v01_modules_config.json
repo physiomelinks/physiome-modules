@@ -2,6 +2,15 @@
   {
     "module_type": "baroreceptor",
     "module_subtype": "Ursino1998_v01",
+    "title": "Carotid baroreceptor, Ursino 1998",
+    "description": "Carotid-sinus baroreceptor afferent: a lead-lag filter of systemic pressure followed by a sigmoid giving afferent firing rate. Takes pressure and its derivative; outputs baroreceptor firing rate.",
+    "keywords": [
+      "baroreceptor",
+      "baroreflex",
+      "carotid sinus",
+      "blood pressure control",
+      "afferent firing rate"
+    ],
     "module_format": "cellml",
     "component_file": "baroreceptor_Ursino1998_v01_modules.cellml",
     "component_type": "baroreceptor_type",

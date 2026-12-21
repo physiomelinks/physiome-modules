@@ -2,6 +2,16 @@
   {
     "module_type": "chemoreceptor",
     "module_subtype": "Ursino2000_v01",
+    "title": "Peripheral chemoreceptor, Ursino 2000",
+    "description": "Carotid body chemoreceptor responding to arterial O2 and CO2 content with static and dynamic terms, each saturated and low-pass filtered, giving a chemoreceptor firing rate. Ports: gas content and CO2 derivative in, firing rate out.",
+    "keywords": [
+      "chemoreceptor",
+      "carotid body",
+      "chemoreflex",
+      "hypoxia",
+      "hypercapnia",
+      "afferent firing rate"
+    ],
     "module_format": "cellml",
     "component_file": "chemoreceptor_Ursino2000_v01_modules.cellml",
     "component_type": "chemoreceptor_type",
