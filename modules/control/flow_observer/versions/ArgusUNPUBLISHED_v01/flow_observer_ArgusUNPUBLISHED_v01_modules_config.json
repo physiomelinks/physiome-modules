@@ -2,6 +2,15 @@
   {
     "module_type": "flow_observer",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Flow observer (pass-through)",
+    "description": "Pass-through with no equations: maps a source vessel's flow to every controlled terminal via the flow feedback and feed ports, so a controller can read that flow.",
+    "keywords": [
+      "flow observer",
+      "feedback",
+      "pass-through",
+      "flow signal",
+      "controller input"
+    ],
     "module_format": "cellml",
     "component_file": "flow_observer_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "f_observer_type",

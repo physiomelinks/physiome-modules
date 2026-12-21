@@ -2,6 +2,15 @@
   {
     "module_type": "efferent_respiratory_effector",
     "module_subtype": "GeeArgus2026_v01",
+    "title": "Respiratory effector, multiplicative form (Gee/Argus 2026)",
+    "description": "Chemoreflex respiratory effector acting additively on respiratory rate and multiplicatively on muscle pressure amplitude, first-order with sign- or threshold-switched time constants, clamped outputs.",
+    "keywords": [
+      "respiratory rate",
+      "respiratory muscle pressure",
+      "chemoreflex",
+      "ventilatory control",
+      "respiratory effector"
+    ],
     "module_format": "cellml",
     "component_file": "efferent_respiratory_effector_GeeArgus2026_v01_modules.cellml",
     "component_type": "efferent_respiratory_effector_Gee_Argus_2026_type",

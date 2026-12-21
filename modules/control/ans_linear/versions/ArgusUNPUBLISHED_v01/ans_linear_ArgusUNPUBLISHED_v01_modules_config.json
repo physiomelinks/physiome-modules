@@ -2,6 +2,15 @@
   {
     "module_type": "ans_linear",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Linear autonomic nervous system model",
+    "description": "One linear autonomic state driven by arterial pressure and terminal O2/CO2 content; sets heart frequency and a terminal conductance change, with an optional additive drug effect. Ports: pressure, gas, drug effect, heart frequency, conductance delta.",
+    "keywords": [
+      "autonomic nervous system",
+      "baroreflex",
+      "heart rate control",
+      "chemoreflex",
+      "linear controller"
+    ],
     "module_format": "cellml",
     "component_file": "ans_linear_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "ans_linear_ArgusUNPUBLISHED_v01",

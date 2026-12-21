@@ -2,6 +2,15 @@
   {
     "module_type": "PNDMV",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "ICN principal neurons, DMV input (Gee 2023)",
+    "description": "Intrinsic cardiac neurons receiving DMV input (Gee 2023): sigmoid of DMV, NActr and LCN inputs, then a first-order (muscarinic) filter. Parameters re-identified by the author. Outputs filtered vagal efferent firing.",
+    "keywords": [
+      "intrinsic cardiac nervous system",
+      "dorsal motor nucleus",
+      "vagal efferent",
+      "muscarinic",
+      "autonomic control"
+    ],
     "module_format": "cellml",
     "component_file": "PNDMV_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "PNDMV_Gee2023",
