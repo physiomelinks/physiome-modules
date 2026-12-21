@@ -2,6 +2,14 @@
   {
     "module_type": "heart",
     "module_subtype": "vp_wCont_smoothfloor",
+    "title": "Controlled heart with smooth period floor (wCont)",
+    "description": "Four-chamber controlled elastance heart (as vp_wCont) with a smooth heart-period floor. Couples through vessel, volume, pressure, period and elastance delta ports.",
+    "keywords": [
+      "four-chamber heart",
+      "elastance",
+      "heart valves",
+      "smooth period floor"
+    ],
     "module_format": "cellml",
     "component_file": "heart_vp_wCont_smoothfloor_modules.cellml",
     "component_type": "heart_simple_wCont_smoothfloor",

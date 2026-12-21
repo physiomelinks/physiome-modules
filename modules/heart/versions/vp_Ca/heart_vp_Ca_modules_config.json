@@ -2,6 +2,14 @@
   {
     "module_type": "heart",
     "module_subtype": "vp_Ca",
+    "title": "Four-chamber heart, vp without unused variable (Ca)",
+    "description": "Same equations as heart vp without its unused sum variable q; results are identical to vp. Despite the name it has no calcium input. Couples through vessel and volume ports.",
+    "keywords": [
+      "four-chamber heart",
+      "elastance",
+      "heart valves",
+      "simple heart"
+    ],
     "module_format": "cellml",
     "component_file": "heart_vp_Ca_modules.cellml",
     "component_type": "heart_Ca_input",
