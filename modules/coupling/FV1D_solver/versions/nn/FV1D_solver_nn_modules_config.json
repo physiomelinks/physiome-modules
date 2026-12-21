@@ -2,6 +2,15 @@
   {
     "module_type": "FV1D_solver",
     "module_subtype": "nn",
+    "title": "1D finite-volume solver process (Muller)",
+    "description": "The 1D finite-volume (Muller) solver as a separate process running beside the generated C++ 0D model, exchanging data over named pipes. No equations or ports.",
+    "keywords": [
+      "1d solver",
+      "finite volume",
+      "multiscale",
+      "named pipes",
+      "wave propagation"
+    ],
     "module_format": "external_api",
     "component_file": "FV1D_solver_nn_modules.cellml",
     "component_type": "Muller_1d__FV1D_solver_nn",
