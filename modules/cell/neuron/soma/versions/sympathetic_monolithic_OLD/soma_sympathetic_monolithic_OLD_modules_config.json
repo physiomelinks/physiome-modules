@@ -2,6 +2,15 @@
   {
     "module_type": "soma",
     "module_subtype": "sympathetic_monolithic_OLD",
+    "title": "Sympathetic soma, original built-in (OLD)",
+    "description": "The original circulatory_autogen built-in SN_soma of SN_simple, kept unchanged as the starting point before review. Couples to the axon through VI_port and takes a stimulus current.",
+    "keywords": [
+      "sympathetic neuron",
+      "soma",
+      "neuron",
+      "ion channels",
+      "legacy model"
+    ],
     "module_format": "cellml",
     "component_file": "soma_sympathetic_monolithic_OLD_modules.cellml",
     "component_type": "SN_soma_OLD",

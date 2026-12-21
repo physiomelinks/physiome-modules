@@ -2,6 +2,16 @@
   {
     "module_type": "polysaccharide_hydrolase",
     "module_subtype": "surface_ArgusUNPUBLISHED_v01",
+    "title": "Surface polysaccharide hydrolase (alpha-amylase)",
+    "description": "A lipid-anchored alpha-amylase on the cell surface (like SusG of the Bacteroides starch utilisation system) that hydrolyses polymer outside the cell. Copy number follows expression from its protein_pool.",
+    "keywords": [
+      "polysaccharide hydrolase",
+      "amylase",
+      "starch",
+      "extracellular digestion",
+      "bacteria",
+      "adaptive cell"
+    ],
     "module_format": "cellml",
     "component_file": "polysaccharide_hydrolase_surface_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "polysaccharide_hydrolase_surface",

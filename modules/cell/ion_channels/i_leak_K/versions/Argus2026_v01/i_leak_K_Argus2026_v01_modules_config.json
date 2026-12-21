@@ -2,6 +2,15 @@
   {
     "module_type": "i_leak_K",
     "module_subtype": "Argus2026_v01",
+    "title": "K leak current, sympathetic neuron soma",
+    "description": "Ohmic background potassium leak i = g (V - E_K) of the sympathetic-neuron soma; its flux goes to the soma's K balance. Couples to E_K, K flux, voltage and membrane area.",
+    "keywords": [
+      "potassium leak",
+      "leak current",
+      "background current",
+      "sympathetic neuron",
+      "ion channel"
+    ],
     "module_format": "cellml",
     "component_file": "i_leak_K_Argus2026_v01_modules.cellml",
     "component_type": "i_leak_K_SN",

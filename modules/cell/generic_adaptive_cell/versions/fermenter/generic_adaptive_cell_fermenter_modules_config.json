@@ -2,6 +2,16 @@
   {
     "module_type": "generic_adaptive_cell",
     "module_subtype": "fermenter",
+    "title": "Adaptive cell: fermenter prokaryote",
+    "keywords": [
+      "adaptive cell",
+      "fermentation",
+      "prokaryote",
+      "proton pump",
+      "glucose transport",
+      "cell model",
+      "adaptordeity"
+    ],
     "module_format": "supermodule",
     "default_parameterisation": "default",
     "licence": "CC0-1.0",

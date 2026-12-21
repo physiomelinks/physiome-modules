@@ -2,6 +2,16 @@
   {
     "module_type": "soma",
     "module_subtype": "sympathetic_monolithic_v01",
+    "title": "Sympathetic neuron soma, monolithic single model",
+    "description": "Sympathetic stellate-ganglion neuron soma (SN_simple) in one model: Na, L-type Ca, Kv, BK, SK and M currents, NCX, Na/K pump, leaks, four-compartment Ca and Na/K concentrations. Couples to the axon via VI_port.",
+    "keywords": [
+      "sympathetic neuron",
+      "soma",
+      "stellate ganglion",
+      "ion channels",
+      "calcium handling",
+      "neuron"
+    ],
     "module_format": "cellml",
     "component_file": "soma_sympathetic_monolithic_v01_modules.cellml",
     "component_type": "SN_soma",

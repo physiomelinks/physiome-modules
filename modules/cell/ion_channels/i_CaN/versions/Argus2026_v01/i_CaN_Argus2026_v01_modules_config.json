@@ -2,6 +2,16 @@
   {
     "module_type": "i_CaN",
     "module_subtype": "Argus2026_v01",
+    "title": "N-type Ca current, sympathetic neuron varicosity",
+    "description": "Ohmic N-type (CaV2.2) calcium current of the sympathetic-neuron varicosity, with Belluzzi & Sacchi-type gating. Couples to voltage, Ca potential, membrane area and the Ca flux.",
+    "keywords": [
+      "n-type calcium channel",
+      "cav2.2",
+      "calcium current",
+      "sympathetic neuron",
+      "varicosity",
+      "ion channel"
+    ],
     "module_format": "cellml",
     "component_file": "i_CaN_Argus2026_v01_modules.cellml",
     "component_type": "i_CaN_SN",

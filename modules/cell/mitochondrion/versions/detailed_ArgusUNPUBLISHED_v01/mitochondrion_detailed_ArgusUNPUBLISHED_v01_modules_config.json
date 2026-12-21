@@ -2,6 +2,16 @@
   {
     "module_type": "mitochondrion",
     "module_subtype": "detailed_ArgusUNPUBLISHED_v01",
+    "title": "Mitochondrion, pyruvate to CO2 with oxphos (bond graph)",
+    "description": "A mitochondrion as a bond graph: pyruvate and phosphate carriers, pyruvate dehydrogenase, TCA cycle, complexes I-IV, ubiquinone and cytochrome c, ATP synthase, adenine nucleotide translocase and proton leak. Couples to cytosol_metabolites.",
+    "keywords": [
+      "mitochondria",
+      "tca cycle",
+      "oxidative phosphorylation",
+      "electron transport chain",
+      "atp synthase",
+      "bond graph"
+    ],
     "module_format": "cellml",
     "component_file": "mitochondrion_detailed_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "mitochondrion_detailed",

@@ -2,6 +2,16 @@
   {
     "module_type": "i_leak_K",
     "module_subtype": "adaptive_ArgusUNPUBLISHED_v01",
+    "title": "K leak current, adaptive cell (Trk-type uptake)",
+    "description": "Ohmic K leak scaled by a protein expression input, for the generic adaptive cell; here the Trk K+ uptake channel of the fermenter. Couples to E_K, K flux, voltage, membrane area and protein expression.",
+    "keywords": [
+      "potassium leak",
+      "leak current",
+      "trk",
+      "adaptive cell",
+      "protein expression",
+      "bacteria"
+    ],
     "module_format": "cellml",
     "component_file": "i_leak_K_adaptive_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "i_leak_K_adaptive",

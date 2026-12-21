@@ -2,6 +2,15 @@
   {
     "module_type": "i_NaCa",
     "module_subtype": "Paci2013_v01",
+    "title": "Na/Ca exchanger I_NaCa, hiPSC-CM (Paci 2013)",
+    "description": "Na/Ca exchanger current I_NaCa (Luo-Rudy / ten Tusscher form) of the ventricular-like hiPSC-cardiomyocyte model of Paci 2013. Algebraic; takes internal Ca and Na and voltage as inputs.",
+    "keywords": [
+      "na/ca exchanger",
+      "ncx",
+      "calcium extrusion",
+      "ipsc cardiomyocyte",
+      "ion transporter"
+    ],
     "module_format": "cellml",
     "component_file": "i_NaCa_Paci2013_v01_modules.cellml",
     "component_type": "i_NaCa_Paci_2013",

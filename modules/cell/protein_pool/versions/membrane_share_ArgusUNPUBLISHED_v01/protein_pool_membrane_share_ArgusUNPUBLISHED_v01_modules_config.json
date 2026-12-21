@@ -2,6 +2,15 @@
   {
     "module_type": "protein_pool",
     "module_subtype": "membrane_share_ArgusUNPUBLISHED_v01",
+    "title": "Protein pool, membrane protein by share of ceiling",
+    "description": "Protein pool for a membrane protein whose target is set as a share (0 to 1) of the membrane's protein-area ceiling, a fixed fraction of the cell surface. Couples to protein synthesis, expression and membrane_ceiling ports.",
+    "keywords": [
+      "protein expression",
+      "protein pool",
+      "membrane protein",
+      "adaptive cell",
+      "membrane area"
+    ],
     "module_format": "cellml",
     "component_file": "protein_pool_membrane_share_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "protein_pool_membrane_share",

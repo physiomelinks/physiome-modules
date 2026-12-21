@@ -2,6 +2,15 @@
   {
     "module_type": "i_CaL",
     "module_subtype": "Paci2013_v01",
+    "title": "L-type Ca current, hiPSC-CM (Paci 2013)",
+    "description": "L-type calcium current (GHK form) of the ventricular-like hiPSC-cardiomyocyte model of Paci 2013, gated by d, f1, f2 and fCa. Takes the four gate values, internal Ca and voltage as inputs.",
+    "keywords": [
+      "l-type calcium channel",
+      "calcium current",
+      "ipsc cardiomyocyte",
+      "ion channel",
+      "ghk"
+    ],
     "module_format": "cellml",
     "component_file": "i_CaL_Paci2013_v01_modules.cellml",
     "component_type": "i_CaL_Paci_2013",

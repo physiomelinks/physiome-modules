@@ -2,6 +2,15 @@
   {
     "module_type": "i_Na_j_gate",
     "module_subtype": "Paci2013_v01",
+    "title": "I_Na slow inactivation j gate, hiPSC-CM (Paci 2013)",
+    "description": "The I_Na slow inactivation gate j of the Paci 2013 hiPSC-cardiomyocyte model, a first-order gate relaxing to its voltage-dependent steady state. Couples to membrane voltage.",
+    "keywords": [
+      "sodium channel",
+      "gating variable",
+      "action potential",
+      "ipsc cardiomyocyte",
+      "ion channel gate"
+    ],
     "module_format": "cellml",
     "component_file": "i_Na_j_gate_Paci2013_v01_modules.cellml",
     "component_type": "i_Na_j_gate_Paci_2013",

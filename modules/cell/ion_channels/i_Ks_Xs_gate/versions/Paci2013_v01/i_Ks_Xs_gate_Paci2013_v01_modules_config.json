@@ -2,6 +2,15 @@
   {
     "module_type": "i_Ks_Xs_gate",
     "module_subtype": "Paci2013_v01",
+    "title": "I_Ks activation Xs gate, hiPSC-CM (Paci 2013)",
+    "description": "Activation gate Xs of I_Ks in the Paci 2013 hiPSC-cardiomyocyte model, relaxing to a voltage-dependent steady state. Couples to membrane voltage.",
+    "keywords": [
+      "delayed rectifier",
+      "iks",
+      "gating variable",
+      "ipsc cardiomyocyte",
+      "ion channel gate"
+    ],
     "module_format": "cellml",
     "component_file": "i_Ks_Xs_gate_Paci2013_v01_modules.cellml",
     "component_type": "i_Ks_Xs_gate_Paci_2013",

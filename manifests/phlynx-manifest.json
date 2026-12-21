@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-21T03:32:00Z",
+  "generatedAt": "2026-12-21T04:58:46Z",
   "modules": [
     {
       "id": "breathing_linear/ArgusUNPUBLISHED_v01",
@@ -736,9 +736,17 @@
       "module_type": "biosynthesis",
       "version": "adaptive_ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Biosynthesis and upkeep costs, adaptive fermenter cell",
+      "description": "ATP cost of mRNA, membrane lipid and ribosome upkeep in an adaptive cell; unpaid upkeep damages the envelope and loses ribosomes. Couples to ATP hydrolysis, membrane area, ribosome upkeep, glycogen store and growth ports.",
+      "keywords": [
+        "biosynthesis",
+        "atp cost",
+        "maintenance energy",
+        "lipid turnover",
+        "mrna turnover",
+        "ribosomes",
+        "cell growth"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -756,9 +764,15 @@
       "module_type": "Ca_handling",
       "version": "adaptive_ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Cytosolic calcium, prokaryote (fermenter) cell",
+      "description": "Cytosolic Ca of a cell without an ER: one free Ca pool with a fixed buffer, driven by the summed Ca flux. Stiff (buffer equilibrates in about 1 us). Couples to Ca_flux, compartment_volume and internal_Ca ports.",
+      "keywords": [
+        "calcium handling",
+        "calcium buffer",
+        "prokaryote",
+        "cytosolic calcium",
+        "adaptive cell"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -776,9 +790,16 @@
       "module_type": "Ca_handling",
       "version": "cardiomyocyte_Paci2013_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Calcium handling, Paci 2013 hiPSC cardiomyocyte",
+      "description": "Paci 2013 intracellular Ca handling: cytosolic and SR Ca with rapid buffering, SERCA uptake, release gated by the L-type d gate, and leak. Couples to the L-type, NCX, PMCA and background Ca currents and the membrane voltage.",
+      "keywords": [
+        "calcium handling",
+        "cardiomyocyte",
+        "hipsc-cm",
+        "sarcoplasmic reticulum",
+        "serca",
+        "calcium dynamics"
+      ],
       "licence": "CC-BY-4.0",
       "required_citations": [
         "paci2013computational"
@@ -796,9 +817,17 @@
       "module_type": "Ca_handling",
       "version": "SN_soma_Argus2026_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Four-compartment calcium, sympathetic neuron soma",
+      "description": "Four-compartment Ca of the sympathetic-neuron soma: sub-membrane shell, bulk, pre-ER and ER, with fixed buffers, SERCA, leak and diffusion. Receives channel Ca flux and ER release (IP3R, RyR) via its ports.",
+      "keywords": [
+        "calcium handling",
+        "sympathetic neuron",
+        "soma",
+        "endoplasmic reticulum",
+        "calcium buffer",
+        "serca",
+        "neuron"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026sympathetic",
@@ -818,9 +847,16 @@
       "module_type": "Ca_handling",
       "version": "SN_varicosity_Argus2026_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Four-compartment calcium, sympathetic varicosity",
+      "description": "Ca handling of a sympathetic-neuron varicosity: sub-membrane and bulk cytosol, pre-ER and ER, fixed buffer, SERCA and leak; also gives E_Ca. Like the soma version except the ER leak enters the sub-membrane pool.",
+      "keywords": [
+        "calcium handling",
+        "sympathetic neuron",
+        "varicosity",
+        "endoplasmic reticulum",
+        "calcium buffer",
+        "neuron"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026sympathetic",
@@ -839,9 +875,17 @@
       "module_type": "cardiomyocyte",
       "version": "SAN_Severi2012_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Sinoatrial node cell, Severi 2012 rabbit",
+      "description": "Severi, Fantini, Charawi and DiFrancesco 2012 rabbit sino-atrial node pacemaker cell, a 33-state model with If, INa, ICaL, ICaT, Ito, IKr, IKs, IKACh and SR Ca release. Takes ACh concentration; outputs membrane voltage.",
+      "keywords": [
+        "sinoatrial node",
+        "pacemaker",
+        "cardiac cell",
+        "rabbit",
+        "action potential",
+        "acetylcholine",
+        "cardiomyocyte"
+      ],
       "licence": "CC-BY-4.0",
       "required_citations": [
         "severi2012updated",
@@ -860,9 +904,17 @@
       "module_type": "energy_metabolism",
       "version": "adaptive_ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Fermenter cytosol energy metabolism (bond graph)",
+      "description": "Cytosol of a fermenting prokaryote-grade cell as a concentration-form bond graph: glucose, lactate, ATP, ADP and Pi stores joined by homolactic glycolysis reactions, with maintenance ATPase and glycogen coupling.",
+      "keywords": [
+        "energy metabolism",
+        "glycolysis",
+        "bond graph",
+        "fermentation",
+        "atp",
+        "lactate",
+        "prokaryote"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished",
@@ -881,9 +933,16 @@
       "module_type": "energy_metabolism",
       "version": "mitochondrial_ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Energy metabolism with mitochondria, well-mixed volume",
+      "description": "Local energy metabolism kinetics of a well-mixed volume (cell, part of one, or tissue) with mitochondria, for later stages of AdaptOrDeity. Reads O2, glucose, lactate and CO2 pools and temperature through exchange ports.",
+      "keywords": [
+        "energy metabolism",
+        "mitochondria",
+        "oxidative phosphorylation",
+        "atp",
+        "oxygen consumption",
+        "lactate"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -901,9 +960,16 @@
       "module_type": "expression_regulation",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Metabolite-driven expression regulation, stringent",
+      "description": "A simplified stringent response: falling metabolites lower an adaptive cell's protein expression, growth and maintenance targets, as in bacteria cutting ribosome synthesis when energy and carbon fall. Reads metabolite levels and internal H.",
+      "keywords": [
+        "stringent response",
+        "gene expression",
+        "growth regulation",
+        "ribosome synthesis",
+        "adaptive cell",
+        "metabolite sensing"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -921,9 +987,17 @@
       "module_type": "generic_adaptive_cell",
       "version": "empty_membrane",
       "format": "supermodule",
-      "title": "",
+      "title": "Adaptive cell base: general mechanisms, no transporters",
       "description": "The base of every AdaptOrDeity cell: the general mechanisms with no transport proteins. A ~2 um disc of membrane (membrane_potential adaptive: capacitor, disc geometry) around a cytosol (energy_metabolism adaptive: bond-graph glycolysis, maintenance ATPase and glycogen), its Na+/K+ (ion_concentrations SN_soma_Argus2026_v01), Ca2+ (Ca_handling adaptive, fixed buffer) and H+ (H_handling adaptive, buffered, pH and E_H) pools, the passive leaks of a lipid membrane (i_leak_Na, i_leak_Ca, i_leak_H), biosynthesis (RNA and lipids, damage and repair, growth towards a daughter), the ribosomes (lost when their upkeep goes unpaid, rebuilt at de novo cost; protein synthesis builds in proportion to them), protein synthesis (protein_expression adaptive), its regulation by falling ATP, G6P, glucose and pH (expression_regulation: every pool's target, growth, and the maintenance: protein synthesis, RNA and lipid upkeep, repair and the maintenance ATPase, each switched on by the game, all off by default) and two protein_pools every cell has: the proteome (ribosomal, nucleoid and other unmodelled proteins) and the glycolytic enzymes (scaling V_gly). Its default values are the fermenter cell's, so a cell type that adds its proteins starts calibrated; alone it has no carriers or pumps, so it runs down (its glucose is spent and its gradients leak away). Cell types extend it: fermenter (generic_adaptive_cell fermenter); later bases add the proteins a class shares (an animal cell: the Na+/K+-ATPase, NCX, ...).",
-      "keywords": [],
+      "keywords": [
+        "adaptive cell",
+        "cell model",
+        "membrane potential",
+        "ion concentrations",
+        "energy metabolism",
+        "protein synthesis",
+        "adaptordeity"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -939,9 +1013,17 @@
       "module_type": "generic_adaptive_cell",
       "version": "fermenter",
       "format": "supermodule",
-      "title": "",
+      "title": "Adaptive cell: fermenter prokaryote",
       "description": "AdaptOrDeity's starting organism: generic_adaptive_cell empty_membrane plus the proteins of a ~2 um prokaryote in a Proterozoic sea (pH 7.3) that makes its ATP by homolactic fermentation and spends a quarter of it on an F1Fo H+-ATPase, which pumps protons out and so powers the membrane potential and the other ion gradients. Each protein is a protein_pool (its expression, costs, daughter share and membrane area) and the module it scales: i_flagellum (i_H_flagellum MotAB: the proton-driven flagellar motor; one flagellum at start), i_H_ATPase (FoF1, 10/3 H+ per ATP), i_NaH (NhaA, 2 H+ in per Na+ out), i_KH (KefC, K+/H+), i_K_Trk (i_leak_K adaptive as the Trk K+ uptake channel), i_NaCa (adaptive; archaeal NCX_Mj is the prokaryotic equivalent) and membrane_face (cell_membrane_face adaptive: the Glf glucose facilitator and a lactate-/H+ symporter). The default instance is an exact steady state at -105 mV and pH 7.6 with total ATP turnover equal to Lynch & Marinov's maintenance cost at 20 C. hydrolase (polysaccharide_hydrolase surface: a lipid-anchored alpha-amylase) gives the game the cell's capacity to dissolve food polymer, V_hydrolysis_max, and its K_m_poly: the game releases the glucose outside the cell, where the carriers take it up. The membrane proteins' pools (protein_pool membrane_share) take their target as a share s_target of the membrane's protein ceiling (protein's A_protein_max), each at its share at rest; the game keeps the shares, with the flagella's (pool_Flagellum share: s_unit, the motor's stator ring and basal body, per flagellum), summing to at most 1. Three glucose carriers the game unlocks after level 1 sit beside Glf with their pools at 0 (m_init and s_target 0), so the level-1 cell is unchanged until the game sets a share: glc_PTS (glucose_carrier PTS: the phosphotransferase system, Km 5 uM, delivering glucose 6-phosphate for one PEP charged as one ATP, so 2 ATP net per glucose), glc_ABC (glucose_carrier ATP: binding-protein importer, Km 0.5 uM, 2 ATP per glucose, 0 net) and glc_GalP (glucose_carrier H_symport: Km 0.1 mM, one H+ per glucose, about 1.7 ATP net once the H+-ATPase pumps it out). Each takes its medium glucose from its own C_glc_e parameter, set to the same value as membrane_face's.",
-      "keywords": [],
+      "keywords": [
+        "adaptive cell",
+        "fermentation",
+        "prokaryote",
+        "proton pump",
+        "glucose transport",
+        "cell model",
+        "adaptordeity"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -957,9 +1039,16 @@
       "module_type": "gluconeogenesis",
       "version": "detailed_ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Gluconeogenesis bypass steps (bond graph)",
+      "description": "Gluconeogenic steps glycolysis cannot reverse (fructose 1,6-bisphosphatase, glucose 6-phosphatase) and glycerol's entry, from the designer's CarbohydrateMetabolism.cellml. Couples to the cytosol_metabolites port.",
+      "keywords": [
+        "gluconeogenesis",
+        "bond graph",
+        "carbohydrate metabolism",
+        "fructose bisphosphatase",
+        "glucose 6-phosphatase",
+        "glycerol"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -977,9 +1066,16 @@
       "module_type": "glycogen",
       "version": "detailed_ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Glycogen store, bacterial ADP-glucose route",
+      "description": "The glycogen store step by step by the bacterial ADP-glucose route (GlgC, GlgA, GlgP): phosphoglucomutase, ADP-glucose pyrophosphorylase, glycogen synthase, pyrophosphatase and phosphorylase. Couples to the cytosol_metabolites port.",
+      "keywords": [
+        "glycogen",
+        "glycogen synthesis",
+        "glycogenolysis",
+        "carbohydrate metabolism",
+        "bond graph",
+        "bacteria"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -997,9 +1093,16 @@
       "module_type": "glycolysis",
       "version": "detailed_ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Glycolysis to lactate, step-by-step bond graph",
+      "description": "Glycolysis from glucose to lactate (homolactic fermentation) as a bond graph: metabolites as stores, enzymes as reactions, each balanced in C, H, O, N, P and charge. Couples to the cytosol_metabolites port.",
+      "keywords": [
+        "glycolysis",
+        "bond graph",
+        "fermentation",
+        "lactate",
+        "carbohydrate metabolism",
+        "enzyme kinetics"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -1017,9 +1120,16 @@
       "module_type": "H_handling",
       "version": "adaptive_ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Cytosolic protons and pH buffering, prokaryote cell",
+      "description": "Cytosolic H+ of a prokaryote: free protons with a fixed linear buffer in rapid equilibrium, changed by membrane H+ flux and reaction proton production. Gives pH and the H+ Nernst potential.",
+      "keywords": [
+        "ph",
+        "proton",
+        "h+ buffering",
+        "prokaryote",
+        "nernst potential",
+        "adaptive cell"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -1037,9 +1147,15 @@
       "module_type": "i_A",
       "version": "Tao2011_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "A-type K current, rat sympathetic neuron (Tao 2011)",
+      "description": "Transient outward (A-type) potassium current of the rat sympathetic neuron, with kinetics from Belluzzi & Sacchi as used in Tao 2011. Couples to membrane voltage and the A current port.",
+      "keywords": [
+        "a-type current",
+        "potassium channel",
+        "sympathetic neuron",
+        "transient outward current",
+        "ion channel"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "tao2011model",
@@ -1058,9 +1174,15 @@
       "module_type": "i_b_Ca",
       "version": "Paci2013_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Background Ca current, hiPSC-CM (Paci 2013)",
+      "description": "Background calcium current I_bCa = g_bCa (Vm - E_Ca) of the ventricular-like hiPSC-cardiomyocyte model of Paci 2013. Algebraic; takes membrane voltage and Ca potential as inputs.",
+      "keywords": [
+        "background current",
+        "calcium current",
+        "ipsc cardiomyocyte",
+        "ion channel",
+        "leak current"
+      ],
       "licence": "CC-BY-4.0",
       "required_citations": [
         "paci2013computational"
@@ -1078,9 +1200,15 @@
       "module_type": "i_b_Na",
       "version": "Paci2013_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Background Na current, hiPSC-CM (Paci 2013)",
+      "description": "Background sodium current I_bNa = g_bNa (Vm - E_Na) of the ventricular-like hiPSC-cardiomyocyte model of Paci 2013. Algebraic; takes membrane voltage and Na Nernst potential as inputs.",
+      "keywords": [
+        "background current",
+        "sodium current",
+        "ipsc cardiomyocyte",
+        "ion channel",
+        "leak current"
+      ],
       "licence": "CC-BY-4.0",
       "required_citations": [
         "paci2013computational"
@@ -1098,9 +1226,15 @@
       "module_type": "i_BK",
       "version": "Argus2026_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "BK Ca-activated K current, sympathetic neuron soma",
+      "description": "Large-conductance Ca- and voltage-activated K current (BK) of the sympathetic-neuron soma, with Khaliq 2003 kinetics. Couples to membrane voltage, internal Ca, E_K and the K flux.",
+      "keywords": [
+        "bk channel",
+        "calcium-activated potassium",
+        "potassium channel",
+        "sympathetic neuron",
+        "ion channel"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "khaliq2003contribution",
@@ -1119,9 +1253,15 @@
       "module_type": "i_Ca",
       "version": "Tao2011_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "N-type Ca current, rat sympathetic neuron (Tao 2011)",
+      "description": "N-type calcium current (GHK form) of the rat sympathetic neuron, kinetics from Belluzzi & Sacchi as used in Tao 2011. Couples to membrane voltage and internal Ca.",
+      "keywords": [
+        "n-type calcium channel",
+        "calcium current",
+        "sympathetic neuron",
+        "ion channel",
+        "ghk"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "tao2011model",
@@ -1140,9 +1280,16 @@
       "module_type": "i_CaL",
       "version": "Argus2026_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "L-type Ca current, sympathetic neuron soma",
+      "description": "High-voltage-activated L-type calcium current of the sympathetic-neuron soma, a GHK flux with cAMP-dependent permeability and voltage-dependent inactivation. Couples to voltage, internal Ca and the Ca flux.",
+      "keywords": [
+        "l-type calcium channel",
+        "calcium current",
+        "sympathetic neuron",
+        "camp",
+        "ion channel",
+        "ghk"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "belluzzi1989calcium",
@@ -1162,9 +1309,15 @@
       "module_type": "i_CaL",
       "version": "Paci2013_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "L-type Ca current, hiPSC-CM (Paci 2013)",
+      "description": "L-type calcium current (GHK form) of the ventricular-like hiPSC-cardiomyocyte model of Paci 2013, gated by d, f1, f2 and fCa. Takes the four gate values, internal Ca and voltage as inputs.",
+      "keywords": [
+        "l-type calcium channel",
+        "calcium current",
+        "ipsc cardiomyocyte",
+        "ion channel",
+        "ghk"
+      ],
       "licence": "CC-BY-4.0",
       "required_citations": [
         "paci2013computational"
@@ -1182,9 +1335,15 @@
       "module_type": "i_CaL_d_gate",
       "version": "Paci2013_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "I_CaL activation d gate, hiPSC-CM (Paci 2013)",
+      "description": "The I_CaL activation gate d of the Paci 2013 hiPSC-cardiomyocyte model, a first-order gate relaxing to its voltage-dependent steady state. Couples to membrane voltage and a d-gate port.",
+      "keywords": [
+        "l-type calcium channel",
+        "gating variable",
+        "ipsc cardiomyocyte",
+        "ion channel gate",
+        "calcium current"
+      ],
       "licence": "CC-BY-4.0",
       "required_citations": [
         "paci2013computational"
@@ -1202,9 +1361,15 @@
       "module_type": "i_CaL_f1_gate",
       "version": "Paci2013_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "I_CaL fast inactivation f1 gate, hiPSC-CM (Paci 2013)",
+      "description": "The I_CaL fast voltage-inactivation gate f1 (with Ca-dependent slowing) of the Paci 2013 hiPSC-cardiomyocyte model, a first-order gate relaxing to its voltage-dependent steady state. Couples to membrane voltage, internal Ca.",
+      "keywords": [
+        "l-type calcium channel",
+        "gating variable",
+        "ipsc cardiomyocyte",
+        "ion channel gate",
+        "calcium current"
+      ],
       "licence": "CC-BY-4.0",
       "required_citations": [
         "paci2013computational"
@@ -1222,9 +1387,15 @@
       "module_type": "i_CaL_f2_gate",
       "version": "Paci2013_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "I_CaL slow inactivation f2 gate, hiPSC-CM (Paci 2013)",
+      "description": "The I_CaL slow voltage-inactivation gate f2 of the Paci 2013 hiPSC-cardiomyocyte model, a first-order gate relaxing to its voltage-dependent steady state. Couples to membrane voltage, internal Ca.",
+      "keywords": [
+        "l-type calcium channel",
+        "gating variable",
+        "ipsc cardiomyocyte",
+        "ion channel gate",
+        "calcium current"
+      ],
       "licence": "CC-BY-4.0",
       "required_citations": [
         "paci2013computational"
@@ -1242,9 +1413,15 @@
       "module_type": "i_CaL_fCa_gate",
       "version": "Paci2013_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "L-type Ca current fCa gate, hiPSC-CM (Paci 2013)",
+      "description": "Calcium-dependent inactivation gate fCa of I_CaL in the Paci 2013 hiPSC-cardiomyocyte model, with a 2 ms time constant and no recovery at depolarised voltage. Couples to internal Ca and voltage.",
+      "keywords": [
+        "l-type calcium channel",
+        "calcium-dependent inactivation",
+        "gating variable",
+        "ipsc cardiomyocyte",
+        "ion channel gate"
+      ],
       "licence": "CC-BY-4.0",
       "required_citations": [
         "paci2013computational"
@@ -1262,9 +1439,16 @@
       "module_type": "i_CaN",
       "version": "Argus2026_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "N-type Ca current, sympathetic neuron varicosity",
+      "description": "Ohmic N-type (CaV2.2) calcium current of the sympathetic-neuron varicosity, with Belluzzi & Sacchi-type gating. Couples to voltage, Ca potential, membrane area and the Ca flux.",
+      "keywords": [
+        "n-type calcium channel",
+        "cav2.2",
+        "calcium current",
+        "sympathetic neuron",
+        "varicosity",
+        "ion channel"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "belluzzi1989calcium",
@@ -1283,9 +1467,15 @@
       "module_type": "i_f",
       "version": "Paci2013_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Funny current I_f, hiPSC-CM (Paci 2013)",
+      "description": "Funny (pacemaker) current I_f = g_f Xf (Vm - E_f) of the ventricular-like hiPSC-cardiomyocyte model of Paci 2013. Algebraic; takes the Xf gate and voltage as inputs.",
+      "keywords": [
+        "funny current",
+        "pacemaker current",
+        "hcn",
+        "ipsc cardiomyocyte",
+        "ion channel"
+      ],
       "licence": "CC-BY-4.0",
       "required_citations": [
         "paci2013computational"
@@ -1303,9 +1493,15 @@
       "module_type": "i_f_Xf_gate",
       "version": "Paci2013_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Funny current Xf gate, hiPSC-CM (Paci 2013)",
+      "description": "Activation gate Xf of the funny current I_f in the Paci 2013 hiPSC-cardiomyocyte model, relaxing to a voltage-dependent steady state. Couples to membrane voltage.",
+      "keywords": [
+        "funny current",
+        "pacemaker current",
+        "gating variable",
+        "ipsc cardiomyocyte",
+        "ion channel gate"
+      ],
       "licence": "CC-BY-4.0",
       "required_citations": [
         "paci2013computational"
@@ -1323,9 +1519,16 @@
       "module_type": "i_H_ATPase",
       "version": "FoF1_ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "F1Fo ATPase proton pump, fermenting bacterium",
+      "description": "Proton-pumping F1Fo ATPase of a fermenting bacterium, hydrolysing glycolytic ATP to export protons and set the proton motive force and cytoplasmic pH. Couples to ATP hydrolysis, H flux, voltage and internal H.",
+      "keywords": [
+        "f1fo atpase",
+        "proton pump",
+        "ph regulation",
+        "bacteria",
+        "proton motive force",
+        "atp hydrolysis"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -1343,9 +1546,16 @@
       "module_type": "i_H_flagellum",
       "version": "MotAB_ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Bacterial flagellar motor proton flux (MotAB)",
+      "description": "Bacterial flagellar motor as a proton-driven rotor, switched on or off by a motor input and following with a bundle time constant. Couples to H Nernst potential, H flux, membrane voltage and protein expression.",
+      "keywords": [
+        "flagellar motor",
+        "motab",
+        "proton flux",
+        "bacteria",
+        "motility",
+        "proton motive force"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -1363,9 +1573,15 @@
       "module_type": "i_K1",
       "version": "Paci2013_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Inward rectifier K current I_K1, hiPSC-CM (Paci 2013)",
+      "description": "Inward rectifier potassium current I_K1 of the ventricular-like hiPSC-cardiomyocyte model of Paci 2013, scaled by sqrt(Ko/5.4). Couples to E_K and membrane voltage.",
+      "keywords": [
+        "inward rectifier",
+        "potassium current",
+        "ik1",
+        "ipsc cardiomyocyte",
+        "ion channel"
+      ],
       "licence": "CC-BY-4.0",
       "required_citations": [
         "paci2013computational"
@@ -1383,9 +1599,14 @@
       "module_type": "i_KCa",
       "version": "Tao2011_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Ca-dependent K current, rat sympathetic (Tao 2011)",
+      "description": "Calcium-activated potassium current (fast and slow components, voltage-gated only) of the rat sympathetic neuron as in Tao 2011. Couples to membrane voltage and the KCa current port.",
+      "keywords": [
+        "calcium-activated potassium",
+        "potassium channel",
+        "sympathetic neuron",
+        "ion channel"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "tao2011model"
@@ -1403,9 +1624,16 @@
       "module_type": "i_KH",
       "version": "KefC_ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "KefC K+/H+ exchanger",
+      "description": "Electroneutral KefC-type K+/H+ exchanger (1 K+ out for 1 H+ in), driven by the concentration gradients alone. Couples to E_K, H Nernst potential, K and H fluxes and membrane area.",
+      "keywords": [
+        "kefc",
+        "k+/h+ exchanger",
+        "antiporter",
+        "bacteria",
+        "ph regulation",
+        "potassium"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -1423,9 +1651,16 @@
       "module_type": "i_Kr",
       "version": "Paci2013_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Rapid delayed rectifier I_Kr, hiPSC-CM (Paci 2013)",
+      "description": "Rapid delayed rectifier potassium current I_Kr of the ventricular-like hiPSC-cardiomyocyte model of Paci 2013, with Xr1 and Xr2 gates. Takes the gates, E_K and voltage as inputs.",
+      "keywords": [
+        "delayed rectifier",
+        "herg",
+        "potassium current",
+        "ikr",
+        "ipsc cardiomyocyte",
+        "ion channel"
+      ],
       "licence": "CC-BY-4.0",
       "required_citations": [
         "paci2013computational"
@@ -1443,9 +1678,15 @@
       "module_type": "i_Kr_Xr1_gate",
       "version": "Paci2013_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "I_Kr activation Xr1 gate, hiPSC-CM (Paci 2013)",
+      "description": "Activation gate Xr1 of I_Kr in the Paci 2013 hiPSC-cardiomyocyte model, relaxing to a voltage-dependent steady state. Couples to membrane voltage.",
+      "keywords": [
+        "delayed rectifier",
+        "herg",
+        "gating variable",
+        "ipsc cardiomyocyte",
+        "ion channel gate"
+      ],
       "licence": "CC-BY-4.0",
       "required_citations": [
         "paci2013computational"
@@ -1463,9 +1704,15 @@
       "module_type": "i_Kr_Xr2_gate",
       "version": "Paci2013_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "I_Kr inactivation Xr2 gate, hiPSC-CM (Paci 2013)",
+      "description": "Inactivation gate Xr2 of I_Kr in the Paci 2013 hiPSC-cardiomyocyte model, relaxing to a voltage-dependent steady state. Couples to membrane voltage.",
+      "keywords": [
+        "delayed rectifier",
+        "herg",
+        "gating variable",
+        "ipsc cardiomyocyte",
+        "ion channel gate"
+      ],
       "licence": "CC-BY-4.0",
       "required_citations": [
         "paci2013computational"
@@ -1483,9 +1730,15 @@
       "module_type": "i_Ks",
       "version": "Paci2013_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Slow delayed rectifier I_Ks, hiPSC-CM (Paci 2013)",
+      "description": "Slow delayed rectifier potassium current I_Ks of the ventricular-like hiPSC-cardiomyocyte model of Paci 2013, with Ca-dependent enhancement. Takes the Xs gate, E_Ks, internal Ca and voltage as inputs.",
+      "keywords": [
+        "delayed rectifier",
+        "potassium current",
+        "iks",
+        "ipsc cardiomyocyte",
+        "ion channel"
+      ],
       "licence": "CC-BY-4.0",
       "required_citations": [
         "paci2013computational"
@@ -1503,9 +1756,15 @@
       "module_type": "i_Ks_Xs_gate",
       "version": "Paci2013_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "I_Ks activation Xs gate, hiPSC-CM (Paci 2013)",
+      "description": "Activation gate Xs of I_Ks in the Paci 2013 hiPSC-cardiomyocyte model, relaxing to a voltage-dependent steady state. Couples to membrane voltage.",
+      "keywords": [
+        "delayed rectifier",
+        "iks",
+        "gating variable",
+        "ipsc cardiomyocyte",
+        "ion channel gate"
+      ],
       "licence": "CC-BY-4.0",
       "required_citations": [
         "paci2013computational"
@@ -1523,9 +1782,14 @@
       "module_type": "i_KV",
       "version": "Tao2011_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Delayed-rectifier K current, rat sympathetic (Tao 2011)",
+      "description": "Delayed-rectifier potassium current I_KV of the rat sympathetic neuron, kinetics from Belluzzi & Sacchi as used in Tao 2011. Couples to membrane voltage and the KV current port.",
+      "keywords": [
+        "delayed rectifier",
+        "potassium channel",
+        "sympathetic neuron",
+        "ion channel"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "tao2011model",
@@ -1544,9 +1808,15 @@
       "module_type": "i_Kv1_5",
       "version": "Argus2026_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Kv1.5 K current, sympathetic neuron soma",
+      "description": "Slowly inactivating Kv1.5 delayed-rectifier potassium current of the sympathetic-neuron soma, with Channelpedia model 21 kinetics. Couples to E_K, K flux, voltage and membrane area.",
+      "keywords": [
+        "kv1.5",
+        "delayed rectifier",
+        "potassium channel",
+        "sympathetic neuron",
+        "ion channel"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "philipson1991sequence",
@@ -1566,9 +1836,15 @@
       "module_type": "i_Kv2",
       "version": "Argus2026_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Kv2 K current, sympathetic neuron soma",
+      "description": "Kv2 delayed-rectifier potassium current of the sympathetic-neuron soma, with Boltzmann activation (Belluzzi-Sacchi 1988 via Tao 2011) and refit time constants. Couples to E_K, K flux, voltage and membrane area.",
+      "keywords": [
+        "kv2",
+        "delayed rectifier",
+        "potassium channel",
+        "sympathetic neuron",
+        "ion channel"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "belluzzi1988interactions",
@@ -1588,9 +1864,15 @@
       "module_type": "i_Kv4_2",
       "version": "Argus2026_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Kv4.2 A-type K current, sympathetic neuron soma",
+      "description": "A-type transient potassium current (Kv4.2) of the sympathetic-neuron soma, with Bekkers 2000 kinetics. Couples to E_K, K flux, voltage and membrane area.",
+      "keywords": [
+        "kv4.2",
+        "a-type current",
+        "potassium channel",
+        "sympathetic neuron",
+        "ion channel"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "bekkers2000properties",
@@ -1609,9 +1891,15 @@
       "module_type": "i_leak_Ca",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Ca leak current",
+      "description": "Ohmic background calcium leak i = g (V - E_Ca), computing its own Nernst potential, the divalent version of the Na and K leaks. Couples to voltage, internal Ca, membrane area and the Ca flux.",
+      "keywords": [
+        "calcium leak",
+        "leak current",
+        "background current",
+        "ion channel",
+        "calcium"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -1629,9 +1917,15 @@
       "module_type": "i_leak_H",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Proton leak current",
+      "description": "Proton leak across the membrane (lipid permeability and unspecific pathways), ohmic in V - E_H per membrane area. Couples to the H Nernst potential, H flux, voltage and membrane area.",
+      "keywords": [
+        "proton leak",
+        "leak current",
+        "ph regulation",
+        "proton motive force",
+        "membrane"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -1649,9 +1943,16 @@
       "module_type": "i_leak_K",
       "version": "adaptive_ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "K leak current, adaptive cell (Trk-type uptake)",
+      "description": "Ohmic K leak scaled by a protein expression input, for the generic adaptive cell; here the Trk K+ uptake channel of the fermenter. Couples to E_K, K flux, voltage, membrane area and protein expression.",
+      "keywords": [
+        "potassium leak",
+        "leak current",
+        "trk",
+        "adaptive cell",
+        "protein expression",
+        "bacteria"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026sympathetic",
@@ -1670,9 +1971,15 @@
       "module_type": "i_leak_K",
       "version": "Argus2026_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "K leak current, sympathetic neuron soma",
+      "description": "Ohmic background potassium leak i = g (V - E_K) of the sympathetic-neuron soma; its flux goes to the soma's K balance. Couples to E_K, K flux, voltage and membrane area.",
+      "keywords": [
+        "potassium leak",
+        "leak current",
+        "background current",
+        "sympathetic neuron",
+        "ion channel"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026sympathetic"
@@ -1690,9 +1997,15 @@
       "module_type": "i_leak_Na",
       "version": "Argus2026_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Na leak current, sympathetic neuron soma",
+      "description": "Ohmic background sodium leak i = g (V - E_Na) of the sympathetic-neuron soma; its flux goes to the soma's Na balance. Couples to Na Nernst potential, Na flux, voltage and membrane area.",
+      "keywords": [
+        "sodium leak",
+        "leak current",
+        "background current",
+        "sympathetic neuron",
+        "nalcn"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026sympathetic"
@@ -1710,9 +2023,15 @@
       "module_type": "i_M",
       "version": "Argus2026_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "M-type (KCNQ2/3) K current, sympathetic neuron soma",
+      "description": "M-type (KCNQ2/3) potassium current of the sympathetic-neuron soma, with w_inf from Martin & Pedersen 2023 and conductance from an XE-991-sensitive fit. Couples to E_K, K flux, voltage and membrane area.",
+      "keywords": [
+        "m current",
+        "kcnq",
+        "potassium channel",
+        "sympathetic neuron",
+        "ion channel"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "martin2023modelling",
@@ -1731,9 +2050,16 @@
       "module_type": "i_Na",
       "version": "Argus2026_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Fast Na current (NaV1.7-like), sympathetic neuron soma",
+      "description": "Fast NaV1.7-like sodium current of the sympathetic-neuron soma, with modified Belluzzi-Sacchi / Tao 2011 kinetics. Couples to Na Nernst potential, Na flux, voltage and membrane area.",
+      "keywords": [
+        "sodium channel",
+        "nav1.7",
+        "fast sodium current",
+        "sympathetic neuron",
+        "action potential",
+        "ion channel"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "belluzzi1986quantitative",
@@ -1753,9 +2079,15 @@
       "module_type": "i_Na",
       "version": "Paci2013_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Fast Na current I_Na, hiPSC-CM (Paci 2013)",
+      "description": "Fast sodium current I_Na = g_Na m^3 h j (Vm - E_Na) of the ventricular-like hiPSC-cardiomyocyte model of Paci 2013. Takes the m, h, j gates, Na potential and voltage as inputs.",
+      "keywords": [
+        "sodium channel",
+        "fast sodium current",
+        "action potential",
+        "ipsc cardiomyocyte",
+        "ion channel"
+      ],
       "licence": "CC-BY-4.0",
       "required_citations": [
         "paci2013computational"
@@ -1773,9 +2105,15 @@
       "module_type": "i_Na",
       "version": "Tao2011_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Na current, rat sympathetic neuron (Tao 2011)",
+      "description": "Sodium current of the rat sympathetic neuron after Belluzzi & Sacchi 1991, as used in Tao 2011. Couples to membrane voltage and the Na current port.",
+      "keywords": [
+        "sodium channel",
+        "sodium current",
+        "sympathetic neuron",
+        "action potential",
+        "ion channel"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "tao2011model",
@@ -1794,9 +2132,15 @@
       "module_type": "i_Na1_6",
       "version": "Argus2026_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "NaV1.6 current, sympathetic neuron soma",
+      "description": "NaV1.6 sodium current of the sympathetic-neuron soma, Belluzzi-Sacchi (Tao 2011) gates with refit midpoints, slopes and slow inactivation. Couples to Na Nernst potential, Na flux, voltage and membrane area.",
+      "keywords": [
+        "nav1.6",
+        "sodium channel",
+        "sodium current",
+        "sympathetic neuron",
+        "ion channel"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "belluzzi1986quantitative",
@@ -1816,9 +2160,15 @@
       "module_type": "i_Na_h_gate",
       "version": "Paci2013_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "I_Na fast inactivation h gate, hiPSC-CM (Paci 2013)",
+      "description": "The I_Na fast inactivation gate h of the Paci 2013 hiPSC-cardiomyocyte model, a first-order gate relaxing to its voltage-dependent steady state. Couples to membrane voltage.",
+      "keywords": [
+        "sodium channel",
+        "gating variable",
+        "action potential",
+        "ipsc cardiomyocyte",
+        "ion channel gate"
+      ],
       "licence": "CC-BY-4.0",
       "required_citations": [
         "paci2013computational"
@@ -1836,9 +2186,15 @@
       "module_type": "i_Na_j_gate",
       "version": "Paci2013_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "I_Na slow inactivation j gate, hiPSC-CM (Paci 2013)",
+      "description": "The I_Na slow inactivation gate j of the Paci 2013 hiPSC-cardiomyocyte model, a first-order gate relaxing to its voltage-dependent steady state. Couples to membrane voltage.",
+      "keywords": [
+        "sodium channel",
+        "gating variable",
+        "action potential",
+        "ipsc cardiomyocyte",
+        "ion channel gate"
+      ],
       "licence": "CC-BY-4.0",
       "required_citations": [
         "paci2013computational"
@@ -1856,9 +2212,15 @@
       "module_type": "i_Na_m_gate",
       "version": "Paci2013_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "I_Na activation m gate, hiPSC-CM (Paci 2013)",
+      "description": "The I_Na activation gate m of the Paci 2013 hiPSC-cardiomyocyte model, a first-order gate relaxing to its voltage-dependent steady state. Couples to membrane voltage.",
+      "keywords": [
+        "sodium channel",
+        "gating variable",
+        "action potential",
+        "ipsc cardiomyocyte",
+        "ion channel gate"
+      ],
       "licence": "CC-BY-4.0",
       "required_citations": [
         "paci2013computational"
@@ -1876,9 +2238,15 @@
       "module_type": "i_NaCa",
       "version": "adaptive_ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Na/Ca exchanger, adaptive cell (archaeal NCX_Mj-type)",
+      "description": "Instantaneous 3 Na : 1 Ca exchanger (Luo-Rudy / Paci form) scaled by a protein expression input, for the generic adaptive cell; here the archaeal NCX_Mj-type exchanger. Couples to Ca and Na fluxes, internal Ca and Na, voltage.",
+      "keywords": [
+        "na/ca exchanger",
+        "ncx",
+        "adaptive cell",
+        "protein expression",
+        "calcium extrusion"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026sympathetic",
@@ -1898,9 +2266,15 @@
       "module_type": "i_NaCa",
       "version": "Argus2026_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Na/Ca exchanger, sympathetic neuron soma",
+      "description": "Instantaneous 3 Na : 1 Ca exchanger (Luo-Rudy / Paci 2013 form) of the sympathetic-neuron soma; its fluxes go to the soma's Ca and Na balances. Couples to internal Ca and Na, voltage and membrane area.",
+      "keywords": [
+        "na/ca exchanger",
+        "ncx",
+        "calcium extrusion",
+        "sympathetic neuron",
+        "ion transporter"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "paci2013computational",
@@ -1919,9 +2293,15 @@
       "module_type": "i_NaCa",
       "version": "Paci2013_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Na/Ca exchanger I_NaCa, hiPSC-CM (Paci 2013)",
+      "description": "Na/Ca exchanger current I_NaCa (Luo-Rudy / ten Tusscher form) of the ventricular-like hiPSC-cardiomyocyte model of Paci 2013. Algebraic; takes internal Ca and Na and voltage as inputs.",
+      "keywords": [
+        "na/ca exchanger",
+        "ncx",
+        "calcium extrusion",
+        "ipsc cardiomyocyte",
+        "ion transporter"
+      ],
       "licence": "CC-BY-4.0",
       "required_citations": [
         "paci2013computational"
@@ -1939,9 +2319,16 @@
       "module_type": "i_NaH",
       "version": "NhaA_ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "NhaA Na+/H+ antiporter (E. coli)",
+      "description": "NhaA Na+/H+ antiporter of E. coli: 1 Na+ out for 2 H+ in, electrogenic, driven by the proton motive force. Couples to H and Na Nernst potentials and fluxes, voltage, membrane area and protein expression.",
+      "keywords": [
+        "nhaa",
+        "na+/h+ antiporter",
+        "e. coli",
+        "ph regulation",
+        "sodium homeostasis",
+        "proton motive force"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -1959,9 +2346,15 @@
       "module_type": "i_NaK",
       "version": "Argus2026_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Na/K pump, sympathetic neuron soma",
+      "description": "Na/K pump (3 Na out : 2 K in) of the sympathetic-neuron soma, Nygren 1998 form with neuronal alpha3 Na affinity; instantaneous. Couples to internal Na, Na and K fluxes, voltage and membrane area.",
+      "keywords": [
+        "na/k pump",
+        "na+/k+-atpase",
+        "sodium potassium pump",
+        "sympathetic neuron",
+        "ion transporter"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "nygren1998mathematical",
@@ -1980,9 +2373,15 @@
       "module_type": "i_NaK",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Na/K-ATPase four-state bond-graph cycle",
+      "description": "Four-state bond-graph Na+/K+-ATPase cycle, a lumped Post-Albers scheme like the Smith & Crampin 2004 / Terkildsen 2007 reductions. The record lists no ports.",
+      "keywords": [
+        "na/k-atpase",
+        "na/k pump",
+        "bond graph",
+        "post-albers",
+        "ion transporter"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "smith2004development",
@@ -2003,9 +2402,15 @@
       "module_type": "i_NaK",
       "version": "ATP_ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Na/K pump with ATP and thermodynamic limit",
+      "description": "Na/K pump with the voltage, Na and K dependence of the sympathetic-neuron version, made to spend ATP and respect the second law through an ATP term and a thermodynamic factor. Couples to ATP hydrolysis, E_K, Na Nernst, fluxes and voltage.",
+      "keywords": [
+        "na/k pump",
+        "na+/k+-atpase",
+        "atp hydrolysis",
+        "thermodynamics",
+        "ion transporter"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -2023,9 +2428,15 @@
       "module_type": "i_NaK",
       "version": "Paci2013_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Na/K pump I_NaK, hiPSC-CM (Paci 2013)",
+      "description": "Na/K pump current I_NaK of the ventricular-like hiPSC-cardiomyocyte model of Paci 2013, Michaelis-Menten in Ko and Nai with a voltage factor. Takes internal Na, E_Na and voltage as inputs.",
+      "keywords": [
+        "na/k pump",
+        "na+/k+-atpase",
+        "sodium potassium pump",
+        "ipsc cardiomyocyte",
+        "ion transporter"
+      ],
       "licence": "CC-BY-4.0",
       "required_citations": [
         "paci2013computational"
@@ -2043,9 +2454,15 @@
       "module_type": "i_PCa",
       "version": "Paci2013_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Sarcolemmal Ca pump I_PCa, hiPSC-CM (Paci 2013)",
+      "description": "Sarcolemmal calcium pump current I_PCa = g_PCa Cai/(Cai + KPCa) of the ventricular-like hiPSC-cardiomyocyte model of Paci 2013. Takes internal Ca as input.",
+      "keywords": [
+        "calcium pump",
+        "pmca",
+        "calcium extrusion",
+        "ipsc cardiomyocyte",
+        "ion transporter"
+      ],
       "licence": "CC-BY-4.0",
       "required_citations": [
         "paci2013computational"
@@ -2063,9 +2480,15 @@
       "module_type": "i_piezo_Na",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Piezo-type stretch-activated Na current",
+      "description": "Stretch-activated (Piezo-type) sodium current I = g m_r m_V (Vm - E_Na) with first-order stretch and voltage gates. Couples to Na Nernst potential, membrane voltage and a stretch ratio port.",
+      "keywords": [
+        "piezo",
+        "stretch-activated channel",
+        "mechanosensitive",
+        "sodium current",
+        "ion channel"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -2083,9 +2506,15 @@
       "module_type": "i_SK",
       "version": "Argus2026_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "SK Ca-activated K current, sympathetic neuron soma",
+      "description": "Small-conductance Ca-activated potassium (SK) current of the sympathetic-neuron soma, Hill activation by shell Ca (Hirschberg 1998 SK2). Couples to E_K, K flux, internal Ca, voltage and membrane area.",
+      "keywords": [
+        "sk channel",
+        "calcium-activated potassium",
+        "potassium channel",
+        "sympathetic neuron",
+        "ion channel"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "hirschberg1998gating",
@@ -2104,9 +2533,15 @@
       "module_type": "i_to",
       "version": "Paci2013_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Transient outward K current I_to, hiPSC-CM (Paci 2013)",
+      "description": "Transient outward potassium current I_to = g_to (Vm - E_K) q r of the ventricular-like hiPSC-cardiomyocyte model of Paci 2013. Takes the q and r gates, E_K and voltage as inputs.",
+      "keywords": [
+        "transient outward current",
+        "potassium current",
+        "ito",
+        "ipsc cardiomyocyte",
+        "ion channel"
+      ],
       "licence": "CC-BY-4.0",
       "required_citations": [
         "paci2013computational"
@@ -2124,9 +2559,15 @@
       "module_type": "i_to_q_gate",
       "version": "Paci2013_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "I_to inactivation q gate, hiPSC-CM (Paci 2013)",
+      "description": "Inactivation gate q of I_to in the Paci 2013 hiPSC-cardiomyocyte model, relaxing to a voltage-dependent steady state. Couples to membrane voltage.",
+      "keywords": [
+        "transient outward current",
+        "ito",
+        "gating variable",
+        "ipsc cardiomyocyte",
+        "ion channel gate"
+      ],
       "licence": "CC-BY-4.0",
       "required_citations": [
         "paci2013computational"
@@ -2144,9 +2585,15 @@
       "module_type": "i_to_r_gate",
       "version": "Paci2013_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "I_to activation r gate, hiPSC-CM (Paci 2013)",
+      "description": "Activation gate r of I_to in the Paci 2013 hiPSC-cardiomyocyte model, relaxing to a voltage-dependent steady state. Couples to membrane voltage.",
+      "keywords": [
+        "transient outward current",
+        "ito",
+        "gating variable",
+        "ipsc cardiomyocyte",
+        "ion channel gate"
+      ],
       "licence": "CC-BY-4.0",
       "required_citations": [
         "paci2013computational"
@@ -2164,9 +2611,16 @@
       "module_type": "IP3R",
       "version": "Argus2026_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "IP3 receptor Ca release, sympathetic neuron soma",
+      "description": "IP3 receptor Ca release from the ER (Li-Rinzel 1994 reduction of De Young-Keizer) with slow h inactivation; switched off by default. Couples to internal Ca, ER Ca, Ca flux and ER membrane area.",
+      "keywords": [
+        "ip3 receptor",
+        "calcium release",
+        "endoplasmic reticulum",
+        "li-rinzel",
+        "sympathetic neuron",
+        "calcium signalling"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "li1994equations",
@@ -2186,9 +2640,15 @@
       "module_type": "PMCA",
       "version": "Colegrove2000_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "PMCA Ca pump, bullfrog sympathetic neuron (Colegrove 2000)",
+      "description": "Plasma-membrane Ca-ATPase as an instantaneous Hill pump after Colegrove, Albrecht & Friel 2000 (bullfrog sympathetic neurons). Couples to internal Ca, Ca flux and membrane area.",
+      "keywords": [
+        "pmca",
+        "calcium pump",
+        "calcium extrusion",
+        "sympathetic neuron",
+        "hill equation"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "colegrove2000quantitative",
@@ -2207,9 +2667,15 @@
       "module_type": "RyR",
       "version": "Argus2026_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Ryanodine receptor Ca release, sympathetic neuron soma",
+      "description": "Ryanodine receptor Ca release from the ER in the sympathetic-neuron soma, copied from the owner's SN_soma model. Couples to internal Ca, ER Ca, Ca flux and ER membrane area.",
+      "keywords": [
+        "ryanodine receptor",
+        "calcium release",
+        "endoplasmic reticulum",
+        "sympathetic neuron",
+        "calcium signalling"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026sympathetic"
@@ -2227,9 +2693,15 @@
       "module_type": "RyR",
       "version": "HernandezCruz1997_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Ryanodine receptor CICR, rat SCG neuron (HC 1997)",
+      "description": "Ryanodine receptor Ca-induced Ca release model of cultured rat superior cervical ganglion neurons after Hernandez-Cruz, Escobar & Jimenez 1997. Couples to internal Ca, ER Ca, Ca flux and ER membrane area.",
+      "keywords": [
+        "ryanodine receptor",
+        "calcium-induced calcium release",
+        "endoplasmic reticulum",
+        "sympathetic neuron",
+        "calcium signalling"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "hernandezcruz1997ca"
@@ -2247,9 +2719,16 @@
       "module_type": "ion_concentrations",
       "version": "cardiomyocyte_Paci2013_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Intracellular sodium, Paci 2013 hiPSC cardiomyocyte",
+      "description": "Paci 2013 intracellular Na: the rate of change of Nai from the Na, background Na, Na/K pump and Na/Ca exchanger currents. Couples to those currents; outputs internal_Na.",
+      "keywords": [
+        "sodium concentration",
+        "cardiomyocyte",
+        "hipsc-cm",
+        "ion concentration",
+        "na/k pump",
+        "ncx"
+      ],
       "licence": "CC-BY-4.0",
       "required_citations": [
         "paci2013computational"
@@ -2267,9 +2746,16 @@
       "module_type": "ion_concentrations",
       "version": "SN_soma_Argus2026_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Cytosolic Na and K, sympathetic neuron soma",
+      "description": "Cytosolic Na and K of the sympathetic-neuron soma, set by the summed channel fluxes on the Na_flux and K_flux ports, with the Nernst potentials E_Na and E_K.",
+      "keywords": [
+        "sodium concentration",
+        "potassium concentration",
+        "nernst potential",
+        "sympathetic neuron",
+        "soma",
+        "ion homeostasis"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026sympathetic"
@@ -2287,9 +2773,15 @@
       "module_type": "membrane_potential",
       "version": "adaptive_ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Membrane capacitor and geometry, adaptive disc cell",
+      "description": "Membrane of a cell without dendrites or axon: a capacitor charged by summed membrane currents, on a disc geometry (radius and depth) from which area and volume are computed. Takes optional stimulus current.",
+      "keywords": [
+        "membrane potential",
+        "membrane capacitance",
+        "cell geometry",
+        "adaptive cell",
+        "capacitor"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -2307,9 +2799,15 @@
       "module_type": "membrane_potential",
       "version": "cardiomyocyte_Paci2013_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Membrane voltage, Paci 2013 hiPSC cardiomyocyte",
+      "description": "Membrane potential of the Paci 2013 hiPSC-cardiomyocyte: dV/dt from the sum of 12 ionic currents (capacitance-normalised) less stimulus. Couples to the Na, Ca, K, f, NaK, NaCa and background current ports.",
+      "keywords": [
+        "membrane potential",
+        "cardiomyocyte",
+        "hipsc-cm",
+        "action potential",
+        "ionic currents"
+      ],
       "licence": "CC-BY-4.0",
       "required_citations": [
         "paci2013computational"
@@ -2327,9 +2825,16 @@
       "module_type": "membrane_potential",
       "version": "SN_soma_Argus2026_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Membrane with electrode stage, sympathetic neuron soma",
+      "description": "Sympathetic-neuron soma membrane with a recording-electrode stage: dV/dt from summed channel current, delayed injected current and axial current to the axon. Couples to channels, VI_port and stimulus.",
+      "keywords": [
+        "membrane potential",
+        "sympathetic neuron",
+        "soma",
+        "electrode",
+        "membrane capacitance",
+        "neuron"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026sympathetic"
@@ -2347,9 +2852,15 @@
       "module_type": "membrane_potential",
       "version": "SN_Tao2011_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Membrane voltage, Tao 2011 sympathetic neuron",
+      "description": "Membrane potential of the Tao 2011 sympathetic neuron: dV/dt from the Ca, Na, A-type, KV and KCa currents less stimulus. Couples to those current ports.",
+      "keywords": [
+        "membrane potential",
+        "sympathetic neuron",
+        "action potential",
+        "neuron",
+        "ionic currents"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "tao2011model"
@@ -2367,9 +2878,15 @@
       "module_type": "membrane_potential",
       "version": "SN_varicosity_Argus2026_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Pass-through membrane, sympathetic varicosity",
+      "description": "Membrane of a sympathetic-neuron varicosity: sphere geometry (area, volume from diameter) for its channels and Ca handling; voltage equals the incoming axon voltage, with no dynamics of its own.",
+      "keywords": [
+        "membrane potential",
+        "sympathetic neuron",
+        "varicosity",
+        "cell geometry",
+        "neuron"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026sympathetic"
@@ -2387,9 +2904,16 @@
       "module_type": "mitochondrion",
       "version": "detailed_ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Mitochondrion, pyruvate to CO2 with oxphos (bond graph)",
+      "description": "A mitochondrion as a bond graph: pyruvate and phosphate carriers, pyruvate dehydrogenase, TCA cycle, complexes I-IV, ubiquinone and cytochrome c, ATP synthase, adenine nucleotide translocase and proton leak. Couples to cytosol_metabolites.",
+      "keywords": [
+        "mitochondria",
+        "tca cycle",
+        "oxidative phosphorylation",
+        "electron transport chain",
+        "atp synthase",
+        "bond graph"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -2407,9 +2931,17 @@
       "module_type": "neuron",
       "version": "sympathetic",
       "format": "supermodule",
-      "title": "",
+      "title": "Sympathetic neuron: soma, axon and varicosity",
       "description": "Sympathetic neuron (SN_simple) built from its parts: a soma (soma, version sympathetic), an axon cable (axon, version sympathetic_monolithic_v01) and a varicosity (varicosity, version sympathetic), coupled soma -> axon -> varicosity. The soma's membrane gives the axon V and takes its axial current; the axon sets the varicosity membrane's potential. The soma and varicosity are themselves built from their parts, with the ion channels as submodules (cell/ion_channels, versions Argus2026_v01; RyR HernandezCruz1997_v01 since review 2026-10-06). A model uses one record, e.g. {\"name\": \"SN\", \"module_type\": \"neuron\", \"module_subtype\": \"sympathetic\", \"parameterisation\": \"default\"}; the expanded parts are named SN__soma__<part>, SN__axon and SN__varicosity__<part>.",
-      "keywords": [],
+      "keywords": [
+        "sympathetic neuron",
+        "neuron",
+        "soma",
+        "axon",
+        "varicosity",
+        "stellate ganglion",
+        "noradrenaline"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026sympathetic"
@@ -2425,9 +2957,15 @@
       "module_type": "axon",
       "version": "sympathetic_monolithic_OLD",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Sympathetic axon, original built-in (OLD)",
+      "description": "The original circulatory_autogen built-in SN_axon of SN_simple, kept unchanged: one RC compartment with C = 10 pF and R = 300 MOhm given directly. Takes soma voltage and returns axial current via VI_port.",
+      "keywords": [
+        "axon",
+        "sympathetic neuron",
+        "rc compartment",
+        "passive cable",
+        "neuron"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026sympathetic"
@@ -2445,9 +2983,16 @@
       "module_type": "axon",
       "version": "sympathetic_monolithic_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Sympathetic axon, passive RC cable",
+      "description": "Pseudo-physiological passive axon: one RC compartment charged through the axial resistance from the soma, plus a lumped channel current proportional to the axial current. Geometry from cylinder diameter and length.",
+      "keywords": [
+        "axon",
+        "sympathetic neuron",
+        "passive cable",
+        "rc compartment",
+        "neuron",
+        "axial current"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026sympathetic"
@@ -2465,9 +3010,16 @@
       "module_type": "soma",
       "version": "sympathetic",
       "format": "supermodule",
-      "title": "",
+      "title": "Sympathetic neuron soma built from submodules",
       "description": "Sympathetic-neuron soma (SN_simple's SN_soma) built from its parts: the membrane with the sensing filter, Na/K concentrations with their Nernst potentials, four-compartment Ca handling, and the ion channels i_Na, i_Na1_6, i_CaL, i_Kv2, i_Kv1_5, i_Kv4_2, i_BK, i_SK, i_M, i_NaCa, PMCA (cell/ion_channels/PMCA, version Colegrove2000_v01, since review 2026-10-07), i_NaK, i_leak_Na, i_leak_K, IP3R and RyR (cell/ion_channels, versions Argus2026_v01; RyR HernandezCruz1997_v01 since review 2026-10-06). Each submodule becomes <instance>__<submodule> in a model; the membrane couples to the axon: per_submodule_outputs {\"membrane\": [\"<axon>\"]} (VI_port: V out, the axial current I_out in); optional stimulus through membrane's i_stim. Geometry: the membrane computes the area A_mem and volume Vol from the diameter d (membrane_area to the channels, shell_membrane_area to Ca, whose sub-membrane shell has volume A_mem d_shell; compartment_volume to Na_K and Ca); Ca computes the ER area A_ER for IP3R and RyR (ER_membrane_area).",
-      "keywords": [],
+      "keywords": [
+        "sympathetic neuron",
+        "soma",
+        "ion channels",
+        "calcium handling",
+        "neuron",
+        "stellate ganglion"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026sympathetic"
@@ -2483,9 +3035,15 @@
       "module_type": "soma",
       "version": "sympathetic_monolithic_OLD",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Sympathetic soma, original built-in (OLD)",
+      "description": "The original circulatory_autogen built-in SN_soma of SN_simple, kept unchanged as the starting point before review. Couples to the axon through VI_port and takes a stimulus current.",
+      "keywords": [
+        "sympathetic neuron",
+        "soma",
+        "neuron",
+        "ion channels",
+        "legacy model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026sympathetic"
@@ -2503,9 +3061,16 @@
       "module_type": "soma",
       "version": "sympathetic_monolithic_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Sympathetic neuron soma, monolithic single model",
+      "description": "Sympathetic stellate-ganglion neuron soma (SN_simple) in one model: Na, L-type Ca, Kv, BK, SK and M currents, NCX, Na/K pump, leaks, four-compartment Ca and Na/K concentrations. Couples to the axon via VI_port.",
+      "keywords": [
+        "sympathetic neuron",
+        "soma",
+        "stellate ganglion",
+        "ion channels",
+        "calcium handling",
+        "neuron"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026sympathetic"
@@ -2523,9 +3088,16 @@
       "module_type": "varicosity",
       "version": "NEexchange_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Sympathetic varicosity with NE exchange to outside",
+      "description": "Sympathetic varicosity (monolithic version) that exchanges noradrenaline with the outside instead of holding an NE state, for coupling to an extracellular diffusion model. Sends net NE flux and receives external NE.",
+      "keywords": [
+        "sympathetic neuron",
+        "varicosity",
+        "noradrenaline",
+        "neurotransmitter release",
+        "diffusion coupling",
+        "neuron"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026sympathetic"
@@ -2543,9 +3115,16 @@
       "module_type": "varicosity",
       "version": "sympathetic",
       "format": "supermodule",
-      "title": "",
+      "title": "Sympathetic varicosity built from submodules",
       "description": "Sympathetic-neuron varicosity (SN_simple's SN_varicosity) built from its parts: a pass-through membrane (the axon sets V), four-compartment Ca handling with E_Ca, N-type Ca channel, NaCa exchanger, plasma-membrane Ca-ATPase (PMCA Colegrove2000_v01, since review 2026-10-07), IP3R, RyR and NE release. Each submodule becomes <instance>__<submodule> in a model; the membrane takes the axon's potential: per_submodule_inputs {\"membrane\": [\"<axon>\"]}; NE (synaptic_NE) is available from NE. Geometry: the membrane computes the area A_mem and volume Vol from the diameter d (membrane_area to i_CaN, i_NaCa and PMCA, compartment_volume to Ca); Ca computes the ER area A_ER for IP3R and RyR.",
-      "keywords": [],
+      "keywords": [
+        "sympathetic neuron",
+        "varicosity",
+        "noradrenaline",
+        "calcium handling",
+        "neurotransmitter release",
+        "neuron"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026sympathetic"
@@ -2561,9 +3140,15 @@
       "module_type": "varicosity",
       "version": "sympathetic_monolithic_OLD",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Sympathetic varicosity, original built-in (OLD)",
+      "description": "The original circulatory_autogen built-in SN_varicosity of SN_simple, kept unchanged as the starting point before review. Takes membrane voltage and gives synaptic NE.",
+      "keywords": [
+        "sympathetic neuron",
+        "varicosity",
+        "noradrenaline",
+        "neuron",
+        "legacy model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026sympathetic"
@@ -2581,9 +3166,16 @@
       "module_type": "varicosity",
       "version": "sympathetic_monolithic_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Sympathetic varicosity, monolithic single model",
+      "description": "Sympathetic varicosity in one model: N-type Ca current, NCX, four-compartment Ca handling as in the soma, and phenomenological NE release and reuptake driven by Ca above baseline. Voltage comes from the axon.",
+      "keywords": [
+        "sympathetic neuron",
+        "varicosity",
+        "noradrenaline",
+        "calcium handling",
+        "neurotransmitter release",
+        "neuron"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026sympathetic"
@@ -2601,9 +3193,16 @@
       "module_type": "neurotransmitter_release",
       "version": "SN_varicosity_Argus2026_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Noradrenaline release, sympathetic varicosity",
+      "description": "Noradrenaline release from a sympathetic varicosity, the owner's first-order model: release proportional to Ca above resting level, with first-order NET clearance. Couples to internal_Ca and synaptic_NE.",
+      "keywords": [
+        "noradrenaline",
+        "neurotransmitter release",
+        "sympathetic neuron",
+        "varicosity",
+        "net reuptake",
+        "neuron"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026sympathetic"
@@ -2621,9 +3220,16 @@
       "module_type": "neurotransmitter_release",
       "version": "SN_varicosity_Tao2011_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Noradrenaline release, Tao 2011 Ca-triggered model",
+      "description": "Tao et al. 2011 Ca-triggered NE release at a sympathetic varicosity: Ca entry into an active-zone volume with clearance, and a five-site Ca-binding scheme for vesicle fusion after Schneggenburger and Neher 2000.",
+      "keywords": [
+        "noradrenaline",
+        "neurotransmitter release",
+        "vesicle fusion",
+        "sympathetic neuron",
+        "calcium binding",
+        "neuron"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "tao2011model",
@@ -2642,9 +3248,16 @@
       "module_type": "polysaccharide_hydrolase",
       "version": "surface_ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Surface polysaccharide hydrolase (alpha-amylase)",
+      "description": "A lipid-anchored alpha-amylase on the cell surface (like SusG of the Bacteroides starch utilisation system) that hydrolyses polymer outside the cell. Copy number follows expression from its protein_pool.",
+      "keywords": [
+        "polysaccharide hydrolase",
+        "amylase",
+        "starch",
+        "extracellular digestion",
+        "bacteria",
+        "adaptive cell"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -2662,9 +3275,16 @@
       "module_type": "protein_expression",
       "version": "adaptive_ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Protein synthesis for an adaptive cell",
+      "description": "Protein synthesis of an adaptive cell serving its protein pools: sums their ATP use, turnover, build spending, daughter share and membrane area; building is limited by capacity and regulation throttle. Couples to ribosomes and ATP.",
+      "keywords": [
+        "protein synthesis",
+        "gene expression",
+        "ribosomes",
+        "atp cost",
+        "adaptive cell",
+        "growth"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -2682,9 +3302,15 @@
       "module_type": "protein_pool",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Protein pool, copies of one protein in an adaptive cell",
+      "description": "One protein of an adaptive cell as a pool of copies whose expression rises towards a target set by the game, at a rate set by the mRNA half-life and limited by protein synthesis. Couples to synthesis and regulation ports.",
+      "keywords": [
+        "protein expression",
+        "protein pool",
+        "mrna half-life",
+        "adaptive cell",
+        "protein turnover"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -2702,9 +3328,15 @@
       "module_type": "protein_pool",
       "version": "membrane_share_ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Protein pool, membrane protein by share of ceiling",
+      "description": "Protein pool for a membrane protein whose target is set as a share (0 to 1) of the membrane's protein-area ceiling, a fixed fraction of the cell surface. Couples to protein synthesis, expression and membrane_ceiling ports.",
+      "keywords": [
+        "protein expression",
+        "protein pool",
+        "membrane protein",
+        "adaptive cell",
+        "membrane area"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -2722,9 +3354,15 @@
       "module_type": "reversal_potentials",
       "version": "cardiomyocyte_Paci2013_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Reversal potentials, Paci 2013 hiPSC cardiomyocyte",
+      "description": "Paci 2013 algebraic reversal potentials: Nernst potentials for Na, K and Ca and the Na-permeable IKs reversal. Takes internal Na and Ca.",
+      "keywords": [
+        "reversal potential",
+        "nernst potential",
+        "cardiomyocyte",
+        "hipsc-cm",
+        "ion concentration"
+      ],
       "licence": "CC-BY-4.0",
       "required_citations": [
         "paci2013computational"
@@ -2742,9 +3380,15 @@
       "module_type": "ribosomes",
       "version": "adaptive_ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Ribosome count and upkeep cost, adaptive cell",
+      "description": "The cell's ribosomes as a count and the cost of keeping them: rRNA turns over and is remade from recycled nucleotides only for the share of upkeep that is paid. Couples to the biosynthesis upkeep and ribosomes ports.",
+      "keywords": [
+        "ribosomes",
+        "rrna turnover",
+        "protein synthesis",
+        "maintenance energy",
+        "adaptive cell"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
