@@ -2,6 +2,14 @@
   {
     "module_type": "i_stim_periodic",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Periodic stimulus current, rectangular pulses (nA)",
+    "description": "Rectangular stimulus current in nA, applied at the start of each period between t_start and t_end; a positive amplitude gives an inward (negative) current. Algebraic, on the i_stim port.",
+    "keywords": [
+      "stimulus current",
+      "periodic pacing",
+      "electrophysiology",
+      "pulse train"
+    ],
     "module_format": "cellml",
     "component_file": "i_stim_periodic_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "i_stim_periodic",

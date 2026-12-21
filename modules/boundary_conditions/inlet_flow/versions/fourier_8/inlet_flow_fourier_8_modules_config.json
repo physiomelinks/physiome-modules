@@ -2,6 +2,15 @@
   {
     "module_type": "inlet_flow",
     "module_subtype": "fourier_8",
+    "title": "Periodic inlet flow, 8-harmonic Fourier series",
+    "description": "Periodic inflow from an 8-harmonic Fourier series with the heart period T, on a vessel_port. The library amplitudes are test values and give a large reverse flow, so it is not an aortic waveform.",
+    "keywords": [
+      "fourier series",
+      "periodic inflow",
+      "inlet flow",
+      "test waveform",
+      "hemodynamics"
+    ],
     "module_format": "cellml",
     "component_file": "inlet_flow_fourier_8_modules.cellml",
     "component_type": "fourier_flow_8_BC_type",
