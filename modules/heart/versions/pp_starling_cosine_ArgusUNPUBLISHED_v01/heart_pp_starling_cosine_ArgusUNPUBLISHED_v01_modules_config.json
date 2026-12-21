@@ -2,6 +2,16 @@
   {
     "module_type": "heart",
     "module_subtype": "pp_starling_cosine_ArgusUNPUBLISHED_v01",
+    "title": "Valveless Starling pump, cosine-gated",
+    "description": "Valveless preload-driven pulsatile pump between an inlet (venous) and outlet (arterial) vessel, giving a linear Frank-Starling relation. Couples through vessel, flow, heart frequency and heart strength ports.",
+    "keywords": [
+      "frank-starling",
+      "heart pump",
+      "preload",
+      "cardiac output",
+      "heart strength",
+      "heart rate"
+    ],
     "module_format": "cellml",
     "component_file": "heart_pp_starling_cosine_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "heart_starling_cosine",

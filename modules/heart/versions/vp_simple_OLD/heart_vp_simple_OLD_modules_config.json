@@ -2,6 +2,13 @@
   {
     "module_type": "heart",
     "module_subtype": "vp_simple_OLD",
+    "title": "Four-chamber heart, simple type (stale entry, removed)",
+    "description": "Stale config entry for a removed simple heart type, kept so the spec mirrors the config. Has a vessel port.",
+    "keywords": [
+      "heart",
+      "simple heart",
+      "deprecated"
+    ],
     "module_format": "cellml",
     "component_file": "heart_vp_simple_OLD_modules.cellml",
     "component_type": "heart_simplesimple_type_OLD",
