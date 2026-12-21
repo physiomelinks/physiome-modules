@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-21T09:15:23Z",
+  "generatedAt": "2026-12-21T20:49:43Z",
   "modules": [
     {
       "id": "breathing_linear/ArgusUNPUBLISHED_v01",
@@ -5468,9 +5468,17 @@
       "module_type": "BG_volume_control",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Blood volume control, whole-body water and sodium",
+      "description": "Self-contained blood-volume-control model with no ports: water in arteries, veins, gut lumen and proximal tubule, and sodium in blood, gut, tubule and the two epithelia, with osmotic pressures.",
+      "keywords": [
+        "blood volume",
+        "volume control",
+        "sodium balance",
+        "kidney",
+        "gut",
+        "osmotic pressure",
+        "bond graph"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -5488,9 +5496,16 @@
       "module_type": "BVC_GI",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Blood volume control, gut lumen and epithelium",
+      "description": "Gut lumen and epithelium of the blood-volume-control system: osmotic water flux, sodium exchange and a simplified Na/K-ATPase flux to blood. Couples through sodium flux, blood uptake, circulation sodium and osmotic volume ports.",
+      "keywords": [
+        "gut",
+        "blood volume",
+        "sodium balance",
+        "osmosis",
+        "na/k-atpase",
+        "epithelium"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -5508,9 +5523,16 @@
       "module_type": "BVC_Kidney_left",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Blood volume control, left kidney",
+      "description": "One kidney of the blood-volume-control system (glomerulus, proximal tubule, tubular epithelium): water and sodium filtration, osmotic reabsorption and a simplified Na/K-ATPase. Left-side flux ports plus blood, capillary and osmotic ports.",
+      "keywords": [
+        "kidney",
+        "glomerular filtration",
+        "proximal tubule",
+        "blood volume",
+        "sodium balance",
+        "left kidney"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -5528,9 +5550,16 @@
       "module_type": "BVC_Kidney_right",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Blood volume control, right kidney",
+      "description": "One kidney of the blood-volume-control system (glomerulus, proximal tubule, tubular epithelium): water and sodium filtration, osmotic reabsorption and a simplified Na/K-ATPase. Right-side flux ports plus blood, capillary and osmotic ports.",
+      "keywords": [
+        "kidney",
+        "glomerular filtration",
+        "proximal tubule",
+        "blood volume",
+        "sodium balance",
+        "right kidney"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
@@ -5548,9 +5577,15 @@
       "module_type": "BVC_Na_circ",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Blood volume control, circulating sodium pool",
+      "description": "Circulating blood sodium pool of the blood-volume-control system: gains sodium pumped from gut and tubule epithelia, loses glomerular filtration. Exports blood sodium to the gut and kidney modules through sodium flux ports.",
+      "keywords": [
+        "blood volume",
+        "sodium balance",
+        "circulating sodium",
+        "kidney",
+        "gut"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished"
