@@ -519,6 +519,9 @@ def version_problems(version, library_components=None):
     key = version.key
     if version.is_supermodule:
         return errors, warnings
+    problem = version.component_file_problem()
+    if problem:
+        return [f'{key}: {problem}'], warnings
     try:
         components = set(component_names(version.cellml_path))
     except ET.ParseError as e:
@@ -530,8 +533,6 @@ def version_problems(version, library_components=None):
     local_units = set(re.findall(r'<units\b[^>]*\bname="([^"]+)"', cellml_text))
     used_units = set(re.findall(r'\bunits="([^"]+)"', cellml_text))
     if entry.get('module_format', 'cellml') == 'cellml':
-        if entry['module_file'] != os.path.basename(version.cellml_path):
-            errors.append(f"{key}: module_file is {entry['module_file']}")
         if entry['module_type'] not in components:
             if entry['module_type'] in library_components:
                 warnings.append(f"{key}: uses component {entry['module_type']} from another version")
