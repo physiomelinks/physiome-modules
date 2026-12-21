@@ -2,6 +2,15 @@
   {
     "module_type": "i_NaK",
     "module_subtype": "Argus2026_v01",
+    "title": "Na/K pump, sympathetic neuron soma",
+    "description": "Na/K pump (3 Na out : 2 K in) of the sympathetic-neuron soma, Nygren 1998 form with neuronal alpha3 Na affinity; instantaneous. Couples to internal Na, Na and K fluxes, voltage and membrane area.",
+    "keywords": [
+      "na/k pump",
+      "na+/k+-atpase",
+      "sodium potassium pump",
+      "sympathetic neuron",
+      "ion transporter"
+    ],
     "module_format": "cellml",
     "component_file": "i_NaK_Argus2026_v01_modules.cellml",
     "component_type": "i_NaK_SN",

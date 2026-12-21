@@ -2,6 +2,15 @@
   {
     "module_type": "i_NaCa",
     "module_subtype": "Argus2026_v01",
+    "title": "Na/Ca exchanger, sympathetic neuron soma",
+    "description": "Instantaneous 3 Na : 1 Ca exchanger (Luo-Rudy / Paci 2013 form) of the sympathetic-neuron soma; its fluxes go to the soma's Ca and Na balances. Couples to internal Ca and Na, voltage and membrane area.",
+    "keywords": [
+      "na/ca exchanger",
+      "ncx",
+      "calcium extrusion",
+      "sympathetic neuron",
+      "ion transporter"
+    ],
     "module_format": "cellml",
     "component_file": "i_NaCa_Argus2026_v01_modules.cellml",
     "component_type": "i_NaCa_SN",

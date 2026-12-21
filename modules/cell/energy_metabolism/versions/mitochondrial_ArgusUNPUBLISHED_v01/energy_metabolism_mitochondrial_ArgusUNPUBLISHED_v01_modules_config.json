@@ -2,6 +2,16 @@
   {
     "module_type": "energy_metabolism",
     "module_subtype": "mitochondrial_ArgusUNPUBLISHED_v01",
+    "title": "Energy metabolism with mitochondria, well-mixed volume",
+    "description": "Local energy metabolism kinetics of a well-mixed volume (cell, part of one, or tissue) with mitochondria, for later stages of AdaptOrDeity. Reads O2, glucose, lactate and CO2 pools and temperature through exchange ports.",
+    "keywords": [
+      "energy metabolism",
+      "mitochondria",
+      "oxidative phosphorylation",
+      "atp",
+      "oxygen consumption",
+      "lactate"
+    ],
     "module_format": "cellml",
     "component_file": "energy_metabolism_mitochondrial_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "energy_metabolism_mitochondrial",

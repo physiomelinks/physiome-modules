@@ -2,6 +2,15 @@
   {
     "module_type": "membrane_potential",
     "module_subtype": "adaptive_ArgusUNPUBLISHED_v01",
+    "title": "Membrane capacitor and geometry, adaptive disc cell",
+    "description": "Membrane of a cell without dendrites or axon: a capacitor charged by summed membrane currents, on a disc geometry (radius and depth) from which area and volume are computed. Takes optional stimulus current.",
+    "keywords": [
+      "membrane potential",
+      "membrane capacitance",
+      "cell geometry",
+      "adaptive cell",
+      "capacitor"
+    ],
     "module_format": "cellml",
     "component_file": "membrane_potential_adaptive_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "membrane_fermenter",

@@ -2,6 +2,15 @@
   {
     "module_type": "i_Na1_6",
     "module_subtype": "Argus2026_v01",
+    "title": "NaV1.6 current, sympathetic neuron soma",
+    "description": "NaV1.6 sodium current of the sympathetic-neuron soma, Belluzzi-Sacchi (Tao 2011) gates with refit midpoints, slopes and slow inactivation. Couples to Na Nernst potential, Na flux, voltage and membrane area.",
+    "keywords": [
+      "nav1.6",
+      "sodium channel",
+      "sodium current",
+      "sympathetic neuron",
+      "ion channel"
+    ],
     "module_format": "cellml",
     "component_file": "i_Na1_6_Argus2026_v01_modules.cellml",
     "component_type": "i_Na1_6_SN",

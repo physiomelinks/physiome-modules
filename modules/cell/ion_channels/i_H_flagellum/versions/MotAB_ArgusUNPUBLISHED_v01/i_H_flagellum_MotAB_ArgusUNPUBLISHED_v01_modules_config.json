@@ -2,6 +2,16 @@
   {
     "module_type": "i_H_flagellum",
     "module_subtype": "MotAB_ArgusUNPUBLISHED_v01",
+    "title": "Bacterial flagellar motor proton flux (MotAB)",
+    "description": "Bacterial flagellar motor as a proton-driven rotor, switched on or off by a motor input and following with a bundle time constant. Couples to H Nernst potential, H flux, membrane voltage and protein expression.",
+    "keywords": [
+      "flagellar motor",
+      "motab",
+      "proton flux",
+      "bacteria",
+      "motility",
+      "proton motive force"
+    ],
     "module_format": "cellml",
     "component_file": "i_H_flagellum_MotAB_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "i_H_flagellum_MotAB",

@@ -2,6 +2,15 @@
   {
     "module_type": "axon",
     "module_subtype": "sympathetic_monolithic_OLD",
+    "title": "Sympathetic axon, original built-in (OLD)",
+    "description": "The original circulatory_autogen built-in SN_axon of SN_simple, kept unchanged: one RC compartment with C = 10 pF and R = 300 MOhm given directly. Takes soma voltage and returns axial current via VI_port.",
+    "keywords": [
+      "axon",
+      "sympathetic neuron",
+      "rc compartment",
+      "passive cable",
+      "neuron"
+    ],
     "module_format": "cellml",
     "component_file": "axon_sympathetic_monolithic_OLD_modules.cellml",
     "component_type": "SN_axon_OLD",

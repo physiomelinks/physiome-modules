@@ -2,6 +2,15 @@
   {
     "module_type": "reversal_potentials",
     "module_subtype": "cardiomyocyte_Paci2013_v01",
+    "title": "Reversal potentials, Paci 2013 hiPSC cardiomyocyte",
+    "description": "Paci 2013 algebraic reversal potentials: Nernst potentials for Na, K and Ca and the Na-permeable IKs reversal. Takes internal Na and Ca.",
+    "keywords": [
+      "reversal potential",
+      "nernst potential",
+      "cardiomyocyte",
+      "hipsc-cm",
+      "ion concentration"
+    ],
     "module_format": "cellml",
     "component_file": "reversal_potentials_cardiomyocyte_Paci2013_v01_modules.cellml",
     "component_type": "electric_potentials_Paci_2013",

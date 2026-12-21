@@ -2,6 +2,17 @@
   {
     "module_type": "cardiomyocyte",
     "module_subtype": "SAN_Severi2012_v01",
+    "title": "Sinoatrial node cell, Severi 2012 rabbit",
+    "description": "Severi, Fantini, Charawi and DiFrancesco 2012 rabbit sino-atrial node pacemaker cell, a 33-state model with If, INa, ICaL, ICaT, Ito, IKr, IKs, IKACh and SR Ca release. Takes ACh concentration; outputs membrane voltage.",
+    "keywords": [
+      "sinoatrial node",
+      "pacemaker",
+      "cardiac cell",
+      "rabbit",
+      "action potential",
+      "acetylcholine",
+      "cardiomyocyte"
+    ],
     "module_format": "cellml",
     "component_file": "cardiomyocyte_SAN_Severi2012_v01_modules.cellml",
     "component_type": "SAN_Severi2012",

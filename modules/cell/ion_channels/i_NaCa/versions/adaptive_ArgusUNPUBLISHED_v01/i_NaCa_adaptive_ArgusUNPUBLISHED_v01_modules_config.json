@@ -2,6 +2,15 @@
   {
     "module_type": "i_NaCa",
     "module_subtype": "adaptive_ArgusUNPUBLISHED_v01",
+    "title": "Na/Ca exchanger, adaptive cell (archaeal NCX_Mj-type)",
+    "description": "Instantaneous 3 Na : 1 Ca exchanger (Luo-Rudy / Paci form) scaled by a protein expression input, for the generic adaptive cell; here the archaeal NCX_Mj-type exchanger. Couples to Ca and Na fluxes, internal Ca and Na, voltage.",
+    "keywords": [
+      "na/ca exchanger",
+      "ncx",
+      "adaptive cell",
+      "protein expression",
+      "calcium extrusion"
+    ],
     "module_format": "cellml",
     "component_file": "i_NaCa_adaptive_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "i_NaCa_adaptive",
