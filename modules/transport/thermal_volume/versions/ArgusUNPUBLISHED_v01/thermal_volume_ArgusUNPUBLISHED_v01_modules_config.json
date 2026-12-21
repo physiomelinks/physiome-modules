@@ -2,6 +2,15 @@
   {
     "module_type": "thermal_volume",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Thermal volume with heat capacity",
+    "description": "One well-mixed volume of given heat capacity whose temperature follows summed conductive heat flows plus an internal heat source. Thermal counterpart of the tissue diffusion volume. Couples via heat face and heat source ports.",
+    "keywords": [
+      "thermal",
+      "heat capacity",
+      "temperature",
+      "heat conduction",
+      "metabolic heat"
+    ],
     "module_format": "cellml",
     "component_file": "thermal_volume_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "thermal_volume",

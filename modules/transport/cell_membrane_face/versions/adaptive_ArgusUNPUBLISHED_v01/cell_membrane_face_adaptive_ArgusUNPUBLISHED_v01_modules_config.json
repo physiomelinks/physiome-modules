@@ -2,6 +2,17 @@
   {
     "module_type": "cell_membrane_face",
     "module_subtype": "adaptive_ArgusUNPUBLISHED_v01",
+    "title": "Fermenter cell membrane: glucose and lactate carriers",
+    "description": "Plasma membrane of a fermenter cell between medium and cytosol: a glucose facilitator and an electroneutral lactate/H+ symporter, each a symmetric saturating carrier per membrane area. Couples via medium, cytosol, proton flux and membrane area ports.",
+    "keywords": [
+      "membrane transport",
+      "glucose uptake",
+      "lactate",
+      "proton",
+      "facilitated diffusion",
+      "fermentation",
+      "bacteria"
+    ],
     "module_format": "cellml",
     "component_file": "cell_membrane_face_adaptive_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "cell_membrane_face_fermenter",
