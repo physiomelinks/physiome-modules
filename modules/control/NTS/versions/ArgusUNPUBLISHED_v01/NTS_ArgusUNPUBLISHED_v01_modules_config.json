@@ -2,6 +2,15 @@
   {
     "module_type": "NTS",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Nucleus tractus solitarius, Gee 2023",
+    "description": "NTS neuronal subtypes (Gee 2023, from Park 2020): one sigmoid per afferent input (baroreceptor, lung stretch, cardiopulmonary, chemoreceptor). The chemoreceptor subtype is this library's own addition.",
+    "keywords": [
+      "nucleus tractus solitarius",
+      "brainstem",
+      "baroreflex",
+      "afferent integration",
+      "autonomic control"
+    ],
     "module_format": "cellml",
     "component_file": "NTS_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "NTS_Gee2023",

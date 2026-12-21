@@ -2,6 +2,15 @@
   {
     "module_type": "lung_stretch_receptor",
     "module_subtype": "ArgusUNPUBLISHED_OLD",
+    "title": "Lung stretch receptor, old (threshold on lung volume)",
+    "description": "Older lung stretch receptor: first-order response to lung volume above a threshold. Parameters were TODO and proposed values were used for testing.",
+    "keywords": [
+      "lung stretch receptor",
+      "pulmonary stretch",
+      "hering-breuer",
+      "afferent firing rate",
+      "deprecated"
+    ],
     "module_format": "cellml",
     "component_file": "lung_stretch_receptor_ArgusUNPUBLISHED_OLD_modules.cellml",
     "component_type": "lung_stretch_receptor_with_threshold",

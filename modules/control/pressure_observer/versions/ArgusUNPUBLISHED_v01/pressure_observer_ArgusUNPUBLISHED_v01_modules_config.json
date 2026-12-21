@@ -2,6 +2,15 @@
   {
     "module_type": "pressure_observer",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Pressure observer (pass-through)",
+    "description": "Pass-through with no equations: maps a source vessel's pressure to every controlled terminal via the pressure feedback and feed ports, so a controller can read that pressure.",
+    "keywords": [
+      "pressure observer",
+      "feedback",
+      "pass-through",
+      "pressure signal",
+      "controller input"
+    ],
     "module_format": "cellml",
     "component_file": "pressure_observer_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "p_observer_type",
