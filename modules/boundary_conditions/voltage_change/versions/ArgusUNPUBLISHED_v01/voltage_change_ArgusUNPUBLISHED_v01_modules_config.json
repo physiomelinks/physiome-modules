@@ -2,6 +2,14 @@
   {
     "module_type": "voltage_change",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Prescribed membrane voltage ramp",
+    "description": "Prescribed membrane-voltage ramp, Vm = -0.08 + 0.01 t volts (from -80 mV at 10 mV/s), as a test input for voltage-dependent components. On membrane_voltage; no parameters or states.",
+    "keywords": [
+      "membrane voltage",
+      "voltage ramp",
+      "test input",
+      "electrophysiology"
+    ],
     "module_format": "cellml",
     "component_file": "voltage_change_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "voltage_change",
