@@ -2,6 +2,15 @@
   {
     "module_type": "FV1D_volume_sum",
     "module_subtype": "nn",
+    "title": "Total volume of the 1D model (placeholder)",
+    "description": "Placeholder that receives the total volume of a 1D C++ finite-volume model and passes it on through a volume port, so a volume sum can add it. No equations.",
+    "keywords": [
+      "blood volume",
+      "1d model",
+      "volume sum",
+      "multiscale",
+      "finite volume"
+    ],
     "module_format": "cellml",
     "component_file": "FV1D_volume_sum_nn_modules.cellml",
     "component_type": "volume_sum_1D",

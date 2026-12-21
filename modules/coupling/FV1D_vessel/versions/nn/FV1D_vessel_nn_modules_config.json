@@ -2,6 +2,15 @@
   {
     "module_type": "FV1D_vessel",
     "module_subtype": "nn",
+    "title": "1D FV vessel marker, standalone",
+    "description": "Marks a vessel as part of the C++ 1D finite-volume (Muller) solver; no equations or variables. Tested as a 1D vessel with no 0D neighbour.",
+    "keywords": [
+      "1d vessel",
+      "finite volume",
+      "multiscale",
+      "arterial network",
+      "wave propagation"
+    ],
     "module_format": "external_api",
     "component_file": "FV1D_vessel_nn_modules.cellml",
     "component_type": "Muller_1d__FV1D_vessel_nn",

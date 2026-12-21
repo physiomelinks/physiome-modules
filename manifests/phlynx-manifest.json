@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-21T06:17:40Z",
+  "generatedAt": "2026-12-21T07:12:01Z",
   "modules": [
     {
       "id": "breathing_linear/ArgusUNPUBLISHED_v01",
@@ -4380,9 +4380,15 @@
       "module_type": "coupler",
       "version": "pv_0D_1D",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "0D-1D coupler, pressure-to-flow",
+      "description": "Couples a 0D vessel to a 1D model: takes the 0D static pressure and the 1D total pressure and area, and returns interface flow (via an interface inertance and Bernoulli) and accumulated mass flux.",
+      "keywords": [
+        "0d-1d coupling",
+        "multiscale",
+        "interface",
+        "inertance",
+        "1d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -4400,9 +4406,15 @@
       "module_type": "FV1D_solver",
       "version": "nn",
       "format": "external_api",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "1D finite-volume solver process (Muller)",
+      "description": "The 1D finite-volume (Muller) solver as a separate process running beside the generated C++ 0D model, exchanging data over named pipes. No equations or ports.",
+      "keywords": [
+        "1d solver",
+        "finite volume",
+        "multiscale",
+        "named pipes",
+        "wave propagation"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "muller2014global",
@@ -4421,9 +4433,15 @@
       "module_type": "FV1D_vessel",
       "version": "nn",
       "format": "external_api",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "1D FV vessel marker, standalone",
+      "description": "Marks a vessel as part of the C++ 1D finite-volume (Muller) solver; no equations or variables. Tested as a 1D vessel with no 0D neighbour.",
+      "keywords": [
+        "1d vessel",
+        "finite volume",
+        "multiscale",
+        "arterial network",
+        "wave propagation"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "muller2014global",
@@ -4442,9 +4460,15 @@
       "module_type": "FV1D_vessel",
       "version": "pv",
       "format": "external_api",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "1D FV vessel marker, pressure inlet to 0D vessel",
+      "description": "Marks a vessel as part of the C++ 1D finite-volume (Muller) solver; no equations. Variant tested with a pressure inlet and a 0D arterial vessel supplying the 1D inlet.",
+      "keywords": [
+        "1d vessel",
+        "finite volume",
+        "multiscale",
+        "arterial network",
+        "wave propagation"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "muller2014global",
@@ -4463,9 +4487,15 @@
       "module_type": "FV1D_vessel",
       "version": "vp",
       "format": "external_api",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "1D FV vessel marker, outlet flow to 0D terminal",
+      "description": "Marks a vessel as part of the C++ 1D finite-volume (Muller) solver; no equations. Variant tested with the 1D outlet flow feeding a 0D R1-C-R2 terminal.",
+      "keywords": [
+        "1d vessel",
+        "finite volume",
+        "multiscale",
+        "windkessel terminal",
+        "wave propagation"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "muller2014global",
@@ -4484,9 +4514,15 @@
       "module_type": "FV1D_vessel",
       "version": "vv",
       "format": "external_api",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "1D FV vessel marker, between 0D vessels",
+      "description": "Marks a vessel as part of the C++ 1D finite-volume (Muller) solver; no equations. Variant tested with 0D vessels on both sides of the 1D vessel (flow inlet to pressure outlet).",
+      "keywords": [
+        "1d vessel",
+        "finite volume",
+        "multiscale",
+        "arterial network",
+        "wave propagation"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "muller2014global",
@@ -4505,9 +4541,15 @@
       "module_type": "FV1D_volume_sum",
       "version": "nn",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Total volume of the 1D model (placeholder)",
+      "description": "Placeholder that receives the total volume of a 1D C++ finite-volume model and passes it on through a volume port, so a volume sum can add it. No equations.",
+      "keywords": [
+        "blood volume",
+        "1d model",
+        "volume sum",
+        "multiscale",
+        "finite volume"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -4525,9 +4567,15 @@
       "module_type": "imposter_1D",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "1D model stand-in for 0D-1D coupling",
+      "description": "Stand-in for a 1D model at a 0D-1D interface: provides constant total pressure and area, and receives the accumulated flux. Used as the downstream end of the coupler test.",
+      "keywords": [
+        "0d-1d coupling",
+        "test stand-in",
+        "multiscale",
+        "interface",
+        "1d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -4545,9 +4593,15 @@
       "module_type": "sum_blood_vol",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Total blood volume sum (litres)",
+      "description": "Total blood volume q = q_sum, the sum over volume ports of all compartments in a network. Litre units. Needs compartments connected to generate.",
+      "keywords": [
+        "blood volume",
+        "volume sum",
+        "mass conservation",
+        "circulation",
+        "diagnostic"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -4565,9 +4619,15 @@
       "module_type": "sum_blood_vol",
       "version": "ArgusUNPUBLISHED_v01_SI",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Total blood volume sum (SI, m3)",
+      "description": "Total blood volume q = q_sum, the sum over volume ports of all compartments in a network. SI variant, cubic metres. Needs compartments connected to generate.",
+      "keywords": [
+        "blood volume",
+        "volume sum",
+        "mass conservation",
+        "circulation",
+        "diagnostic"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -4585,9 +4645,15 @@
       "module_type": "volume_sum",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Volume sum of connected vessels",
+      "description": "Sums the volumes of connected vessels to track total blood volume, and exposes the total q_sum on an optional exit volume port for other components.",
+      "keywords": [
+        "blood volume",
+        "volume sum",
+        "mass conservation",
+        "circulation",
+        "diagnostic"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
