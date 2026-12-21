@@ -2,6 +2,17 @@
   {
     "module_type": "arteriole",
     "module_subtype": "pv_micro_noI",
+    "title": "Arteriole, P-in/Q-out, no inertance, geometry",
+    "description": "Arteriole compartment with pressure in, flow out: Poiseuille resistance and thin-wall compliance from vessel geometry, no inertance. Couples via flow and pressure ports (plus pressure-derivative port).",
+    "keywords": [
+      "arteriole",
+      "microvasculature",
+      "compartment",
+      "compliance",
+      "resistance",
+      "circulation",
+      "poiseuille"
+    ],
     "module_format": "cellml",
     "component_file": "arteriole_pv_micro_noI_modules.cellml",
     "component_type": "arteriole_pv_micro_noI_type",

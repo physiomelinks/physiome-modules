@@ -2,6 +2,16 @@
   {
     "module_type": "material_prop_visco_const",
     "module_subtype": "Olufsen2000_v01",
+    "title": "Arterial wall stiffness, visco-elastic, constant",
+    "description": "Arterial wall stiffness for a tube law: wall thickness from the Avolio/Blanco radius fit and K_tube = E h / ((1 - nu^2) r0). Couples via radius and stiffness ports, plus a lumped visco-elastic wall coefficient (Kelvin-Voigt, 0D form).",
+    "keywords": [
+      "wall stiffness",
+      "tube law",
+      "vessel mechanics",
+      "material properties",
+      "arterial",
+      "viscoelastic"
+    ],
     "module_format": "cellml",
     "component_file": "material_prop_visco_const_Olufsen2000_v01_modules.cellml",
     "component_type": "material_prop_visco_const_type",

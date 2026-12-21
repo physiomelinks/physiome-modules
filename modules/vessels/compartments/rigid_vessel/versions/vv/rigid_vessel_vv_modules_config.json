@@ -2,6 +2,13 @@
   {
     "module_type": "rigid_vessel",
     "module_subtype": "vv",
+    "title": "Rigid vessel, imposed flows, vv",
+    "description": "Rigid vessel with both flows imposed; pressure is algebraic, u = (v_in - v_out)/R. Notes flag that the units do not balance and that it has no baseline volume. Couples through a vessel port.",
+    "keywords": [
+      "rigid vessel",
+      "resistance",
+      "0d model"
+    ],
     "module_format": "cellml",
     "component_file": "rigid_vessel_vv_modules.cellml",
     "component_type": "vv_rigid_type",

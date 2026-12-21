@@ -2,6 +2,17 @@
   {
     "module_type": "single_terminal",
     "module_subtype": "vp_R1CR2_wCont",
+    "title": "Single terminal, R1-C-R2, with controller ports",
+    "description": "Windkessel-type terminal (R1-C-R2) for a single-vessel outlet, with flow-in/pressure-out vessel coupling and resistance delta/multiplier ports for external control.",
+    "keywords": [
+      "windkessel",
+      "terminal",
+      "outlet",
+      "vessel terminal",
+      "circulation",
+      "r1cr2",
+      "resistance control"
+    ],
     "module_format": "cellml",
     "component_file": "single_terminal_vp_R1CR2_wCont_modules.cellml",
     "component_type": "vp_T_R1CR2_wCont_type",

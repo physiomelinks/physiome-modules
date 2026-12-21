@@ -2,6 +2,15 @@
   {
     "module_type": "P_outlet",
     "module_subtype": "micro",
+    "title": "Constant-pressure outlet, microvasculature",
+    "description": "Constant-pressure outlet boundary for a microvascular network: pressure P is a parameter and the incoming flow is accepted but unused. Couples through flow and pressure ports.",
+    "keywords": [
+      "outlet",
+      "boundary condition",
+      "constant pressure",
+      "microvasculature",
+      "circulation"
+    ],
     "module_format": "cellml",
     "component_file": "P_outlet_micro_modules.cellml",
     "component_type": "constant_pressure_BC_type_micro",

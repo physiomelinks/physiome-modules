@@ -2,6 +2,13 @@
   {
     "module_type": "resistor",
     "module_subtype": "pp",
+    "title": "Vessel resistor, pp",
+    "description": "Resistor between two pressures in a vessel network, pp coupling: flow v = (u_in - u_out)/R. Connects through a vessel port.",
+    "keywords": [
+      "resistor",
+      "resistance",
+      "0d model"
+    ],
     "module_format": "cellml",
     "component_file": "resistor_pp_modules.cellml",
     "component_type": "resistor_type",

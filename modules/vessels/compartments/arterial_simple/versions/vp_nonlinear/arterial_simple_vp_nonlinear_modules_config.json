@@ -2,6 +2,15 @@
   {
     "module_type": "arterial_simple",
     "module_subtype": "vp_nonlinear",
+    "title": "Simple arterial vessel, nonlinear tube law, vp",
+    "description": "Simple arterial vp vessel with a nonlinear tube law. Couples through vessel, flow, volume and external pressure ports.",
+    "keywords": [
+      "arterial vessel",
+      "nonlinear tube law",
+      "lumped model",
+      "compliance",
+      "0d model"
+    ],
     "module_format": "cellml",
     "component_file": "arterial_simple_vp_nonlinear_modules.cellml",
     "component_type": "vp_simple_nonlinear_type",

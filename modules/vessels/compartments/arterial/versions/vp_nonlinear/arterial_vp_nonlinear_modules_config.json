@@ -2,6 +2,15 @@
   {
     "module_type": "arterial",
     "module_subtype": "vp_nonlinear",
+    "title": "Arterial vessel, nonlinear tube law, vp",
+    "description": "Arterial vp vessel segment with a nonlinear tube law and inertance. Couples through vessel, flow, volume, radius, stiffness and external pressure ports.",
+    "keywords": [
+      "arterial vessel",
+      "nonlinear tube law",
+      "compliance",
+      "inertance",
+      "0d model"
+    ],
     "module_format": "cellml",
     "component_file": "arterial_vp_nonlinear_modules.cellml",
     "component_type": "vp_nonlinear_type__arterial_vp_nonlinear",

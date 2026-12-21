@@ -2,6 +2,16 @@
   {
     "module_type": "simple",
     "module_subtype": "vv_noI_ext_flow",
+    "title": "Compliance with external flow and venous control, vv",
+    "description": "Linear compliance with a signed external flow (infusion >0, bleed <0) and fractional decreases in compliance and unstressed volume from the venous constriction/drug port. Couples through vessel, volume, pressure and venous delta ports.",
+    "keywords": [
+      "compliance",
+      "venous constriction",
+      "infusion",
+      "haemorrhage",
+      "unstressed volume",
+      "0d model"
+    ],
     "module_format": "cellml",
     "component_file": "simple_vv_noI_ext_flow_modules.cellml",
     "component_type": "vv_simple_noI_ext_flow_type",

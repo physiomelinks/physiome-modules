@@ -2,6 +2,15 @@
   {
     "module_type": "material_prop_const",
     "module_subtype": "Olufsen2000_v01",
+    "title": "Arterial wall stiffness, constant",
+    "description": "Arterial wall stiffness for a tube law: wall thickness from the Avolio/Blanco radius fit and K_tube = E h / ((1 - nu^2) r0). Couples via radius and stiffness ports.",
+    "keywords": [
+      "wall stiffness",
+      "tube law",
+      "vessel mechanics",
+      "material properties",
+      "arterial"
+    ],
     "module_format": "cellml",
     "component_file": "material_prop_const_Olufsen2000_v01_modules.cellml",
     "component_type": "material_prop_const_type",

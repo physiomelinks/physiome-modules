@@ -2,6 +2,16 @@
   {
     "module_type": "terminal2",
     "module_subtype": "pp_controller",
+    "title": "Controlled terminal 2, adaptive resistance",
+    "description": "Compliance C_T with viscoelastic damper between two resistive-inertive branches draining to zero pressure; R_T is set online by an adaptive controller from pressure and flow-fraction error.",
+    "keywords": [
+      "windkessel",
+      "terminal",
+      "outlet",
+      "adaptive control",
+      "controller",
+      "flow regulation"
+    ],
     "module_format": "cellml",
     "component_file": "terminal2_pp_controller_modules.cellml",
     "component_type": "controller2_type",

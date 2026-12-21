@@ -2,6 +2,15 @@
   {
     "module_type": "terminal2",
     "module_subtype": "pp",
+    "title": "Terminal 2, RCR with inertance",
+    "description": "Terminal RCR with inertance and outlet pressure hard-coded to zero (W_controller2 type); couples via vessel port and a multi-port.",
+    "keywords": [
+      "windkessel",
+      "terminal",
+      "outlet",
+      "rcr",
+      "inertance"
+    ],
     "module_format": "cellml",
     "component_file": "terminal2_pp_modules.cellml",
     "component_type": "W_controller2_type",

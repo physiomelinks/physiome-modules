@@ -2,6 +2,17 @@
   {
     "module_type": "artery",
     "module_subtype": "vv_micro",
+    "title": "Artery microvessel, Q-Q, geometry-based",
+    "description": "Artery compartment with flow at both ports: Poiseuille resistance and thin-wall compliance from vessel geometry, no inertance. Couples via flow and pressure ports.",
+    "keywords": [
+      "artery",
+      "microvasculature",
+      "compartment",
+      "compliance",
+      "resistance",
+      "circulation",
+      "arterial"
+    ],
     "module_format": "cellml",
     "component_file": "artery_vv_micro_modules.cellml",
     "component_type": "vv_type_micro",
