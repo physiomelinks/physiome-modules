@@ -2,6 +2,15 @@
   {
     "module_type": "capillary",
     "module_subtype": "pp_micro",
+    "title": "Capillary compartment, split resistance, pp",
+    "description": "Pressure-pressure capillary compartment: resistance split in two halves around one compliance, geometry-derived, no inertance. Relaxes exponentially with time constant RC/4. Couples through pressure, flow and length-and-radius ports.",
+    "keywords": [
+      "capillary",
+      "microcirculation",
+      "poiseuille",
+      "compliance",
+      "0d model"
+    ],
     "module_format": "cellml",
     "component_file": "capillary_pp_micro_modules.cellml",
     "component_type": "pp_capillary_type_micro",

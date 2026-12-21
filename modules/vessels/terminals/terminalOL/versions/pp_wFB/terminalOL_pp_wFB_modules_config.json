@@ -2,6 +2,16 @@
   {
     "module_type": "terminalOL",
     "module_subtype": "pp_wFB",
+    "title": "Open-loop terminal, own-inflow feedback",
+    "description": "As the OL controller terminal but the flow-fraction error uses the terminal's own inflow (no flow observer); R_T is set by an adaptive controller; draining to a distal venous pressure.",
+    "keywords": [
+      "windkessel",
+      "terminal",
+      "outlet",
+      "adaptive control",
+      "controller",
+      "flow regulation"
+    ],
     "module_format": "cellml",
     "component_file": "terminalOL_pp_wFB_modules.cellml",
     "component_type": "pp_T_OL_wFB_type",

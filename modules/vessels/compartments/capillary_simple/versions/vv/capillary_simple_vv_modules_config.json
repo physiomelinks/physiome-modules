@@ -2,6 +2,16 @@
   {
     "module_type": "capillary_simple",
     "module_subtype": "vv",
+    "title": "Simple capillary vessel, lumped RCI, vv",
+    "description": "Simple capillary lumped linear R-C-I vessel, vv coupling. Couples through vessel, flow, volume and external pressure ports.",
+    "keywords": [
+      "capillary",
+      "microcirculation",
+      "lumped rci",
+      "compliance",
+      "inertance",
+      "0d model"
+    ],
     "module_format": "cellml",
     "component_file": "capillary_simple_vv_modules.cellml",
     "component_type": "vv_simple_type__capillary_simple_vv",

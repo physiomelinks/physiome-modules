@@ -2,6 +2,16 @@
   {
     "module_type": "arterial_simple",
     "module_subtype": "vv",
+    "title": "Simple arterial vessel, lumped RCI, vv, pressure output",
+    "description": "Simple arterial lumped linear R-C-I vessel, flow-in/flow-out (vv). Its proximal pressure also leaves through a multi-receiver arterial pressure port (e.g. for a baroreceptor).",
+    "keywords": [
+      "arterial vessel",
+      "lumped rci",
+      "baroreceptor",
+      "arterial pressure",
+      "compliance",
+      "0d model"
+    ],
     "module_format": "cellml",
     "component_file": "arterial_simple_vv_modules.cellml",
     "component_type": "vv_simple_type__arterial_simple_vv",

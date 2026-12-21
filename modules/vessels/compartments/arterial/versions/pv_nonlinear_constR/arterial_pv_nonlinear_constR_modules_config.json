@@ -2,6 +2,15 @@
   {
     "module_type": "arterial",
     "module_subtype": "pv_nonlinear_constR",
+    "title": "Arterial vessel, nonlinear tube law, const R, pv",
+    "description": "Arterial pv vessel with a nonlinear tube law; the name suggests constant resistance, not stated in the sources. Couples through vessel, flow, volume, pressure, radius, stiffness and external pressure ports.",
+    "keywords": [
+      "arterial vessel",
+      "nonlinear tube law",
+      "constant resistance",
+      "compliance",
+      "0d model"
+    ],
     "module_format": "cellml",
     "component_file": "arterial_pv_nonlinear_constR_modules.cellml",
     "component_type": "pv_nonlinear_constR_type",

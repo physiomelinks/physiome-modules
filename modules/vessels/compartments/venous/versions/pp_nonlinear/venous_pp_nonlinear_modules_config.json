@@ -2,6 +2,14 @@
   {
     "module_type": "venous",
     "module_subtype": "pp_nonlinear",
+    "title": "Venous vessel, nonlinear tube law, pp",
+    "description": "Venous pp vessel with a nonlinear tube law. Couples through vessel, flow, volume, radius, stiffness and external pressure ports.",
+    "keywords": [
+      "venous vessel",
+      "nonlinear tube law",
+      "compliance",
+      "0d model"
+    ],
     "module_format": "cellml",
     "component_file": "venous_pp_nonlinear_modules.cellml",
     "component_type": "pp_nonlinear_type__venous_pp_nonlinear",

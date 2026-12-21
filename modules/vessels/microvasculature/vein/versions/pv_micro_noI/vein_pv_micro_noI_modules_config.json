@@ -2,6 +2,17 @@
   {
     "module_type": "vein",
     "module_subtype": "pv_micro_noI",
+    "title": "Vein, P-in/Q-out, no inertance, geometry",
+    "description": "Vein compartment with pressure in, flow out: Poiseuille resistance and thin-wall compliance from vessel geometry, no inertance. Couples via flow and pressure ports (plus pressure-derivative port).",
+    "keywords": [
+      "vein",
+      "microvasculature",
+      "compartment",
+      "compliance",
+      "resistance",
+      "circulation",
+      "poiseuille"
+    ],
     "module_format": "cellml",
     "component_file": "vein_pv_micro_noI_modules.cellml",
     "component_type": "vein_pv_micro_noI_type",

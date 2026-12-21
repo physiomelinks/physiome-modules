@@ -2,6 +2,16 @@
   {
     "module_type": "arterial",
     "module_subtype": "vv_novisco",
+    "title": "Arterial vessel, linear RCI, vv, no viscoelasticity",
+    "description": "Linear R-C-I arterial vv vessel, derived from the removed split-junction vv_novisco with port flows summed by the vessel's summing port; Poiseuille resistance, thin-wall compliance and inertance from vessel geometry. Couples through vessel, volume, pressure feedback and external pressure ports.",
+    "keywords": [
+      "arterial vessel",
+      "rci vessel",
+      "poiseuille",
+      "inertance",
+      "summing port",
+      "0d model"
+    ],
     "module_format": "cellml",
     "component_file": "arterial_vv_novisco_modules.cellml",
     "component_type": "arterial_vv_novisco_type",

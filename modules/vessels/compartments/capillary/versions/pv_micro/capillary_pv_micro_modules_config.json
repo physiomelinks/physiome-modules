@@ -2,6 +2,15 @@
   {
     "module_type": "capillary",
     "module_subtype": "pv_micro",
+    "title": "Capillary compartment with inertance, pv (not yet runnable)",
+    "description": "Capillary pv compartment using the BG library pv_simple_type: geometry-free R, C, q_0 with inertance and viscoelastic term. The inertance has no value yet, so it cannot run. Couples through pressure and flow ports.",
+    "keywords": [
+      "capillary",
+      "microcirculation",
+      "inertance",
+      "viscoelastic",
+      "0d model"
+    ],
     "module_format": "cellml",
     "component_file": "capillary_pv_micro_modules.cellml",
     "component_type": "pv_simple_type__capillary_pv_micro",

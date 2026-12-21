@@ -2,6 +2,17 @@
   {
     "module_type": "venule",
     "module_subtype": "vp_micro",
+    "title": "Venule, Q-in/P-out, with inertance",
+    "description": "Geometry-free venule compartment with flow in, pressure out: inertance I, resistance R, compliance C and a viscoelastic term R_v = 0.01/C. The inertance value is not yet set, so it cannot run as is. Couples via flow and pressure ports.",
+    "keywords": [
+      "venule",
+      "microvasculature",
+      "compartment",
+      "compliance",
+      "resistance",
+      "circulation",
+      "inertance"
+    ],
     "module_format": "cellml",
     "component_file": "venule_vp_micro_modules.cellml",
     "component_type": "vp_simple_type__venule_vp_micro",

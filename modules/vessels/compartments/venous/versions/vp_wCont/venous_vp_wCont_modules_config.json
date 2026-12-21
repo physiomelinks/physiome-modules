@@ -2,6 +2,16 @@
   {
     "module_type": "venous",
     "module_subtype": "vp_wCont",
+    "title": "Venous vessel, lumped RCI, vp, with venous control",
+    "description": "Venous lumped linear R-C-I vessel, vp coupling, with venous unstressed-volume and compliance delta ports (wCont likely 'with control').",
+    "keywords": [
+      "venous vessel",
+      "venous compliance",
+      "unstressed volume",
+      "venous control",
+      "lumped rci",
+      "0d model"
+    ],
     "module_format": "cellml",
     "component_file": "venous_vp_wCont_modules.cellml",
     "component_type": "vp_ven_simple_type__venous_vp_wCont",

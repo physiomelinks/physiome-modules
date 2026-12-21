@@ -2,6 +2,17 @@
   {
     "module_type": "arteriole",
     "module_subtype": "vv_micro_noI_visco",
+    "title": "Arteriole, Q-Q, no inertance, viscoelastic",
+    "description": "Geometry-free arteriole compartment with flow at both ports: resistance R, compliance C and viscoelastic term R_v = 0.01/C; the inertance is removed so flows are algebraic. Couples via flow and pressure ports.",
+    "keywords": [
+      "arteriole",
+      "microvasculature",
+      "compartment",
+      "compliance",
+      "resistance",
+      "circulation",
+      "viscoelastic"
+    ],
     "module_format": "cellml",
     "component_file": "arteriole_vv_micro_noI_visco_modules.cellml",
     "component_type": "vv_simple_noI_visco_type__arteriole_vv_micro_noI_visco",

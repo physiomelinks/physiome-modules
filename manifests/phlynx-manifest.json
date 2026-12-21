@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-21T00:38:21Z",
+  "generatedAt": "2026-12-21T02:24:18Z",
   "modules": [
     {
       "id": "breathing_linear/ArgusUNPUBLISHED_v01",
@@ -4912,9 +4912,16 @@
       "module_type": "arterial",
       "version": "pp",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Arterial vessel, linear RCI, pressure-pressure (pp)",
+      "description": "Linear R-C-I arterial vessel segment with pressure-in/pressure-out (pp) coupling; Poiseuille resistance, thin-wall compliance and inertance from vessel geometry. Couples through vessel, flow, volume, external pressure and flow-feedback ports.",
+      "keywords": [
+        "arterial vessel",
+        "rci vessel",
+        "poiseuille",
+        "windkessel",
+        "inertance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -4933,9 +4940,16 @@
       "module_type": "arterial",
       "version": "pp_nonlinear",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Arterial vessel, nonlinear tube law, pp",
+      "description": "Arterial pp vessel segment with a nonlinear tube law (pressure-radius relation) and inertance. Couples through vessel, flow, volume, radius, stiffness and external pressure ports.",
+      "keywords": [
+        "arterial vessel",
+        "nonlinear tube law",
+        "compliance",
+        "inertance",
+        "0d model",
+        "vessel wall"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -4954,9 +4968,15 @@
       "module_type": "arterial",
       "version": "pp_nonlinear_constR",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Arterial vessel, nonlinear tube law, const R, pp",
+      "description": "Arterial pp vessel with a nonlinear tube law; the name suggests constant resistance, not stated in the sources. Couples through vessel, flow, volume, radius, stiffness and external pressure ports.",
+      "keywords": [
+        "arterial vessel",
+        "nonlinear tube law",
+        "constant resistance",
+        "compliance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -4975,9 +4995,15 @@
       "module_type": "arterial",
       "version": "pp_nonlinear_visco",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Arterial vessel, nonlinear tube law, viscoelastic, pp",
+      "description": "Arterial pp vessel with a nonlinear tube law and a viscoelastic wall term (visco). Couples through vessel, flow, volume, radius, stiffness, length, viscosity-coefficient and external pressure ports.",
+      "keywords": [
+        "arterial vessel",
+        "viscoelastic wall",
+        "nonlinear tube law",
+        "compliance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -4996,9 +5022,16 @@
       "module_type": "arterial",
       "version": "pv",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Arterial vessel, linear RCI, pressure-flow (pv)",
+      "description": "Linear R-C-I arterial vessel segment, pressure-in/flow-out (pv); Poiseuille resistance, thin-wall compliance and inertance from vessel geometry. Couples through vessel, flow, volume, pressure and external pressure ports.",
+      "keywords": [
+        "arterial vessel",
+        "rci vessel",
+        "poiseuille",
+        "windkessel",
+        "inertance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5017,9 +5050,15 @@
       "module_type": "arterial",
       "version": "pv_nonlinear",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Arterial vessel, nonlinear tube law, pv",
+      "description": "Arterial pv vessel segment with a nonlinear tube law and inertance. Couples through vessel, flow, volume, pressure, radius, stiffness and external pressure ports.",
+      "keywords": [
+        "arterial vessel",
+        "nonlinear tube law",
+        "compliance",
+        "inertance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5038,9 +5077,15 @@
       "module_type": "arterial",
       "version": "pv_nonlinear_constR",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Arterial vessel, nonlinear tube law, const R, pv",
+      "description": "Arterial pv vessel with a nonlinear tube law; the name suggests constant resistance, not stated in the sources. Couples through vessel, flow, volume, pressure, radius, stiffness and external pressure ports.",
+      "keywords": [
+        "arterial vessel",
+        "nonlinear tube law",
+        "constant resistance",
+        "compliance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5059,9 +5104,15 @@
       "module_type": "arterial",
       "version": "pv_nonlinear_visco",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Arterial vessel, nonlinear tube law, viscoelastic, pv",
+      "description": "Arterial pv vessel with a nonlinear tube law and a viscoelastic wall term (visco). Couples through vessel, flow, volume, pressure, radius, stiffness, length, viscosity-coefficient and external pressure ports.",
+      "keywords": [
+        "arterial vessel",
+        "viscoelastic wall",
+        "nonlinear tube law",
+        "compliance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5080,9 +5131,16 @@
       "module_type": "arterial",
       "version": "vp",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Arterial vessel, linear RCI, flow-pressure (vp)",
+      "description": "Linear R-C-I arterial vessel segment, flow-in/pressure-out (vp); Poiseuille resistance, thin-wall compliance and inertance from vessel geometry. Couples through vessel, flow, volume and external pressure ports.",
+      "keywords": [
+        "arterial vessel",
+        "rci vessel",
+        "poiseuille",
+        "windkessel",
+        "inertance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5101,9 +5159,15 @@
       "module_type": "arterial",
       "version": "vp_nonlinear",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Arterial vessel, nonlinear tube law, vp",
+      "description": "Arterial vp vessel segment with a nonlinear tube law and inertance. Couples through vessel, flow, volume, radius, stiffness and external pressure ports.",
+      "keywords": [
+        "arterial vessel",
+        "nonlinear tube law",
+        "compliance",
+        "inertance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5122,9 +5186,15 @@
       "module_type": "arterial",
       "version": "vp_nonlinear_constR",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Arterial vessel, nonlinear tube law, const R, vp",
+      "description": "Arterial vp vessel with a nonlinear tube law; the name suggests constant resistance, not stated in the sources. Couples through vessel, flow, volume, radius, stiffness and external pressure ports.",
+      "keywords": [
+        "arterial vessel",
+        "nonlinear tube law",
+        "constant resistance",
+        "compliance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5143,9 +5213,15 @@
       "module_type": "arterial",
       "version": "vp_nonlinear_visco",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Arterial vessel, nonlinear tube law, viscoelastic, vp",
+      "description": "Arterial vp vessel with a nonlinear tube law and a viscoelastic wall term (visco). Couples through vessel, flow, volume, radius, stiffness, length, viscosity-coefficient and external pressure ports.",
+      "keywords": [
+        "arterial vessel",
+        "viscoelastic wall",
+        "nonlinear tube law",
+        "compliance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5164,9 +5240,16 @@
       "module_type": "arterial",
       "version": "vv",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Arterial vessel, linear RCI, flow-flow (vv)",
+      "description": "Linear R-C-I arterial vessel segment with flow-in/flow-out (vv) coupling; Poiseuille resistance, thin-wall compliance and inertance from vessel geometry. Couples through vessel, flow, volume, pressure feedback and external pressure ports.",
+      "keywords": [
+        "arterial vessel",
+        "rci vessel",
+        "poiseuille",
+        "windkessel",
+        "inertance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5185,9 +5268,15 @@
       "module_type": "arterial",
       "version": "vv_nonlinear",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Arterial vessel, nonlinear tube law, vv",
+      "description": "Arterial vv vessel segment with a nonlinear tube law and inertance. Couples through vessel, flow, volume, length, radius, stiffness and external pressure ports.",
+      "keywords": [
+        "arterial vessel",
+        "nonlinear tube law",
+        "compliance",
+        "inertance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5206,9 +5295,15 @@
       "module_type": "arterial",
       "version": "vv_nonlinear_constR",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Arterial vessel, nonlinear tube law, const R, vv",
+      "description": "Arterial vv vessel with a nonlinear tube law; the name suggests constant resistance, not stated in the sources. Couples through vessel, flow, volume, radius, stiffness and external pressure ports.",
+      "keywords": [
+        "arterial vessel",
+        "nonlinear tube law",
+        "constant resistance",
+        "compliance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5227,9 +5322,15 @@
       "module_type": "arterial",
       "version": "vv_nonlinear_visco",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Arterial vessel, nonlinear tube law, viscoelastic, vv",
+      "description": "Arterial vv vessel with a nonlinear tube law and a viscoelastic wall term (visco). The element is split with two pressure variables. Couples through vessel, flow, volume, radius, stiffness, length and viscosity-coefficient ports.",
+      "keywords": [
+        "arterial vessel",
+        "viscoelastic wall",
+        "nonlinear tube law",
+        "compliance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5248,9 +5349,16 @@
       "module_type": "arterial",
       "version": "vv_novisco",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Arterial vessel, linear RCI, vv, no viscoelasticity",
+      "description": "Linear R-C-I arterial vv vessel, derived from the removed split-junction vv_novisco with port flows summed by the vessel's summing port; Poiseuille resistance, thin-wall compliance and inertance from vessel geometry. Couples through vessel, volume, pressure feedback and external pressure ports.",
+      "keywords": [
+        "arterial vessel",
+        "rci vessel",
+        "poiseuille",
+        "inertance",
+        "summing port",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5269,9 +5377,16 @@
       "module_type": "arterial_simple",
       "version": "pp",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Simple arterial vessel, lumped RCI, pp",
+      "description": "Simple arterial lumped linear R-C-I vessel with pressure-in/pressure-out (pp) coupling. Couples through vessel, flow, volume and external pressure ports.",
+      "keywords": [
+        "arterial vessel",
+        "lumped rci",
+        "windkessel",
+        "compliance",
+        "inertance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5290,9 +5405,16 @@
       "module_type": "arterial_simple",
       "version": "pv",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Simple arterial vessel, lumped RCI, pv",
+      "description": "Simple arterial lumped linear R-C-I vessel, pressure-in/flow-out (pv). Couples through vessel, flow, volume, pressure and external pressure ports.",
+      "keywords": [
+        "arterial vessel",
+        "lumped rci",
+        "windkessel",
+        "compliance",
+        "inertance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5311,9 +5433,16 @@
       "module_type": "arterial_simple",
       "version": "vp",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Simple arterial vessel, lumped RCI, vp",
+      "description": "Simple arterial lumped linear R-C-I vessel, flow-in/pressure-out (vp). Couples through vessel, flow, volume and external pressure ports.",
+      "keywords": [
+        "arterial vessel",
+        "lumped rci",
+        "windkessel",
+        "compliance",
+        "inertance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5332,9 +5461,15 @@
       "module_type": "arterial_simple",
       "version": "vp_nonlinear",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Simple arterial vessel, nonlinear tube law, vp",
+      "description": "Simple arterial vp vessel with a nonlinear tube law. Couples through vessel, flow, volume and external pressure ports.",
+      "keywords": [
+        "arterial vessel",
+        "nonlinear tube law",
+        "lumped model",
+        "compliance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5353,9 +5488,16 @@
       "module_type": "arterial_simple",
       "version": "vp_usV_C_ctl",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Simple arterial vessel, vp, venous volume/compliance ctl",
+      "description": "Simple arterial vp vessel derived from the removed Min_junction_usV_C_ctl/vp_simple, with port flows summed by the vessel. Couples to venous unstressed-volume and compliance delta ports (control).",
+      "keywords": [
+        "arterial vessel",
+        "venous compliance",
+        "unstressed volume",
+        "control",
+        "lumped rci",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5374,9 +5516,16 @@
       "module_type": "arterial_simple",
       "version": "vv",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Simple arterial vessel, lumped RCI, vv, pressure output",
+      "description": "Simple arterial lumped linear R-C-I vessel, flow-in/flow-out (vv). Its proximal pressure also leaves through a multi-receiver arterial pressure port (e.g. for a baroreceptor).",
+      "keywords": [
+        "arterial vessel",
+        "lumped rci",
+        "baroreceptor",
+        "arterial pressure",
+        "compliance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5395,9 +5544,15 @@
       "module_type": "arterial_simple_novisco",
       "version": "pp",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Simple arterial vessel, lumped RCI, pp, no viscoelasticity",
+      "description": "Simple arterial lumped linear R-C-I vessel, pp, variant without the viscoelastic term. Couples through vessel, flow, volume and external pressure ports.",
+      "keywords": [
+        "arterial vessel",
+        "lumped rci",
+        "windkessel",
+        "compliance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5416,9 +5571,15 @@
       "module_type": "capillary",
       "version": "pp",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Capillary segment, geometry-based RC, pp",
+      "description": "Single resistive-compliant capillary segment, pp coupling: geometry-derived Poiseuille resistance and thin-wall compliance, algebraic flows (no inertance). Couples through vessel, flow in/out, length-and-radius, volume and external pressure ports.",
+      "keywords": [
+        "capillary",
+        "microcirculation",
+        "poiseuille",
+        "compliance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5437,9 +5598,15 @@
       "module_type": "capillary",
       "version": "pp_micro",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Capillary compartment, split resistance, pp",
+      "description": "Pressure-pressure capillary compartment: resistance split in two halves around one compliance, geometry-derived, no inertance. Relaxes exponentially with time constant RC/4. Couples through pressure, flow and length-and-radius ports.",
+      "keywords": [
+        "capillary",
+        "microcirculation",
+        "poiseuille",
+        "compliance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5458,9 +5625,16 @@
       "module_type": "capillary",
       "version": "pv",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Capillary segment, geometry-based RC, pv",
+      "description": "Single resistive-compliant capillary segment, pv coupling, port flows summed by the vessel: geometry-derived Poiseuille resistance and thin-wall compliance, algebraic flows (no inertance). Couples through vessel, flow in/out, length-and-radius, volume and external pressure ports.",
+      "keywords": [
+        "capillary",
+        "microcirculation",
+        "poiseuille",
+        "compliance",
+        "summing port",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5479,9 +5653,15 @@
       "module_type": "capillary",
       "version": "pv_micro",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Capillary compartment with inertance, pv (not yet runnable)",
+      "description": "Capillary pv compartment using the BG library pv_simple_type: geometry-free R, C, q_0 with inertance and viscoelastic term. The inertance has no value yet, so it cannot run. Couples through pressure and flow ports.",
+      "keywords": [
+        "capillary",
+        "microcirculation",
+        "inertance",
+        "viscoelastic",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5500,9 +5680,16 @@
       "module_type": "capillary",
       "version": "pv_micro_noI",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Capillary compartment, no inertance, pv",
+      "description": "Pressure-in/flow-out capillary compartment with one Poiseuille resistance and one thin-wall compliance, no inertance; first-order with time constant RC. Couples through pressure, pressure-and-derivative and flow ports.",
+      "keywords": [
+        "capillary",
+        "microcirculation",
+        "poiseuille",
+        "compliance",
+        "first-order",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5521,9 +5708,15 @@
       "module_type": "capillary",
       "version": "pv_micro_noI_visco",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Capillary compartment, no inertance, viscoelastic, pv",
+      "description": "Capillary pv_micro without inertance, with a viscoelastic term R_v = 0.01/C; geometry-free (R, C, q_0 given directly), flows algebraic. Couples through pressure and flow ports.",
+      "keywords": [
+        "capillary",
+        "microcirculation",
+        "viscoelastic",
+        "compliance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5542,9 +5735,15 @@
       "module_type": "capillary",
       "version": "vp",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Capillary segment, geometry-based RC, vp",
+      "description": "Single resistive-compliant capillary segment, vp coupling: geometry-derived Poiseuille resistance and thin-wall compliance, algebraic flows (no inertance). Couples through vessel, flow in/out, length-and-radius, volume and external pressure ports.",
+      "keywords": [
+        "capillary",
+        "microcirculation",
+        "poiseuille",
+        "compliance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5563,9 +5762,16 @@
       "module_type": "capillary",
       "version": "vp_micro",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Capillary compartment, no inertance, vp",
+      "description": "Flow-in/pressure-out capillary compartment with Poiseuille resistance and thin-wall compliance, no inertance; linear first-order with time constant RC. Couples through pressure, flow and length-and-radius ports.",
+      "keywords": [
+        "capillary",
+        "microcirculation",
+        "poiseuille",
+        "compliance",
+        "first-order",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5584,9 +5790,16 @@
       "module_type": "capillary",
       "version": "vp_micro_noI",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Capillary compartment, no inertance, vp, summed flows",
+      "description": "Flow-in/pressure-out capillary compartment, derived from vp_micro with port flows summed by the vessel; Poiseuille resistance, thin-wall compliance, no inertance. Couples through pressure and flow ports.",
+      "keywords": [
+        "capillary",
+        "microcirculation",
+        "poiseuille",
+        "compliance",
+        "summing port",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5605,9 +5818,15 @@
       "module_type": "capillary",
       "version": "vv_micro",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Capillary compartment with inertance, vv (not yet runnable)",
+      "description": "Capillary vv compartment using the BG library vv_simple_type: geometry-free R, C, q_0 with inertance and viscoelastic term. The inertance has no value yet, so it cannot run. Couples through pressure and flow ports.",
+      "keywords": [
+        "capillary",
+        "microcirculation",
+        "inertance",
+        "viscoelastic",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5626,9 +5845,15 @@
       "module_type": "capillary",
       "version": "vv_micro_noI_visco",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Capillary compartment, no inertance, viscoelastic, vv",
+      "description": "Capillary vv_micro without inertance, with a viscoelastic term R_v = 0.01/C; geometry-free, flows algebraic. Couples through pressure and flow ports.",
+      "keywords": [
+        "capillary",
+        "microcirculation",
+        "viscoelastic",
+        "compliance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5647,9 +5872,16 @@
       "module_type": "capillary_simple",
       "version": "pp",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Simple capillary vessel, lumped RCI, pp",
+      "description": "Simple capillary lumped linear R-C-I vessel, pp coupling. Couples through vessel, flow, volume and external pressure ports.",
+      "keywords": [
+        "capillary",
+        "microcirculation",
+        "lumped rci",
+        "compliance",
+        "inertance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5668,9 +5900,16 @@
       "module_type": "capillary_simple",
       "version": "pv",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Simple capillary vessel, lumped RCI, pv",
+      "description": "Simple capillary lumped linear R-C-I vessel, pv coupling. Couples through vessel, flow, volume and external pressure ports.",
+      "keywords": [
+        "capillary",
+        "microcirculation",
+        "lumped rci",
+        "compliance",
+        "inertance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5689,9 +5928,16 @@
       "module_type": "capillary_simple",
       "version": "vp",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Simple capillary vessel, lumped RCI, vp",
+      "description": "Simple capillary lumped linear R-C-I vessel, vp coupling. Couples through vessel, flow, volume and external pressure ports.",
+      "keywords": [
+        "capillary",
+        "microcirculation",
+        "lumped rci",
+        "compliance",
+        "inertance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5710,9 +5956,16 @@
       "module_type": "capillary_simple",
       "version": "vv",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Simple capillary vessel, lumped RCI, vv",
+      "description": "Simple capillary lumped linear R-C-I vessel, vv coupling. Couples through vessel, flow, volume and external pressure ports.",
+      "keywords": [
+        "capillary",
+        "microcirculation",
+        "lumped rci",
+        "compliance",
+        "inertance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5731,9 +5984,16 @@
       "module_type": "capillary_simple_vol_ctl_intake",
       "version": "vv",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Simple capillary vessel, vv, blood intake volume control",
+      "description": "Simple capillary lumped linear R-C-I vessel, vv, with blood-intake and capillary-extracellular ports for volume control.",
+      "keywords": [
+        "capillary",
+        "blood volume",
+        "fluid intake",
+        "volume control",
+        "lumped rci",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5752,9 +6012,16 @@
       "module_type": "capillary_simple_vol_ctl_uptake",
       "version": "vv",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Simple capillary vessel, vv, blood uptake volume control",
+      "description": "Simple capillary lumped linear R-C-I vessel, vv, with blood-uptake and osmotic-volume ports for volume control.",
+      "keywords": [
+        "capillary",
+        "blood volume",
+        "fluid uptake",
+        "osmotic volume",
+        "lumped rci",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5773,9 +6040,15 @@
       "module_type": "constriction",
       "version": "pv",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Constriction segment, geometry-based RC, pv",
+      "description": "Single resistive-compliant segment for a vessel constriction, pv coupling: geometry-derived Poiseuille resistance and thin-wall compliance, algebraic flows (no inertance). Couples through vessel, flow and external pressure ports.",
+      "keywords": [
+        "vessel constriction",
+        "stenosis",
+        "poiseuille",
+        "compliance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5794,9 +6067,13 @@
       "module_type": "resistor",
       "version": "pp",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Vessel resistor, pp",
+      "description": "Resistor between two pressures in a vessel network, pp coupling; connects through a vessel port. The sources give no further description.",
+      "keywords": [
+        "resistor",
+        "resistance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5815,9 +6092,15 @@
       "module_type": "resistor",
       "version": "pp_conductance",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Vessel resistor with conductance and resistance control, pp",
+      "description": "Flow through a conductance, v = G_wCont (u_in - u_out) with G_wCont = G (1 + Delta_G)/(1 + Delta_R), polynomial in the states. Couples through vessel, flow and conductance/resistance delta ports.",
+      "keywords": [
+        "resistor",
+        "conductance",
+        "resistance",
+        "vascular control",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -5835,9 +6118,13 @@
       "module_type": "rigid_vessel",
       "version": "vv",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Rigid vessel, imposed flows, vv",
+      "description": "Rigid vessel with both flows imposed; pressure is algebraic, u = (v_in - v_out)/R. Notes flag that the units do not balance and that it has no baseline volume. Couples through a vessel port.",
+      "keywords": [
+        "rigid vessel",
+        "resistance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5856,9 +6143,14 @@
       "module_type": "simple",
       "version": "pp_noI",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Pure resistance, pp (litre/kPa)",
+      "description": "Pure resistance, v = (u_in - u_out)/R, algebraic with no state, in litre/kPa units. Couples through a vessel port.",
+      "keywords": [
+        "resistor",
+        "resistance",
+        "algebraic",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5877,9 +6169,15 @@
       "module_type": "simple",
       "version": "pp_noI_SI",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Pure resistance, pp (SI units)",
+      "description": "Pure resistance, v = (u_in - u_out)/R, algebraic with no state, in SI units (m3, Pa); duplicate of the litre/kPa version. Couples through a vessel port.",
+      "keywords": [
+        "resistor",
+        "resistance",
+        "algebraic",
+        "si units",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5898,9 +6196,15 @@
       "module_type": "simple",
       "version": "pv_noI",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "RC compartment, pressure-in/flow-out (litre/kPa)",
+      "description": "Pressure-in/flow-out RC compartment without inertance, in litre/kPa; linear first order. Couples through vessel and volume ports.",
+      "keywords": [
+        "rc compartment",
+        "compliance",
+        "resistance",
+        "first-order",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5919,9 +6223,15 @@
       "module_type": "simple",
       "version": "pv_noI_SI",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "RC compartment, pressure-in/flow-out (SI units)",
+      "description": "Pressure-in/flow-out RC compartment without inertance, in SI units (m3, Pa); duplicate of the litre/kPa version. Couples through vessel and volume ports.",
+      "keywords": [
+        "rc compartment",
+        "compliance",
+        "resistance",
+        "si units",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5940,9 +6250,15 @@
       "module_type": "simple",
       "version": "vp_noI",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "RC compartment, flow-in/pressure-out (litre/kPa)",
+      "description": "Flow-in/pressure-out RC compartment without inertance, in litre/kPa; linear first order with time constant RC. Couples through vessel and volume ports.",
+      "keywords": [
+        "rc compartment",
+        "compliance",
+        "resistance",
+        "first-order",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5961,9 +6277,15 @@
       "module_type": "simple",
       "version": "vp_noI_SI",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "RC compartment, flow-in/pressure-out (SI units)",
+      "description": "Flow-in/pressure-out RC compartment without inertance, in SI units (m3, Pa); duplicate of the litre/kPa version. Couples through vessel and volume ports.",
+      "keywords": [
+        "rc compartment",
+        "compliance",
+        "resistance",
+        "si units",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -5982,9 +6304,14 @@
       "module_type": "simple",
       "version": "vv_noI",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Pure compliance, vv (litre/kPa)",
+      "description": "Pure compliance, dq/dt = v_in - v_out, u = u_0 + (q - q_0)/C, in litre/kPa. Volume changes linearly under constant flows. Couples through vessel and volume ports.",
+      "keywords": [
+        "compliance",
+        "windkessel",
+        "volume",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6003,9 +6330,16 @@
       "module_type": "simple",
       "version": "vv_noI_ext_flow",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Compliance with external flow and venous control, vv",
+      "description": "Linear compliance with a signed external flow (infusion >0, bleed <0) and fractional decreases in compliance and unstressed volume from the venous constriction/drug port. Couples through vessel, volume, pressure and venous delta ports.",
+      "keywords": [
+        "compliance",
+        "venous constriction",
+        "infusion",
+        "haemorrhage",
+        "unstressed volume",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -6023,9 +6357,14 @@
       "module_type": "simple",
       "version": "vv_noI_SI",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Pure compliance, vv (SI units)",
+      "description": "Pure compliance, dq/dt = v_in - v_out, in SI units (m3, Pa); duplicate of the litre/kPa version. Couples through vessel and volume ports.",
+      "keywords": [
+        "compliance",
+        "volume",
+        "si units",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6044,9 +6383,15 @@
       "module_type": "venous",
       "version": "pp",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Venous vessel, lumped RCI, pp",
+      "description": "Venous lumped linear R-C-I vessel, pp coupling. Couples through vessel, flow, volume and external pressure ports.",
+      "keywords": [
+        "venous vessel",
+        "lumped rci",
+        "compliance",
+        "inertance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6065,9 +6410,14 @@
       "module_type": "venous",
       "version": "pp_nonlinear",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Venous vessel, nonlinear tube law, pp",
+      "description": "Venous pp vessel with a nonlinear tube law. Couples through vessel, flow, volume, radius, stiffness and external pressure ports.",
+      "keywords": [
+        "venous vessel",
+        "nonlinear tube law",
+        "compliance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6086,9 +6436,15 @@
       "module_type": "venous",
       "version": "pv",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Venous vessel, lumped RCI, pv",
+      "description": "Venous lumped linear R-C-I vessel, pv coupling. Couples through vessel, flow, volume and external pressure ports.",
+      "keywords": [
+        "venous vessel",
+        "lumped rci",
+        "compliance",
+        "inertance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6107,9 +6463,15 @@
       "module_type": "venous",
       "version": "vp",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Venous vessel, lumped RCI, vp, pressure port",
+      "description": "Venous lumped linear R-C-I vessel, vp coupling, with an additional pressure port. Couples through vessel, flow, volume, pressure and external pressure ports.",
+      "keywords": [
+        "venous vessel",
+        "lumped rci",
+        "compliance",
+        "inertance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6128,9 +6490,14 @@
       "module_type": "venous",
       "version": "vp_nonlinear",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Venous vessel, nonlinear tube law, vp",
+      "description": "Venous vp vessel with a nonlinear tube law. Couples through vessel, flow, volume, radius, stiffness and external pressure ports.",
+      "keywords": [
+        "venous vessel",
+        "nonlinear tube law",
+        "compliance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6149,9 +6516,16 @@
       "module_type": "venous",
       "version": "vp_wCont",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Venous vessel, lumped RCI, vp, with venous control",
+      "description": "Venous lumped linear R-C-I vessel, vp coupling, with venous unstressed-volume and compliance delta ports (wCont likely 'with control').",
+      "keywords": [
+        "venous vessel",
+        "venous compliance",
+        "unstressed volume",
+        "venous control",
+        "lumped rci",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6170,9 +6544,15 @@
       "module_type": "venous",
       "version": "vp_woCont",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Venous vessel, lumped RCI, vp, without venous control",
+      "description": "Venous lumped linear R-C-I vessel, vp coupling, without the venous control ports (woCont likely 'without control'). Couples through vessel, flow, volume and external pressure ports.",
+      "keywords": [
+        "venous vessel",
+        "lumped rci",
+        "compliance",
+        "inertance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6191,9 +6571,15 @@
       "module_type": "venous",
       "version": "vv",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Venous vessel, lumped RCI, vv",
+      "description": "Venous lumped linear R-C-I vessel, vv coupling. Couples through vessel, flow, flow feedback, volume and external pressure ports.",
+      "keywords": [
+        "venous vessel",
+        "lumped rci",
+        "compliance",
+        "inertance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6212,9 +6598,15 @@
       "module_type": "venous_novisco",
       "version": "vp",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Venous vessel, lumped RCI, vp, pressure port, no visco",
+      "description": "Venous lumped linear R-C-I vessel, vp coupling, variant without the viscoelastic term, with a pressure port. A comment in the CellML flags that volume conservation of its unstressed-volume change needs checking.",
+      "keywords": [
+        "venous vessel",
+        "lumped rci",
+        "compliance",
+        "unstressed volume",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6233,9 +6625,15 @@
       "module_type": "venous_novisco",
       "version": "vp_woCont",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Venous vessel, lumped RCI, vp, no visco, no control",
+      "description": "Venous lumped linear R-C-I vessel, vp coupling, without viscoelastic term and without control ports. Couples through vessel, flow, volume and external pressure ports.",
+      "keywords": [
+        "venous vessel",
+        "lumped rci",
+        "compliance",
+        "inertance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6254,9 +6652,15 @@
       "module_type": "venous_Rctl",
       "version": "vp_woCont",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Venous vessel, lumped RCI, vp, resistance control",
+      "description": "Venous lumped linear R-C-I vessel, vp coupling, with a resistance delta port for resistance control. Couples through vessel, flow, volume and resistance delta ports.",
+      "keywords": [
+        "venous vessel",
+        "resistance control",
+        "lumped rci",
+        "compliance",
+        "0d model"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6275,9 +6679,17 @@
       "module_type": "arteriole",
       "version": "pp_micro",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Arteriole, P-P, with inertance",
+      "description": "Geometry-free arteriole compartment with pressure at both ports: inertance I, resistance R, compliance C and a viscoelastic term R_v = 0.01/C. The inertance value is not yet set, so it cannot run as is. Couples via flow and pressure ports.",
+      "keywords": [
+        "arteriole",
+        "microvasculature",
+        "compartment",
+        "compliance",
+        "resistance",
+        "circulation",
+        "inertance"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6296,9 +6708,17 @@
       "module_type": "arteriole",
       "version": "pp_micro_noI_visco",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Arteriole, P-P, no inertance, viscoelastic",
+      "description": "Geometry-free arteriole compartment with pressure at both ports: resistance R, compliance C and viscoelastic term R_v = 0.01/C; the inertance is removed so flows are algebraic. Couples via flow and pressure ports.",
+      "keywords": [
+        "arteriole",
+        "microvasculature",
+        "compartment",
+        "compliance",
+        "resistance",
+        "circulation",
+        "viscoelastic"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6317,9 +6737,17 @@
       "module_type": "arteriole",
       "version": "pv_micro",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Arteriole, P-in/Q-out, with inertance",
+      "description": "Geometry-free arteriole compartment with pressure in, flow out: inertance I, resistance R, compliance C and a viscoelastic term R_v = 0.01/C. The inertance value is not yet set, so it cannot run as is. Couples via flow and pressure ports.",
+      "keywords": [
+        "arteriole",
+        "microvasculature",
+        "compartment",
+        "compliance",
+        "resistance",
+        "circulation",
+        "inertance"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6338,9 +6766,17 @@
       "module_type": "arteriole",
       "version": "pv_micro_noI",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Arteriole, P-in/Q-out, no inertance, geometry",
+      "description": "Arteriole compartment with pressure in, flow out: Poiseuille resistance and thin-wall compliance from vessel geometry, no inertance. Couples via flow and pressure ports (plus pressure-derivative port).",
+      "keywords": [
+        "arteriole",
+        "microvasculature",
+        "compartment",
+        "compliance",
+        "resistance",
+        "circulation",
+        "poiseuille"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6359,9 +6795,17 @@
       "module_type": "arteriole",
       "version": "pv_micro_noI_visco",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Arteriole, P-in/Q-out, no inertance, viscoelastic",
+      "description": "Geometry-free arteriole compartment with pressure in, flow out: resistance R, compliance C and viscoelastic term R_v = 0.01/C; the inertance is removed so flows are algebraic. Couples via flow and pressure ports.",
+      "keywords": [
+        "arteriole",
+        "microvasculature",
+        "compartment",
+        "compliance",
+        "resistance",
+        "circulation",
+        "viscoelastic"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6380,9 +6824,17 @@
       "module_type": "arteriole",
       "version": "vp_micro",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Arteriole, Q-in/P-out, with inertance",
+      "description": "Geometry-free arteriole compartment with flow in, pressure out: inertance I, resistance R, compliance C and a viscoelastic term R_v = 0.01/C. The inertance value is not yet set, so it cannot run as is. Couples via flow and pressure ports.",
+      "keywords": [
+        "arteriole",
+        "microvasculature",
+        "compartment",
+        "compliance",
+        "resistance",
+        "circulation",
+        "inertance"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6401,9 +6853,17 @@
       "module_type": "arteriole",
       "version": "vp_micro_noI",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Arteriole, Q-in/P-out, no inertance, geometry",
+      "description": "Arteriole compartment with flow in, pressure out: Poiseuille resistance and thin-wall compliance from vessel geometry, no inertance. Couples via flow and pressure ports.",
+      "keywords": [
+        "arteriole",
+        "microvasculature",
+        "compartment",
+        "compliance",
+        "resistance",
+        "circulation",
+        "poiseuille"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6422,9 +6882,17 @@
       "module_type": "arteriole",
       "version": "vp_micro_noI_visco",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Arteriole, Q-in/P-out, no inertance, viscoelastic",
+      "description": "Geometry-free arteriole compartment with flow in, pressure out: resistance R, compliance C and viscoelastic term R_v = 0.01/C; the inertance is removed so flows are algebraic. Couples via flow and pressure ports.",
+      "keywords": [
+        "arteriole",
+        "microvasculature",
+        "compartment",
+        "compliance",
+        "resistance",
+        "circulation",
+        "viscoelastic"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6443,9 +6911,17 @@
       "module_type": "arteriole",
       "version": "vv_micro",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Arteriole, Q-Q, with inertance",
+      "description": "Geometry-free arteriole compartment with flow at both ports: inertance I, resistance R, compliance C and a viscoelastic term R_v = 0.01/C. The inertance value is not yet set, so it cannot run as is. Couples via flow and pressure ports.",
+      "keywords": [
+        "arteriole",
+        "microvasculature",
+        "compartment",
+        "compliance",
+        "resistance",
+        "circulation",
+        "inertance"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6464,9 +6940,17 @@
       "module_type": "arteriole",
       "version": "vv_micro_noI_visco",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Arteriole, Q-Q, no inertance, viscoelastic",
+      "description": "Geometry-free arteriole compartment with flow at both ports: resistance R, compliance C and viscoelastic term R_v = 0.01/C; the inertance is removed so flows are algebraic. Couples via flow and pressure ports.",
+      "keywords": [
+        "arteriole",
+        "microvasculature",
+        "compartment",
+        "compliance",
+        "resistance",
+        "circulation",
+        "viscoelastic"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6485,9 +6969,17 @@
       "module_type": "artery",
       "version": "pp_micro",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Artery microvessel, P-P, geometry-based",
+      "description": "Artery compartment with pressure at both ports: Poiseuille resistance and thin-wall compliance from vessel geometry, no inertance. Couples via flow and pressure ports.",
+      "keywords": [
+        "artery",
+        "microvasculature",
+        "compartment",
+        "compliance",
+        "resistance",
+        "circulation",
+        "arterial"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6506,9 +6998,17 @@
       "module_type": "artery",
       "version": "pv_micro",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Artery microvessel, P-in/Q-out, geometry-based",
+      "description": "Artery compartment with pressure in, flow out: Poiseuille resistance and thin-wall compliance from vessel geometry, no inertance. Couples via flow and pressure ports.",
+      "keywords": [
+        "artery",
+        "microvasculature",
+        "compartment",
+        "compliance",
+        "resistance",
+        "circulation",
+        "arterial"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6527,9 +7027,17 @@
       "module_type": "artery",
       "version": "vp_micro",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Artery microvessel, Q-in/P-out, geometry-based",
+      "description": "Artery compartment with flow in, pressure out: Poiseuille resistance and thin-wall compliance from vessel geometry, no inertance. Couples via flow and pressure ports.",
+      "keywords": [
+        "artery",
+        "microvasculature",
+        "compartment",
+        "compliance",
+        "resistance",
+        "circulation",
+        "arterial"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6548,9 +7056,17 @@
       "module_type": "artery",
       "version": "vv_micro",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Artery microvessel, Q-Q, geometry-based",
+      "description": "Artery compartment with flow at both ports: Poiseuille resistance and thin-wall compliance from vessel geometry, no inertance. Couples via flow and pressure ports.",
+      "keywords": [
+        "artery",
+        "microvasculature",
+        "compartment",
+        "compliance",
+        "resistance",
+        "circulation",
+        "arterial"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6569,9 +7085,15 @@
       "module_type": "P_outlet",
       "version": "micro",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Constant-pressure outlet, microvasculature",
+      "description": "Constant-pressure outlet boundary for a microvascular network: pressure P is a parameter and the incoming flow is accepted but unused. Couples through flow and pressure ports.",
+      "keywords": [
+        "outlet",
+        "boundary condition",
+        "constant pressure",
+        "microvasculature",
+        "circulation"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6590,9 +7112,17 @@
       "module_type": "vein",
       "version": "pp_micro",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Vein, P-P, with inertance",
+      "description": "Geometry-free vein compartment with pressure at both ports: inertance I, resistance R, compliance C and a viscoelastic term R_v = 0.01/C. The inertance value is not yet set, so it cannot run as is. Couples via flow and pressure ports.",
+      "keywords": [
+        "vein",
+        "microvasculature",
+        "compartment",
+        "compliance",
+        "resistance",
+        "circulation",
+        "inertance"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6611,9 +7141,17 @@
       "module_type": "vein",
       "version": "pp_micro_noI_visco",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Vein, P-P, no inertance, viscoelastic",
+      "description": "Geometry-free vein compartment with pressure at both ports: resistance R, compliance C and viscoelastic term R_v = 0.01/C; the inertance is removed so flows are algebraic. Couples via flow and pressure ports.",
+      "keywords": [
+        "vein",
+        "microvasculature",
+        "compartment",
+        "compliance",
+        "resistance",
+        "circulation",
+        "viscoelastic"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6632,9 +7170,17 @@
       "module_type": "vein",
       "version": "pv_micro",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Vein, P-in/Q-out, with inertance",
+      "description": "Geometry-free vein compartment with pressure in, flow out: inertance I, resistance R, compliance C and a viscoelastic term R_v = 0.01/C. The inertance value is not yet set, so it cannot run as is. Couples via flow and pressure ports.",
+      "keywords": [
+        "vein",
+        "microvasculature",
+        "compartment",
+        "compliance",
+        "resistance",
+        "circulation",
+        "inertance"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6653,9 +7199,17 @@
       "module_type": "vein",
       "version": "pv_micro_noI",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Vein, P-in/Q-out, no inertance, geometry",
+      "description": "Vein compartment with pressure in, flow out: Poiseuille resistance and thin-wall compliance from vessel geometry, no inertance. Couples via flow and pressure ports (plus pressure-derivative port).",
+      "keywords": [
+        "vein",
+        "microvasculature",
+        "compartment",
+        "compliance",
+        "resistance",
+        "circulation",
+        "poiseuille"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6674,9 +7228,17 @@
       "module_type": "vein",
       "version": "pv_micro_noI_visco",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Vein, P-in/Q-out, no inertance, viscoelastic",
+      "description": "Geometry-free vein compartment with pressure in, flow out: resistance R, compliance C and viscoelastic term R_v = 0.01/C; the inertance is removed so flows are algebraic. Couples via flow and pressure ports.",
+      "keywords": [
+        "vein",
+        "microvasculature",
+        "compartment",
+        "compliance",
+        "resistance",
+        "circulation",
+        "viscoelastic"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6695,9 +7257,17 @@
       "module_type": "vein",
       "version": "vp_micro",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Vein, Q-in/P-out, with inertance",
+      "description": "Geometry-free vein compartment with flow in, pressure out: inertance I, resistance R, compliance C and a viscoelastic term R_v = 0.01/C. The inertance value is not yet set, so it cannot run as is. Couples via flow and pressure ports.",
+      "keywords": [
+        "vein",
+        "microvasculature",
+        "compartment",
+        "compliance",
+        "resistance",
+        "circulation",
+        "inertance"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6716,9 +7286,17 @@
       "module_type": "vein",
       "version": "vp_micro_noI",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Vein, Q-in/P-out, no inertance, geometry",
+      "description": "Vein compartment with flow in, pressure out: Poiseuille resistance and thin-wall compliance from vessel geometry, no inertance. Couples via flow and pressure ports.",
+      "keywords": [
+        "vein",
+        "microvasculature",
+        "compartment",
+        "compliance",
+        "resistance",
+        "circulation",
+        "poiseuille"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6737,9 +7315,17 @@
       "module_type": "vein",
       "version": "vp_micro_noI_visco",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Vein, Q-in/P-out, no inertance, viscoelastic",
+      "description": "Geometry-free vein compartment with flow in, pressure out: resistance R, compliance C and viscoelastic term R_v = 0.01/C; the inertance is removed so flows are algebraic. Couples via flow and pressure ports.",
+      "keywords": [
+        "vein",
+        "microvasculature",
+        "compartment",
+        "compliance",
+        "resistance",
+        "circulation",
+        "viscoelastic"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6758,9 +7344,17 @@
       "module_type": "vein",
       "version": "vv_micro",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Vein, Q-Q, with inertance",
+      "description": "Geometry-free vein compartment with flow at both ports: inertance I, resistance R, compliance C and a viscoelastic term R_v = 0.01/C. The inertance value is not yet set, so it cannot run as is. Couples via flow and pressure ports.",
+      "keywords": [
+        "vein",
+        "microvasculature",
+        "compartment",
+        "compliance",
+        "resistance",
+        "circulation",
+        "inertance"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6779,9 +7373,17 @@
       "module_type": "vein",
       "version": "vv_micro_noI_visco",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Vein, Q-Q, no inertance, viscoelastic",
+      "description": "Geometry-free vein compartment with flow at both ports: resistance R, compliance C and viscoelastic term R_v = 0.01/C; the inertance is removed so flows are algebraic. Couples via flow and pressure ports.",
+      "keywords": [
+        "vein",
+        "microvasculature",
+        "compartment",
+        "compliance",
+        "resistance",
+        "circulation",
+        "viscoelastic"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6800,9 +7402,17 @@
       "module_type": "venule",
       "version": "pp_micro",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Venule, P-P, with inertance",
+      "description": "Geometry-free venule compartment with pressure at both ports: inertance I, resistance R, compliance C and a viscoelastic term R_v = 0.01/C. The inertance value is not yet set, so it cannot run as is. Couples via flow and pressure ports.",
+      "keywords": [
+        "venule",
+        "microvasculature",
+        "compartment",
+        "compliance",
+        "resistance",
+        "circulation",
+        "inertance"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6821,9 +7431,17 @@
       "module_type": "venule",
       "version": "pp_micro_noI_visco",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Venule, P-P, no inertance, viscoelastic",
+      "description": "Geometry-free venule compartment with pressure at both ports: resistance R, compliance C and viscoelastic term R_v = 0.01/C; the inertance is removed so flows are algebraic. Couples via flow and pressure ports.",
+      "keywords": [
+        "venule",
+        "microvasculature",
+        "compartment",
+        "compliance",
+        "resistance",
+        "circulation",
+        "viscoelastic"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6842,9 +7460,17 @@
       "module_type": "venule",
       "version": "pv_micro",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Venule, P-in/Q-out, with inertance",
+      "description": "Geometry-free venule compartment with pressure in, flow out: inertance I, resistance R, compliance C and a viscoelastic term R_v = 0.01/C. The inertance value is not yet set, so it cannot run as is. Couples via flow and pressure ports.",
+      "keywords": [
+        "venule",
+        "microvasculature",
+        "compartment",
+        "compliance",
+        "resistance",
+        "circulation",
+        "inertance"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6863,9 +7489,17 @@
       "module_type": "venule",
       "version": "pv_micro_noI",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Venule, P-in/Q-out, no inertance, geometry",
+      "description": "Venule compartment with pressure in, flow out: Poiseuille resistance and thin-wall compliance from vessel geometry, no inertance. Couples via flow and pressure ports (plus pressure-derivative port).",
+      "keywords": [
+        "venule",
+        "microvasculature",
+        "compartment",
+        "compliance",
+        "resistance",
+        "circulation",
+        "poiseuille"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6884,9 +7518,17 @@
       "module_type": "venule",
       "version": "pv_micro_noI_visco",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Venule, P-in/Q-out, no inertance, viscoelastic",
+      "description": "Geometry-free venule compartment with pressure in, flow out: resistance R, compliance C and viscoelastic term R_v = 0.01/C; the inertance is removed so flows are algebraic. Couples via flow and pressure ports.",
+      "keywords": [
+        "venule",
+        "microvasculature",
+        "compartment",
+        "compliance",
+        "resistance",
+        "circulation",
+        "viscoelastic"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6905,9 +7547,17 @@
       "module_type": "venule",
       "version": "vp_micro",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Venule, Q-in/P-out, with inertance",
+      "description": "Geometry-free venule compartment with flow in, pressure out: inertance I, resistance R, compliance C and a viscoelastic term R_v = 0.01/C. The inertance value is not yet set, so it cannot run as is. Couples via flow and pressure ports.",
+      "keywords": [
+        "venule",
+        "microvasculature",
+        "compartment",
+        "compliance",
+        "resistance",
+        "circulation",
+        "inertance"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6926,9 +7576,17 @@
       "module_type": "venule",
       "version": "vp_micro_noI",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Venule, Q-in/P-out, no inertance, geometry",
+      "description": "Venule compartment with flow in, pressure out: Poiseuille resistance and thin-wall compliance from vessel geometry, no inertance. Couples via flow and pressure ports.",
+      "keywords": [
+        "venule",
+        "microvasculature",
+        "compartment",
+        "compliance",
+        "resistance",
+        "circulation",
+        "poiseuille"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6947,9 +7605,17 @@
       "module_type": "venule",
       "version": "vp_micro_noI_visco",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Venule, Q-in/P-out, no inertance, viscoelastic",
+      "description": "Geometry-free venule compartment with flow in, pressure out: resistance R, compliance C and viscoelastic term R_v = 0.01/C; the inertance is removed so flows are algebraic. Couples via flow and pressure ports.",
+      "keywords": [
+        "venule",
+        "microvasculature",
+        "compartment",
+        "compliance",
+        "resistance",
+        "circulation",
+        "viscoelastic"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6968,9 +7634,17 @@
       "module_type": "venule",
       "version": "vv_micro",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Venule, Q-Q, with inertance",
+      "description": "Geometry-free venule compartment with flow at both ports: inertance I, resistance R, compliance C and a viscoelastic term R_v = 0.01/C. The inertance value is not yet set, so it cannot run as is. Couples via flow and pressure ports.",
+      "keywords": [
+        "venule",
+        "microvasculature",
+        "compartment",
+        "compliance",
+        "resistance",
+        "circulation",
+        "inertance"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -6989,9 +7663,17 @@
       "module_type": "venule",
       "version": "vv_micro_noI_visco",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Venule, Q-Q, no inertance, viscoelastic",
+      "description": "Geometry-free venule compartment with flow at both ports: resistance R, compliance C and viscoelastic term R_v = 0.01/C; the inertance is removed so flows are algebraic. Couples via flow and pressure ports.",
+      "keywords": [
+        "venule",
+        "microvasculature",
+        "compartment",
+        "compliance",
+        "resistance",
+        "circulation",
+        "viscoelastic"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -7010,9 +7692,15 @@
       "module_type": "material_prop_const",
       "version": "Olufsen2000_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Arterial wall stiffness, constant",
+      "description": "Arterial wall stiffness for a tube law: wall thickness from the Avolio/Blanco radius fit and K_tube = E h / ((1 - nu^2) r0). Couples via radius and stiffness ports.",
+      "keywords": [
+        "wall stiffness",
+        "tube law",
+        "vessel mechanics",
+        "material properties",
+        "arterial"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "olufsen2000numerical",
@@ -7031,9 +7719,15 @@
       "module_type": "material_prop_const_ven",
       "version": "Olufsen2000_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Venous wall stiffness, constant",
+      "description": "Venous wall stiffness for a collapsible-tube law from wall bending: K_tube = E (h/r0)^3 / (12 (1 - nu^2)), with the thickness-to-radius ratio as input.",
+      "keywords": [
+        "wall stiffness",
+        "tube law",
+        "vessel mechanics",
+        "material properties",
+        "venous"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "olufsen2000numerical",
@@ -7052,9 +7746,16 @@
       "module_type": "material_prop_fromPWV",
       "version": "Olufsen2000_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Arterial wall stiffness, from wave speed",
+      "description": "Vessel wall stiffness K_tube from a radius-dependent pulse wave speed (Olufsen-type empirical law for arteries; c0 interpolated between min and max for veins) such that the tube law has wave speed c0.",
+      "keywords": [
+        "wall stiffness",
+        "tube law",
+        "vessel mechanics",
+        "material properties",
+        "arterial",
+        "pulse wave velocity"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "olufsen2000numerical",
@@ -7073,9 +7774,16 @@
       "module_type": "material_prop_fromPWV_ven",
       "version": "Olufsen2000_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Venous wall stiffness, from wave speed",
+      "description": "Vessel wall stiffness K_tube from a radius-dependent pulse wave speed (Olufsen-type empirical law for arteries; c0 interpolated between min and max for veins) such that the tube law has wave speed c0. As written the CellML does not generate.",
+      "keywords": [
+        "wall stiffness",
+        "tube law",
+        "vessel mechanics",
+        "material properties",
+        "venous",
+        "pulse wave velocity"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "olufsen2000numerical",
@@ -7094,9 +7802,16 @@
       "module_type": "material_prop_visco_const",
       "version": "Olufsen2000_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Arterial wall stiffness, visco-elastic, constant",
+      "description": "Arterial wall stiffness for a tube law: wall thickness from the Avolio/Blanco radius fit and K_tube = E h / ((1 - nu^2) r0). Couples via radius and stiffness ports, plus a lumped visco-elastic wall coefficient (Kelvin-Voigt, 0D form).",
+      "keywords": [
+        "wall stiffness",
+        "tube law",
+        "vessel mechanics",
+        "material properties",
+        "arterial",
+        "viscoelastic"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "olufsen2000numerical",
@@ -7116,9 +7831,16 @@
       "module_type": "material_prop_visco_const_ven",
       "version": "Olufsen2000_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Venous wall stiffness, visco-elastic, constant",
+      "description": "Venous wall stiffness for a collapsible-tube law from wall bending: K_tube = E (h/r0)^3 / (12 (1 - nu^2)), with the thickness-to-radius ratio as input, plus a lumped visco-elastic wall coefficient (Kelvin-Voigt, 0D form). As written the CellML does not generate.",
+      "keywords": [
+        "wall stiffness",
+        "tube law",
+        "vessel mechanics",
+        "material properties",
+        "venous",
+        "viscoelastic"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "olufsen2000numerical",
@@ -7138,9 +7860,17 @@
       "module_type": "material_prop_visco_fromPWV",
       "version": "Olufsen2000_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Arterial wall stiffness, visco-elastic, from wave speed",
+      "description": "Vessel wall stiffness K_tube from a radius-dependent pulse wave speed (Olufsen-type empirical law for arteries; c0 interpolated between min and max for veins) such that the tube law has wave speed c0, plus a lumped visco-elastic wall coefficient (Kelvin-Voigt, 0D form). As written the CellML does not generate.",
+      "keywords": [
+        "wall stiffness",
+        "tube law",
+        "vessel mechanics",
+        "material properties",
+        "arterial",
+        "pulse wave velocity",
+        "viscoelastic"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "olufsen2000numerical",
@@ -7160,9 +7890,17 @@
       "module_type": "material_prop_visco_fromPWV_ven",
       "version": "Olufsen2000_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Venous wall stiffness, visco-elastic, from wave speed",
+      "description": "Vessel wall stiffness K_tube from a radius-dependent pulse wave speed (Olufsen-type empirical law for arteries; c0 interpolated between min and max for veins) such that the tube law has wave speed c0, plus a lumped visco-elastic wall coefficient (Kelvin-Voigt, 0D form). As written the CellML does not generate.",
+      "keywords": [
+        "wall stiffness",
+        "tube law",
+        "vessel mechanics",
+        "material properties",
+        "venous",
+        "pulse wave velocity",
+        "viscoelastic"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "olufsen2000numerical",
@@ -7182,9 +7920,17 @@
       "module_type": "single_terminal",
       "version": "vp_R1CR2_wCont",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Single terminal, R1-C-R2, with controller ports",
+      "description": "Windkessel-type terminal (R1-C-R2 naming) for a single-vessel outlet, with flow-in/pressure-out vessel coupling and resistance delta/multiplier ports for external control.",
+      "keywords": [
+        "windkessel",
+        "terminal",
+        "outlet",
+        "vessel terminal",
+        "circulation",
+        "r1cr2",
+        "resistance control"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -7203,9 +7949,17 @@
       "module_type": "single_terminal",
       "version": "vp_R1CR2_wI",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Single terminal, R1-C-R2 with inertance",
+      "description": "Windkessel-type terminal (R1-C-R2 with inertance, naming) for a single-vessel outlet, with flow-in/pressure-out vessel coupling, volume and external pressure ports.",
+      "keywords": [
+        "windkessel",
+        "terminal",
+        "outlet",
+        "vessel terminal",
+        "circulation",
+        "r1cr2",
+        "inertance"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -7224,9 +7978,18 @@
       "module_type": "single_terminal",
       "version": "vp_R1CR2_wI_wCont",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Single terminal, R1-C-R2, inertance, controller ports",
+      "description": "Windkessel-type terminal (R1-C-R2 with inertance, naming) for a single-vessel outlet, with resistance delta/multiplier ports for external control.",
+      "keywords": [
+        "windkessel",
+        "terminal",
+        "outlet",
+        "vessel terminal",
+        "circulation",
+        "r1cr2",
+        "inertance",
+        "resistance control"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -7245,9 +8008,16 @@
       "module_type": "single_terminal",
       "version": "vp_wCont",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Single terminal, with controller ports",
+      "description": "Windkessel-type terminal for a single-vessel outlet, with flow-in/pressure-out vessel coupling and resistance delta/multiplier ports for external control.",
+      "keywords": [
+        "windkessel",
+        "terminal",
+        "outlet",
+        "vessel terminal",
+        "circulation",
+        "resistance control"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -7266,9 +8036,17 @@
       "module_type": "single_terminal",
       "version": "vp_ZCIR_wCont",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Single terminal, Z-C-I-R, with controller ports",
+      "description": "Windkessel-type terminal (Z-C-I-R naming) for a single-vessel outlet, with resistance delta/multiplier ports for external control.",
+      "keywords": [
+        "windkessel",
+        "terminal",
+        "outlet",
+        "vessel terminal",
+        "circulation",
+        "impedance",
+        "resistance control"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -7287,9 +8065,16 @@
       "module_type": "terminal",
       "version": "pp",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Terminal, fixed inertance",
+      "description": "Pressure-pressure Windkessel-type terminal with a fixed inertance; couples to a vessel, volume and external pressure ports.",
+      "keywords": [
+        "windkessel",
+        "terminal",
+        "outlet",
+        "vessel terminal",
+        "circulation",
+        "inertance"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -7308,9 +8093,16 @@
       "module_type": "terminal",
       "version": "pp_controller",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Controlled terminal, adaptive resistance",
+      "description": "Windkessel-type terminal whose resistance R_T is set online by an adaptive controller from pressure error and flow-fraction error. Couples via vessel, flow/pressure feed and controller ports.",
+      "keywords": [
+        "windkessel",
+        "terminal",
+        "outlet",
+        "adaptive control",
+        "controller",
+        "flow regulation"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -7329,9 +8121,16 @@
       "module_type": "terminal",
       "version": "pp_I",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Terminal, with inertance",
+      "description": "Pressure-pressure Windkessel-type terminal with inertance; couples to a vessel, with flow, volume and external pressure ports.",
+      "keywords": [
+        "windkessel",
+        "terminal",
+        "outlet",
+        "vessel terminal",
+        "circulation",
+        "inertance"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -7350,9 +8149,17 @@
       "module_type": "terminal",
       "version": "pp_R1CR2_wCont",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Terminal, R1-C-R2, with controller ports",
+      "description": "Pressure-pressure Windkessel-type terminal (R1-C-R2 naming) with resistance delta/multiplier ports for external control.",
+      "keywords": [
+        "windkessel",
+        "terminal",
+        "outlet",
+        "vessel terminal",
+        "circulation",
+        "r1cr2",
+        "resistance control"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -7371,9 +8178,17 @@
       "module_type": "terminal",
       "version": "pp_R1ICR2I",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Terminal, R1-I-C-R2-I",
+      "description": "Pressure-pressure Windkessel-type terminal (R1-I-C-R2-I naming: resistances, inertances and a compliance); couples to a vessel, flow, volume and external pressure ports.",
+      "keywords": [
+        "windkessel",
+        "terminal",
+        "outlet",
+        "vessel terminal",
+        "circulation",
+        "r1cr2",
+        "inertance"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -7392,9 +8207,17 @@
       "module_type": "terminal",
       "version": "pp_RCR_wCont",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Terminal, RCR, with controller ports",
+      "description": "Pressure-pressure three-element RCR Windkessel-type terminal; vessel, volume and external pressure ports.",
+      "keywords": [
+        "windkessel",
+        "terminal",
+        "outlet",
+        "vessel terminal",
+        "circulation",
+        "rcr",
+        "three-element windkessel"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -7413,9 +8236,17 @@
       "module_type": "terminal",
       "version": "pp_RICRI",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Terminal, RICRI",
+      "description": "Pressure-pressure Windkessel-type terminal (R-I-C-R-I naming: resistances, inertances and a compliance); vessel, flow, volume and external pressure ports.",
+      "keywords": [
+        "windkessel",
+        "terminal",
+        "outlet",
+        "vessel terminal",
+        "circulation",
+        "rcr",
+        "inertance"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -7434,9 +8265,18 @@
       "module_type": "terminal",
       "version": "pp_RICRI_nonlinear",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Terminal, RICRI, nonlinear",
+      "description": "Nonlinear variant of the RICRI Windkessel-type terminal (resistances, inertances and a compliance); vessel, flow, volume and external pressure ports.",
+      "keywords": [
+        "windkessel",
+        "terminal",
+        "outlet",
+        "vessel terminal",
+        "circulation",
+        "rcr",
+        "inertance",
+        "nonlinear"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -7455,9 +8295,16 @@
       "module_type": "terminal",
       "version": "pp_spec_I",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Terminal, specified inertance",
+      "description": "Pressure-pressure Windkessel-type terminal with a specified inertance; couples to a vessel, volume and external pressure ports.",
+      "keywords": [
+        "windkessel",
+        "terminal",
+        "outlet",
+        "vessel terminal",
+        "circulation",
+        "inertance"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -7476,9 +8323,16 @@
       "module_type": "terminal",
       "version": "pp_wCont",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Terminal, with controller ports",
+      "description": "Pressure-pressure Windkessel-type terminal with resistance delta/multiplier ports for external control; vessel, flow, volume and external pressure ports.",
+      "keywords": [
+        "windkessel",
+        "terminal",
+        "outlet",
+        "vessel terminal",
+        "circulation",
+        "resistance control"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -7497,9 +8351,16 @@
       "module_type": "terminal",
       "version": "pp_wCont_no_local",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Terminal, controller ports, no local control",
+      "description": "Windkessel-type terminal with resistance delta/multiplier ports, a variant of pp_wCont without local control (inferred from the name).",
+      "keywords": [
+        "windkessel",
+        "terminal",
+        "outlet",
+        "vessel terminal",
+        "circulation",
+        "resistance control"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -7518,9 +8379,17 @@
       "module_type": "terminal",
       "version": "pp_wLocal",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Terminal, with local control",
+      "description": "Windkessel-type terminal with resistance delta/multiplier ports and local control (inferred from the name).",
+      "keywords": [
+        "windkessel",
+        "terminal",
+        "outlet",
+        "vessel terminal",
+        "circulation",
+        "resistance control",
+        "local control"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -7539,9 +8408,15 @@
       "module_type": "terminal2",
       "version": "pp",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Terminal 2, RCR with inertance",
+      "description": "Terminal RCR with inertance and outlet pressure hard-coded to zero (W_controller2 type); couples via vessel port and a multi-port.",
+      "keywords": [
+        "windkessel",
+        "terminal",
+        "outlet",
+        "rcr",
+        "inertance"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -7560,9 +8435,16 @@
       "module_type": "terminal2",
       "version": "pp_controller",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Controlled terminal 2, adaptive resistance",
+      "description": "Compliance C_T with viscoelastic damper between two resistive-inertive branches draining to zero pressure; R_T is set online by an adaptive controller from pressure and flow-fraction error.",
+      "keywords": [
+        "windkessel",
+        "terminal",
+        "outlet",
+        "adaptive control",
+        "controller",
+        "flow regulation"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -7581,9 +8463,16 @@
       "module_type": "terminalOL",
       "version": "pp_controller",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Open-loop terminal, observer-driven controller",
+      "description": "Three-element Windkessel-like outlet draining to a distal venous pressure, with total resistance R_T set by an adaptive controller using a flow observer; vessel and flow/pressure feed ports.",
+      "keywords": [
+        "windkessel",
+        "terminal",
+        "outlet",
+        "adaptive control",
+        "controller",
+        "flow regulation"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",
@@ -7602,9 +8491,16 @@
       "module_type": "terminalOL",
       "version": "pp_wFB",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Open-loop terminal, own-inflow feedback",
+      "description": "As the OL controller terminal but the flow-fraction error uses the terminal's own inflow (no flow observer); R_T is set by an adaptive controller; draining to a distal venous pressure.",
+      "keywords": [
+        "windkessel",
+        "terminal",
+        "outlet",
+        "adaptive control",
+        "controller",
+        "flow regulation"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "safaei2016roadmap",

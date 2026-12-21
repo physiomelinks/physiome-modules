@@ -2,6 +2,15 @@
   {
     "module_type": "capillary",
     "module_subtype": "pv_micro_noI_visco",
+    "title": "Capillary compartment, no inertance, viscoelastic, pv",
+    "description": "Capillary pv_micro without inertance, with a viscoelastic term R_v = 0.01/C; geometry-free (R, C, q_0 given directly), flows algebraic. Couples through pressure and flow ports.",
+    "keywords": [
+      "capillary",
+      "microcirculation",
+      "viscoelastic",
+      "compliance",
+      "0d model"
+    ],
     "module_format": "cellml",
     "component_file": "capillary_pv_micro_noI_visco_modules.cellml",
     "component_type": "pv_simple_noI_visco_type__capillary_pv_micro_noI_visco",

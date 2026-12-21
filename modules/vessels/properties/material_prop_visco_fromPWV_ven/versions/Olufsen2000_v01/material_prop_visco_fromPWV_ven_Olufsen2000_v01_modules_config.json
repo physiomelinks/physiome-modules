@@ -2,6 +2,17 @@
   {
     "module_type": "material_prop_visco_fromPWV_ven",
     "module_subtype": "Olufsen2000_v01",
+    "title": "Venous wall stiffness, visco-elastic, from wave speed",
+    "description": "Vessel wall stiffness K_tube from a radius-dependent pulse wave speed (Olufsen-type empirical law for arteries; c0 interpolated between min and max for veins) such that the tube law has wave speed c0, plus a lumped visco-elastic wall coefficient (Kelvin-Voigt, 0D form). As written the CellML does not generate.",
+    "keywords": [
+      "wall stiffness",
+      "tube law",
+      "vessel mechanics",
+      "material properties",
+      "venous",
+      "pulse wave velocity",
+      "viscoelastic"
+    ],
     "module_format": "cellml",
     "component_file": "material_prop_visco_fromPWV_ven_Olufsen2000_v01_modules.cellml",
     "component_type": "material_prop_visco_fromPWV_ven_type",

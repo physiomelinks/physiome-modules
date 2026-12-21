@@ -2,6 +2,15 @@
   {
     "module_type": "venous_Rctl",
     "module_subtype": "vp_woCont",
+    "title": "Venous vessel, lumped RCI, vp, resistance control",
+    "description": "Venous lumped linear R-C-I vessel, vp coupling, with a resistance delta port for resistance control. Couples through vessel, flow, volume and resistance delta ports.",
+    "keywords": [
+      "venous vessel",
+      "resistance control",
+      "lumped rci",
+      "compliance",
+      "0d model"
+    ],
     "module_format": "cellml",
     "component_file": "venous_Rctl_vp_woCont_modules.cellml",
     "component_type": "vp_simple_Rctl_type",

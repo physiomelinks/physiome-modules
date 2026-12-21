@@ -2,6 +2,17 @@
   {
     "module_type": "venule",
     "module_subtype": "vp_micro_noI",
+    "title": "Venule, Q-in/P-out, no inertance, geometry",
+    "description": "Venule compartment with flow in, pressure out: Poiseuille resistance and thin-wall compliance from vessel geometry, no inertance. Couples via flow and pressure ports.",
+    "keywords": [
+      "venule",
+      "microvasculature",
+      "compartment",
+      "compliance",
+      "resistance",
+      "circulation",
+      "poiseuille"
+    ],
     "module_format": "cellml",
     "component_file": "venule_vp_micro_noI_modules.cellml",
     "component_type": "venule_vp_micro_noI_type",

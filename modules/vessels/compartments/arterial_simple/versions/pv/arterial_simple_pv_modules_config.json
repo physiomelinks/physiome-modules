@@ -2,6 +2,16 @@
   {
     "module_type": "arterial_simple",
     "module_subtype": "pv",
+    "title": "Simple arterial vessel, lumped RCI, pv",
+    "description": "Simple arterial lumped linear R-C-I vessel, pressure-in/flow-out (pv). Couples through vessel, flow, volume, pressure and external pressure ports.",
+    "keywords": [
+      "arterial vessel",
+      "lumped rci",
+      "windkessel",
+      "compliance",
+      "inertance",
+      "0d model"
+    ],
     "module_format": "cellml",
     "component_file": "arterial_simple_pv_modules.cellml",
     "component_type": "pv_simple_type__arterial_simple_pv",

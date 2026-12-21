@@ -2,6 +2,15 @@
   {
     "module_type": "simple",
     "module_subtype": "pv_noI",
+    "title": "RC compartment, pressure-in/flow-out (litre/kPa)",
+    "description": "Pressure-in/flow-out RC compartment without inertance, in litre/kPa; linear first order. Couples through vessel and volume ports.",
+    "keywords": [
+      "rc compartment",
+      "compliance",
+      "resistance",
+      "first-order",
+      "0d model"
+    ],
     "module_format": "cellml",
     "component_file": "simple_pv_noI_modules.cellml",
     "component_type": "pv_simple_noI_type",
