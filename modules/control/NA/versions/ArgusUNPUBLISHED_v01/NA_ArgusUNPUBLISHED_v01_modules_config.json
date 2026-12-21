@@ -2,6 +2,15 @@
   {
     "module_type": "NA",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Nucleus ambiguus, Gee 2023",
+    "description": "Nucleus ambiguus (Gee 2023): summed NTS outputs, scaled by a respiratory-phase gate during inspiration (respiratory sinus arrhythmia), through an algebraic sigmoid. Ports: NTS frequencies and gating in, NA frequency out.",
+    "keywords": [
+      "nucleus ambiguus",
+      "respiratory sinus arrhythmia",
+      "brainstem",
+      "vagal",
+      "autonomic control"
+    ],
     "module_format": "cellml",
     "component_file": "NA_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "NA_Gee2023",
