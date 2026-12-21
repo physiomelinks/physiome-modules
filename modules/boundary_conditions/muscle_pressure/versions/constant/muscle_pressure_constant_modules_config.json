@@ -2,6 +2,14 @@
   {
     "module_type": "muscle_pressure",
     "module_subtype": "constant",
+    "title": "Constant respiratory muscle pressure",
+    "description": "Constant pressure P on a thoracic_pressure_port, consumed by the lung thoracic cavity as pleural pressure or by the parasympathetic cardiopulmonary receptor as muscle pressure.",
+    "keywords": [
+      "constant pressure",
+      "thoracic pressure",
+      "pleural pressure",
+      "respiratory mechanics"
+    ],
     "module_format": "cellml",
     "component_file": "muscle_pressure_constant_modules.cellml",
     "component_type": "constant_pressure_generator_type",
