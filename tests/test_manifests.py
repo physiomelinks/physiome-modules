@@ -96,6 +96,14 @@ def test_empty_metadata_counts():
     assert counts == {'title': 1, 'description': 1, 'keywords': 1}
 
 
+def test_every_version_has_search_metadata():
+    # The PhLynx catalogue searches title, description and keywords: every version needs all three.
+    manifest = _v2()
+    missing = {e['id']: [key for key in ('title', 'description', 'keywords') if not e[key]]
+               for e in manifest['modules'] if not (e['title'] and e['description'] and e['keywords'])}
+    assert manifests.empty_metadata(manifest) == {'title': 0, 'description': 0, 'keywords': 0}, missing
+
+
 def test_manifest_paths_reads_both_versions():
     v1 = {'collections': {'modules': [{'path': 'a.cellml'}], 'configs': [{'path': 'a.json'}], 'units': []}}
     v2 = {'modules': [{'files': {'config': 'b.json', 'cellml': 'b.cellml'}}], 'templates': ['t.cellml']}
