@@ -2,6 +2,15 @@
   {
     "module_type": "i_CaL_fCa_gate",
     "module_subtype": "Paci2013_v01",
+    "title": "L-type Ca current fCa gate, hiPSC-CM (Paci 2013)",
+    "description": "Calcium-dependent inactivation gate fCa of I_CaL in the Paci 2013 hiPSC-cardiomyocyte model, with a 2 ms time constant and no recovery at depolarised voltage. Couples to internal Ca and voltage.",
+    "keywords": [
+      "l-type calcium channel",
+      "calcium-dependent inactivation",
+      "gating variable",
+      "ipsc cardiomyocyte",
+      "ion channel gate"
+    ],
     "module_format": "cellml",
     "component_file": "i_CaL_fCa_gate_Paci2013_v01_modules.cellml",
     "component_type": "i_CaL_fCa_gate_Paci_2013",

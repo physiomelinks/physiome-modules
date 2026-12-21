@@ -2,6 +2,15 @@
   {
     "module_type": "i_f",
     "module_subtype": "Paci2013_v01",
+    "title": "Funny current I_f, hiPSC-CM (Paci 2013)",
+    "description": "Funny (pacemaker) current I_f = g_f Xf (Vm - E_f) of the ventricular-like hiPSC-cardiomyocyte model of Paci 2013. Algebraic; takes the Xf gate and voltage as inputs.",
+    "keywords": [
+      "funny current",
+      "pacemaker current",
+      "hcn",
+      "ipsc cardiomyocyte",
+      "ion channel"
+    ],
     "module_format": "cellml",
     "component_file": "i_f_Paci2013_v01_modules.cellml",
     "component_type": "i_f_Paci_2013",

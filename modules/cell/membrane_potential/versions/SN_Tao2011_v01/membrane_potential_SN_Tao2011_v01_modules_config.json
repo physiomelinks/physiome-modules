@@ -2,6 +2,15 @@
   {
     "module_type": "membrane_potential",
     "module_subtype": "SN_Tao2011_v01",
+    "title": "Membrane voltage, Tao 2011 sympathetic neuron",
+    "description": "Membrane potential of the Tao 2011 sympathetic neuron: dV/dt from the Ca, Na, A-type, KV and KCa currents less stimulus. Couples to those current ports.",
+    "keywords": [
+      "membrane potential",
+      "sympathetic neuron",
+      "action potential",
+      "neuron",
+      "ionic currents"
+    ],
     "module_format": "cellml",
     "component_file": "membrane_potential_SN_Tao2011_v01_modules.cellml",
     "component_type": "sympathetic_neuron_membrane_voltage",

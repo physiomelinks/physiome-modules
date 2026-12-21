@@ -2,6 +2,15 @@
   {
     "module_type": "i_SK",
     "module_subtype": "Argus2026_v01",
+    "title": "SK Ca-activated K current, sympathetic neuron soma",
+    "description": "Small-conductance Ca-activated potassium (SK) current of the sympathetic-neuron soma, Hill activation by shell Ca (Hirschberg 1998 SK2). Couples to E_K, K flux, internal Ca, voltage and membrane area.",
+    "keywords": [
+      "sk channel",
+      "calcium-activated potassium",
+      "potassium channel",
+      "sympathetic neuron",
+      "ion channel"
+    ],
     "module_format": "cellml",
     "component_file": "i_SK_Argus2026_v01_modules.cellml",
     "component_type": "i_SK_SN",

@@ -2,6 +2,16 @@
   {
     "module_type": "varicosity",
     "module_subtype": "NEexchange_v01",
+    "title": "Sympathetic varicosity with NE exchange to outside",
+    "description": "Sympathetic varicosity (monolithic version) that exchanges noradrenaline with the outside instead of holding an NE state, for coupling to an extracellular diffusion model. Sends net NE flux and receives external NE.",
+    "keywords": [
+      "sympathetic neuron",
+      "varicosity",
+      "noradrenaline",
+      "neurotransmitter release",
+      "diffusion coupling",
+      "neuron"
+    ],
     "module_format": "cellml",
     "component_file": "varicosity_NEexchange_v01_modules.cellml",
     "component_type": "SN_varicosity_NEexchange",

@@ -2,6 +2,15 @@
   {
     "module_type": "i_NaK",
     "module_subtype": "ATP_ArgusUNPUBLISHED_v01",
+    "title": "Na/K pump with ATP and thermodynamic limit",
+    "description": "Na/K pump with the voltage, Na and K dependence of the sympathetic-neuron version, made to spend ATP and respect the second law through an ATP term and a thermodynamic factor. Couples to ATP hydrolysis, E_K, Na Nernst, fluxes and voltage.",
+    "keywords": [
+      "na/k pump",
+      "na+/k+-atpase",
+      "atp hydrolysis",
+      "thermodynamics",
+      "ion transporter"
+    ],
     "module_format": "cellml",
     "component_file": "i_NaK_ATP_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "i_NaK_ATP",

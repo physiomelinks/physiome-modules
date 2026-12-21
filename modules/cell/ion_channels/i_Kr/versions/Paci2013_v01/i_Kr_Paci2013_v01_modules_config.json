@@ -2,6 +2,16 @@
   {
     "module_type": "i_Kr",
     "module_subtype": "Paci2013_v01",
+    "title": "Rapid delayed rectifier I_Kr, hiPSC-CM (Paci 2013)",
+    "description": "Rapid delayed rectifier potassium current I_Kr of the ventricular-like hiPSC-cardiomyocyte model of Paci 2013, with Xr1 and Xr2 gates. Takes the gates, E_K and voltage as inputs.",
+    "keywords": [
+      "delayed rectifier",
+      "herg",
+      "potassium current",
+      "ikr",
+      "ipsc cardiomyocyte",
+      "ion channel"
+    ],
     "module_format": "cellml",
     "component_file": "i_Kr_Paci2013_v01_modules.cellml",
     "component_type": "i_Kr_Paci_2013",

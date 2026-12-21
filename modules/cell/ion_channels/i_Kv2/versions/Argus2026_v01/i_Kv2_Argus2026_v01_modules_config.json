@@ -2,6 +2,15 @@
   {
     "module_type": "i_Kv2",
     "module_subtype": "Argus2026_v01",
+    "title": "Kv2 K current, sympathetic neuron soma",
+    "description": "Kv2 delayed-rectifier potassium current of the sympathetic-neuron soma, with Boltzmann activation (Belluzzi-Sacchi 1988 via Tao 2011) and refit time constants. Couples to E_K, K flux, voltage and membrane area.",
+    "keywords": [
+      "kv2",
+      "delayed rectifier",
+      "potassium channel",
+      "sympathetic neuron",
+      "ion channel"
+    ],
     "module_format": "cellml",
     "component_file": "i_Kv2_Argus2026_v01_modules.cellml",
     "component_type": "i_Kv2_SN",

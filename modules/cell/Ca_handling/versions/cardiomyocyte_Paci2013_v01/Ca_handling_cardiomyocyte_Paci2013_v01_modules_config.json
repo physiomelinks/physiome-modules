@@ -2,6 +2,16 @@
   {
     "module_type": "Ca_handling",
     "module_subtype": "cardiomyocyte_Paci2013_v01",
+    "title": "Calcium handling, Paci 2013 hiPSC cardiomyocyte",
+    "description": "Paci 2013 intracellular Ca handling: cytosolic and SR Ca with rapid buffering, SERCA uptake, release gated by the L-type d gate, and leak. Couples to the L-type, NCX, PMCA and background Ca currents and the membrane voltage.",
+    "keywords": [
+      "calcium handling",
+      "cardiomyocyte",
+      "hipsc-cm",
+      "sarcoplasmic reticulum",
+      "serca",
+      "calcium dynamics"
+    ],
     "module_format": "cellml",
     "component_file": "Ca_handling_cardiomyocyte_Paci2013_v01_modules.cellml",
     "component_type": "Ca_dynamics_Paci_2013",

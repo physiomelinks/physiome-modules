@@ -2,6 +2,15 @@
   {
     "module_type": "i_b_Na",
     "module_subtype": "Paci2013_v01",
+    "title": "Background Na current, hiPSC-CM (Paci 2013)",
+    "description": "Background sodium current I_bNa = g_bNa (Vm - E_Na) of the ventricular-like hiPSC-cardiomyocyte model of Paci 2013. Algebraic; takes membrane voltage and Na Nernst potential as inputs.",
+    "keywords": [
+      "background current",
+      "sodium current",
+      "ipsc cardiomyocyte",
+      "ion channel",
+      "leak current"
+    ],
     "module_format": "cellml",
     "component_file": "i_b_Na_Paci2013_v01_modules.cellml",
     "component_type": "i_b_Na_Paci_2013",

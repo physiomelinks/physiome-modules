@@ -101,3 +101,13 @@ def test_manifest_paths_reads_both_versions():
     v2 = {'modules': [{'files': {'config': 'b.json', 'cellml': 'b.cellml'}}], 'templates': ['t.cellml']}
     assert manifests.manifest_paths(v1) == ['a.cellml', 'a.json']
     assert manifests.manifest_paths(v2) == ['b.json', 'b.cellml', 't.cellml']
+
+
+def test_cellml_path_comes_from_component_file():
+    import dataclasses
+    from physiome_modules_testing.library import load_version
+    version = load_version('efferent_respiratory_effector', 'Albanese2016_v01')
+    units = os.path.basename(version.units_path)
+    other = dataclasses.replace(version, config={**version.config, 'module_file': units})
+    assert manifests.entry_v2(other)['files']['cellml'].endswith('/' + units)
+    assert [e['file'] for e in manifests.build([other])['collections']['modules']][:1] == [units]

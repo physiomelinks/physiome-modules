@@ -2,6 +2,15 @@
   {
     "module_type": "i_Ca",
     "module_subtype": "Tao2011_v01",
+    "title": "N-type Ca current, rat sympathetic neuron (Tao 2011)",
+    "description": "N-type calcium current (GHK form) of the rat sympathetic neuron, kinetics from Belluzzi & Sacchi as used in Tao 2011. Couples to membrane voltage and internal Ca.",
+    "keywords": [
+      "n-type calcium channel",
+      "calcium current",
+      "sympathetic neuron",
+      "ion channel",
+      "ghk"
+    ],
     "module_format": "cellml",
     "component_file": "i_Ca_Tao2011_v01_modules.cellml",
     "component_type": "i_Ca_Tao_2011",
