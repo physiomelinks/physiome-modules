@@ -2,6 +2,16 @@
   {
     "module_type": "membrane_carrier_face",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Facilitated-diffusion carrier membrane face",
+    "description": "Membrane between two volumes with a symmetric Michaelis-Menten carrier that always runs down the gradient with no energy input. Instances: GLUT1 glucose and MCT1 lactate. Couples via diffusion face ports.",
+    "keywords": [
+      "facilitated diffusion",
+      "glut1",
+      "mct1",
+      "glucose",
+      "lactate",
+      "membrane transport"
+    ],
     "module_format": "cellml",
     "component_file": "membrane_carrier_face_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "membrane_carrier_face",

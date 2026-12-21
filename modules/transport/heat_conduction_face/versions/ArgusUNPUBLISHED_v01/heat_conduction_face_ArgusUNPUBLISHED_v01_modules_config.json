@@ -2,6 +2,15 @@
   {
     "module_type": "heat_conduction_face",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Heat conduction face between thermal volumes",
+    "description": "Fourier heat conduction between two thermal volumes, the thermal counterpart of the tissue diffusion face; conserves heat and has non-negative entropy production. Couples via heat face ports.",
+    "keywords": [
+      "heat conduction",
+      "thermal",
+      "fourier",
+      "heat transfer",
+      "temperature"
+    ],
     "module_format": "cellml",
     "component_file": "heat_conduction_face_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "heat_conduction_face",

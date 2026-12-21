@@ -2,6 +2,16 @@
   {
     "module_type": "tissue_diffusion_face",
     "module_subtype": "Fang2008_v01",
+    "title": "Tissue diffusion face between finite volumes",
+    "description": "Diffusive face between an upstream and downstream volume on any 2D or 3D mesh, with conductance from face area and centre distances and an open/closed flag; conserves mass. Couples via diffusion face ports.",
+    "keywords": [
+      "diffusion",
+      "finite volume",
+      "tissue",
+      "oxygen transport",
+      "mesh",
+      "mass transport"
+    ],
     "module_format": "cellml",
     "component_file": "tissue_diffusion_face_Fang2008_v01_modules.cellml",
     "component_type": "diffusion_face",
