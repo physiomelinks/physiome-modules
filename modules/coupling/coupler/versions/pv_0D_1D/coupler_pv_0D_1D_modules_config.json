@@ -2,6 +2,15 @@
   {
     "module_type": "coupler",
     "module_subtype": "pv_0D_1D",
+    "title": "0D-1D coupler, pressure-to-flow",
+    "description": "Couples a 0D vessel to a 1D model: takes the 0D static pressure and the 1D total pressure and area, and returns interface flow (via an interface inertance and Bernoulli) and accumulated mass flux.",
+    "keywords": [
+      "0d-1d coupling",
+      "multiscale",
+      "interface",
+      "inertance",
+      "1d model"
+    ],
     "module_format": "cellml",
     "component_file": "coupler_pv_0D_1D_modules.cellml",
     "component_type": "pv_0D_1D_coupler_type",
