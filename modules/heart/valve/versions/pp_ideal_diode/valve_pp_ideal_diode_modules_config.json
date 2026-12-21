@@ -2,6 +2,14 @@
   {
     "module_type": "valve",
     "module_subtype": "pp_ideal_diode",
+    "title": "Heart valve, ideal diode",
+    "description": "Ideal-diode valve: flow (u_in - u_out)/R while the pressure drop is positive, else zero; no leaflet state, inertance or backflow. Couples through a vessel port.",
+    "keywords": [
+      "heart valve",
+      "ideal diode",
+      "resistance",
+      "cardiac valve"
+    ],
     "module_format": "cellml",
     "component_file": "valve_pp_ideal_diode_modules.cellml",
     "component_type": "valve_ideal_diode_type",

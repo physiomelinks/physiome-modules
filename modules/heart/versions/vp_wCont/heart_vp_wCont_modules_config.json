@@ -2,6 +2,15 @@
   {
     "module_type": "heart",
     "module_subtype": "vp_wCont",
+    "title": "Four-chamber heart, controlled period and elastance (wCont)",
+    "description": "Four-chamber elastance heart with Liang 2009 chamber timing and Mynard 2012 valves, controllable heart period and elastance, and external pressure input. Couples through vessel, volume, external pressure, period and elastance delta ports.",
+    "keywords": [
+      "four-chamber heart",
+      "elastance",
+      "heart valves",
+      "heart rate control",
+      "controller"
+    ],
     "module_format": "cellml",
     "component_file": "heart_vp_wCont_modules.cellml",
     "component_type": "heart_simple_wCont",

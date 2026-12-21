@@ -2,6 +2,16 @@
   {
     "module_type": "heart",
     "module_subtype": "pp_elastance_cosine_ArgusUNPUBLISHED_v01",
+    "title": "Single ventricle, cosine elastance, smooth valves",
+    "description": "One ventricle with a raised-cosine time-varying elastance and smooth sigmoid inlet and outlet valves. Couples through vessel, flow, pressure, volume, heart frequency and heart strength ports.",
+    "keywords": [
+      "ventricle",
+      "time-varying elastance",
+      "heart valves",
+      "heart pump",
+      "heart strength",
+      "heart rate"
+    ],
     "module_format": "cellml",
     "component_file": "heart_pp_elastance_cosine_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "heart_elastance_cosine",

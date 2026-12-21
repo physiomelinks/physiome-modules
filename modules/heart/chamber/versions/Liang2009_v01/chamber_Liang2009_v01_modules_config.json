@@ -2,6 +2,15 @@
   {
     "module_type": "chamber",
     "module_subtype": "Liang2009_v01",
+    "title": "Heart chamber, Liang 2009 with viscoelastic term",
+    "description": "Heart chamber with Liang 2009 elastance plus a viscoelastic term P = E(V - V0) + S dV/dt. Takes clock, elastance delta and external pressure ports; couples to vessels and volume.",
+    "keywords": [
+      "heart chamber",
+      "time-varying elastance",
+      "viscoelasticity",
+      "ventricle",
+      "atrium"
+    ],
     "module_format": "cellml",
     "component_file": "chamber_Liang2009_v01_modules.cellml",
     "component_type": "chamber_Liang2009",

@@ -2,6 +2,15 @@
   {
     "module_type": "cardiac_clock",
     "module_subtype": "Liang2009_v01",
+    "title": "Cardiac clock, Liang 2009 beat phase",
+    "description": "Cardiac clock with fixed period, outputting cycle time, effective period and beat phase through the cardiac clock port for chambers to compute their phase.",
+    "keywords": [
+      "cardiac clock",
+      "heart rate",
+      "beat phase",
+      "pacemaker",
+      "cardiac cycle"
+    ],
     "module_format": "cellml",
     "component_file": "cardiac_clock_Liang2009_v01_modules.cellml",
     "component_type": "cardiac_clock_type",
