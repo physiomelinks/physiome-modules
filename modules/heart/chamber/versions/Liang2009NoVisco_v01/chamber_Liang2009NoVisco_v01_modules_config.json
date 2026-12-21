@@ -2,6 +2,15 @@
   {
     "module_type": "chamber",
     "module_subtype": "Liang2009NoVisco_v01",
+    "title": "Heart chamber, Liang 2009 elastance, no viscoelasticity",
+    "description": "Heart chamber with the time-varying elastance of Liang et al. 2009, activated by the cardiac clock beat phase. Takes clock, elastance delta and external pressure ports; couples to vessels and volume.",
+    "keywords": [
+      "heart chamber",
+      "time-varying elastance",
+      "ventricle",
+      "atrium",
+      "cardiac cycle"
+    ],
     "module_format": "cellml",
     "component_file": "chamber_Liang2009NoVisco_v01_modules.cellml",
     "component_type": "chamber_type",

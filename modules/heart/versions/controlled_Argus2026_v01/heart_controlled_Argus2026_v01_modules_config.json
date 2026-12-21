@@ -2,6 +2,14 @@
   {
     "module_type": "heart",
     "module_subtype": "controlled_Argus2026_v01",
+    "title": "Four-chamber heart, controlled clock",
+    "keywords": [
+      "four-chamber heart",
+      "cardiac clock",
+      "heart rate control",
+      "elastance",
+      "heart valves"
+    ],
     "module_format": "supermodule",
     "default_parameterisation": "default",
     "licence": "CC0-1.0",

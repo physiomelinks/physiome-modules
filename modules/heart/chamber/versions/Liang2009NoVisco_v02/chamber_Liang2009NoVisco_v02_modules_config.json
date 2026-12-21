@@ -2,6 +2,15 @@
   {
     "module_type": "chamber",
     "module_subtype": "Liang2009NoVisco_v02",
+    "title": "Heart chamber, Liang 2009 elastance, summing vessel ports",
+    "description": "Chamber Liang2009NoVisco_v01 with summing vessel ports, so an atrium takes any number of veins and a chamber any number of outflows without a junction.",
+    "keywords": [
+      "heart chamber",
+      "time-varying elastance",
+      "atrium",
+      "ventricle",
+      "flow summing"
+    ],
     "module_format": "cellml",
     "component_file": "chamber_Liang2009NoVisco_v02_modules.cellml",
     "component_type": "chamber_Liang2009NoVisco_v02",
