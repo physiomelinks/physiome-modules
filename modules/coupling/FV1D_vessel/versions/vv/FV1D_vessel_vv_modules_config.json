@@ -2,6 +2,15 @@
   {
     "module_type": "FV1D_vessel",
     "module_subtype": "vv",
+    "title": "1D FV vessel marker, between 0D vessels",
+    "description": "Marks a vessel as part of the C++ 1D finite-volume (Muller) solver; no equations. Variant tested with 0D vessels on both sides of the 1D vessel (flow inlet to pressure outlet).",
+    "keywords": [
+      "1d vessel",
+      "finite volume",
+      "multiscale",
+      "arterial network",
+      "wave propagation"
+    ],
     "module_format": "external_api",
     "component_file": "FV1D_vessel_vv_modules.cellml",
     "component_type": "Muller_1d__FV1D_vessel_vv",

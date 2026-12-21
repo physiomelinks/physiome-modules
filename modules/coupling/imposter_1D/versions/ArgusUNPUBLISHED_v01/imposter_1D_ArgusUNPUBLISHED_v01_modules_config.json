@@ -2,6 +2,15 @@
   {
     "module_type": "imposter_1D",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "1D model stand-in for 0D-1D coupling",
+    "description": "Stand-in for a 1D model at a 0D-1D interface: provides constant total pressure and area, and receives the accumulated flux. Used as the downstream end of the coupler test.",
+    "keywords": [
+      "0d-1d coupling",
+      "test stand-in",
+      "multiscale",
+      "interface",
+      "1d model"
+    ],
     "module_format": "cellml",
     "component_file": "imposter_1D_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "imposter_1D",
