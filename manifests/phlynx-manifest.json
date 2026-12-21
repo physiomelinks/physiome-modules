@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-21T00:38:21Z",
+  "generatedAt": "2026-12-21T02:24:00Z",
   "modules": [
     {
       "id": "breathing_linear/ArgusUNPUBLISHED_v01",
@@ -4311,9 +4311,15 @@
       "module_type": "gas_transport_simple",
       "version": "Albanese2016_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Blood gas transport compartment, Albanese 2016",
+      "description": "Well-mixed blood compartment carrying O2 and CO2 contents with flow in and out and no exchange; outputs partial pressures from the inverse of the Spencer dissociation curves. Couples through flow and gas ports.",
+      "keywords": [
+        "gas transport",
+        "blood gas",
+        "oxygen",
+        "carbon dioxide",
+        "partial pressure"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "albanese2016integrated",
@@ -4332,9 +4338,16 @@
       "module_type": "GE_capillary",
       "version": "Albanese2016_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Single capillary O2 exchange, Albanese 2016 version",
+      "description": "One capillary with well-mixed O2 content, inflow/outflow and a permeability flux of free O2 to tissue; CO2 passes through. Contents and pressures are related by Spencer curves. Couples via gas, flow, volume and capillary-to-flux ports.",
+      "keywords": [
+        "capillary",
+        "gas exchange",
+        "oxygen",
+        "oxygen flux",
+        "permeability",
+        "tissue oxygenation"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "albanese2016integrated",
@@ -4353,9 +4366,16 @@
       "module_type": "GE_capillary_merge",
       "version": "Albanese2016_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Capillary O2 exchange with two merged inflows",
+      "description": "As the single-capillary gas exchange module, but with two inflows summed and their gas contents flow-weighted. Couples via merge flow, gas, volume and capillary-to-flux ports.",
+      "keywords": [
+        "capillary",
+        "gas exchange",
+        "oxygen",
+        "merged flow",
+        "flow-weighted mixing",
+        "tissue oxygenation"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "albanese2016integrated",
@@ -4374,9 +4394,17 @@
       "module_type": "lung_mechanics",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Lung mechanics bond graph, chest wall pleural compliance",
+      "description": "Series airway compartments (larynx, trachea, bronchi, alveoli) as compliances and resistances, after Albanese 2016 and Rideout-Fukui, with a pleural compliance driven by a muscle pressure generator. Couples via lung flow/volume, muscle pressure and thoracic pressure ports.",
+      "keywords": [
+        "lung mechanics",
+        "respiratory mechanics",
+        "bond graph",
+        "compliance",
+        "airway resistance",
+        "respiratory muscle",
+        "breathing"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "albanese2016integrated",
@@ -4395,9 +4423,17 @@
       "module_type": "lung_mechanics",
       "version": "driven_ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Lung mechanics with ventilator loop, muscle pressure input",
+      "description": "Mouth with a ventilator pressure loop, trachea, bronchi and alveoli as compliances referenced to pleural pressure, plus a pleural compliance. Muscle pressure is an input, not generated internally. Couples via muscle, lung flow/volume and thoracic pressure ports.",
+      "keywords": [
+        "mechanical ventilation",
+        "lung mechanics",
+        "ventilator",
+        "respiratory mechanics",
+        "bond graph",
+        "compliance",
+        "breathing"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished",
@@ -4416,9 +4452,17 @@
       "module_type": "lung_mechanics",
       "version": "ventilated_ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Ventilated lung bond graph, v01 (alpha_LR, q_str fixed)",
+      "description": "Ventilator pressure loop with PI control, tube and mouth compliance, then trachea, bronchi and alveoli, with a B-spline muscle pressure. Couples via lung flow/volume, muscle, rate and thoracic pressure ports. Here alpha_LR and q_str are hard-coded to 1.",
+      "keywords": [
+        "mechanical ventilation",
+        "lung mechanics",
+        "ventilator",
+        "respiratory mechanics",
+        "bond graph",
+        "compliance",
+        "breathing"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished",
@@ -4437,9 +4481,17 @@
       "module_type": "lung_mechanics",
       "version": "ventilated_ArgusUNPUBLISHED_v02",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Ventilated lung bond graph, stressed-volume stretch",
+      "description": "Ventilator pressure loop with PI control, tube and mouth compliance, then trachea, bronchi and alveoli, with a B-spline muscle pressure; the stretch volume is the alveolar volume above unstressed. Couples via lung flow/volume, muscle, rate and thoracic pressure ports.",
+      "keywords": [
+        "mechanical ventilation",
+        "lung mechanics",
+        "ventilator",
+        "respiratory mechanics",
+        "bond graph",
+        "compliance",
+        "breathing"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished",
@@ -4458,9 +4510,18 @@
       "module_type": "lung_mechanics",
       "version": "ventilated_ArgusUNPUBLISHED_v03",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Ventilated lung, with post-inspiratory glottal braking",
+      "description": "Ventilator pressure loop with PI control, tube and mouth compliance, then trachea, bronchi and alveoli, with a B-spline muscle pressure; the stretch volume is the alveolar volume above unstressed. Adds glottal braking: the mouth-trachea resistance rises after inspiration and decays (a_G = 0 turns it off).",
+      "keywords": [
+        "mechanical ventilation",
+        "lung mechanics",
+        "ventilator",
+        "respiratory mechanics",
+        "bond graph",
+        "compliance",
+        "breathing",
+        "glottis"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished",
@@ -4479,9 +4540,18 @@
       "module_type": "lung_mechanics",
       "version": "ventilated_ArgusUNPUBLISHED_v04",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Ventilated lung, glottal braking and pleural junction",
+      "description": "Ventilator pressure loop with PI control, tube and mouth compliance, then trachea, bronchi and alveoli, with a B-spline muscle pressure; the stretch volume is the alveolar volume above unstressed. As v03 (glottal braking), with the chest-wall, airway and alveolar wall flows meeting at one pleural 0-junction.",
+      "keywords": [
+        "mechanical ventilation",
+        "lung mechanics",
+        "ventilator",
+        "respiratory mechanics",
+        "bond graph",
+        "compliance",
+        "breathing",
+        "glottis"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished",
@@ -4500,9 +4570,18 @@
       "module_type": "lung_mechanics",
       "version": "ventilated_ArgusUNPUBLISHED_v05",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Ventilated lung, with post-inspiratory muscle transient",
+      "description": "Ventilator pressure loop with PI control, tube and mouth compliance, then trachea, bronchi and alveoli, with a B-spline muscle pressure; the stretch volume is the alveolar volume above unstressed. As v04, plus a transient muscle pressure after inspiration (amplitude A_mus, time constant tau_mus).",
+      "keywords": [
+        "mechanical ventilation",
+        "lung mechanics",
+        "ventilator",
+        "respiratory mechanics",
+        "bond graph",
+        "compliance",
+        "breathing",
+        "glottis"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026unpublished",
@@ -4521,9 +4600,17 @@
       "module_type": "pulmonary_GE",
       "version": "5_lobe",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Pulmonary gas exchange, five-lobe variant",
+      "description": "Pulmonary capillary gas exchange in which the capillary flow is the sum of five lobar flow ports; otherwise as pulmonary_GE without the over-cap solubility term. Couples via flow, gas and gas volume rate/partial pressure ports.",
+      "keywords": [
+        "pulmonary gas exchange",
+        "lung",
+        "lobes",
+        "alveolar capillary",
+        "oxygen",
+        "carbon dioxide",
+        "blood gas"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "albanese2016integrated",
@@ -4542,9 +4629,17 @@
       "module_type": "pulmonary_GE",
       "version": "Albanese2016_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Pulmonary capillary gas exchange, Albanese 2016",
+      "description": "Well-mixed pulmonary capillary fed by mixed-venous blood with a shunt fraction, diffusive O2/CO2 exchange with the alveoli (finite conductance) and Spencer dissociation curves. Couples via flow, gas and alveolar gas ports.",
+      "keywords": [
+        "pulmonary gas exchange",
+        "lung",
+        "shunt",
+        "alveolar capillary",
+        "oxygen",
+        "carbon dioxide",
+        "blood gas"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "albanese2016integrated",
@@ -4563,9 +4658,15 @@
       "module_type": "respiratory_gas_transport",
       "version": "Albanese2016_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Dead-space and alveolar gas fractions, Albanese 2016",
+      "description": "Dead-space and alveolar gas fractions with upwinded convective exchange driven by lung airflows and removal of gas taken up by the blood; alveolar partial pressures follow from the fractions. Couples to the lung mechanics and pulmonary gas exchange ports.",
+      "keywords": [
+        "alveolar gas",
+        "dead space",
+        "ventilation",
+        "gas fractions",
+        "partial pressure"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "albanese2016integrated",
@@ -4584,9 +4685,15 @@
       "module_type": "thoracic_cavity",
       "version": "Albanese2016_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Thoracic cavity pleural pressure pass-through",
+      "description": "Exports the pleural pressure as the thoracic external pressure for vessels and heart in the chest. Couples via thoracic pressure and external pressure ports.",
+      "keywords": [
+        "thoracic pressure",
+        "pleural pressure",
+        "intrathoracic",
+        "cardiopulmonary coupling",
+        "external pressure"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "albanese2016integrated",
@@ -4605,9 +4712,15 @@
       "module_type": "tissue_GE_simple",
       "version": "Ursino2001_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Tissue gas exchange compartment, Ursino 2001 (v01)",
+      "description": "Well-mixed tissue/capillary compartment for O2 and CO2 with flow and a metabolic gas exchange term (O2 consumption negative). Needs a terminal vessel to feed it. Couples via flow, gas and O2 ports.",
+      "keywords": [
+        "tissue gas exchange",
+        "oxygen consumption",
+        "carbon dioxide",
+        "tissue oxygenation",
+        "blood gas"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "ursino2001integrated",
@@ -4626,9 +4739,15 @@
       "module_type": "tissue_GE_simple",
       "version": "Ursino2001_v02",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Tissue gas exchange compartment, Ursino 2001 (v02)",
+      "description": "As v01, with an added exit gas flux port giving outflow and the O2 and CO2 fluxes it carries, for flow-weighted venous mixing. Couples via flow, gas, O2 and gas flux ports.",
+      "keywords": [
+        "tissue gas exchange",
+        "oxygen consumption",
+        "carbon dioxide",
+        "venous mixing",
+        "blood gas"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "ursino2001integrated",
@@ -4647,9 +4766,16 @@
       "module_type": "venous_gas_mixing",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Venous gas mixing of regional O2 and CO2 contents",
+      "description": "Mixes venous blood from connected regions, weighting each region's O2 and CO2 content by its flow; outputs the mixed contents and flow. Couples via flux, gas and flow ports to tissue gas exchange modules.",
+      "keywords": [
+        "venous blood",
+        "gas mixing",
+        "oxygen",
+        "carbon dioxide",
+        "flow-weighted",
+        "blood gas"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"

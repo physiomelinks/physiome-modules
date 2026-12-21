@@ -2,6 +2,15 @@
   {
     "module_type": "gas_transport_simple",
     "module_subtype": "Albanese2016_v01",
+    "title": "Blood gas transport compartment, Albanese 2016",
+    "description": "Well-mixed blood compartment carrying O2 and CO2 contents with flow in and out and no exchange; outputs partial pressures from the inverse of the Spencer dissociation curves. Couples through flow and gas ports.",
+    "keywords": [
+      "gas transport",
+      "blood gas",
+      "oxygen",
+      "carbon dioxide",
+      "partial pressure"
+    ],
     "module_format": "cellml",
     "component_file": "gas_transport_simple_Albanese2016_v01_modules.cellml",
     "component_type": "gas_transport_simple_type",

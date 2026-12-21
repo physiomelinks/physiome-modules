@@ -2,6 +2,16 @@
   {
     "module_type": "GE_capillary_merge",
     "module_subtype": "Albanese2016_v01",
+    "title": "Capillary O2 exchange with two merged inflows",
+    "description": "As the single-capillary gas exchange module, but with two inflows summed and their gas contents flow-weighted. Couples via merge flow, gas, volume and capillary-to-flux ports.",
+    "keywords": [
+      "capillary",
+      "gas exchange",
+      "oxygen",
+      "merged flow",
+      "flow-weighted mixing",
+      "tissue oxygenation"
+    ],
     "module_format": "cellml",
     "component_file": "GE_capillary_merge_Albanese2016_v01_modules.cellml",
     "component_type": "capillary_GE_merge",

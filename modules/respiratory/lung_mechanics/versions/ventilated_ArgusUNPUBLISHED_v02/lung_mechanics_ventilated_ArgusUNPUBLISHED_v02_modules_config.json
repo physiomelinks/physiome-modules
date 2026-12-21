@@ -2,6 +2,17 @@
   {
     "module_type": "lung_mechanics",
     "module_subtype": "ventilated_ArgusUNPUBLISHED_v02",
+    "title": "Ventilated lung bond graph, stressed-volume stretch",
+    "description": "Ventilator pressure loop with PI control, tube and mouth compliance, then trachea, bronchi and alveoli, with a B-spline muscle pressure; the stretch volume is the alveolar volume above unstressed. Couples via lung flow/volume, muscle, rate and thoracic pressure ports.",
+    "keywords": [
+      "mechanical ventilation",
+      "lung mechanics",
+      "ventilator",
+      "respiratory mechanics",
+      "bond graph",
+      "compliance",
+      "breathing"
+    ],
     "module_format": "cellml",
     "component_file": "lung_mechanics_ventilated_ArgusUNPUBLISHED_v02_modules.cellml",
     "component_type": "lung_bond_graph_Argus_Chase_type__lung_mechanics_ventilated_ArgusUNPUBLISHED_v02",
