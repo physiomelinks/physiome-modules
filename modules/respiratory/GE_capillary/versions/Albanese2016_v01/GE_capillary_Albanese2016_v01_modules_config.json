@@ -2,6 +2,16 @@
   {
     "module_type": "GE_capillary",
     "module_subtype": "Albanese2016_v01",
+    "title": "Single capillary O2 exchange, Albanese 2016 version",
+    "description": "One capillary with well-mixed O2 content, inflow/outflow and a permeability flux of free O2 to tissue; CO2 passes through. Contents and pressures are related by Spencer curves. Couples via gas, flow, volume and capillary-to-flux ports.",
+    "keywords": [
+      "capillary",
+      "gas exchange",
+      "oxygen",
+      "oxygen flux",
+      "permeability",
+      "tissue oxygenation"
+    ],
     "module_format": "cellml",
     "component_file": "GE_capillary_Albanese2016_v01_modules.cellml",
     "component_type": "capillary_GE",

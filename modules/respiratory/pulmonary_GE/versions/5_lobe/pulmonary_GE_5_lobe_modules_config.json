@@ -2,6 +2,17 @@
   {
     "module_type": "pulmonary_GE",
     "module_subtype": "5_lobe",
+    "title": "Pulmonary gas exchange, five-lobe variant",
+    "description": "Pulmonary capillary gas exchange in which the capillary flow is the sum of five lobar flow ports; otherwise as pulmonary_GE without the over-cap solubility term. Couples via flow, gas and gas volume rate/partial pressure ports.",
+    "keywords": [
+      "pulmonary gas exchange",
+      "lung",
+      "lobes",
+      "alveolar capillary",
+      "oxygen",
+      "carbon dioxide",
+      "blood gas"
+    ],
     "module_format": "cellml",
     "component_file": "pulmonary_GE_5_lobe_modules.cellml",
     "component_type": "pulmonary_GE_5_lobe_type",

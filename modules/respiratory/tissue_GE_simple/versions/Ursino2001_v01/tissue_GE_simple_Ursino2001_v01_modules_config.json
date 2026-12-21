@@ -2,6 +2,15 @@
   {
     "module_type": "tissue_GE_simple",
     "module_subtype": "Ursino2001_v01",
+    "title": "Tissue gas exchange compartment, Ursino 2001 (v01)",
+    "description": "Well-mixed tissue/capillary compartment for O2 and CO2 with flow and a metabolic gas exchange term (O2 consumption negative). Needs a terminal vessel to feed it. Couples via flow, gas and O2 ports.",
+    "keywords": [
+      "tissue gas exchange",
+      "oxygen consumption",
+      "carbon dioxide",
+      "tissue oxygenation",
+      "blood gas"
+    ],
     "module_format": "cellml",
     "component_file": "tissue_GE_simple_Ursino2001_v01_modules.cellml",
     "component_type": "tissue_GE_simple_type",
