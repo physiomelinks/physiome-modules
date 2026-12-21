@@ -2,6 +2,15 @@
   {
     "module_type": "cardiopulmonary_receptor",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Cardiopulmonary (low-pressure) receptors, Gee 2023",
+    "description": "Low-pressure receptors after Gee 2023 (from Ursino and Magosso): low-pass filter of transmural pulmonary venous pressure followed by a sigmoid giving firing rate. Takes pressure and thoracic pressure ports.",
+    "keywords": [
+      "cardiopulmonary receptor",
+      "low pressure receptor",
+      "baroreflex",
+      "afferent firing rate",
+      "autonomic control"
+    ],
     "module_format": "cellml",
     "component_file": "cardiopulmonary_receptor_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "cardiopulmonary_receptor_Gee2023",

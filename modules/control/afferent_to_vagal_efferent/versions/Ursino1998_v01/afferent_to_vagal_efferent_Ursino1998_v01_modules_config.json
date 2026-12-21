@@ -2,6 +2,15 @@
   {
     "module_type": "afferent_to_vagal_efferent",
     "module_subtype": "Ursino1998_v01",
+    "title": "Vagal efferent activity, Ursino 1998",
+    "description": "Sigmoidal map from baroreceptor firing, plus a chemoreceptor term, to vagal efferent firing rate (Ursino 1998 with the Ursino and Magosso 2000 chemoreceptor term). Purely algebraic.",
+    "keywords": [
+      "vagal activity",
+      "parasympathetic",
+      "baroreflex",
+      "autonomic control",
+      "efferent firing rate"
+    ],
     "module_format": "cellml",
     "component_file": "afferent_to_vagal_efferent_Ursino1998_v01_modules.cellml",
     "component_type": "afferent_to_vagal_efferent_type",

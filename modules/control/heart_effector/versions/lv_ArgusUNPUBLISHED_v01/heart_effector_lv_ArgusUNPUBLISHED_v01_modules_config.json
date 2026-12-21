@@ -2,6 +2,16 @@
   {
     "module_type": "heart_effector",
     "module_subtype": "lv_ArgusUNPUBLISHED_v01",
+    "title": "Heart effector, left ventricle (Gee 2023)",
+    "description": "Contractility effector in elastance form after Gee 2023: sympathetic log response and vagal linear response, each first-order filtered, scaled into a left-ventricular Emax change.",
+    "keywords": [
+      "heart contractility",
+      "elastance",
+      "left ventricle",
+      "sympathetic",
+      "vagal",
+      "cardiac nervous system"
+    ],
     "module_format": "cellml",
     "component_file": "heart_effector_lv_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "heart_effector_Gee2023__heart_effector_Gee2023_nn_lv",
