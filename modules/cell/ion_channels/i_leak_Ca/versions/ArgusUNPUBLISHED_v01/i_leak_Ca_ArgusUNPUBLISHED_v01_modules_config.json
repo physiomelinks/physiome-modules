@@ -2,6 +2,15 @@
   {
     "module_type": "i_leak_Ca",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Ca leak current",
+    "description": "Ohmic background calcium leak i = g (V - E_Ca), computing its own Nernst potential, the divalent version of the Na and K leaks. Couples to voltage, internal Ca, membrane area and the Ca flux.",
+    "keywords": [
+      "calcium leak",
+      "leak current",
+      "background current",
+      "ion channel",
+      "calcium"
+    ],
     "module_format": "cellml",
     "component_file": "i_leak_Ca_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "i_leak_Ca",

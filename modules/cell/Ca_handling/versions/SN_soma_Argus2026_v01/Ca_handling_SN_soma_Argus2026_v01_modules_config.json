@@ -2,6 +2,17 @@
   {
     "module_type": "Ca_handling",
     "module_subtype": "SN_soma_Argus2026_v01",
+    "title": "Four-compartment calcium, sympathetic neuron soma",
+    "description": "Four-compartment Ca of the sympathetic-neuron soma: sub-membrane shell, bulk, pre-ER and ER, with fixed buffers, SERCA, leak and diffusion. Receives channel Ca flux and ER release (IP3R, RyR) via its ports.",
+    "keywords": [
+      "calcium handling",
+      "sympathetic neuron",
+      "soma",
+      "endoplasmic reticulum",
+      "calcium buffer",
+      "serca",
+      "neuron"
+    ],
     "module_format": "cellml",
     "component_file": "Ca_handling_SN_soma_Argus2026_v01_modules.cellml",
     "component_type": "SN_Ca_handling_soma",

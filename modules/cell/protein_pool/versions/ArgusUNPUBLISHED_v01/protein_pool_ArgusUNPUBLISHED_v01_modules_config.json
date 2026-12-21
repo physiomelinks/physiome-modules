@@ -2,6 +2,15 @@
   {
     "module_type": "protein_pool",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Protein pool, copies of one protein in an adaptive cell",
+    "description": "One protein of an adaptive cell as a pool of copies whose expression rises towards a target set by the game, at a rate set by the mRNA half-life and limited by protein synthesis. Couples to synthesis and regulation ports.",
+    "keywords": [
+      "protein expression",
+      "protein pool",
+      "mrna half-life",
+      "adaptive cell",
+      "protein turnover"
+    ],
     "module_format": "cellml",
     "component_file": "protein_pool_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "protein_pool",

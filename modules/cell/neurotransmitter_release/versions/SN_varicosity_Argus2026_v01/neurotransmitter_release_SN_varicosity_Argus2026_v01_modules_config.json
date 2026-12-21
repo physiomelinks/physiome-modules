@@ -2,6 +2,16 @@
   {
     "module_type": "neurotransmitter_release",
     "module_subtype": "SN_varicosity_Argus2026_v01",
+    "title": "Noradrenaline release, sympathetic varicosity",
+    "description": "Noradrenaline release from a sympathetic varicosity, the owner's first-order model: release proportional to Ca above resting level, with first-order NET clearance. Couples to internal_Ca and synaptic_NE.",
+    "keywords": [
+      "noradrenaline",
+      "neurotransmitter release",
+      "sympathetic neuron",
+      "varicosity",
+      "net reuptake",
+      "neuron"
+    ],
     "module_format": "cellml",
     "component_file": "neurotransmitter_release_SN_varicosity_Argus2026_v01_modules.cellml",
     "component_type": "SN_NE_release",

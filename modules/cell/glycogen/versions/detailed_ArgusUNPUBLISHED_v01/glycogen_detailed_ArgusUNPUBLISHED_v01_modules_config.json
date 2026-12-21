@@ -2,6 +2,16 @@
   {
     "module_type": "glycogen",
     "module_subtype": "detailed_ArgusUNPUBLISHED_v01",
+    "title": "Glycogen store, bacterial ADP-glucose route",
+    "description": "The glycogen store step by step by the bacterial ADP-glucose route (GlgC, GlgA, GlgP): phosphoglucomutase, ADP-glucose pyrophosphorylase, glycogen synthase, pyrophosphatase and phosphorylase. Couples to the cytosol_metabolites port.",
+    "keywords": [
+      "glycogen",
+      "glycogen synthesis",
+      "glycogenolysis",
+      "carbohydrate metabolism",
+      "bond graph",
+      "bacteria"
+    ],
     "module_format": "cellml",
     "component_file": "glycogen_detailed_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "glycogen_detailed",

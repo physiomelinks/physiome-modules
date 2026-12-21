@@ -2,6 +2,17 @@
   {
     "module_type": "biosynthesis",
     "module_subtype": "adaptive_ArgusUNPUBLISHED_v01",
+    "title": "Biosynthesis and upkeep costs, adaptive fermenter cell",
+    "description": "ATP cost of mRNA, membrane lipid and ribosome upkeep in an adaptive cell; unpaid upkeep damages the envelope and loses ribosomes. Couples to ATP hydrolysis, membrane area, ribosome upkeep, glycogen store and growth ports.",
+    "keywords": [
+      "biosynthesis",
+      "atp cost",
+      "maintenance energy",
+      "lipid turnover",
+      "mrna turnover",
+      "ribosomes",
+      "cell growth"
+    ],
     "module_format": "cellml",
     "component_file": "biosynthesis_adaptive_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "biosynthesis_fermenter",

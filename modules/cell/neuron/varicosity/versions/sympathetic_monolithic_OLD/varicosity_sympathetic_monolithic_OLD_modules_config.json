@@ -2,6 +2,15 @@
   {
     "module_type": "varicosity",
     "module_subtype": "sympathetic_monolithic_OLD",
+    "title": "Sympathetic varicosity, original built-in (OLD)",
+    "description": "The original circulatory_autogen built-in SN_varicosity of SN_simple, kept unchanged as the starting point before review. Takes membrane voltage and gives synaptic NE.",
+    "keywords": [
+      "sympathetic neuron",
+      "varicosity",
+      "noradrenaline",
+      "neuron",
+      "legacy model"
+    ],
     "module_format": "cellml",
     "component_file": "varicosity_sympathetic_monolithic_OLD_modules.cellml",
     "component_type": "SN_varicosity_OLD",

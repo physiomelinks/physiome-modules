@@ -2,6 +2,15 @@
   {
     "module_type": "i_leak_Na",
     "module_subtype": "Argus2026_v01",
+    "title": "Na leak current, sympathetic neuron soma",
+    "description": "Ohmic background sodium leak i = g (V - E_Na) of the sympathetic-neuron soma; its flux goes to the soma's Na balance. Couples to Na Nernst potential, Na flux, voltage and membrane area.",
+    "keywords": [
+      "sodium leak",
+      "leak current",
+      "background current",
+      "sympathetic neuron",
+      "nalcn"
+    ],
     "module_format": "cellml",
     "component_file": "i_leak_Na_Argus2026_v01_modules.cellml",
     "component_type": "i_leak_Na_SN",

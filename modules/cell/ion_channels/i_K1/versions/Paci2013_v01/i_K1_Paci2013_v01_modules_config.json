@@ -2,6 +2,15 @@
   {
     "module_type": "i_K1",
     "module_subtype": "Paci2013_v01",
+    "title": "Inward rectifier K current I_K1, hiPSC-CM (Paci 2013)",
+    "description": "Inward rectifier potassium current I_K1 of the ventricular-like hiPSC-cardiomyocyte model of Paci 2013, scaled by sqrt(Ko/5.4). Couples to E_K and membrane voltage.",
+    "keywords": [
+      "inward rectifier",
+      "potassium current",
+      "ik1",
+      "ipsc cardiomyocyte",
+      "ion channel"
+    ],
     "module_format": "cellml",
     "component_file": "i_K1_Paci2013_v01_modules.cellml",
     "component_type": "i_K1_Paci_2013",
