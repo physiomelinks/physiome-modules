@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/physiomelinks/physiome-modules/physiome_modules_testing/data/phlynx_manifest.schema.json",
+  "title": "PhLynx module manifest, schema version 2",
+  "description": "Every module version of a repository laid out like physiome-modules, with what a catalogue needs to find it and the repository paths of its files. Written by python -m physiome_modules_testing.manifests as manifests/phlynx-manifest.json.",
+  "type": "object",
+  "required": ["schemaVersion", "generatedAt", "modules"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {"const": 2},
+    "generatedAt": {
+      "description": "When the manifest was written (UTC).",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "templates": {
+      "description": "PhLynx template files (new-module templates).",
+      "type": "array",
+      "items": {"$ref": "#/$defs/path"}
+    },
+    "modules": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/module"}
+    }
+  },
+  "$defs": {
+    "path": {
+      "description": "A path relative to the repository root, with forward slashes.",
+      "type": "string",
+      "pattern": "^(?!/)(?!.*\\.\\./)[^\\\\]+$"
+    },
+    "module": {
+      "type": "object",
+      "required": ["id", "category", "module_type", "version", "format", "title", "description", "keywords",
+                   "licence", "required_citations", "default_parameterisation", "files"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "<module_type>/<version>, unique in the repository.",
+          "type": "string",
+          "pattern": "^[^/]+/[^/]+$"
+        },
+        "category": {
+          "description": "Where the module type sits under modules/: its category (e.g. vessels/compartments), or, for a module type nested in another directly under modules/, that module type (e.g. heart).",
+          "type": "string",
+          "minLength": 1
+        },
+        "module_type": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "minLength": 1},
+        "format": {
+          "description": "The config's module_format: a CellML module, a supermodule (config only, built from other versions) or an external API.",
+          "enum": ["cellml", "supermodule", "external_api"]
+        },
+        "title": {"description": "Empty until the config gives one.", "type": "string"},
+        "description": {"description": "Empty until the config gives one.", "type": "string"},
+        "keywords": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "licence": {"description": "An SPDX licence id.", "type": "string"},
+        "required_citations": {
+          "description": "BibTeX keys in the version's references.bib.",
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "default_parameterisation": {"type": "string"},
+        "files": {
+          "type": "object",
+          "required": ["config"],
+          "additionalProperties": false,
+          "properties": {
+            "config": {"$ref": "#/$defs/path"},
+            "cellml": {"$ref": "#/$defs/path"},
+            "units": {"$ref": "#/$defs/path"},
+            "annotations": {"$ref": "#/$defs/path"}
+          }
+        }
+      },
+      "if": {"properties": {"format": {"const": "supermodule"}}},
+      "then": {"properties": {"files": {"not": {"anyOf": [{"required": ["cellml"]}, {"required": ["units"]}]}}}}
+    }
+  }
+}

@@ -4,7 +4,7 @@ The module library for [circulatory_autogen / libcuflynx](https://github.com/phy
 
 **Using the library** (browse the reports, use a module from CUFLynx, PhLynx or libcuflynx, cite it): see [USER_GUIDE.md](USER_GUIDE.md). The published reports are at https://physiomelinks.github.io/physiome-modules/. **Adding or changing a module**, with a worked example: [modules/README.md](modules/README.md#adding-things).
 
-Phlynx loads the versions listed in `manifests/index.json` (and `vitalworkshop.json`). `manifests/all.json` lists every version. Rebuild the manifests with `make manifests` after adding a version.
+Phlynx loads the versions listed in `manifests/index.json` (and `vitalworkshop.json`). `manifests/all.json` lists every version. Rebuild the manifests with `make manifests` after adding a version. `manifests/phlynx-manifest.json` (schema version 2, [`physiome_modules_testing/data/phlynx_manifest.schema.json`](physiome_modules_testing/data/phlynx_manifest.schema.json)) lists every version once with its search metadata (category, licence, citations, default parameterisation, and title, description and keywords where its config gives them) and the paths of its files, for a module catalogue.
 
 ## Layout
 

@@ -762,10 +762,10 @@ def test_every_cellml_file_is_in_a_version():
 @pytest.mark.parametrize('manifest', sorted(glob.glob(os.path.join(REPO_ROOT, 'manifests', '*.json'))),
                          ids=os.path.basename)
 def test_manifest_paths_exist(manifest):
+    from physiome_modules_testing.manifests import manifest_paths
     with open(manifest) as f:
         data = json.load(f)
-    missing = [e['path'] for entries in data['collections'].values() for e in entries
-               if not os.path.isfile(os.path.join(REPO_ROOT, e['path']))]
+    missing = [p for p in manifest_paths(data) if not os.path.isfile(os.path.join(REPO_ROOT, p))]
     assert not missing, f'missing: {missing}'
 
 
@@ -779,8 +779,10 @@ def test_manifests_up_to_date():
         if not os.path.isfile(path):
             continue
         with open(path) as f:
-            if json.load(f)['collections'] != manifest['collections']:
-                stale.append(filename)
+            written = json.load(f)
+        if {k: v for k, v in written.items() if k != 'generatedAt'} != \
+                {k: v for k, v in manifest.items() if k != 'generatedAt'}:
+            stale.append(filename)
     assert not stale, f'stale manifests {stale}: run python -m physiome_modules_testing.manifests'
 
 
