@@ -2,6 +2,17 @@
   {
     "module_type": "lung_mechanics",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Lung mechanics bond graph, chest wall pleural compliance",
+    "description": "Series airway compartments (larynx, trachea, bronchi, alveoli) as compliances and resistances, after Albanese 2016 and Rideout-Fukui, with a pleural compliance driven by a muscle pressure generator. Couples via lung flow/volume, muscle pressure and thoracic pressure ports.",
+    "keywords": [
+      "lung mechanics",
+      "respiratory mechanics",
+      "bond graph",
+      "compliance",
+      "airway resistance",
+      "respiratory muscle",
+      "breathing"
+    ],
     "module_format": "cellml",
     "component_file": "lung_mechanics_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "simple_lung_bond_graph_type",
