@@ -2,6 +2,16 @@
   {
     "module_type": "ion_concentrations",
     "module_subtype": "SN_soma_Argus2026_v01",
+    "title": "Cytosolic Na and K, sympathetic neuron soma",
+    "description": "Cytosolic Na and K of the sympathetic-neuron soma, set by the summed channel fluxes on the Na_flux and K_flux ports, with the Nernst potentials E_Na and E_K.",
+    "keywords": [
+      "sodium concentration",
+      "potassium concentration",
+      "nernst potential",
+      "sympathetic neuron",
+      "soma",
+      "ion homeostasis"
+    ],
     "module_format": "cellml",
     "component_file": "ion_concentrations_SN_soma_Argus2026_v01_modules.cellml",
     "component_type": "SN_Na_K_concentrations_soma",

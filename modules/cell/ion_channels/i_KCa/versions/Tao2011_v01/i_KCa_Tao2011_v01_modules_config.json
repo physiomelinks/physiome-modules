@@ -2,6 +2,14 @@
   {
     "module_type": "i_KCa",
     "module_subtype": "Tao2011_v01",
+    "title": "Ca-dependent K current, rat sympathetic (Tao 2011)",
+    "description": "Calcium-activated potassium current (fast and slow components, voltage-gated only) of the rat sympathetic neuron as in Tao 2011. Couples to membrane voltage and the KCa current port.",
+    "keywords": [
+      "calcium-activated potassium",
+      "potassium channel",
+      "sympathetic neuron",
+      "ion channel"
+    ],
     "module_format": "cellml",
     "component_file": "i_KCa_Tao2011_v01_modules.cellml",
     "component_type": "i_KCa_Tao_2011",

@@ -2,6 +2,16 @@
   {
     "module_type": "protein_expression",
     "module_subtype": "adaptive_ArgusUNPUBLISHED_v01",
+    "title": "Protein synthesis for an adaptive cell",
+    "description": "Protein synthesis of an adaptive cell serving its protein pools: sums their ATP use, turnover, build spending, daughter share and membrane area; building is limited by capacity and regulation throttle. Couples to ribosomes and ATP.",
+    "keywords": [
+      "protein synthesis",
+      "gene expression",
+      "ribosomes",
+      "atp cost",
+      "adaptive cell",
+      "growth"
+    ],
     "module_format": "cellml",
     "component_file": "protein_expression_adaptive_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "protein_expression_adaptive",

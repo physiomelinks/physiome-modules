@@ -2,6 +2,15 @@
   {
     "module_type": "membrane_potential",
     "module_subtype": "cardiomyocyte_Paci2013_v01",
+    "title": "Membrane voltage, Paci 2013 hiPSC cardiomyocyte",
+    "description": "Membrane potential of the Paci 2013 hiPSC-cardiomyocyte: dV/dt from the sum of 12 ionic currents (capacitance-normalised) less stimulus. Couples to the Na, Ca, K, f, NaK, NaCa and background current ports.",
+    "keywords": [
+      "membrane potential",
+      "cardiomyocyte",
+      "hipsc-cm",
+      "action potential",
+      "ionic currents"
+    ],
     "module_format": "cellml",
     "component_file": "membrane_potential_cardiomyocyte_Paci2013_v01_modules.cellml",
     "component_type": "myocyte_membrane_voltage",

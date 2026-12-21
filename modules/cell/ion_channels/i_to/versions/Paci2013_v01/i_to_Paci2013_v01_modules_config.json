@@ -2,6 +2,15 @@
   {
     "module_type": "i_to",
     "module_subtype": "Paci2013_v01",
+    "title": "Transient outward K current I_to, hiPSC-CM (Paci 2013)",
+    "description": "Transient outward potassium current I_to = g_to (Vm - E_K) q r of the ventricular-like hiPSC-cardiomyocyte model of Paci 2013. Takes the q and r gates, E_K and voltage as inputs.",
+    "keywords": [
+      "transient outward current",
+      "potassium current",
+      "ito",
+      "ipsc cardiomyocyte",
+      "ion channel"
+    ],
     "module_format": "cellml",
     "component_file": "i_to_Paci2013_v01_modules.cellml",
     "component_type": "i_to_Paci_2013",

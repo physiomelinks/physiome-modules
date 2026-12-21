@@ -2,6 +2,15 @@
   {
     "module_type": "i_CaL_f1_gate",
     "module_subtype": "Paci2013_v01",
+    "title": "I_CaL fast inactivation f1 gate, hiPSC-CM (Paci 2013)",
+    "description": "The I_CaL fast voltage-inactivation gate f1 (with Ca-dependent slowing) of the Paci 2013 hiPSC-cardiomyocyte model, a first-order gate relaxing to its voltage-dependent steady state. Couples to membrane voltage, internal Ca.",
+    "keywords": [
+      "l-type calcium channel",
+      "gating variable",
+      "ipsc cardiomyocyte",
+      "ion channel gate",
+      "calcium current"
+    ],
     "module_format": "cellml",
     "component_file": "i_CaL_f1_gate_Paci2013_v01_modules.cellml",
     "component_type": "i_CaL_f1_gate_Paci_2013",
