@@ -989,7 +989,25 @@ class Version:
 
     @property
     def cellml_path(self):
+        '''Where the version's CellML file must be: <module_type>_<version>_modules.cellml.'''
         return self.path('modules.cellml')
+
+    @property
+    def component_path(self):
+        '''The CellML file the config's component_file names (None for a supermodule).'''
+        name = self.config.get('module_file')
+        return os.path.join(self.dir, name) if name else None
+
+    def component_file_problem(self):
+        '''Why the config's component_file is wrong, or None: it must be cellml_path's name, and the file must exist.'''
+        if self.is_supermodule:
+            return None
+        name, expected = self.config.get('module_file'), os.path.basename(self.cellml_path)
+        if name != expected:
+            return f'component_file is {name}, not {expected}'
+        if not os.path.isfile(self.component_path):
+            return f'component_file {name} does not exist'
+        return None
 
     @property
     def config_path(self):

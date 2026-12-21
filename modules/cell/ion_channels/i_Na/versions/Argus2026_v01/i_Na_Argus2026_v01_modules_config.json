@@ -2,6 +2,16 @@
   {
     "module_type": "i_Na",
     "module_subtype": "Argus2026_v01",
+    "title": "Fast Na current (NaV1.7-like), sympathetic neuron soma",
+    "description": "Fast NaV1.7-like sodium current of the sympathetic-neuron soma, with modified Belluzzi-Sacchi / Tao 2011 kinetics. Couples to Na Nernst potential, Na flux, voltage and membrane area.",
+    "keywords": [
+      "sodium channel",
+      "nav1.7",
+      "fast sodium current",
+      "sympathetic neuron",
+      "action potential",
+      "ion channel"
+    ],
     "module_format": "cellml",
     "component_file": "i_Na_Argus2026_v01_modules.cellml",
     "component_type": "i_Na_SN",

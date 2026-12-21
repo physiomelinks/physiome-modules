@@ -2,6 +2,15 @@
   {
     "module_type": "membrane_potential",
     "module_subtype": "SN_varicosity_Argus2026_v01",
+    "title": "Pass-through membrane, sympathetic varicosity",
+    "description": "Membrane of a sympathetic-neuron varicosity: sphere geometry (area, volume from diameter) for its channels and Ca handling; voltage equals the incoming axon voltage, with no dynamics of its own.",
+    "keywords": [
+      "membrane potential",
+      "sympathetic neuron",
+      "varicosity",
+      "cell geometry",
+      "neuron"
+    ],
     "module_format": "cellml",
     "component_file": "membrane_potential_SN_varicosity_Argus2026_v01_modules.cellml",
     "component_type": "SN_varicosity_membrane",

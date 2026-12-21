@@ -2,6 +2,16 @@
   {
     "module_type": "i_KH",
     "module_subtype": "KefC_ArgusUNPUBLISHED_v01",
+    "title": "KefC K+/H+ exchanger",
+    "description": "Electroneutral KefC-type K+/H+ exchanger (1 K+ out for 1 H+ in), driven by the concentration gradients alone. Couples to E_K, H Nernst potential, K and H fluxes and membrane area.",
+    "keywords": [
+      "kefc",
+      "k+/h+ exchanger",
+      "antiporter",
+      "bacteria",
+      "ph regulation",
+      "potassium"
+    ],
     "module_format": "cellml",
     "component_file": "i_KH_KefC_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "i_KH_KefC",

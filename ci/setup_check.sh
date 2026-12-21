@@ -3,7 +3,8 @@
 # (~/.cam-setup, ~/.cam-setup-apt) for the same keys, printing any difference.
 # - Python packages: every one is pinned (ci/constraints.txt; libcuflynx's commit is in the key), so
 #   a difference fails: a package outside the pins (refresh ci/constraints.txt, which also changes
-#   the key and so rebuilds the cache).
+#   the key and so rebuilds the cache). The fresh install takes libcuflynx at the cached commit
+#   (ci/pin_libcuflynx.sh): its branch moving after the run computed its key is not a difference.
 # - apt packages: Ubuntu's updates (e.g. security fixes) to the system libraries change them without
 #   changing the key (ci/apt-packages.txt only), so a difference in a top-level package's version is a
 #   warning.
@@ -35,8 +36,9 @@ awk '$2!=$3' apt.versions > apt.diff
 # pip: a fresh virtualenv vs the cached one (the repo's own editable install left out)
 python -m venv "$HOME/fresh-venv"
 "$HOME/fresh-venv/bin/python" -m pip install -q --upgrade pip
-"$HOME/fresh-venv/bin/pip" install -q -r requirements.txt -c ci/constraints.txt
 "$CACHE/venv/bin/pip" freeze --exclude-editable | sort > cached.txt
+bash ci/pin_libcuflynx.sh cached.txt requirements.txt > fresh-requirements.txt
+"$HOME/fresh-venv/bin/pip" install -q -r fresh-requirements.txt -c ci/constraints.txt
 "$HOME/fresh-venv/bin/pip" freeze --exclude-editable | sort > fresh.txt
 diff cached.txt fresh.txt > pip.diff \
   && echo "pip: same $(wc -l < fresh.txt) packages and versions" \

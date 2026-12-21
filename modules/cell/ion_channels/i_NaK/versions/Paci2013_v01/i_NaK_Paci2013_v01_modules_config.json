@@ -2,6 +2,15 @@
   {
     "module_type": "i_NaK",
     "module_subtype": "Paci2013_v01",
+    "title": "Na/K pump I_NaK, hiPSC-CM (Paci 2013)",
+    "description": "Na/K pump current I_NaK of the ventricular-like hiPSC-cardiomyocyte model of Paci 2013, Michaelis-Menten in Ko and Nai with a voltage factor. Takes internal Na, E_Na and voltage as inputs.",
+    "keywords": [
+      "na/k pump",
+      "na+/k+-atpase",
+      "sodium potassium pump",
+      "ipsc cardiomyocyte",
+      "ion transporter"
+    ],
     "module_format": "cellml",
     "component_file": "i_NaK_Paci2013_v01_modules.cellml",
     "component_type": "i_NaK_Paci_2013",

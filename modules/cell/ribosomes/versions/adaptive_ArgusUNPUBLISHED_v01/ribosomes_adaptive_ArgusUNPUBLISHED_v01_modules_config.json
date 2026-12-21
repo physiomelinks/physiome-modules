@@ -2,6 +2,15 @@
   {
     "module_type": "ribosomes",
     "module_subtype": "adaptive_ArgusUNPUBLISHED_v01",
+    "title": "Ribosome count and upkeep cost, adaptive cell",
+    "description": "The cell's ribosomes as a count and the cost of keeping them: rRNA turns over and is remade from recycled nucleotides only for the share of upkeep that is paid. Couples to the biosynthesis upkeep and ribosomes ports.",
+    "keywords": [
+      "ribosomes",
+      "rrna turnover",
+      "protein synthesis",
+      "maintenance energy",
+      "adaptive cell"
+    ],
     "module_format": "cellml",
     "component_file": "ribosomes_adaptive_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "ribosomes",
