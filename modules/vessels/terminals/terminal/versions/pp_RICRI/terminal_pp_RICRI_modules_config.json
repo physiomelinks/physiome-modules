@@ -3,7 +3,7 @@
     "module_type": "terminal",
     "module_subtype": "pp_RICRI",
     "title": "Terminal, RICRI",
-    "description": "Pressure-pressure Windkessel-type terminal (R-I-C-R-I naming: resistances, inertances and a compliance); vessel, flow, volume and external pressure ports.",
+    "description": "Pressure-pressure Windkessel-type terminal (R-I-C-R-I: resistances, inertances and a compliance); vessel, flow, volume and external pressure ports.",
     "keywords": [
       "windkessel",
       "terminal",

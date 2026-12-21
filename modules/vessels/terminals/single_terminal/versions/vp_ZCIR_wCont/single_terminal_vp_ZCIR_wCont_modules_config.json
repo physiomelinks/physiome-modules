@@ -3,7 +3,7 @@
     "module_type": "single_terminal",
     "module_subtype": "vp_ZCIR_wCont",
     "title": "Single terminal, Z-C-I-R, with controller ports",
-    "description": "Windkessel-type terminal (Z-C-I-R naming) for a single-vessel outlet, with resistance delta/multiplier ports for external control.",
+    "description": "Windkessel-type terminal (Z-C-I-R) for a single-vessel outlet, with resistance delta/multiplier ports for external control.",
     "keywords": [
       "windkessel",
       "terminal",

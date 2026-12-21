@@ -3,7 +3,7 @@
     "module_type": "single_terminal",
     "module_subtype": "vp_R1CR2_wI",
     "title": "Single terminal, R1-C-R2 with inertance",
-    "description": "Windkessel-type terminal (R1-C-R2 with inertance, naming) for a single-vessel outlet, with flow-in/pressure-out vessel coupling, volume and external pressure ports.",
+    "description": "Windkessel-type terminal (R1-C-R2 with inertance) for a single-vessel outlet, with flow-in/pressure-out vessel coupling, volume and external pressure ports.",
     "keywords": [
       "windkessel",
       "terminal",

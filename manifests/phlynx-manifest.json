@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-21T02:24:18Z",
+  "generatedAt": "2026-12-21T02:39:31Z",
   "modules": [
     {
       "id": "breathing_linear/ArgusUNPUBLISHED_v01",
@@ -4969,7 +4969,7 @@
       "version": "pp_nonlinear_constR",
       "format": "cellml",
       "title": "Arterial vessel, nonlinear tube law, const R, pp",
-      "description": "Arterial pp vessel with a nonlinear tube law; the name suggests constant resistance, not stated in the sources. Couples through vessel, flow, volume, radius, stiffness and external pressure ports.",
+      "description": "Arterial pp vessel with a nonlinear tube law; the resistance is constant, Poiseuille's at the unstressed radius r_0. Couples through vessel, flow, volume, radius, stiffness and external pressure ports.",
       "keywords": [
         "arterial vessel",
         "nonlinear tube law",
@@ -5078,7 +5078,7 @@
       "version": "pv_nonlinear_constR",
       "format": "cellml",
       "title": "Arterial vessel, nonlinear tube law, const R, pv",
-      "description": "Arterial pv vessel with a nonlinear tube law; the name suggests constant resistance, not stated in the sources. Couples through vessel, flow, volume, pressure, radius, stiffness and external pressure ports.",
+      "description": "Arterial pv vessel with a nonlinear tube law; the resistance is constant, Poiseuille's at the unstressed radius r_0. Couples through vessel, flow, volume, pressure, radius, stiffness and external pressure ports.",
       "keywords": [
         "arterial vessel",
         "nonlinear tube law",
@@ -5187,7 +5187,7 @@
       "version": "vp_nonlinear_constR",
       "format": "cellml",
       "title": "Arterial vessel, nonlinear tube law, const R, vp",
-      "description": "Arterial vp vessel with a nonlinear tube law; the name suggests constant resistance, not stated in the sources. Couples through vessel, flow, volume, radius, stiffness and external pressure ports.",
+      "description": "Arterial vp vessel with a nonlinear tube law; the resistance is constant, Poiseuille's at the unstressed radius r_0. Couples through vessel, flow, volume, radius, stiffness and external pressure ports.",
       "keywords": [
         "arterial vessel",
         "nonlinear tube law",
@@ -5296,7 +5296,7 @@
       "version": "vv_nonlinear_constR",
       "format": "cellml",
       "title": "Arterial vessel, nonlinear tube law, const R, vv",
-      "description": "Arterial vv vessel with a nonlinear tube law; the name suggests constant resistance, not stated in the sources. Couples through vessel, flow, volume, radius, stiffness and external pressure ports.",
+      "description": "Arterial vv vessel with a nonlinear tube law; the resistance is constant, Poiseuille's at the unstressed radius r_0. Couples through vessel, flow, volume, radius, stiffness and external pressure ports.",
       "keywords": [
         "arterial vessel",
         "nonlinear tube law",
@@ -5653,7 +5653,7 @@
       "module_type": "capillary",
       "version": "pv_micro",
       "format": "cellml",
-      "title": "Capillary compartment with inertance, pv (not yet runnable)",
+      "title": "Capillary compartment with inertance, pv",
       "description": "Capillary pv compartment using the BG library pv_simple_type: geometry-free R, C, q_0 with inertance and viscoelastic term. The inertance has no value yet, so it cannot run. Couples through pressure and flow ports.",
       "keywords": [
         "capillary",
@@ -5818,7 +5818,7 @@
       "module_type": "capillary",
       "version": "vv_micro",
       "format": "cellml",
-      "title": "Capillary compartment with inertance, vv (not yet runnable)",
+      "title": "Capillary compartment with inertance, vv",
       "description": "Capillary vv compartment using the BG library vv_simple_type: geometry-free R, C, q_0 with inertance and viscoelastic term. The inertance has no value yet, so it cannot run. Couples through pressure and flow ports.",
       "keywords": [
         "capillary",
@@ -6068,7 +6068,7 @@
       "version": "pp",
       "format": "cellml",
       "title": "Vessel resistor, pp",
-      "description": "Resistor between two pressures in a vessel network, pp coupling; connects through a vessel port. The sources give no further description.",
+      "description": "Resistor between two pressures in a vessel network, pp coupling: flow v = (u_in - u_out)/R. Connects through a vessel port.",
       "keywords": [
         "resistor",
         "resistance",
@@ -6517,7 +6517,7 @@
       "version": "vp_wCont",
       "format": "cellml",
       "title": "Venous vessel, lumped RCI, vp, with venous control",
-      "description": "Venous lumped linear R-C-I vessel, vp coupling, with venous unstressed-volume and compliance delta ports (wCont likely 'with control').",
+      "description": "Venous lumped linear R-C-I vessel, vp coupling, with venous control ports: deltas to its unstressed volume and compliance.",
       "keywords": [
         "venous vessel",
         "venous compliance",
@@ -6545,7 +6545,7 @@
       "version": "vp_woCont",
       "format": "cellml",
       "title": "Venous vessel, lumped RCI, vp, without venous control",
-      "description": "Venous lumped linear R-C-I vessel, vp coupling, without the venous control ports (woCont likely 'without control'). Couples through vessel, flow, volume and external pressure ports.",
+      "description": "Venous lumped linear R-C-I vessel, vp coupling, without the venous control ports. Couples through vessel, flow, volume and external pressure ports.",
       "keywords": [
         "venous vessel",
         "lumped rci",
@@ -7921,7 +7921,7 @@
       "version": "vp_R1CR2_wCont",
       "format": "cellml",
       "title": "Single terminal, R1-C-R2, with controller ports",
-      "description": "Windkessel-type terminal (R1-C-R2 naming) for a single-vessel outlet, with flow-in/pressure-out vessel coupling and resistance delta/multiplier ports for external control.",
+      "description": "Windkessel-type terminal (R1-C-R2) for a single-vessel outlet, with flow-in/pressure-out vessel coupling and resistance delta/multiplier ports for external control.",
       "keywords": [
         "windkessel",
         "terminal",
@@ -7950,7 +7950,7 @@
       "version": "vp_R1CR2_wI",
       "format": "cellml",
       "title": "Single terminal, R1-C-R2 with inertance",
-      "description": "Windkessel-type terminal (R1-C-R2 with inertance, naming) for a single-vessel outlet, with flow-in/pressure-out vessel coupling, volume and external pressure ports.",
+      "description": "Windkessel-type terminal (R1-C-R2 with inertance) for a single-vessel outlet, with flow-in/pressure-out vessel coupling, volume and external pressure ports.",
       "keywords": [
         "windkessel",
         "terminal",
@@ -7979,7 +7979,7 @@
       "version": "vp_R1CR2_wI_wCont",
       "format": "cellml",
       "title": "Single terminal, R1-C-R2, inertance, controller ports",
-      "description": "Windkessel-type terminal (R1-C-R2 with inertance, naming) for a single-vessel outlet, with resistance delta/multiplier ports for external control.",
+      "description": "Windkessel-type terminal (R1-C-R2 with inertance) for a single-vessel outlet, with resistance delta/multiplier ports for external control.",
       "keywords": [
         "windkessel",
         "terminal",
@@ -8037,7 +8037,7 @@
       "version": "vp_ZCIR_wCont",
       "format": "cellml",
       "title": "Single terminal, Z-C-I-R, with controller ports",
-      "description": "Windkessel-type terminal (Z-C-I-R naming) for a single-vessel outlet, with resistance delta/multiplier ports for external control.",
+      "description": "Windkessel-type terminal (Z-C-I-R) for a single-vessel outlet, with resistance delta/multiplier ports for external control.",
       "keywords": [
         "windkessel",
         "terminal",
@@ -8150,7 +8150,7 @@
       "version": "pp_R1CR2_wCont",
       "format": "cellml",
       "title": "Terminal, R1-C-R2, with controller ports",
-      "description": "Pressure-pressure Windkessel-type terminal (R1-C-R2 naming) with resistance delta/multiplier ports for external control.",
+      "description": "Pressure-pressure Windkessel-type terminal (R1-C-R2) with resistance delta/multiplier ports for external control.",
       "keywords": [
         "windkessel",
         "terminal",
@@ -8179,7 +8179,7 @@
       "version": "pp_R1ICR2I",
       "format": "cellml",
       "title": "Terminal, R1-I-C-R2-I",
-      "description": "Pressure-pressure Windkessel-type terminal (R1-I-C-R2-I naming: resistances, inertances and a compliance); couples to a vessel, flow, volume and external pressure ports.",
+      "description": "Pressure-pressure Windkessel-type terminal (R1-I-C-R2-I: resistances, inertances and a compliance); couples to a vessel, flow, volume and external pressure ports.",
       "keywords": [
         "windkessel",
         "terminal",
@@ -8237,7 +8237,7 @@
       "version": "pp_RICRI",
       "format": "cellml",
       "title": "Terminal, RICRI",
-      "description": "Pressure-pressure Windkessel-type terminal (R-I-C-R-I naming: resistances, inertances and a compliance); vessel, flow, volume and external pressure ports.",
+      "description": "Pressure-pressure Windkessel-type terminal (R-I-C-R-I: resistances, inertances and a compliance); vessel, flow, volume and external pressure ports.",
       "keywords": [
         "windkessel",
         "terminal",

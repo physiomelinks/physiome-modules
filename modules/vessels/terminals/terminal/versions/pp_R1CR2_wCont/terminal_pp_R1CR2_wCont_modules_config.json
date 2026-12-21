@@ -3,7 +3,7 @@
     "module_type": "terminal",
     "module_subtype": "pp_R1CR2_wCont",
     "title": "Terminal, R1-C-R2, with controller ports",
-    "description": "Pressure-pressure Windkessel-type terminal (R1-C-R2 naming) with resistance delta/multiplier ports for external control.",
+    "description": "Pressure-pressure Windkessel-type terminal (R1-C-R2) with resistance delta/multiplier ports for external control.",
     "keywords": [
       "windkessel",
       "terminal",

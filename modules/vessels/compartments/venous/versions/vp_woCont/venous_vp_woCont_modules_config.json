@@ -3,7 +3,7 @@
     "module_type": "venous",
     "module_subtype": "vp_woCont",
     "title": "Venous vessel, lumped RCI, vp, without venous control",
-    "description": "Venous lumped linear R-C-I vessel, vp coupling, without the venous control ports (woCont likely 'without control'). Couples through vessel, flow, volume and external pressure ports.",
+    "description": "Venous lumped linear R-C-I vessel, vp coupling, without the venous control ports. Couples through vessel, flow, volume and external pressure ports.",
     "keywords": [
       "venous vessel",
       "lumped rci",
