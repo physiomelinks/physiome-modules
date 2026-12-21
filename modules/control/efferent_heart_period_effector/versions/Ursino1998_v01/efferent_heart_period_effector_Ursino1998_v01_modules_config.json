@@ -2,6 +2,15 @@
   {
     "module_type": "efferent_heart_period_effector",
     "module_subtype": "Ursino1998_v01",
+    "title": "Heart period effector, Ursino 1998",
+    "description": "Ursino 1998 heart-period effector: sympathetic (log law) and vagal (linear) responses, each first-order filtered and summed into a heart period change. Takes sympathetic and vagal efferent firing rates.",
+    "keywords": [
+      "heart rate control",
+      "heart period",
+      "sympathetic effector",
+      "vagal effector",
+      "baroreflex"
+    ],
     "module_format": "cellml",
     "component_file": "efferent_heart_period_effector_Ursino1998_v01_modules.cellml",
     "component_type": "efferent_heart_period_effector_type",

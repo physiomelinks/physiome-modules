@@ -2,6 +2,15 @@
   {
     "module_type": "DMV",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Dorsal motor nucleus of the vagus, Gee 2023",
+    "description": "Dorsal motor nucleus of the vagus (Gee 2023 eq. 3), an algebraic sigmoid of the summed NTS lung-stretch and cardiopulmonary outputs. Ports: NTS frequencies in, DMV frequency out.",
+    "keywords": [
+      "dorsal motor nucleus",
+      "vagus",
+      "brainstem",
+      "cardiac nervous system",
+      "autonomic control"
+    ],
     "module_format": "cellml",
     "component_file": "DMV_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "DMV_Gee2023",

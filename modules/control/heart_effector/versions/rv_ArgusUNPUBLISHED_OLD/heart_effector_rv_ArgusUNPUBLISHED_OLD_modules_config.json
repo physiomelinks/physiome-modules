@@ -2,6 +2,15 @@
   {
     "module_type": "heart_effector",
     "module_subtype": "rv_ArgusUNPUBLISHED_OLD",
+    "title": "Heart effector, right ventricle, old (broken)",
+    "description": "Older right-ventricle effector intended as the compliance form, but its config points at the elastance module so the inverse variables have no equations and all outputs are zero.",
+    "keywords": [
+      "heart contractility",
+      "elastance",
+      "right ventricle",
+      "deprecated",
+      "cardiac nervous system"
+    ],
     "module_format": "cellml",
     "component_file": "heart_effector_rv_ArgusUNPUBLISHED_OLD_modules.cellml",
     "component_type": "heart_effector_Gee2023__heart_effector_Gee2023_OLD_nn_rv",

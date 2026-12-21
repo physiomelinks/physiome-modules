@@ -2,6 +2,16 @@
   {
     "module_type": "heart_effector",
     "module_subtype": "rv_ArgusUNPUBLISHED_v01",
+    "title": "Heart effector, right ventricle (Gee 2023)",
+    "description": "Right-ventricular version of the Gee 2023 elastance-form contractility effector (scale 0.5903): sympathetic and vagal responses, each first-order filtered, give a right-ventricular Emax change.",
+    "keywords": [
+      "heart contractility",
+      "elastance",
+      "right ventricle",
+      "sympathetic",
+      "vagal",
+      "cardiac nervous system"
+    ],
     "module_format": "cellml",
     "component_file": "heart_effector_rv_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "heart_effector_Gee2023__heart_effector_Gee2023_nn_rv",

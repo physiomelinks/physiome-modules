@@ -2,6 +2,15 @@
   {
     "module_type": "LCN",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Local circuit neurons, cardiac nervous system",
+    "description": "Local circuit neurons of the intrinsic cardiac nervous system (Gee 2023): weighted vagal, baroreceptor and cardiopulmonary inputs minus sympathetic drive, clipped and passed through a sigmoid. Algebraic; parameters re-identified by the author.",
+    "keywords": [
+      "intrinsic cardiac nervous system",
+      "local circuit neurons",
+      "vagal",
+      "autonomic control",
+      "heart rate control"
+    ],
     "module_format": "cellml",
     "component_file": "LCN_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "LCN_Gee2023",
