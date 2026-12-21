@@ -2,6 +2,17 @@
   {
     "module_type": "terminal",
     "module_subtype": "pp_R1ICR2I",
+    "title": "Terminal, R1-I-C-R2-I",
+    "description": "Pressure-pressure Windkessel-type terminal (R1-I-C-R2-I: resistances, inertances and a compliance); couples to a vessel, flow, volume and external pressure ports.",
+    "keywords": [
+      "windkessel",
+      "terminal",
+      "outlet",
+      "vessel terminal",
+      "circulation",
+      "r1cr2",
+      "inertance"
+    ],
     "module_format": "cellml",
     "component_file": "terminal_pp_R1ICR2I_modules.cellml",
     "component_type": "pp_T_R1ICR2I_type",

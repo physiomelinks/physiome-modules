@@ -2,6 +2,15 @@
   {
     "module_type": "venous_novisco",
     "module_subtype": "vp",
+    "title": "Venous vessel, lumped RCI, vp, pressure port, no visco",
+    "description": "Venous lumped linear R-C-I vessel, vp coupling, variant without the viscoelastic term, with a pressure port. A comment in the CellML flags that volume conservation of its unstressed-volume change needs checking.",
+    "keywords": [
+      "venous vessel",
+      "lumped rci",
+      "compliance",
+      "unstressed volume",
+      "0d model"
+    ],
     "module_format": "cellml",
     "component_file": "venous_novisco_vp_modules.cellml",
     "component_type": "vp_ven_simple_novisco_type",

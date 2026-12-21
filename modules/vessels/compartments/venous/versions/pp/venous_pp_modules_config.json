@@ -2,6 +2,15 @@
   {
     "module_type": "venous",
     "module_subtype": "pp",
+    "title": "Venous vessel, lumped RCI, pp",
+    "description": "Venous lumped linear R-C-I vessel, pp coupling. Couples through vessel, flow, volume and external pressure ports.",
+    "keywords": [
+      "venous vessel",
+      "lumped rci",
+      "compliance",
+      "inertance",
+      "0d model"
+    ],
     "module_format": "cellml",
     "component_file": "venous_pp_modules.cellml",
     "component_type": "pp_simple_type__venous_pp",

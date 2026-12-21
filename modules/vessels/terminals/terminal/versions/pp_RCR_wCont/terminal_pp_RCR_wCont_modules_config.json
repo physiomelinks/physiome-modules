@@ -2,6 +2,17 @@
   {
     "module_type": "terminal",
     "module_subtype": "pp_RCR_wCont",
+    "title": "Terminal, RCR, with controller ports",
+    "description": "Pressure-pressure three-element RCR Windkessel-type terminal; vessel, volume and external pressure ports.",
+    "keywords": [
+      "windkessel",
+      "terminal",
+      "outlet",
+      "vessel terminal",
+      "circulation",
+      "rcr",
+      "three-element windkessel"
+    ],
     "module_format": "cellml",
     "component_file": "terminal_pp_RCR_wCont_modules.cellml",
     "component_type": "pp_T_RCR_wCont_type",

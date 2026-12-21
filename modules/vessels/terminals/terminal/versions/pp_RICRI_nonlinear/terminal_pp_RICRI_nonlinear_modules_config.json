@@ -2,6 +2,18 @@
   {
     "module_type": "terminal",
     "module_subtype": "pp_RICRI_nonlinear",
+    "title": "Terminal, RICRI, nonlinear",
+    "description": "Nonlinear variant of the RICRI Windkessel-type terminal (resistances, inertances and a compliance); vessel, flow, volume and external pressure ports.",
+    "keywords": [
+      "windkessel",
+      "terminal",
+      "outlet",
+      "vessel terminal",
+      "circulation",
+      "rcr",
+      "inertance",
+      "nonlinear"
+    ],
     "module_format": "cellml",
     "component_file": "terminal_pp_RICRI_nonlinear_modules.cellml",
     "component_type": "pp_T_RICRI_nonlinear_type",

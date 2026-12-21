@@ -2,6 +2,17 @@
   {
     "module_type": "terminal",
     "module_subtype": "pp_wLocal",
+    "title": "Terminal, with local control",
+    "description": "Windkessel-type terminal with resistance delta/multiplier ports and local control (inferred from the name).",
+    "keywords": [
+      "windkessel",
+      "terminal",
+      "outlet",
+      "vessel terminal",
+      "circulation",
+      "resistance control",
+      "local control"
+    ],
     "module_format": "cellml",
     "component_file": "terminal_pp_wLocal_modules.cellml",
     "component_type": "pp_T_wCont_type__terminal_pp_wLocal",

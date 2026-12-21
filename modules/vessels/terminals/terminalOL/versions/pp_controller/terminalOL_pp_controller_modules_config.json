@@ -2,6 +2,16 @@
   {
     "module_type": "terminalOL",
     "module_subtype": "pp_controller",
+    "title": "Open-loop terminal, observer-driven controller",
+    "description": "Three-element Windkessel-like outlet draining to a distal venous pressure, with total resistance R_T set by an adaptive controller using a flow observer; vessel and flow/pressure feed ports.",
+    "keywords": [
+      "windkessel",
+      "terminal",
+      "outlet",
+      "adaptive control",
+      "controller",
+      "flow regulation"
+    ],
     "module_format": "cellml",
     "component_file": "terminalOL_pp_controller_modules.cellml",
     "component_type": "controller_OL_type",

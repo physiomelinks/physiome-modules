@@ -2,6 +2,15 @@
   {
     "module_type": "resistor",
     "module_subtype": "pp_conductance",
+    "title": "Vessel resistor with conductance and resistance control, pp",
+    "description": "Flow through a conductance, v = G_wCont (u_in - u_out) with G_wCont = G (1 + Delta_G)/(1 + Delta_R), polynomial in the states. Couples through vessel, flow and conductance/resistance delta ports.",
+    "keywords": [
+      "resistor",
+      "conductance",
+      "resistance",
+      "vascular control",
+      "0d model"
+    ],
     "module_format": "cellml",
     "component_file": "resistor_pp_conductance_modules.cellml",
     "component_type": "pp_conductance_type",

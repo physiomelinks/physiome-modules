@@ -2,6 +2,17 @@
   {
     "module_type": "vein",
     "module_subtype": "pv_micro",
+    "title": "Vein, P-in/Q-out, with inertance",
+    "description": "Geometry-free vein compartment with pressure in, flow out: inertance I, resistance R, compliance C and a viscoelastic term R_v = 0.01/C. The inertance value is not yet set, so it cannot run as is. Couples via flow and pressure ports.",
+    "keywords": [
+      "vein",
+      "microvasculature",
+      "compartment",
+      "compliance",
+      "resistance",
+      "circulation",
+      "inertance"
+    ],
     "module_format": "cellml",
     "component_file": "vein_pv_micro_modules.cellml",
     "component_type": "pv_simple_type__vein_pv_micro",

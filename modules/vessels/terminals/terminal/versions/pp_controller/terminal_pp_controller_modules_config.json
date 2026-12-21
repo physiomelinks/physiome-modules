@@ -2,6 +2,16 @@
   {
     "module_type": "terminal",
     "module_subtype": "pp_controller",
+    "title": "Controlled terminal, adaptive resistance",
+    "description": "Windkessel-type terminal whose resistance R_T is set online by an adaptive controller from pressure error and flow-fraction error. Couples via vessel, flow/pressure feed and controller ports.",
+    "keywords": [
+      "windkessel",
+      "terminal",
+      "outlet",
+      "adaptive control",
+      "controller",
+      "flow regulation"
+    ],
     "module_format": "cellml",
     "component_file": "terminal_pp_controller_modules.cellml",
     "component_type": "controller_type",

@@ -2,6 +2,16 @@
   {
     "module_type": "capillary_simple_vol_ctl_uptake",
     "module_subtype": "vv",
+    "title": "Simple capillary vessel, vv, blood uptake volume control",
+    "description": "Simple capillary lumped linear R-C-I vessel, vv, with blood-uptake and osmotic-volume ports for volume control.",
+    "keywords": [
+      "capillary",
+      "blood volume",
+      "fluid uptake",
+      "osmotic volume",
+      "lumped rci",
+      "0d model"
+    ],
     "module_format": "cellml",
     "component_file": "capillary_simple_vol_ctl_uptake_vv_modules.cellml",
     "component_type": "vv_simple_vol_ctl_type__capillary_simple_vol_ctl_uptake_vv",

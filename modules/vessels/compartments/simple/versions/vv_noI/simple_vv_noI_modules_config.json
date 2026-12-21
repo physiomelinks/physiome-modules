@@ -2,6 +2,14 @@
   {
     "module_type": "simple",
     "module_subtype": "vv_noI",
+    "title": "Pure compliance, vv (litre/kPa)",
+    "description": "Pure compliance, dq/dt = v_in - v_out, u = u_0 + (q - q_0)/C, in litre/kPa. Volume changes linearly under constant flows. Couples through vessel and volume ports.",
+    "keywords": [
+      "compliance",
+      "windkessel",
+      "volume",
+      "0d model"
+    ],
     "module_format": "cellml",
     "component_file": "simple_vv_noI_modules.cellml",
     "component_type": "vv_simple_noI_type",

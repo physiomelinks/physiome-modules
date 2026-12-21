@@ -2,6 +2,15 @@
   {
     "module_type": "constriction",
     "module_subtype": "pv",
+    "title": "Constriction segment, geometry-based RC, pv",
+    "description": "Single resistive-compliant segment for a vessel constriction, pv coupling: geometry-derived Poiseuille resistance and thin-wall compliance, algebraic flows (no inertance). Couples through vessel, flow and external pressure ports.",
+    "keywords": [
+      "vessel constriction",
+      "stenosis",
+      "poiseuille",
+      "compliance",
+      "0d model"
+    ],
     "module_format": "cellml",
     "component_file": "constriction_pv_modules.cellml",
     "component_type": "pv_constriction_type",

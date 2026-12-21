@@ -2,6 +2,15 @@
   {
     "module_type": "capillary",
     "module_subtype": "vp",
+    "title": "Capillary segment, geometry-based RC, vp",
+    "description": "Single resistive-compliant capillary segment, vp coupling: geometry-derived Poiseuille resistance and thin-wall compliance, algebraic flows (no inertance). Couples through vessel, flow in/out, length-and-radius, volume and external pressure ports.",
+    "keywords": [
+      "capillary",
+      "microcirculation",
+      "poiseuille",
+      "compliance",
+      "0d model"
+    ],
     "module_format": "cellml",
     "component_file": "capillary_vp_modules.cellml",
     "component_type": "vp_capillary_type",

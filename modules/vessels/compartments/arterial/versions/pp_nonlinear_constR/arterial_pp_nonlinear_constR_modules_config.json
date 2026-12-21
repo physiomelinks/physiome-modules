@@ -2,6 +2,15 @@
   {
     "module_type": "arterial",
     "module_subtype": "pp_nonlinear_constR",
+    "title": "Arterial vessel, nonlinear tube law, const R, pp",
+    "description": "Arterial pp vessel with a nonlinear tube law; the resistance is constant, Poiseuille's at the unstressed radius r_0. Couples through vessel, flow, volume, radius, stiffness and external pressure ports.",
+    "keywords": [
+      "arterial vessel",
+      "nonlinear tube law",
+      "constant resistance",
+      "compliance",
+      "0d model"
+    ],
     "module_format": "cellml",
     "component_file": "arterial_pp_nonlinear_constR_modules.cellml",
     "component_type": "pp_nonlinear_constR_type",

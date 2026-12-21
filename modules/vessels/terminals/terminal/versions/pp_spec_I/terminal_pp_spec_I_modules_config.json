@@ -2,6 +2,16 @@
   {
     "module_type": "terminal",
     "module_subtype": "pp_spec_I",
+    "title": "Terminal, specified inertance",
+    "description": "Pressure-pressure Windkessel-type terminal with a specified inertance; couples to a vessel, volume and external pressure ports.",
+    "keywords": [
+      "windkessel",
+      "terminal",
+      "outlet",
+      "vessel terminal",
+      "circulation",
+      "inertance"
+    ],
     "module_format": "cellml",
     "component_file": "terminal_pp_spec_I_modules.cellml",
     "component_type": "pp_T_spec_I_type",

@@ -2,6 +2,15 @@
   {
     "module_type": "simple",
     "module_subtype": "pv_noI_SI",
+    "title": "RC compartment, pressure-in/flow-out (SI units)",
+    "description": "Pressure-in/flow-out RC compartment without inertance, in SI units (m3, Pa); duplicate of the litre/kPa version. Couples through vessel and volume ports.",
+    "keywords": [
+      "rc compartment",
+      "compliance",
+      "resistance",
+      "si units",
+      "0d model"
+    ],
     "module_format": "cellml",
     "component_file": "simple_pv_noI_SI_modules.cellml",
     "component_type": "pv_simple_noI_type2",

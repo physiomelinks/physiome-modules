@@ -2,6 +2,16 @@
   {
     "module_type": "arterial",
     "module_subtype": "pv",
+    "title": "Arterial vessel, linear RCI, pressure-flow (pv)",
+    "description": "Linear R-C-I arterial vessel segment, pressure-in/flow-out (pv); Poiseuille resistance, thin-wall compliance and inertance from vessel geometry. Couples through vessel, flow, volume, pressure and external pressure ports.",
+    "keywords": [
+      "arterial vessel",
+      "rci vessel",
+      "poiseuille",
+      "windkessel",
+      "inertance",
+      "0d model"
+    ],
     "module_format": "cellml",
     "component_file": "arterial_pv_modules.cellml",
     "component_type": "pv_type",

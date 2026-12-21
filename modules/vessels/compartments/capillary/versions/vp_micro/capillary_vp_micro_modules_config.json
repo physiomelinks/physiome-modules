@@ -2,6 +2,16 @@
   {
     "module_type": "capillary",
     "module_subtype": "vp_micro",
+    "title": "Capillary compartment, no inertance, vp",
+    "description": "Flow-in/pressure-out capillary compartment with Poiseuille resistance and thin-wall compliance, no inertance; linear first-order with time constant RC. Couples through pressure, flow and length-and-radius ports.",
+    "keywords": [
+      "capillary",
+      "microcirculation",
+      "poiseuille",
+      "compliance",
+      "first-order",
+      "0d model"
+    ],
     "module_format": "cellml",
     "component_file": "capillary_vp_micro_modules.cellml",
     "component_type": "vp_capillary_type_micro",

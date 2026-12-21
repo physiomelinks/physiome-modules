@@ -2,6 +2,16 @@
   {
     "module_type": "arterial",
     "module_subtype": "pp",
+    "title": "Arterial vessel, linear RCI, pressure-pressure (pp)",
+    "description": "Linear R-C-I arterial vessel segment with pressure-in/pressure-out (pp) coupling; Poiseuille resistance, thin-wall compliance and inertance from vessel geometry. Couples through vessel, flow, volume, external pressure and flow-feedback ports.",
+    "keywords": [
+      "arterial vessel",
+      "rci vessel",
+      "poiseuille",
+      "windkessel",
+      "inertance",
+      "0d model"
+    ],
     "module_format": "cellml",
     "component_file": "arterial_pp_modules.cellml",
     "component_type": "pp_type",

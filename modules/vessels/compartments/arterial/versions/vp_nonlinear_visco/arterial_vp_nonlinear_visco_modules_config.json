@@ -2,6 +2,15 @@
   {
     "module_type": "arterial",
     "module_subtype": "vp_nonlinear_visco",
+    "title": "Arterial vessel, nonlinear tube law, viscoelastic, vp",
+    "description": "Arterial vp vessel with a nonlinear tube law and a viscoelastic wall term (visco). Couples through vessel, flow, volume, radius, stiffness, length, viscosity-coefficient and external pressure ports.",
+    "keywords": [
+      "arterial vessel",
+      "viscoelastic wall",
+      "nonlinear tube law",
+      "compliance",
+      "0d model"
+    ],
     "module_format": "cellml",
     "component_file": "arterial_vp_nonlinear_visco_modules.cellml",
     "component_type": "vp_nonlinear_visco_type",
