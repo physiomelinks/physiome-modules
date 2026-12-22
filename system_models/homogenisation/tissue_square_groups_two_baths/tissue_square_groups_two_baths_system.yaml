@@ -1,0 +1,253 @@
+model: tissue_square_groups_two_baths
+category: homogenisation
+reviewed: false
+description: 'Level 2: the patch between two baths as 6 volumes, each a group of cells alike in depth and in side; conductances
+  fitted to the cell level, none below zero.'
+sim_time: 60.0
+pre_time: 0.0
+dt: 0.01
+solver_info:
+  rtol: 1.0e-10
+  atol: 1.0e-16
+equivalence:
+  status: not_applicable
+  reason: a homogenisation example built from this library (tools/build_homogenisation_examples.py); there is no circulatory_autogen
+    original
+invariants:
+- description: 'mass conservation (zero loss): over every output step the amount in the cells, A = sum V C, changes by the
+    integral of f = supply + sum V M_reduced. That integral is the trapezoid to within 0.5 dt |f(t+dt) - f(t)| where f is
+    monotone over the step; the check allows twice that, dt |f(t+dt) - f(t)|, plus 1e-6 of max |A|, so a transient faster
+    than the output step (the cells start empty) is bounded rather than failed'
+  expr: '(lambda A, f: np.all(np.abs(np.diff(A) - 0.5*np.diff(t)*(f[1:] + f[:-1])) <= np.diff(t)*np.abs(np.diff(f)) + 1e-6*np.max(np.abs(A))))(6.400000000000002e-14*c0__C_P
+    + 8.000000000000003e-14*c1__C_P + 4.8000000000000016e-14*c2__C_P + 1.6e-13*c3__C_P + 6.400000000000002e-14*c4__C_P + 9.600000000000003e-14*c5__C_P,
+    e0__J + e1__J + e2__J + e3__J + e4__J + e5__J + e6__J + e7__J + 6.400000000000002e-14*c0__M_reduced + 8.000000000000003e-14*c1__M_reduced
+    + 4.8000000000000016e-14*c2__M_reduced + 1.6e-13*c3__M_reduced + 6.400000000000002e-14*c4__M_reduced + 9.600000000000003e-14*c5__M_reduced)'
+- description: 'second law: every face dissipates, J ln(C_up/C_down) >= 0 (using the connected volumes, so it also checks
+    the couplings)'
+  expr: np.all(f0__J*(np.log(np.maximum(c1__C_P, 1e-300)) - np.log(np.maximum(c0__C_P, 1e-300))) >= -1e-30) and np.all(f1__J*(np.log(np.maximum(c2__C_P,
+    1e-300)) - np.log(np.maximum(c0__C_P, 1e-300))) >= -1e-30) and np.all(f2__J*(np.log(np.maximum(c2__C_P, 1e-300)) - np.log(np.maximum(c1__C_P,
+    1e-300))) >= -1e-30) and np.all(f3__J*(np.log(np.maximum(c3__C_P, 1e-300)) - np.log(np.maximum(c0__C_P, 1e-300))) >= -1e-30)
+    and np.all(f4__J*(np.log(np.maximum(c3__C_P, 1e-300)) - np.log(np.maximum(c2__C_P, 1e-300))) >= -1e-30) and np.all(f5__J*(np.log(np.maximum(c4__C_P,
+    1e-300)) - np.log(np.maximum(c3__C_P, 1e-300))) >= -1e-30) and np.all(f6__J*(np.log(np.maximum(c5__C_P, 1e-300)) - np.log(np.maximum(c3__C_P,
+    1e-300))) >= -1e-30) and np.all(f7__J*(np.log(np.maximum(c5__C_P, 1e-300)) - np.log(np.maximum(c4__C_P, 1e-300))) >= -1e-30)
+    and np.all(e0__J*(np.log(np.maximum(bath_left__C_P, 1e-300)) - np.log(np.maximum(c1__C_P, 1e-300))) >= -1e-30) and np.all(e1__J*(np.log(np.maximum(bath_right__C_P,
+    1e-300)) - np.log(np.maximum(c1__C_P, 1e-300))) >= -1e-30) and np.all(e2__J*(np.log(np.maximum(bath_left__C_P, 1e-300))
+    - np.log(np.maximum(c2__C_P, 1e-300))) >= -1e-30) and np.all(e3__J*(np.log(np.maximum(bath_right__C_P, 1e-300)) - np.log(np.maximum(c2__C_P,
+    1e-300))) >= -1e-30) and np.all(e4__J*(np.log(np.maximum(bath_left__C_P, 1e-300)) - np.log(np.maximum(c3__C_P, 1e-300)))
+    >= -1e-30) and np.all(e5__J*(np.log(np.maximum(bath_right__C_P, 1e-300)) - np.log(np.maximum(c3__C_P, 1e-300))) >= -1e-30)
+    and np.all(e6__J*(np.log(np.maximum(bath_left__C_P, 1e-300)) - np.log(np.maximum(c5__C_P, 1e-300))) >= -1e-30) and np.all(e7__J*(np.log(np.maximum(bath_right__C_P,
+    1e-300)) - np.log(np.maximum(c5__C_P, 1e-300))) >= -1e-30)
+notes:
+- 'Built by tools/build_homogenisation_examples.py: re-run it after changing the geometry.'
+- 'First law: ideal diffusion releases no heat and no thermal domain is modelled, so enthalpy is conserved exactly when mass
+  is (the mass invariant).'
+homogenisation:
+  fine: homogenisation/tissue_square_cells_two_baths
+  level: 1->2
+  derivation: groups by k-means on depth and side; conductances by non-negative least squares on the cell level's linear responses
+    (fit_groups)
+  upscaling:
+    used: calibrated
+    groups: 6.0
+    faces: 16.0
+  quantities:
+  - name: mean O2 concentration (mM)
+    fine:
+      weighted_mean:
+      - - c0_0/C_P
+        - 0.015625
+      - - c0_1/C_P
+        - 0.015625
+      - - c0_2/C_P
+        - 0.015625
+      - - c0_3/C_P
+        - 0.015625
+      - - c0_4/C_P
+        - 0.015625
+      - - c0_5/C_P
+        - 0.015625
+      - - c0_6/C_P
+        - 0.015625
+      - - c0_7/C_P
+        - 0.015625
+      - - c1_0/C_P
+        - 0.015625
+      - - c1_1/C_P
+        - 0.015625
+      - - c1_2/C_P
+        - 0.015625
+      - - c1_3/C_P
+        - 0.015625
+      - - c1_4/C_P
+        - 0.015625
+      - - c1_5/C_P
+        - 0.015625
+      - - c1_6/C_P
+        - 0.015625
+      - - c1_7/C_P
+        - 0.015625
+      - - c2_0/C_P
+        - 0.015625
+      - - c2_1/C_P
+        - 0.015625
+      - - c2_2/C_P
+        - 0.015625
+      - - c2_3/C_P
+        - 0.015625
+      - - c2_4/C_P
+        - 0.015625
+      - - c2_5/C_P
+        - 0.015625
+      - - c2_6/C_P
+        - 0.015625
+      - - c2_7/C_P
+        - 0.015625
+      - - c3_0/C_P
+        - 0.015625
+      - - c3_1/C_P
+        - 0.015625
+      - - c3_2/C_P
+        - 0.015625
+      - - c3_3/C_P
+        - 0.015625
+      - - c3_4/C_P
+        - 0.015625
+      - - c3_5/C_P
+        - 0.015625
+      - - c3_6/C_P
+        - 0.015625
+      - - c3_7/C_P
+        - 0.015625
+      - - c4_0/C_P
+        - 0.015625
+      - - c4_1/C_P
+        - 0.015625
+      - - c4_2/C_P
+        - 0.015625
+      - - c4_3/C_P
+        - 0.015625
+      - - c4_4/C_P
+        - 0.015625
+      - - c4_5/C_P
+        - 0.015625
+      - - c4_6/C_P
+        - 0.015625
+      - - c4_7/C_P
+        - 0.015625
+      - - c5_0/C_P
+        - 0.015625
+      - - c5_1/C_P
+        - 0.015625
+      - - c5_2/C_P
+        - 0.015625
+      - - c5_3/C_P
+        - 0.015625
+      - - c5_4/C_P
+        - 0.015625
+      - - c5_5/C_P
+        - 0.015625
+      - - c5_6/C_P
+        - 0.015625
+      - - c5_7/C_P
+        - 0.015625
+      - - c6_0/C_P
+        - 0.015625
+      - - c6_1/C_P
+        - 0.015625
+      - - c6_2/C_P
+        - 0.015625
+      - - c6_3/C_P
+        - 0.015625
+      - - c6_4/C_P
+        - 0.015625
+      - - c6_5/C_P
+        - 0.015625
+      - - c6_6/C_P
+        - 0.015625
+      - - c6_7/C_P
+        - 0.015625
+      - - c7_0/C_P
+        - 0.015625
+      - - c7_1/C_P
+        - 0.015625
+      - - c7_2/C_P
+        - 0.015625
+      - - c7_3/C_P
+        - 0.015625
+      - - c7_4/C_P
+        - 0.015625
+      - - c7_5/C_P
+        - 0.015625
+      - - c7_6/C_P
+        - 0.015625
+      - - c7_7/C_P
+        - 0.015625
+    coarse:
+      weighted_mean:
+      - - c0/C_P
+        - 0.125
+      - - c1/C_P
+        - 0.15625
+      - - c2/C_P
+        - 0.09375
+      - - c3/C_P
+        - 0.3124999999999999
+      - - c4/C_P
+        - 0.125
+      - - c5/C_P
+        - 0.1875
+  - name: total uptake from the bath (mol/s)
+    fine:
+      sum_matching: e*/J
+    coarse:
+      sum_matching: e*/J
+  window:
+    bath:
+    - bath_left/C_P
+    - bath_right/C_P
+    mean: mean O2 concentration (mM)
+    relaxation_time_s: 0.5354895723625266
+    relaxation_times: 5
+    steady_relaxation_times: 40
+    max_depletion: 0.25
+  steady_state_tol: 0.01
+  transient_nrmse_tol: 0.075
+  sweep:
+    parameters:
+      left_O2:
+        pattern: bath_left/C_P_init
+        units: millimolar
+      right_O2:
+        pattern: bath_right/C_P_init
+        units: millimolar
+      M:
+        pattern: c*/M
+        units: millimolar_per_s
+    points:
+    - left_O2: 0.2
+      right_O2: 0.2
+      M: -0.0558
+    - left_O2: 0.05
+      right_O2: 0.05
+      M: -0.0558
+    - left_O2: 0.2
+      right_O2: 0.2
+      M: -0.15
+    - left_O2: 0.2
+      right_O2: 0.02
+      M: -0.0558
+    - left_O2: 0.02
+      right_O2: 0.2
+      M: -0.0558
+    - left_O2: 0.3
+      right_O2: 0.03
+      M: -0.0558
+    - left_O2: 0.05
+      right_O2: 0.005
+      M: -0.0558
+    - left_O2: 0.2
+      right_O2: 0.02
+      M: -0.02
+    - left_O2: 0.2
+      right_O2: 0.02
+      M: -0.15

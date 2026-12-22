@@ -6,8 +6,8 @@ The coarse model's spec has a `homogenisation:` section:
   fine                   the fine model's id
   quantities             what is compared, each with a `fine` and a `coarse` reading of the outputs:
                          {weighted_mean: [[output, weight], ...]} or {sum_matching: <glob over outputs>}
-  window                 {bath: <output>, mean: <quantity name>, relaxation_time_s, relaxation_times,
-                         steady_relaxation_times, max_depletion}
+  window                 {bath: <output, or a list of them: their mean>, mean: <quantity name>, relaxation_time_s,
+                         relaxation_times, steady_relaxation_times, max_depletion}
   steady_state_tol       the limit on each quantity's relative error at the end of the run
   transient_nrmse_tol    the limit on each quantity's error in the transient
   sweep                  {parameters: {name: {pattern: <instance glob>/<parameter>}}, points: [{name: value}]}
@@ -92,7 +92,8 @@ def compare_levels(coarse, work_dir, points=None, coarse_values=None):
         coarse_model.run({**values, **(coarse_values or {})})
         courses = {q['name']: (read(q['fine'], fine_model), read(q['coarse'], coarse_model)) for q in spec['quantities']}
         mean = courses[window['mean']][0][-1]
-        depletion = float((fine_model(window['bath'])[-1] - mean) / mean)
+        bath = np.mean([fine_model(name)[-1] for name in np.atleast_1d(window['bath'])])
+        depletion = float((bath - mean) / mean)
         steady = {name: float(c[-1] / f[-1] - 1) for name, (f, c) in courses.items()}
         errors = {name: nrmse(f[transient], c[transient]) for name, (f, c) in courses.items()}
         limited = depletion < window['max_depletion']

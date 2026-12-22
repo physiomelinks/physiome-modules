@@ -21,8 +21,11 @@ bottom of the 2D sheet (depth DEPTH) are insulated.
                                        on its boundary), but the 8 x 8 cell level is discrete and differs from the
                                        continuum by ~6%, so d_eff is calibrated to the cell level instead.
                 tissue_square_cells_two_baths  the same patch of cells between a left and a right bath at different
-                                       O2, each exposed face shared between them by its place across the patch. No
-                                       coarse model stands in for it yet.
+                                       O2, each exposed face shared between them by its place across the patch
+                tissue_square_groups_two_baths  the same patch as N_GROUPS volumes, each a group of cells alike in depth
+                                       and in side. The conductances between the groups and to the baths are fitted,
+                                       none below zero, to the cell level's steady response to several patterns of
+                                       uptake and bath O2 (fit_groups); the consumption law is not used in the fit.
 
 Upscaling rule: use the derived formula where it reproduces the finer level's mean deficit (uniform
 consumption, linear problem) to 1%; otherwise calibrate to the finer level. Both values are recorded in the
@@ -41,6 +44,8 @@ import sys
 
 import numpy as np
 import yaml
+from scipy.cluster.hierarchy import fcluster, linkage
+from scipy.optimize import nnls
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from physiome_modules_testing import module_array  # noqa: E402
@@ -60,6 +65,7 @@ R_CELL = 1.0e-5          # m, disc cell radius (20 um cell)
 N_RINGS = 32
 L_CELL = 2.0e-5          # m, square cell side
 N_SIDE = 8               # cells per side of the tissue patch
+N_GROUPS = 6             # volumes standing for the patch between two baths
 SQUARE_MEAN = 0.0351442  # mean of u, -lap u = 1 on the unit square, u = 0 on the boundary
 
 # Parameters swept in both models of a pair: each name is a glob over the parameters file.
@@ -76,6 +82,16 @@ SWEEP_POINTS = [
     {'bath_O2': 0.2, 'M': -0.02},
     {'bath_O2': 0.2, 'M': -0.15},
 ]
+# The same between two baths: alike, and either one at a tenth of the other.
+TWO_BATH_SWEEP_PARAMETERS = {
+    'left_O2': {'pattern': 'bath_left/C_P_init', 'units': 'millimolar'},
+    'right_O2': {'pattern': 'bath_right/C_P_init', 'units': 'millimolar'},
+    'M': SWEEP_PARAMETERS['M'],
+}
+TWO_BATH_SWEEP_POINTS = [{'left_O2': left, 'right_O2': right, 'M': m} for left, right, m in [
+    (0.2, 0.2, M_DEFAULT), (0.05, 0.05, M_DEFAULT), (0.2, 0.2, -0.15),
+    (0.2, 0.02, M_DEFAULT), (0.02, 0.2, M_DEFAULT), (0.3, 0.03, M_DEFAULT), (0.05, 0.005, M_DEFAULT),
+    (0.2, 0.02, -0.02), (0.2, 0.02, -0.15)]]
 
 
 # The check of a pair, in relaxation times of the coarse volume: the transient is the first RELAXATION_TIMES, the
@@ -137,27 +153,29 @@ def square_lumped(d_eff=None):
 
 
 # ---------------------------------------------------------------- numerical check of the derivations
-def steady_linear(cells, faces, exposed, q=1.0, sigma=1.0, cs=0.0):
-    '''Steady state with uniform consumption q and the bath at cs = 0: returns the volume-weighted mean
-    deficit below the bath (positive). Solves sum_faces g (c_i - c_j) + g_e c_i = q V_i for the deficits c.'''
-    names = list(cells)
-    idx = {n: k for k, n in enumerate(names)}
-    n = len(names)
-    A = np.zeros((n, n))
-    b = np.array([-q * cells[k]['V'] for k in names])
+def network(cells, faces, exposed):
+    '''The mesh as (V, K, G) with the diffusivity left out: V dc/dt = sigma (G c_bath - K c) + V q, one column of G
+    per bath, in order of appearance.'''
+    idx = {n: k for k, n in enumerate(cells)}
+    baths = list(dict.fromkeys(e[3:] for e in exposed))
+    K, G = np.zeros((len(cells), len(cells))), np.zeros((len(cells), len(baths)))
     for a, c, area, da, dc in faces:
-        g = sigma * area / (da + dc)
-        A[idx[a], idx[a]] -= g
-        A[idx[c], idx[c]] -= g
-        A[idx[a], idx[c]] += g
-        A[idx[c], idx[a]] += g
-    for a, area, d in exposed:
-        g = sigma * area / d
-        A[idx[a], idx[a]] -= g
-        b[idx[a]] -= g * cs
-    c = np.linalg.solve(A, b)
-    v = np.array([cells[k]['V'] for k in names])
-    return float(np.dot(v, c) / v.sum())
+        g = area / (da + dc)
+        K[idx[a], idx[a]] += g
+        K[idx[c], idx[c]] += g
+        K[idx[a], idx[c]] -= g
+        K[idx[c], idx[a]] -= g
+    for a, area, d, *bath in exposed:
+        K[idx[a], idx[a]] += area / d
+        G[idx[a], baths.index(tuple(bath))] += area / d
+    return np.array([c['V'] for c in cells.values()]), K, G
+
+
+def steady_linear(cells, faces, exposed):
+    '''Steady state with uniform unit consumption, unit diffusivity and the bath at 0: the volume-weighted mean deficit
+    below the bath (positive).'''
+    V, K, _ = network(cells, faces, exposed)
+    return float(np.dot(V, np.linalg.solve(K, V)) / V.sum())
 
 
 def calibrated_distance(fine, coarse):
@@ -170,9 +188,74 @@ def calibrated_distance(fine, coarse):
 
 
 def relaxation_time(coarse):
-    '''V d / (sigma A): how fast the coarse volume approaches the bath without consumption.'''
-    cells, _, ((name, area, d),) = coarse
-    return float(cells[name]['V'] * d / (SIGMA * area))
+    '''How fast the slowest pattern of the coarse volumes approaches the baths without consumption; V d / (sigma A)
+    for one volume.'''
+    V, K, _ = network(*coarse)
+    return float(1 / (SIGMA * np.linalg.eigvals(K / V[:, None]).real.min()))
+
+
+def group_cells(fine, n_groups):
+    '''Splits the cells into groups alike in depth (the deficit when every cell takes up the same) and in side (the
+    share of the last bath): k-means from a Ward start. Returns each group's cell indices.'''
+    V, K, G = network(*fine)
+    depth = np.linalg.solve(K, V)
+    features = np.column_stack([depth / depth.mean(), 2 * np.linalg.solve(K, G)[:, -1]])
+    label = fcluster(linkage(features, 'ward'), n_groups, 'maxclust')
+    for _ in range(50):
+        centres = np.array([features[label == g].mean(0) for g in np.unique(label)])
+        label = ((features[:, None] - centres) ** 2).sum(2).argmin(1)
+    return [np.flatnonzero(label == g) for g in np.unique(label)]
+
+
+def fit_groups(fine, groups):
+    '''Conductances between the groups and to the baths, none below zero, that best carry the cell level's steady flows
+    at its group means (non-negative least squares). The load cases: every cell taking up the same (weight 30); less
+    uptake where deeper, uptake following either bath, and no uptake with either bath raised (10 each); one group taking
+    up alone (1 each). Returns {(i, j): conductance} and an array of groups x baths, diffusivity left out.'''
+    V, K, G = network(*fine)
+    n, k, n_baths = len(V), len(groups), G.shape[1]
+    resistance, from_bath = np.linalg.inv(K), np.linalg.solve(K, G)
+    mean = np.array([np.isin(np.arange(n), g) / len(g) for g in groups])
+    largest = np.linalg.inv(mean @ resistance @ mean.T).diagonal().max()   # scales the cases without uptake
+    even, still = np.ones(n), np.zeros(n_baths)
+    depth = resistance @ even
+    loads = [(even, still, 30.0), (1 - 0.5 * depth / depth.max(), still, 10.0)]
+    for b in range(n_baths):
+        loads += [(from_bath[:, b], still, 10.0), (0 * even, np.eye(n_baths)[b], 10.0)]
+    loads += [(np.isin(np.arange(n), g).astype(float), still, 1.0) for g in groups]
+    pairs = [(i, j) for i in range(k) for j in range(i)]
+    rows, flows = [], []
+    for uptake, bath, weight in loads:
+        c = mean @ (from_bath @ bath - resistance @ uptake)
+        flow = np.array([uptake[g].sum() for g in groups])
+        scale = weight / (np.abs(flow).max() if flow.any() else largest)
+        M = np.zeros((k, len(pairs) + n_baths * k))
+        for e, (i, j) in enumerate(pairs):
+            M[i, e], M[j, e] = c[j] - c[i], c[i] - c[j]
+        for b in range(n_baths):
+            M[range(k), range(len(pairs) + b * k, len(pairs) + (b + 1) * k)] = bath[b] - c
+        rows.append(M * scale)
+        flows.append(flow * scale)
+    M = np.vstack(rows)
+    size = np.linalg.norm(M, axis=0)
+    g = nnls(M / size, np.hstack(flows), maxiter=20000)[0] / size
+    g[g < 1e-6 * g.max()] = 0
+    return dict(zip(pairs, map(float, g))), g[len(pairs):].reshape(n_baths, k).T
+
+
+def square_groups_two_baths():
+    '''The patch between two baths as N_GROUPS volumes: each conductance above zero is a face at the cell mesh's
+    distances, with the area that gives it.'''
+    fine = square_cells_two_baths()
+    groups = group_cells(fine, N_GROUPS)
+    V = network(*fine)[0]
+    links, to_bath = fit_groups(fine, groups)
+    baths = list(dict.fromkeys(e[3] for e in fine[2]))
+    cells = {f'c{i}': {'V': float(V[g].sum())} for i, g in enumerate(groups)}
+    faces = [(f'c{i}', f'c{j}', g * L_CELL, L_CELL / 2, L_CELL / 2) for (i, j), g in links.items() if g > 0]
+    exposed = [(f'c{i}', float(to_bath[i, b]) * L_CELL / 2, L_CELL / 2, bath) for i in range(len(groups))
+               for b, bath in enumerate(baths) if to_bath[i, b] > 0]
+    return cells, faces, exposed
 
 
 def upscale(name, fine, derived):
@@ -262,8 +345,11 @@ def write(model, description, cells, faces, exposed, sim_time, homogenisation=No
         yaml.safe_dump(spec, f, sort_keys=False, width=120)
 
 
-def homogenisation_spec(fine_model, level, fine_cells, coarse, derivation, upscaling):
-    total_v = sum(c['V'] for c in fine_cells.values())
+def homogenisation_spec(fine_model, level, fine_cells, coarse, derivation, upscaling, baths='bath/C_P',
+                        parameters=SWEEP_PARAMETERS, points=SWEEP_POINTS):
+    def weights(cells):
+        total_v = sum(c['V'] for c in cells.values())
+        return [[f'{n}/C_P', c['V'] / total_v] for n, c in cells.items()]
     return {
         'fine': f'homogenisation/{fine_model}',
         'level': level,
@@ -271,18 +357,18 @@ def homogenisation_spec(fine_model, level, fine_cells, coarse, derivation, upsca
         'upscaling': {k: float(v) if isinstance(v, (int, float, np.floating)) else v for k, v in upscaling.items()},
         'quantities': [
             {'name': MEAN_O2,
-             'fine': {'weighted_mean': [[f'{n}/C_P', c['V'] / total_v] for n, c in fine_cells.items()]},
-             'coarse': {'weighted_mean': [['c0/C_P', 1.0]]}},
+             'fine': {'weighted_mean': weights(fine_cells)},
+             'coarse': {'weighted_mean': weights(coarse[0])}},
             {'name': 'total uptake from the bath (mol/s)',
              'fine': {'sum_matching': 'e*/J'},
              'coarse': {'sum_matching': 'e*/J'}},
         ],
-        'window': {'bath': 'bath/C_P', 'mean': MEAN_O2, 'relaxation_time_s': relaxation_time(coarse),
+        'window': {'bath': baths, 'mean': MEAN_O2, 'relaxation_time_s': relaxation_time(coarse),
                    'relaxation_times': RELAXATION_TIMES, 'steady_relaxation_times': STEADY_RELAXATION_TIMES,
                    'max_depletion': MAX_DEPLETION},
         'steady_state_tol': STEADY_STATE_TOL,
         'transient_nrmse_tol': TRANSIENT_NRMSE_TOL,
-        'sweep': {'parameters': SWEEP_PARAMETERS, 'points': SWEEP_POINTS},
+        'sweep': {'parameters': parameters, 'points': points},
     }
 
 
@@ -305,6 +391,17 @@ def main():
     write('tissue_square_cells_two_baths', 'Level 1: the same patch between two baths, the right one at a tenth of the '
           'left one\'s O2; each exposed face is shared between them by its place across the patch.',
           *square_cells_two_baths(), sim_time=60.0, baths={'bath_left': C_BATH, 'bath_right': C_BATH / 10})
+    groups = square_groups_two_baths()
+    write('tissue_square_groups_two_baths', f'Level 2: the patch between two baths as {N_GROUPS} volumes, each a group of '
+          'cells alike in depth and in side; conductances fitted to the cell level, none below zero.', *groups,
+          sim_time=60.0, baths={'bath_left': C_BATH, 'bath_right': C_BATH / 10},
+          homogenisation=homogenisation_spec(
+              'tissue_square_cells_two_baths', '1->2', square, groups,
+              'groups by k-means on depth and side; conductances by non-negative least squares on the cell level\'s '
+              'linear responses (fit_groups)',
+              {'used': 'calibrated', 'groups': N_GROUPS, 'faces': len(groups[1]) + len(groups[2])},
+              baths=['bath_left/C_P', 'bath_right/C_P'], parameters=TWO_BATH_SWEEP_PARAMETERS,
+              points=TWO_BATH_SWEEP_POINTS))
     write('tissue_square_lumped', 'Level 2: the same patch as one homogenised tissue volume; face to the bath at an '
           f'effective distance {square_up["used"]} from the cell level (continuum formula 4 m L, m = 0.0351442).',
           *square_coarse, sim_time=60.0,
