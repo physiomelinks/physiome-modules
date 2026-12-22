@@ -124,6 +124,9 @@ class System:
 PARAMETERISATIONS, DEFAULT, UNCALIBRATED = 'parameterisations', 'default', 'uncalibrated'
 # beside default_parameters.json: the sha256 of each workflow input it was calibrated from
 CALIBRATION_RECORD = 'default_calibration.json'
+# directories under default/ that hold no input: Python caches, and where a workflow run writes its results
+# (CUFLynx runs a workflow in <workflow folder>/output/ or <workflow folder>/workflow_output/<name>/)
+NOT_INPUT_DIRS = ('__pycache__', 'output', 'workflow_output')
 
 
 def workflow_path(model_dir, name):
@@ -140,15 +143,15 @@ def parameters_path(model_dir, parameterisation=DEFAULT):
 
 def _workflow_inputs(system):
     '''{path relative to default/: sha256} of every workflow input: each file in default/ but the workflow's
-    result, notes (*.md) and Python caches (__pycache__/), and in uncalibrated/
-    (../uncalibrated/uncalibrated_parameters.json).'''
+    result, notes (*.md) and the directories of NOT_INPUT_DIRS (Python caches and workflow run results), and in
+    uncalibrated/ (../uncalibrated/uncalibrated_parameters.json).'''
     from libcuflynx.calibration_workflow.runner import sha256
     root = os.path.dirname(system.workflow_path)
     outputs = {os.path.join(root, f'{DEFAULT}_parameters.json'), os.path.join(root, CALIBRATION_RECORD)}
     out = {}
     for top in (root, os.path.join(system.dir, PARAMETERISATIONS, UNCALIBRATED)):
         for d, dirs, files in os.walk(top):
-            dirs[:] = sorted(x for x in dirs if x != '__pycache__')
+            dirs[:] = sorted(x for x in dirs if x not in NOT_INPUT_DIRS)
             for f in sorted(files):
                 path = os.path.join(d, f)
                 if not f.endswith('.md') and not f.startswith('.') and path not in outputs:

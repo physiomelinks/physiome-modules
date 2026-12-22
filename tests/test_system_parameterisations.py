@@ -98,6 +98,23 @@ def test_a_changed_input_makes_the_workflow_stale(written):
                                          'protocols/fig2_obs_data.json added', 'protocols/fig1_obs_data.json removed']
 
 
+def test_a_workflow_run_under_default_leaves_the_set_current(written):
+    '''CUFLynx runs a workflow in <workflow folder>/output/ or <workflow folder>/workflow_output/<name>/, both
+    inside default/: its results are not inputs, so a run there does not make the default set stale.'''
+    s, _ = written
+    w = os.path.dirname(s.workflow_path)
+    for run in (os.path.join(w, 'output'),
+                os.path.join(w, 'workflow_output', 'fit'),
+                os.path.join(w, 'workflow_output', 'fit', 'plots')):
+        os.makedirs(run)
+        with open(os.path.join(run, 'best_fit.csv'), 'w') as f:
+            f.write('x,2\n')
+    assert systems.workflow_stale(s) == []
+    with open(os.path.join(w, 'protocols', 'fig1_obs_data.json'), 'w') as f:
+        f.write('{"changed": true}')                              # a real input still counts
+    assert systems.workflow_stale(s) == ['protocols/fig1_obs_data.json changed']
+
+
 def test_write_default_needs_a_workflow(tmp_path):
     with pytest.raises(ValueError, match='has no calibration workflow'):
         systems.write_default(_system(tmp_path, workflow=False), str(tmp_path / 'run'))
