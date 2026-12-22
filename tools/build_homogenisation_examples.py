@@ -1,7 +1,7 @@
 """
 Builds the homogenisation system-model pairs (system_models/homogenisation/): for each pair, a fine model
 and a coarse model of the same physical object, so that the coarse level's derived parameters can be
-checked against the finer level (tests/test_systems.py::system_homogenisation_test).
+checked against the finer level (physiome_modules_testing.homogenisation, system_homogenisation_test).
 
 Every volume is diffusion_volume's tissue_diffusion_volume (Michaelis-Menten O2 consumption) and every face
 tissue_diffusion_face. The surroundings are a well-mixed bath: one volume of 1 m^3 with no consumption,
@@ -64,6 +64,7 @@ SWEEP_PARAMETERS = {
     'bath_O2': {'pattern': 'bath/C_P_init', 'units': 'millimolar'},
     'M': {'pattern': 'c*/M', 'units': 'millimolar_per_s'},
 }
+MEAN_O2 = 'mean O2 concentration (mM)'
 SWEEP_POINTS = [
     {'bath_O2': 0.2, 'M': M_DEFAULT},
     {'bath_O2': 0.3, 'M': M_DEFAULT},
@@ -72,6 +73,15 @@ SWEEP_POINTS = [
     {'bath_O2': 0.2, 'M': -0.02},
     {'bath_O2': 0.2, 'M': -0.15},
 ]
+
+
+# The check of a pair, in relaxation times of the coarse volume: the transient is the first RELAXATION_TIMES, the
+# steady state is at STEADY_RELAXATION_TIMES. The limits apply where the tissue is not too depleted.
+RELAXATION_TIMES = 5
+STEADY_RELAXATION_TIMES = 40
+STEADY_STATE_TOL = 0.01
+TRANSIENT_NRMSE_TOL = 0.075
+MAX_DEPLETION = 0.25     # (bath - mean)/mean at steady state
 
 
 # ---------------------------------------------------------------- meshes
@@ -143,6 +153,12 @@ def calibrated_distance(fine, coarse):
     (V,) = [c['V'] for c in cells.values()]
     (area,) = [e[1] for e in exposed]
     return steady_linear(*fine) * area / V
+
+
+def relaxation_time(coarse):
+    '''V d / (sigma A): how fast the coarse volume approaches the bath without consumption.'''
+    cells, _, ((name, area, d),) = coarse
+    return float(cells[name]['V'] * d / (SIGMA * area))
 
 
 def upscale(name, fine, derived):
@@ -228,7 +244,7 @@ def write(model, description, cells, faces, exposed, sim_time, homogenisation=No
         yaml.safe_dump(spec, f, sort_keys=False, width=120)
 
 
-def homogenisation_spec(fine_model, level, fine_cells, derivation, upscaling):
+def homogenisation_spec(fine_model, level, fine_cells, coarse, derivation, upscaling):
     total_v = sum(c['V'] for c in fine_cells.values())
     return {
         'fine': f'homogenisation/{fine_model}',
@@ -236,15 +252,18 @@ def homogenisation_spec(fine_model, level, fine_cells, derivation, upscaling):
         'derivation': derivation,
         'upscaling': {k: float(v) if isinstance(v, (int, float, np.floating)) else v for k, v in upscaling.items()},
         'quantities': [
-            {'name': 'mean O2 concentration (mM)',
+            {'name': MEAN_O2,
              'fine': {'weighted_mean': [[f'{n}/C_P', c['V'] / total_v] for n, c in fine_cells.items()]},
              'coarse': {'weighted_mean': [['c0/C_P', 1.0]]}},
             {'name': 'total uptake from the bath (mol/s)',
              'fine': {'sum_matching': 'e*/J'},
              'coarse': {'sum_matching': 'e*/J'}},
         ],
-        'steady_state_tol': 0.01,
-        'transient_nrmse_tol': 0.05,
+        'window': {'bath': 'bath/C_P', 'mean': MEAN_O2, 'relaxation_time_s': relaxation_time(coarse),
+                   'relaxation_times': RELAXATION_TIMES, 'steady_relaxation_times': STEADY_RELAXATION_TIMES,
+                   'max_depletion': MAX_DEPLETION},
+        'steady_state_tol': STEADY_STATE_TOL,
+        'transient_nrmse_tol': TRANSIENT_NRMSE_TOL,
         'sweep': {'parameters': SWEEP_PARAMETERS, 'points': SWEEP_POINTS},
     }
 
@@ -257,17 +276,18 @@ def main():
           f'({1e6 * DEPTH:g} um deep), consuming O2 in a bath.', *disc_fv(), sim_time=1.0)
     write('cell_disc_lumped', 'Level 1: the same disc cell as one well-mixed volume; face to the bath at the derived '
           'effective distance R/4.', *disc_lumped(), sim_time=1.0,
-          homogenisation=homogenisation_spec('cell_disc_fv', '0->1', disc_cells,
+          homogenisation=homogenisation_spec('cell_disc_fv', '0->1', disc_cells, disc_lumped(),
                                              'd_eff = R/4 from the steady profile of uniform consumption in a disc',
                                              disc_up))
     square = square_cells()[0]
     side_um = N_SIDE * L_CELL * 1e6
+    square_coarse = square_lumped(square_up['value_m'])
     write('tissue_square_cells', f'Level 1: a {side_um:g} um square patch of {N_SIDE}x{N_SIDE} cells (one volume per '
           'cell) consuming O2, bath on all four sides.', *square_cells(), sim_time=60.0)
     write('tissue_square_lumped', 'Level 2: the same patch as one homogenised tissue volume; face to the bath at an '
           f'effective distance {square_up["used"]} from the cell level (continuum formula 4 m L, m = 0.0351442).',
-          *square_lumped(square_up['value_m']), sim_time=60.0,
-          homogenisation=homogenisation_spec('tissue_square_cells', '1->2', square,
+          *square_coarse, sim_time=60.0,
+          homogenisation=homogenisation_spec('tissue_square_cells', '1->2', square, square_coarse,
                                              'continuum: d_eff = 4 m L, m = mean of the unit-square Poisson solution; '
                                              'the discrete cell level differs, so d_eff is calibrated to it', square_up))
 

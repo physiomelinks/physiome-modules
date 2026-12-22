@@ -43,6 +43,9 @@ The tests:
                            agrees to equivalence.tol (normalised max difference) with both
                            simulated at equivalence.solver_info
   system_invariants_test   the spec's invariants (as for modules)
+  system_homogenisation_test
+                           a coarse model whose spec has a `homogenisation:` section follows the fine model
+                           it stands in for (physiome_modules_testing.homogenisation)
   system_workflow_current_test
                            a model with a calibration workflow: its default set is the workflow's
                            result for its inputs now (workflow_stale)
