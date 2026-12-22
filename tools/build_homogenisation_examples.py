@@ -20,6 +20,9 @@ bottom of the 2D sheet (depth DEPTH) are insulated.
                                        (m = 0.0351442, the mean of u for -lap(u) = 1 on the unit square with u = 0
                                        on its boundary), but the 8 x 8 cell level is discrete and differs from the
                                        continuum by ~6%, so d_eff is calibrated to the cell level instead.
+                tissue_square_cells_two_baths  the same patch of cells between a left and a right bath at different
+                                       O2, each exposed face shared between them by its place across the patch. No
+                                       coarse model stands in for it yet.
 
 Upscaling rule: use the derived formula where it reproduces the finer level's mean deficit (uniform
 consumption, linear problem) to 1%; otherwise calibrate to the finer level. Both values are recorded in the
@@ -117,6 +120,17 @@ def square_cells():
     return cells, faces, exposed
 
 
+def square_cells_two_baths():
+    '''The same patch between a left and a right bath: each exposed face is split between them by its cell's place
+    across the patch, so the level outside falls linearly from one side to the other.'''
+    cells, faces, exposed = square_cells()
+    split = []
+    for name, area, d in exposed:
+        right = (int(name[1:].split('_')[0]) + 0.5) / N_SIDE
+        split += [(name, (1 - right) * area, d, 'bath_left'), (name, right * area, d, 'bath_right')]
+    return cells, faces, split
+
+
 def square_lumped(d_eff=None):
     side = N_SIDE * L_CELL
     return {'c0': {'V': side * side * DEPTH}}, [], [('c0', 4 * side * DEPTH, d_eff or 4 * SQUARE_MEAN * side)]
@@ -174,13 +188,16 @@ def upscale(name, fine, derived):
 
 
 # ---------------------------------------------------------------- writing
-def write(model, description, cells, faces, exposed, sim_time, homogenisation=None):
+def write(model, description, cells, faces, exposed, sim_time, homogenisation=None, baths=None):
+    '''Writes a system model. `exposed` faces are (cell, area, distance) to the one bath, or (cell, area, distance,
+    bath) with `baths`, {name: O2 concentration}.'''
+    baths = baths or {'bath': C_BATH}
     d = os.path.join(OUT, model)
     os.makedirs(d, exist_ok=True)
     rows = []
     params = [['sigma_diff', 'm2_per_s', SIGMA, 'secomb2020mass; Table 1 tissue O2 diffusivity 2410 um^2/s']]
     all_faces = [(a, c, area, da, dc, f'f{k}') for k, (a, c, area, da, dc) in enumerate(faces)]
-    all_faces += [('bath', a, area, 0.0, dist, f'e{k}') for k, (a, area, dist) in enumerate(exposed)]
+    all_faces += [(*(bath or ['bath']), a, area, 0.0, dist, f'e{k}') for k, (a, area, dist, *bath) in enumerate(exposed)]
 
     def add_volume(name, V, c0, m, ref):
         inp = [f[5] for f in all_faces if f[1] == name]
@@ -192,13 +209,14 @@ def write(model, description, cells, faces, exposed, sim_time, homogenisation=No
                        [f'{name}/M', 'millimolar_per_s', m, ref],
                        [f'{name}/C50', 'millimolar', C50, 'CelayaAlcala2021 via the default instance']])
 
-    add_volume('bath', BATH_V, C_BATH, 0, 'homogenisation example: well-mixed bath, no consumption')
+    for name, c0 in baths.items():
+        add_volume(name, BATH_V, c0, 0, 'homogenisation example: well-mixed bath, no consumption')
     for name, c in cells.items():
         # Cells start empty, so each run also contains the transient (an initial-condition step).
         add_volume(name, c['V'], 0, M_DEFAULT, 'homogenisation example: geometry and default consumption')
     for a, c, area, da, dc, fname in all_faces:
         kind = 'derived effective distance (see tools/build_homogenisation_examples.py)' \
-            if a == 'bath' and model.endswith('lumped') else 'mesh geometry'
+            if a in baths and model.endswith('lumped') else 'mesh geometry'
         rows.append([fname, 'Fang2008_v01', 'tissue_diffusion_face', a, c, 'default'])
         params += [[f'{fname}/A_f', 'm2', area, 'mesh geometry: face area'],
                    [f'{fname}/d_up', 'metre', da, kind],
@@ -210,7 +228,7 @@ def write(model, description, cells, faces, exposed, sim_time, homogenisation=No
 
     vols = ' + '.join(f'{c["V"]!r}*{n}__C_P' for n, c in cells.items())
     cons = ' + '.join(f'{c["V"]!r}*{n}__M_reduced' for n, c in cells.items())
-    supply = ' + '.join(f'{f[5]}__J' for f in all_faces if f[0] == 'bath')
+    supply = ' + '.join(f'{f[5]}__J' for f in all_faces if f[0] in baths)
     invariants = [
         {'description': 'mass conservation (zero loss): over every output step the amount in the cells, A = sum V C, '
                         'changes by the integral of f = supply + sum V M_reduced. That integral is the trapezoid '
@@ -284,6 +302,9 @@ def main():
     square_coarse = square_lumped(square_up['value_m'])
     write('tissue_square_cells', f'Level 1: a {side_um:g} um square patch of {N_SIDE}x{N_SIDE} cells (one volume per '
           'cell) consuming O2, bath on all four sides.', *square_cells(), sim_time=60.0)
+    write('tissue_square_cells_two_baths', 'Level 1: the same patch between two baths, the right one at a tenth of the '
+          'left one\'s O2; each exposed face is shared between them by its place across the patch.',
+          *square_cells_two_baths(), sim_time=60.0, baths={'bath_left': C_BATH, 'bath_right': C_BATH / 10})
     write('tissue_square_lumped', 'Level 2: the same patch as one homogenised tissue volume; face to the bath at an '
           f'effective distance {square_up["used"]} from the cell level (continuum formula 4 m L, m = 0.0351442).',
           *square_coarse, sim_time=60.0,
