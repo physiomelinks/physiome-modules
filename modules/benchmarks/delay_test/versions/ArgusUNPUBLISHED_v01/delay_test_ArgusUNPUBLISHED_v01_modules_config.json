@@ -2,6 +2,14 @@
   {
     "module_type": "delay_test",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Delayed-variable test fixture",
+    "description": "Test fixture for libcuflynx's delayed-variable feature: dV/dt = sin(10t) + sin(t) + 10 - k_e V, with V_delay(t) = V(t - delay). No ports.",
+    "keywords": [
+      "delay",
+      "delayed variable",
+      "test fixture",
+      "ode"
+    ],
     "module_format": "cellml",
     "component_file": "delay_test_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "delay_test",

@@ -2,6 +2,14 @@
   {
     "module_type": "input_bilinear",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Bilinear input benchmark, per-beat input",
+    "description": "Three-state benchmark with an input multiplying the state, dx/dt = (A + u N) x + f0, with a per-beat input u. Reference right-hand-side values at 20 points are checked. No ports.",
+    "keywords": [
+      "bilinear system",
+      "input",
+      "operator inference",
+      "verification"
+    ],
     "module_format": "cellml",
     "component_file": "input_bilinear_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "input_bilinear",

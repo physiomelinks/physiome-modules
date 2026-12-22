@@ -2,6 +2,15 @@
   {
     "module_type": "hopf_limit_cycle",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Hopf-type limit cycle oscillator benchmark",
+    "description": "Limit-cycle oscillator in Cartesian coordinates with a cubic right-hand side and an extra state z. Reference right-hand-side values at 20 points are checked. No ports.",
+    "keywords": [
+      "limit cycle",
+      "hopf",
+      "oscillator",
+      "operator inference",
+      "verification"
+    ],
     "module_format": "cellml",
     "component_file": "hopf_limit_cycle_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "hopf_limit_cycle",

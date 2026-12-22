@@ -2,6 +2,14 @@
   {
     "module_type": "Simple_ODE_Benchmark",
     "module_subtype": "ArgusUNPUBLISHED_v01",
+    "title": "Simple ODE benchmark, two uncoupled decays",
+    "description": "Two uncoupled linear decays, dx/dt = -x + p and dy/dt = -3y + q, the parameter-identification test model from circulatory_autogen. The closed-form solution is checked. No ports.",
+    "keywords": [
+      "ode",
+      "exponential decay",
+      "parameter identification",
+      "calibration"
+    ],
     "module_format": "cellml",
     "component_file": "Simple_ODE_Benchmark_ArgusUNPUBLISHED_v01_modules.cellml",
     "component_type": "Simple_ODE_Benchmark",

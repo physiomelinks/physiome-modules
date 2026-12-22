@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-21T21:45:54Z",
+  "generatedAt": "2026-12-21T22:33:41Z",
   "modules": [
     {
       "id": "breathing_linear/ArgusUNPUBLISHED_v01",
@@ -8,9 +8,15 @@
       "module_type": "breathing_linear",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Linear periodic benchmark with breathing forcing",
+      "description": "Three-state benchmark: a linear, time-periodic system with a breathing forcing including a second harmonic. Reference right-hand-side values at 20 points are checked. No ports.",
+      "keywords": [
+        "linear system",
+        "periodic forcing",
+        "breathing",
+        "operator inference",
+        "verification"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -28,9 +34,14 @@
       "module_type": "delay_test",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Delayed-variable test fixture",
+      "description": "Test fixture for libcuflynx's delayed-variable feature: dV/dt = sin(10t) + sin(t) + 10 - k_e V, with V_delay(t) = V(t - delay). No ports.",
+      "keywords": [
+        "delay",
+        "delayed variable",
+        "test fixture",
+        "ode"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -48,9 +59,14 @@
       "module_type": "FitzHugh_Nagumo",
       "version": "FitzHugh1961_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "FitzHugh-Nagumo model, FitzHugh 1961",
+      "description": "FitzHugh-Nagumo two-variable excitable-cell model (V, R) with parameters a, b, c, after FitzHugh 1961. A benchmark for parameter estimation. No ports.",
+      "keywords": [
+        "fitzhugh-nagumo",
+        "excitable cell",
+        "nerve membrane",
+        "parameter estimation"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "fitzhugh1961impulses",
@@ -69,9 +85,15 @@
       "module_type": "hopf_limit_cycle",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Hopf-type limit cycle oscillator benchmark",
+      "description": "Limit-cycle oscillator in Cartesian coordinates with a cubic right-hand side and an extra state z. Reference right-hand-side values at 20 points are checked. No ports.",
+      "keywords": [
+        "limit cycle",
+        "hopf",
+        "oscillator",
+        "operator inference",
+        "verification"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -89,9 +111,14 @@
       "module_type": "input_bilinear",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Bilinear input benchmark, per-beat input",
+      "description": "Three-state benchmark with an input multiplying the state, dx/dt = (A + u N) x + f0, with a per-beat input u. Reference right-hand-side values at 20 points are checked. No ports.",
+      "keywords": [
+        "bilinear system",
+        "input",
+        "operator inference",
+        "verification"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -109,9 +136,15 @@
       "module_type": "linear_periodic",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Linear time-periodic benchmark with beat inputs",
+      "description": "Three-state benchmark: linear and time-periodic, dx/dt = (A0 + A1 cos theta) x + B u + g sin theta, with per-beat inputs. Reference right-hand-side values at 20 points are checked. No ports.",
+      "keywords": [
+        "linear system",
+        "periodic",
+        "per-beat input",
+        "operator inference",
+        "verification"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -129,9 +162,14 @@
       "module_type": "linear_rule",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Linear autonomous benchmark with state-set beat length",
+      "description": "Three-state benchmark: linear and autonomous, dx/dt = A x + f0, where the next beat length depends on the state. Reference right-hand-side values at 20 points are checked. No ports.",
+      "keywords": [
+        "linear system",
+        "beat length",
+        "operator inference",
+        "verification"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -149,9 +187,14 @@
       "module_type": "Lotka_Volterra",
       "version": "Lotka1925_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Lotka-Volterra predator-prey model, Lotka 1925",
+      "description": "Lotka-Volterra predator-prey model with prey x and predator y and parameters alpha, beta, delta, gamma, after Lotka's 1925 Elements of Physical Biology. No ports.",
+      "keywords": [
+        "lotka-volterra",
+        "predator-prey",
+        "population dynamics",
+        "oscillator"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "lotka1925elements",
@@ -170,9 +213,15 @@
       "module_type": "quadratic_oscillator",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Quadratic oscillator benchmark with optional feedback",
+      "description": "A damped linear oscillator (y1, y2) driving z quadratically, with z fed back into y1 by back (0 by default, 0.5 in back_coupled). Reference right-hand-side values are checked. No ports.",
+      "keywords": [
+        "oscillator",
+        "quadratic",
+        "feedback",
+        "operator inference",
+        "verification"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -190,9 +239,14 @@
       "module_type": "Simple_ODE_Benchmark",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Simple ODE benchmark, two uncoupled decays",
+      "description": "Two uncoupled linear decays, dx/dt = -x + p and dy/dt = -3y + q, the parameter-identification test model from circulatory_autogen. The closed-form solution is checked. No ports.",
+      "keywords": [
+        "ode",
+        "exponential decay",
+        "parameter identification",
+        "calibration"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -210,9 +264,14 @@
       "module_type": "TwoMinima",
       "version": "ArgusUNPUBLISHED_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Two-minima calibration test, linear relaxation",
+      "description": "Linear relaxation dx/dt = c(a^2 - x) to a steady state a^2, so a = +2 and -2 fit equally well. Used to test calibration with two equally good optima. No ports.",
+      "keywords": [
+        "calibration",
+        "two minima",
+        "parameter identification",
+        "relaxation"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "argus2026circulatory"
@@ -230,9 +289,14 @@
       "module_type": "VanDerPol",
       "version": "VanDerPol1926_v01",
       "format": "cellml",
-      "title": "",
-      "description": "",
-      "keywords": [],
+      "title": "Van der Pol oscillator, stiff form (Hairer-Wanner)",
+      "description": "Time-scaled stiff Van der Pol oscillator as in the Hairer and Wanner VDPOL benchmark, dy/dt = mu((1 - x^2)y - x) with mu = 1/epsilon. Relaxation period is about 1.94 at mu = 100. No ports.",
+      "keywords": [
+        "van der pol",
+        "relaxation oscillator",
+        "stiff ode",
+        "limit cycle"
+      ],
       "licence": "CC0-1.0",
       "required_citations": [
         "vanderpol1926relaxation",
