@@ -7,6 +7,7 @@ into it. No simulation.
 """
 import json
 import os
+import subprocess
 
 import pytest
 
@@ -113,6 +114,18 @@ def test_a_workflow_run_under_default_leaves_the_set_current(written):
     with open(os.path.join(w, 'protocols', 'fig1_obs_data.json'), 'w') as f:
         f.write('{"changed": true}')                              # a real input still counts
     assert systems.workflow_stale(s) == ['protocols/fig1_obs_data.json changed']
+
+
+@pytest.mark.parametrize('library', ['modules', 'system_models'])
+def test_git_ignores_a_workflow_run_under_default(library):
+    '''A run's results in default/ do not show up as untracked files; the inputs beside them do.'''
+    default = f'{library}/x/parameterisations/default'
+    runs = [f'{default}/{d}/fit/best_fit.csv' for d in systems.NOT_INPUT_DIRS]
+    inputs = [f'{default}/x_calibration_workflow.json', f'{default}/protocols/fig1_obs_data.json']
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    ignored = subprocess.run(['git', 'check-ignore', '--no-index', *runs, *inputs], cwd=root,
+                             capture_output=True, text=True).stdout.split()
+    assert ignored == runs
 
 
 def test_write_default_needs_a_workflow(tmp_path):

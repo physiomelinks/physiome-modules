@@ -22,3 +22,6 @@ modules/system/**/user_inputs_*.yaml
 # per-parameterisation COMBINE archives for CUFLynx (tools/build_parameterisation_omex.py)
 modules/**/parameterisations/*/*.omex
 modules/**/instances/*/*.omex
+# a workflow run started inside CUFLynx writes beside the workflow (physiome_modules_testing.system.NOT_INPUT_DIRS)
+**/parameterisations/default/output/
+**/parameterisations/default/workflow_output/
