@@ -1,0 +1,158 @@
+{
+ "schema_version": 1,
+ "global": {
+  "sigma_diff": {"value": 2.41e-09, "units": "m2_per_s", "data_reference": "secomb2020mass; Table 1 tissue O2 diffusivity 2410 um^2/s"}
+ },
+ "bath_left": {
+  "C_P_init": {"value": 0.2, "units": "millimolar", "data_reference": "homogenisation example: well-mixed bath, no consumption"},
+  "V_P": {"value": 1.0, "units": "m3", "data_reference": "homogenisation example: well-mixed bath, no consumption"},
+  "flux_c": {"value": 0, "units": "mol_per_s", "data_reference": "no capillary supply"},
+  "M": {"value": 0, "units": "millimolar_per_s", "data_reference": "homogenisation example: well-mixed bath, no consumption"},
+  "C50": {"value": 0.0133, "units": "millimolar", "data_reference": "CelayaAlcala2021 via the default instance"}
+ },
+ "bath_right": {
+  "C_P_init": {"value": 0.02, "units": "millimolar", "data_reference": "homogenisation example: well-mixed bath, no consumption"},
+  "V_P": {"value": 1.0, "units": "m3", "data_reference": "homogenisation example: well-mixed bath, no consumption"},
+  "flux_c": {"value": 0, "units": "mol_per_s", "data_reference": "no capillary supply"},
+  "M": {"value": 0, "units": "millimolar_per_s", "data_reference": "homogenisation example: well-mixed bath, no consumption"},
+  "C50": {"value": 0.0133, "units": "millimolar", "data_reference": "CelayaAlcala2021 via the default instance"}
+ },
+ "c0": {
+  "C_P_init": {"value": 0, "units": "millimolar", "data_reference": "homogenisation example: geometry and default consumption"},
+  "V_P": {"value": 6.400000000000002e-14, "units": "m3", "data_reference": "homogenisation example: geometry and default consumption"},
+  "flux_c": {"value": 0, "units": "mol_per_s", "data_reference": "no capillary supply"},
+  "M": {"value": -0.0558, "units": "millimolar_per_s", "data_reference": "homogenisation example: geometry and default consumption"},
+  "C50": {"value": 0.0133, "units": "millimolar", "data_reference": "CelayaAlcala2021 via the default instance"}
+ },
+ "c1": {
+  "C_P_init": {"value": 0, "units": "millimolar", "data_reference": "homogenisation example: geometry and default consumption"},
+  "V_P": {"value": 8.000000000000003e-14, "units": "m3", "data_reference": "homogenisation example: geometry and default consumption"},
+  "flux_c": {"value": 0, "units": "mol_per_s", "data_reference": "no capillary supply"},
+  "M": {"value": -0.0558, "units": "millimolar_per_s", "data_reference": "homogenisation example: geometry and default consumption"},
+  "C50": {"value": 0.0133, "units": "millimolar", "data_reference": "CelayaAlcala2021 via the default instance"}
+ },
+ "c2": {
+  "C_P_init": {"value": 0, "units": "millimolar", "data_reference": "homogenisation example: geometry and default consumption"},
+  "V_P": {"value": 4.8000000000000016e-14, "units": "m3", "data_reference": "homogenisation example: geometry and default consumption"},
+  "flux_c": {"value": 0, "units": "mol_per_s", "data_reference": "no capillary supply"},
+  "M": {"value": -0.0558, "units": "millimolar_per_s", "data_reference": "homogenisation example: geometry and default consumption"},
+  "C50": {"value": 0.0133, "units": "millimolar", "data_reference": "CelayaAlcala2021 via the default instance"}
+ },
+ "c3": {
+  "C_P_init": {"value": 0, "units": "millimolar", "data_reference": "homogenisation example: geometry and default consumption"},
+  "V_P": {"value": 1.6e-13, "units": "m3", "data_reference": "homogenisation example: geometry and default consumption"},
+  "flux_c": {"value": 0, "units": "mol_per_s", "data_reference": "no capillary supply"},
+  "M": {"value": -0.0558, "units": "millimolar_per_s", "data_reference": "homogenisation example: geometry and default consumption"},
+  "C50": {"value": 0.0133, "units": "millimolar", "data_reference": "CelayaAlcala2021 via the default instance"}
+ },
+ "c4": {
+  "C_P_init": {"value": 0, "units": "millimolar", "data_reference": "homogenisation example: geometry and default consumption"},
+  "V_P": {"value": 6.400000000000002e-14, "units": "m3", "data_reference": "homogenisation example: geometry and default consumption"},
+  "flux_c": {"value": 0, "units": "mol_per_s", "data_reference": "no capillary supply"},
+  "M": {"value": -0.0558, "units": "millimolar_per_s", "data_reference": "homogenisation example: geometry and default consumption"},
+  "C50": {"value": 0.0133, "units": "millimolar", "data_reference": "CelayaAlcala2021 via the default instance"}
+ },
+ "c5": {
+  "C_P_init": {"value": 0, "units": "millimolar", "data_reference": "homogenisation example: geometry and default consumption"},
+  "V_P": {"value": 9.600000000000003e-14, "units": "m3", "data_reference": "homogenisation example: geometry and default consumption"},
+  "flux_c": {"value": 0, "units": "mol_per_s", "data_reference": "no capillary supply"},
+  "M": {"value": -0.0558, "units": "millimolar_per_s", "data_reference": "homogenisation example: geometry and default consumption"},
+  "C50": {"value": 0.0133, "units": "millimolar", "data_reference": "CelayaAlcala2021 via the default instance"}
+ },
+ "f0": {
+  "A_f": {"value": 2.5936327212544984e-09, "units": "m2", "data_reference": "mesh geometry: face area"},
+  "d_up": {"value": 1e-05, "units": "metre", "data_reference": "mesh geometry"},
+  "d_down": {"value": 1e-05, "units": "metre", "data_reference": "mesh geometry"},
+  "open_flag": {"value": 1, "units": "dimensionless", "data_reference": "open face"}
+ },
+ "f1": {
+  "A_f": {"value": 1.2593379662268731e-10, "units": "m2", "data_reference": "mesh geometry: face area"},
+  "d_up": {"value": 1e-05, "units": "metre", "data_reference": "mesh geometry"},
+  "d_down": {"value": 1e-05, "units": "metre", "data_reference": "mesh geometry"},
+  "open_flag": {"value": 1, "units": "dimensionless", "data_reference": "open face"}
+ },
+ "f2": {
+  "A_f": {"value": 3.641305130072732e-10, "units": "m2", "data_reference": "mesh geometry: face area"},
+  "d_up": {"value": 1e-05, "units": "metre", "data_reference": "mesh geometry"},
+  "d_down": {"value": 1e-05, "units": "metre", "data_reference": "mesh geometry"},
+  "open_flag": {"value": 1, "units": "dimensionless", "data_reference": "open face"}
+ },
+ "f3": {
+  "A_f": {"value": 1.1035809554192317e-09, "units": "m2", "data_reference": "mesh geometry: face area"},
+  "d_up": {"value": 1e-05, "units": "metre", "data_reference": "mesh geometry"},
+  "d_down": {"value": 1e-05, "units": "metre", "data_reference": "mesh geometry"},
+  "open_flag": {"value": 1, "units": "dimensionless", "data_reference": "open face"}
+ },
+ "f4": {
+  "A_f": {"value": 1.2159730879804452e-09, "units": "m2", "data_reference": "mesh geometry: face area"},
+  "d_up": {"value": 1e-05, "units": "metre", "data_reference": "mesh geometry"},
+  "d_down": {"value": 1e-05, "units": "metre", "data_reference": "mesh geometry"},
+  "open_flag": {"value": 1, "units": "dimensionless", "data_reference": "open face"}
+ },
+ "f5": {
+  "A_f": {"value": 1.0675736498981017e-09, "units": "m2", "data_reference": "mesh geometry: face area"},
+  "d_up": {"value": 1e-05, "units": "metre", "data_reference": "mesh geometry"},
+  "d_down": {"value": 1e-05, "units": "metre", "data_reference": "mesh geometry"},
+  "open_flag": {"value": 1, "units": "dimensionless", "data_reference": "open face"}
+ },
+ "f6": {
+  "A_f": {"value": 3.421284820170122e-10, "units": "m2", "data_reference": "mesh geometry: face area"},
+  "d_up": {"value": 1e-05, "units": "metre", "data_reference": "mesh geometry"},
+  "d_down": {"value": 1e-05, "units": "metre", "data_reference": "mesh geometry"},
+  "open_flag": {"value": 1, "units": "dimensionless", "data_reference": "open face"}
+ },
+ "f7": {
+  "A_f": {"value": 2.7317659039136693e-09, "units": "m2", "data_reference": "mesh geometry: face area"},
+  "d_up": {"value": 1e-05, "units": "metre", "data_reference": "mesh geometry"},
+  "d_down": {"value": 1e-05, "units": "metre", "data_reference": "mesh geometry"},
+  "open_flag": {"value": 1, "units": "dimensionless", "data_reference": "open face"}
+ },
+ "e0": {
+  "A_f": {"value": 3.317280508121616e-10, "units": "m2", "data_reference": "mesh geometry: face area"},
+  "d_up": {"value": 0.0, "units": "metre", "data_reference": "mesh geometry"},
+  "d_down": {"value": 1e-05, "units": "metre", "data_reference": "mesh geometry"},
+  "open_flag": {"value": 1, "units": "dimensionless", "data_reference": "open face"}
+ },
+ "e1": {
+  "A_f": {"value": 3.969078998677377e-09, "units": "m2", "data_reference": "mesh geometry: face area"},
+  "d_up": {"value": 0.0, "units": "metre", "data_reference": "mesh geometry"},
+  "d_down": {"value": 1e-05, "units": "metre", "data_reference": "mesh geometry"},
+  "open_flag": {"value": 1, "units": "dimensionless", "data_reference": "open face"}
+ },
+ "e2": {
+  "A_f": {"value": 1.0031692557290845e-09, "units": "m2", "data_reference": "mesh geometry: face area"},
+  "d_up": {"value": 0.0, "units": "metre", "data_reference": "mesh geometry"},
+  "d_down": {"value": 1e-05, "units": "metre", "data_reference": "mesh geometry"},
+  "open_flag": {"value": 1, "units": "dimensionless", "data_reference": "open face"}
+ },
+ "e3": {
+  "A_f": {"value": 1.2066617538045411e-09, "units": "m2", "data_reference": "mesh geometry: face area"},
+  "d_up": {"value": 0.0, "units": "metre", "data_reference": "mesh geometry"},
+  "d_down": {"value": 1e-05, "units": "metre", "data_reference": "mesh geometry"},
+  "open_flag": {"value": 1, "units": "dimensionless", "data_reference": "open face"}
+ },
+ "e4": {
+  "A_f": {"value": 4.70255410650865e-11, "units": "m2", "data_reference": "mesh geometry: face area"},
+  "d_up": {"value": 0.0, "units": "metre", "data_reference": "mesh geometry"},
+  "d_down": {"value": 1e-05, "units": "metre", "data_reference": "mesh geometry"},
+  "open_flag": {"value": 1, "units": "dimensionless", "data_reference": "open face"}
+ },
+ "e5": {
+  "A_f": {"value": 8.101345668523418e-11, "units": "m2", "data_reference": "mesh geometry: face area"},
+  "d_up": {"value": 0.0, "units": "metre", "data_reference": "mesh geometry"},
+  "d_down": {"value": 1e-05, "units": "metre", "data_reference": "mesh geometry"},
+  "open_flag": {"value": 1, "units": "dimensionless", "data_reference": "open face"}
+ },
+ "e6": {
+  "A_f": {"value": 4.412329976785409e-09, "units": "m2", "data_reference": "mesh geometry: face area"},
+  "d_up": {"value": 0.0, "units": "metre", "data_reference": "mesh geometry"},
+  "d_down": {"value": 1e-05, "units": "metre", "data_reference": "mesh geometry"},
+  "open_flag": {"value": 1, "units": "dimensionless", "data_reference": "open face"}
+ },
+ "e7": {
+  "A_f": {"value": 6.186212269049545e-10, "units": "m2", "data_reference": "mesh geometry: face area"},
+  "d_up": {"value": 0.0, "units": "metre", "data_reference": "mesh geometry"},
+  "d_down": {"value": 1e-05, "units": "metre", "data_reference": "mesh geometry"},
+  "open_flag": {"value": 1, "units": "dimensionless", "data_reference": "open face"}
+ }
+}
