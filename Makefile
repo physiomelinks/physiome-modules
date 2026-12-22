@@ -10,7 +10,7 @@ PYTEST_ARGS ?=
 PHLYNX_DIR ?= ../phlynx
 CUFLYNX_BIN ?= $(HOME)/software/CUFLynx
 
-.PHONY: setup structure heart-clock test test-all systems system-sources coupled pipeline pipeline-setup celldl-setup omex omex-test report site serve clean manifests risk
+.PHONY: setup structure heart-clock homogenisation test test-all systems system-sources coupled pipeline pipeline-setup celldl-setup omex omex-test report site serve clean manifests risk
 
 setup:
 	python3 -m venv venv
@@ -27,6 +27,11 @@ structure:
 # the integrated law, both forms of each heart family simulated, the onset's insensitivity to round-off (a few minutes)
 heart-clock:
 	$(PYTHON) -m pytest tests/test_cardiac_clock_phase.py $(PYTEST_ARGS)
+
+# the coarse system models against their fine ones (system_models/homogenisation), and the tests of that check
+homogenisation:
+	$(PYTHON) -m pytest tests/test_homogenisation_check.py tests/test_homogenisation_invariants.py tests/test_homogenisation_two_baths.py $(PYTEST_ARGS)
+	$(PYTHON) -m pytest tests/test_systems.py -k homogenisation $(PYTEST_ARGS)
 
 # V&V tests, skipping slow calibration. MODULE=<module_type or path under modules/> runs those versions
 # (reviewed or not), e.g. MODULE=Lotka_Volterra, MODULE=heart (with cardiac_clock, chamber, valve) or MODULE=cell.

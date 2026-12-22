@@ -267,6 +267,7 @@ make test MODULE=Lotka_Volterra              # V&V tests for one module_type and
 make test-all MODULE=Lotka_Volterra          # including slow calibration
 make systems                                 # system models + supermodule versions
 make heart-clock                             # the cardiac clocks' phase from the beat phase (docs/heart/cardiac_clock_phase.md)
+make homogenisation                          # coarse system models against their fine ones (system_models/homogenisation)
 make risk MODULE=Lotka_Volterra              # joint failure-risk analysis (on request)
 make report MODULE=Lotka_Volterra            # -> modules/benchmarks/Lotka_Volterra/Lotka_Volterra.html + version pages
 make serve                                   # build site/ as GitHub Pages serves it; http://localhost:8000
