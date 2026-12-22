@@ -1282,11 +1282,15 @@ def build_review_queue(contexts, out_path, href, standalone=True):
 SYSTEM_TESTS = ['system_run_test', 'system_invariants_test', 'system_equivalence_test', 'system_derivations_test']
 SYSTEM_TEST_TITLES = {'system_run_test': 'Run', 'system_invariants_test': 'Verification: invariants',
                       'system_equivalence_test': 'Equivalence: reproduces its reference',
-                      'system_derivations_test': 'Derived parameters'}
+                      'system_derivations_test': 'Derived parameters',
+                      'system_homogenisation_test': 'Homogenisation: follows the finer model'}
 SYSTEM_TEST_ABOUT = {
     'system_derivations_test': 'Every parameter derivation (<model>_derivations.json) checks: its inputs resolve '
                                'and are sourced, its CellML model validates, and each derived parameter\'s value '
                                'is the derived one (rtol 1e-9).',
+    'system_homogenisation_test': 'The model follows the finer model it stands in for, at every point of its spec\'s '
+                                  'homogenisation sweep inside the depletion limit: each quantity is within '
+                                  'steady_state_tol at steady state and transient_nrmse_tol in the transient.',
     'system_run_test': 'The model generates with libcuflynx from this library and runs; every output is finite.',
     'system_invariants_test': 'The spec\'s invariants (conservation laws, bounds) hold over the run.',
     'system_equivalence_test': 'The model reproduces its reference (circulatory_autogen\'s original, or a ready '
@@ -1404,7 +1408,7 @@ def _parameter_groups(path):
 
 def _system_tests(system):
     out = []
-    for test in SYSTEM_TESTS:
+    for test in SYSTEM_TESTS + (['system_homogenisation_test'] if 'homogenisation' in system.spec else []):
         path = os.path.join(system.results_dir, f'{test}.json')
         r = {}
         if os.path.isfile(path):

@@ -13,7 +13,7 @@ through tools/ci_reviewed_failures.py).
 import numpy as np
 import pytest
 
-from physiome_modules_testing import checks, derivations, report, sources, system as systems
+from physiome_modules_testing import checks, derivations, homogenisation, report, sources, system as systems
 
 pytestmark = pytest.mark.system_model
 
@@ -93,6 +93,23 @@ def system_invariants_test(system, tmp_path):
                         '; '.join(failures) if failures else f'all {len(invariants)} invariants hold')
     if failures:
         _known(system, 'system_invariants_test', '; '.join(failures))
+
+
+@pytest.mark.parametrize('system', [_param(s) for s in SYSTEMS if 'homogenisation' in s.spec])
+def system_homogenisation_test(system, tmp_path):
+    '''A coarse model follows the fine one it stands in for (physiome_modules_testing.homogenisation).'''
+    rows = homogenisation.compare_levels(system, str(tmp_path))
+    limited, bad = [r for r in rows if r['limited']], [r for r in rows if not r['ok']]
+    spec = system.spec['homogenisation']
+    tol = {k: spec[k] for k in ('steady_state_tol', 'transient_nrmse_tol')}
+    status = 'failed' if bad or not limited else 'passed'
+    msg = (f'{len(bad)} of the {len(limited)} sweep points inside the depletion limit exceed '
+           f'{spec["steady_state_tol"]:.1%} at steady state or {spec["transient_nrmse_tol"]:.1%} in the transient; '
+           f'{len(rows) - len(limited)} points outside it are recorded only')
+    details = [homogenisation.describe(r) for r in rows]
+    systems.save_result(system, 'system_homogenisation_test', status, msg, {'tol': tol, 'points': rows}, details)
+    if status == 'failed':
+        _known(system, 'system_homogenisation_test', '\n'.join([msg, *details]))
 
 
 @pytest.mark.parametrize('system', [pytest.param(s, id=s.id) for s in SYSTEMS])

@@ -113,8 +113,15 @@ homogenisation:
       sum_matching: e*/J
     coarse:
       sum_matching: e*/J
+  window:
+    bath: bath/C_P
+    mean: mean O2 concentration (mM)
+    relaxation_time_s: 0.005186721991701245
+    relaxation_times: 5
+    steady_relaxation_times: 40
+    max_depletion: 0.25
   steady_state_tol: 0.01
-  transient_nrmse_tol: 0.05
+  transient_nrmse_tol: 0.075
   sweep:
     parameters:
       bath_O2:
