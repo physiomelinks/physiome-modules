@@ -104,3 +104,25 @@ def test_a_timed_out_stepped_run_names_its_step():
                                       budget=1.0, min_step=1e-7, deadline=time.perf_counter() + 60.0)
     assert stop == 'stopped: run (step 0.01) reached the 1 s limit'
     assert checks.step_label(None) == 'unconstrained' and checks.step_label(1e-3) == 'step 0.001'
+
+
+@needs_fork
+def test_compiling_the_simulation_does_not_count_towards_the_limit(tmp_path, monkeypatch):
+    # A module whose simulation takes longer to build than a run may take, and is then quick to solve.
+    from physiome_modules_testing import harness
+    from physiome_modules_testing.library import load_version
+    build = harness.simulation_helper
+
+    def slow_build(*args, **kwargs):
+        time.sleep(4.0)
+        return build(*args, **kwargs)
+
+    cm = checks.ComponentModel(load_version('i_leak_K', 'Argus2026_v01'), work_dir=str(tmp_path))
+    supported = {'solver': 'CVODE_myokit', 'rtol': 1e-6, 'atol': 1e-8}
+    cm.spec['stability'] = {'cvode': [{'rtol': 1e-6, 'atol': 1e-8}], 'solve_ivp': [], 'fixed_step': {'schemes': []},
+                            'supported': [supported], 'time_budget': 3.0}
+    cm.model_path, cm.outputs()
+    monkeypatch.setattr(harness, 'simulation_helper', slow_build)
+    result = checks.stability_test(cm)
+    rows = result.metrics['matrix']
+    assert [r['works'] for r in rows] == [True] and rows[0]['seconds'] < 3.0

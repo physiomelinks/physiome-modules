@@ -1563,7 +1563,8 @@ def refine_family(record, make_cfg, run_fn, first_step, factor, try_unconstraine
     """Runs make_cfg(step) for step = first_step, first_step/factor, ... (after an unconstrained try
     when try_unconstrained) until one works, a run is stopped at its limit, the next run is
     predicted over ``budget`` seconds, the step falls below ``min_step``, or ``deadline``
-    (time.perf_counter()) passes. ``record(cfg, fn, limit)`` makes a run and returns its row
+    (time.perf_counter()) passes. ``record(cfg, fn, limit)`` makes a run (a CVODE one from ``cfg``
+    alone, so its ``run_fn`` is None) and returns its row
     (with 'works', 'seconds' and 'timed_out'). Returns (row of the last run or None, why it stopped)."""
     steps = ([None] if try_unconstrained else []) + [first_step]
     last = None
@@ -1635,11 +1636,20 @@ def stability_test(cm):
 
         rows = []
 
-        def record(cfg, fn, limit=None):
+        def cvode_run(cfg):
+            # compiles the simulation now; the returned function only solves
+            info = {k: v for k, v in cfg.items() if k != 'solver'}
+            helper = harness.simulation_helper(cm.model_path, base, solver_info=info)
+            return lambda: harness.run(helper, outputs, params=point)
+
+        def record(cfg, fn=None, limit=None):
             start = time.perf_counter()
             timed_out = False
             try:
                 with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                    if cfg['solver'] == 'CVODE_myokit':
+                        fn = cvode_run(cfg)
+                        start = time.perf_counter()   # the limit and 'seconds' leave the compilation out
                     t, out = run_limited(fn, limit)
                 err = compare(np.asarray(t, float), out, t_ref, ref, scale)
                 works = bool(np.isfinite(err) and err <= tol)
@@ -1680,12 +1690,8 @@ def stability_test(cm):
                 if step is not None:
                     cfg['MaximumStep'] = step
                 return cfg
-
-            def cv_run(step, info=info):
-                si = dict(info, **({'MaximumStep': step} if step is not None else {}))
-                return harness.run(harness.simulation_helper(cm.model_path, base, solver_info=si), outputs, params=point)
             family = config_label(cv_cfg(None))
-            refine(family, cv_cfg, cv_run, given_step or cv_start, 10.0, given_step is None)
+            refine(family, cv_cfg, None, given_step or cv_start, 10.0, given_step is None)
 
         if protocol is not None:
             for family in ([config_label({'solver': 'solve_ivp', 'method': m}) for m in st['solve_ivp'] or []]
@@ -1732,11 +1738,8 @@ def stability_test(cm):
         for declared in st.get('supported') or []:
             if any(_matches(declared, r['config']) for r in rows):
                 continue
-            d = dict(declared)
-            solver = d.pop('solver')
-            if solver == 'CVODE_myokit':
-                record(dict(declared), lambda d=d: harness.run(harness.simulation_helper(cm.model_path, base, solver_info=d),
-                                                               outputs, params=point), budget)
+            if declared['solver'] == 'CVODE_myokit':
+                record(dict(declared), limit=budget)
 
         supported = st.get('supported') or []
         broken = []
