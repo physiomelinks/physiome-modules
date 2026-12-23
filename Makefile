@@ -30,7 +30,7 @@ heart-clock:
 
 # the coarse system models against their fine ones (system_models/homogenisation), and the tests of that check
 homogenisation:
-	$(PYTHON) -m pytest tests/test_homogenisation_check.py tests/test_homogenisation_invariants.py tests/test_homogenisation_two_baths.py $(PYTEST_ARGS)
+	$(PYTHON) -m pytest tests/test_homogenisation_check.py tests/test_homogenisation_invariants.py tests/test_homogenisation_two_baths.py tests/test_homogenisation_cell_size.py $(PYTEST_ARGS)
 	$(PYTHON) -m pytest tests/test_systems.py -k homogenisation $(PYTEST_ARGS)
 
 # V&V tests, skipping slow calibration. MODULE=<module_type or path under modules/> runs those versions
