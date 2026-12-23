@@ -18,7 +18,7 @@ D = 6.7e-10                 # m2/s, glucose in water at 25 C (Longsworth 1953)
 K = 0.1                     # mM, the fermenter cell's K for glucose
 V = 0.0721*(K + 0.002)/0.002   # mM/s: the fermenter cell at rest uses 0.0721 mM/s at 0.002 mM
 RADII = (1e-6, 2e-6, 5e-6, 1e-5, 2e-5)      # m
-LIMITS = {0.002: 0.01, 0.1: 0.06, 2.0: 0.15}    # membrane concentration (mM): largest relative error
+LIMITS = {0.002: 0.01, 0.1: 0.06, 2.0: 0.07}    # membrane concentration (mM): largest relative error
 
 
 def rate(c):
