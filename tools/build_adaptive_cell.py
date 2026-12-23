@@ -64,8 +64,8 @@ import sys
 import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from module_writer import (BIB, REPO, kept_record_keys, kept_search_metadata, parameter_rows, parameters_json, register_bib,  # noqa: E402
-                           supermodule_layout)
+from module_writer import (BIB, REPO, UNITS, kept_record_keys, kept_search_metadata, parameter_rows, parameters_json,  # noqa: E402
+                           register_bib, supermodule_layout, units_model)
 from module_writer import write_version as _write_version  # noqa: E402
 from matrix_references import MATRIX_BIB  # noqa: E402
 from energy_metabolism_references import ENERGY_BIB  # noqa: E402
@@ -3282,12 +3282,18 @@ def adaptive_library_version(module_type, src_version, density, note, expressed=
     assert n_ci == 1, f'{module_type}: {density} appears {n_ci} times in the maths'
     cellml = cellml.replace(ci, f'<apply><times/>{ci}{"<ci>m_expr</ci>" * expressed}<ci>f_T</ci></apply>')
     open(os.path.join(dst, f'{d_stem}_modules.cellml'), 'w').write(cellml)
-    shutil.copy(os.path.join(src, f'{s_stem}_units.cellml'), os.path.join(dst, f'{d_stem}_units.cellml'))
+    units = open(os.path.join(src, f'{s_stem}_units.cellml')).read()
+    missing = {u_: UNITS[u_] for _, u_, *_ in added if u_ in UNITS and f'<units name="{u_}">' not in units}
+    blocks = re.findall(r' *<units name=.*?</units>\n', units_model(missing), re.S)
+    assert len(blocks) == len(missing)
+    end = units.rindex('</model>')
+    open(os.path.join(dst, f'{d_stem}_units.cellml'), 'w').write(units[:end] + ''.join(blocks) + units[end:])
     cfg = json.load(open(os.path.join(src, f'{s_stem}_modules_config.json')))
     cfg[0].update({'module_subtype': V_NEW, 'component_file': f'{d_stem}_modules.cellml', 'component_type': comp_dst,
                    'notes': f'Built for: the generic adaptive cell (AdaptOrDeity), from {src_version}', **kept})
-    cfg[0]['general_ports'] = (cfg[0].get('general_ports') or []) + [{'port_type': 'protein_expression',
-                                                                       'variables': ['m_expr']}]
+    if expressed:
+        cfg[0]['general_ports'] = (cfg[0].get('general_ports') or []) + [{'port_type': 'protein_expression',
+                                                                           'variables': ['m_expr']}]
     cfg[0]['variables_and_units'] += [[n, u_, 'access', role] for n, u_, _, role, *_ in added]
     cfg[0]['required_citations'] = sorted(set(cfg[0].get('required_citations', [])) | {'argus2026unpublished'})
     json.dump(cfg, open(os.path.join(dst, f'{d_stem}_modules_config.json'), 'w'), indent=2)

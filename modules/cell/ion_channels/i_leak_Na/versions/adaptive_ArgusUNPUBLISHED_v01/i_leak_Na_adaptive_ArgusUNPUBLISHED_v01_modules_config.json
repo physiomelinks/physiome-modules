@@ -54,12 +54,6 @@
         "variables": [
           "A_mem"
         ]
-      },
-      {
-        "port_type": "protein_expression",
-        "variables": [
-          "m_expr"
-        ]
       }
     ],
     "variables_and_units": [
