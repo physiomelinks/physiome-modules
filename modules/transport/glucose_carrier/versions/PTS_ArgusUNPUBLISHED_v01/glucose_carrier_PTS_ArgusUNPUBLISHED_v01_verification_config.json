@@ -21,13 +21,14 @@
     "j_ADP",
     "j_Pi",
     "J_glc_e",
-    "J_lac_e"
+    "J_lac_e",
+    "f_T"
   ],
   "run_parameters": {},
   "invariants": [
     {
       "description": "rate law (relative 1e-9): J = jmax m A_mem f_PEP (C_e ATP - G6P ADP/K_eq)/((K_m_ATP + ATP)(K + C_e)), f_PEP = ADP/(K_ADP_PEP + ADP) Pi/(K_Pi_PEP + Pi), K_eq = exp(-dG0_hk/RT)",
-      "expr": "np.allclose(J_glc, jmax_glc*m_expr*A_mem*ADP/(K_ADP_PEP + ADP)*Pi/(K_Pi_PEP + Pi)*(C_glc_e*ATP - C_G6P*ADP*np.exp(dG0_hk/(R*T)))/((K_m_ATP + ATP)*(K_glc_t + C_glc_e)), rtol=1e-9, atol=1e-12*abs(jmax_glc*A_mem*max(m_expr, 1e-30)))"
+      "expr": "np.allclose(J_glc, jmax_glc*m_expr*f_T*A_mem*ADP/(K_ADP_PEP + ADP)*Pi/(K_Pi_PEP + Pi)*(C_glc_e*ATP - C_G6P*ADP*np.exp(dG0_hk/(R*T)))/((K_m_ATP + ATP)*(K_glc_t + C_glc_e)), rtol=1e-9, atol=1e-12*abs(jmax_glc*A_mem*max(m_expr, 1e-30)))"
     },
     {
       "description": "stoichiometry (exact): glucose leaves the medium and arrives as G6P, one ATP equivalent becomes ADP per glucose and no Pi is released; lactate does not cross",
@@ -36,10 +37,22 @@
     {
       "description": "second law: glucose moves down the affinity of the coupled reaction, J A >= 0, A = RT ln(K_eq C_e ATP/(G6P ADP))",
       "expr": "np.all(J_glc*A_glc >= 0)"
+    },
+    {
+      "description": "every rate follows temperature by f_T = exp(Ea_rate/R (1/T_ref_rate - 1/T)) (exact)",
+      "expr": "np.allclose(f_T, np.exp(Ea_rate/R*(1/T_ref_rate - 1/T)), rtol=1e-12, atol=0)"
     }
   ],
   "bc_sweep": {
     "ranges": {
+      "T": [
+        273.15,
+        313.15
+      ],
+      "T_ref_rate": [
+        283.15,
+        303.15
+      ],
       "C_glc_e": {
         "min": 0.0001,
         "max": 50.0,
@@ -59,7 +72,7 @@
         4.0
       ]
     },
-    "rationale": "glucose outside from 0.1 uM to 50 mM (the game's range, both sides of the Km), G6P inside from none to a real cell's ~10 mM, ATP from exhaustion (where the carrier can run backwards) to above rest, expression from none to the game's maximum"
+    "rationale": "temperatures from 0 to 40 C (the default factors of 0.5 and 2 would put the cell at 147 K and 586 K); glucose outside from 0.1 uM to 50 mM (the game's range, both sides of the Km), G6P inside from none to a real cell's ~10 mM, ATP from exhaustion (where the carrier can run backwards) to above rest, expression from none to the game's maximum"
   },
   "stability": {
     "supported": [

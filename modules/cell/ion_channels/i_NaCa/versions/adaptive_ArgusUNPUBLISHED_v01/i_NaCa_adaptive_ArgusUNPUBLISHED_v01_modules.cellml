@@ -21,6 +21,9 @@
         <variable name="A_mem" public_interface="in" units="um2"/>
         <variable name="rho_NaCa" public_interface="in" units="per_um2"/>
         <variable name="m_expr" public_interface="in" units="dimensionless"/>
+        <variable name="T_ref_rate" public_interface="in" units="kelvin"/>
+        <variable name="Ea_rate" public_interface="in" units="J_per_mol"/>
+        <variable name="f_T" public_interface="out" units="dimensionless"/>
         <variable name="r_NaCa" public_interface="in" units="per_s"/>
         <math xmlns="http://www.w3.org/1998/Math/MathML">
             <apply>
@@ -182,7 +185,23 @@
             </apply>
         </math>
         <math xmlns="http://www.w3.org/1998/Math/MathML">
-            <apply><eq/><ci>k_NaCa</ci><apply><times/><ci>A_mem</ci><apply><times/><ci>rho_NaCa</ci><ci>m_expr</ci></apply><ci>r_NaCa</ci><cn cellml:units="nanoC" type="e-notation">1.602176634<sep/>-10</cn></apply></apply>
+            <apply><eq/><ci>k_NaCa</ci><apply><times/><ci>A_mem</ci><apply><times/><ci>rho_NaCa</ci><ci>m_expr</ci><ci>f_T</ci></apply><ci>r_NaCa</ci><cn cellml:units="nanoC" type="e-notation">1.602176634<sep/>-10</cn></apply></apply>
+            <apply>
+                <eq/>
+                <ci>f_T</ci>
+                <apply>
+                    <exp/>
+                    <apply>
+                        <times/>
+                        <apply><divide/><ci>Ea_rate</ci><ci>R</ci></apply>
+                        <apply>
+                            <minus/>
+                            <apply><divide/><cn cellml:units="dimensionless">1</cn><ci>T_ref_rate</ci></apply>
+                            <apply><divide/><cn cellml:units="dimensionless">1</cn><ci>T</ci></apply>
+                        </apply>
+                    </apply>
+                </apply>
+            </apply>
         </math>
     </component>
 </model>

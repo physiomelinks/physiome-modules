@@ -46,7 +46,7 @@
         <variable name="phi_aa" public_interface="in" units="dimensionless"/>
         <!-- copies per cell -->
         <variable name="n" public_interface="out" units="dimensionless"/>
-        <!-- (m_goal - m)/tau -->
+        <!-- (m_goal - m)/tau f_T -->
         <variable name="r_rel" public_interface="out" units="per_s"/>
         <!-- rising part of r_rel (copies to build) -->
         <variable name="r_up" public_interface="out" units="per_s"/>
@@ -114,6 +114,14 @@
         <variable name="reg_on_H" public_interface="in" units="dimensionless"/>
         <!-- regulation factor on the expression target: prod (1 - reg_on + reg_on f) -->
         <variable name="R_reg" public_interface="out" units="dimensionless"/>
+        <variable name="R" public_interface="in" units="J_per_mol_K"/>
+        <variable name="T" public_interface="in" units="kelvin"/>
+        <!-- temperature the rates are stated at (f_T = 1) -->
+        <variable name="T_ref_rate" public_interface="in" units="kelvin"/>
+        <!-- activation energy of every rate of the cell -->
+        <variable name="Ea_rate" public_interface="in" units="J_per_mol"/>
+        <!-- factor on every rate: exp(Ea_rate/R (1/T_ref_rate - 1/T)) -->
+        <variable name="f_T" public_interface="out" units="dimensionless"/>
         <math xmlns="http://www.w3.org/1998/Math/MathML">
             <apply>
                 <eq/>
@@ -196,13 +204,17 @@
                 <eq/>
                 <ci>r_rel</ci>
                 <apply>
-                    <divide/>
+                    <times/>
                     <apply>
-                        <minus/>
-                        <ci>m_goal</ci>
-                        <ci>m</ci>
+                        <divide/>
+                        <apply>
+                            <minus/>
+                            <ci>m_goal</ci>
+                            <ci>m</ci>
+                        </apply>
+                        <ci>tau</ci>
                     </apply>
-                    <ci>tau</ci>
+                    <ci>f_T</ci>
                 </apply>
             </apply>
             <apply>
@@ -300,6 +312,7 @@
                 <apply>
                     <times/>
                     <ci>k_deg</ci>
+                    <ci>f_T</ci>
                     <ci>m</ci>
                     <ci>f_build</ci>
                 </apply>
@@ -313,6 +326,7 @@
                         <minus/>
                         <ci>k_deg</ci>
                     </apply>
+                    <ci>f_T</ci>
                     <ci>f_build</ci>
                     <apply>
                         <plus/>
@@ -420,33 +434,37 @@
                 <eq/>
                 <ci>Q_prot_demand</ci>
                 <apply>
-                    <divide/>
+                    <times/>
                     <apply>
                         <divide/>
                         <apply>
-                            <times/>
-                            <ci>n_0</ci>
-                            <ci>L</ci>
+                            <divide/>
                             <apply>
-                                <plus/>
+                                <times/>
+                                <ci>n_0</ci>
+                                <ci>L</ci>
                                 <apply>
-                                    <minus/>
-                                    <ci>m</ci>
-                                    <ci>m_goal</ci>
-                                </apply>
-                                <apply>
-                                    <abs/>
+                                    <plus/>
                                     <apply>
                                         <minus/>
                                         <ci>m</ci>
                                         <ci>m_goal</ci>
                                     </apply>
+                                    <apply>
+                                        <abs/>
+                                        <apply>
+                                            <minus/>
+                                            <ci>m</ci>
+                                            <ci>m_goal</ci>
+                                        </apply>
+                                    </apply>
                                 </apply>
                             </apply>
+                            <cn cellml:units="dimensionless">2.0</cn>
                         </apply>
-                        <cn cellml:units="dimensionless">2.0</cn>
+                        <ci>tau_prot</ci>
                     </apply>
-                    <ci>tau_prot</ci>
+                    <ci>f_T</ci>
                 </apply>
             </apply>
             <apply>
@@ -478,6 +496,7 @@
                         </apply>
                         <ci>tau_prot</ci>
                     </apply>
+                    <ci>f_T</ci>
                     <ci>s_prot</ci>
                     <ci>f_build</ci>
                 </apply>
@@ -644,6 +663,34 @@
                         <ci>r_down</ci>
                     </apply>
                     <ci>r_prot</ci>
+                </apply>
+            </apply>
+            <apply>
+                <eq/>
+                <ci>f_T</ci>
+                <apply>
+                    <exp/>
+                    <apply>
+                        <times/>
+                        <apply>
+                            <divide/>
+                            <ci>Ea_rate</ci>
+                            <ci>R</ci>
+                        </apply>
+                        <apply>
+                            <minus/>
+                            <apply>
+                                <divide/>
+                                <cn cellml:units="dimensionless">1.0</cn>
+                                <ci>T_ref_rate</ci>
+                            </apply>
+                            <apply>
+                                <divide/>
+                                <cn cellml:units="dimensionless">1.0</cn>
+                                <ci>T</ci>
+                            </apply>
+                        </apply>
+                    </apply>
                 </apply>
             </apply>
         </math>

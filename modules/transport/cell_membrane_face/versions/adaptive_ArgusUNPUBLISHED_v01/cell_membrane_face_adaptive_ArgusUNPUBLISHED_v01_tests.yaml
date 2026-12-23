@@ -8,4 +8,5 @@ notes: 'The plasma membrane of the fermenter cell between the medium (entrance m
   as lactic acid), so its carrier sees the lactic-acid activity S = X = C_lac H/H_ref and stops when C_lac_e H_e = C_lac H_i,
   its electrochemical equilibrium. The protons go to the cytosolic proton pool (J_H_lac on the H_flux port, H_i from the internal_H
   port). This export removes the 2 H+ per glucose that ATP hydrolysis releases. ATP, ADP and Pi cannot cross. No heat (facilitated
-  diffusion is entropic). Ion currents cross the membrane in the ion-channel modules, not here.'
+  diffusion is entropic). Ion currents cross the membrane in the ion-channel modules, not here. Its rates follow temperature
+  by the cell''s one factor f_T = exp(Ea_rate/R (1/T_ref_rate - 1/T)), 1 at 20 C (Ea_rate from tijhuis1993thermodynamically).'

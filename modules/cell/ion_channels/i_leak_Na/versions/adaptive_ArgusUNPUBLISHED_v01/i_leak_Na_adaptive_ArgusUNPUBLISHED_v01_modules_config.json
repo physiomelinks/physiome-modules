@@ -1,0 +1,152 @@
+[
+  {
+    "module_type": "i_leak_Na",
+    "module_subtype": "adaptive_ArgusUNPUBLISHED_v01",
+    "title": "Na+ leak following temperature, adaptive cell",
+    "description": "Ohmic passive sodium leak i = g (V - E_Na) of the generic adaptive cell's membrane, its conductance multiplied by the cell's temperature factor. Couples to Na Nernst potential, Na flux, voltage and membrane area.",
+    "keywords": [
+      "sodium leak",
+      "leak current",
+      "temperature",
+      "adaptive cell",
+      "prokaryote"
+    ],
+    "module_format": "cellml",
+    "component_file": "i_leak_Na_adaptive_ArgusUNPUBLISHED_v01_modules.cellml",
+    "component_type": "i_leak_Na_adaptive",
+    "default_parameterisation": "default",
+    "licence": "CC0-1.0",
+    "creator": [],
+    "required_citations": [
+      "argus2026sympathetic",
+      "argus2026unpublished"
+    ],
+    "notes": "Built for: sympathetic neuron, soma or varicosity (Argus sympathetic-neuron model, decomposed from SN_soma / SN_varicosity)",
+    "entrance_ports": [],
+    "exit_ports": [],
+    "general_ports": [
+      {
+        "port_type": "membrane_voltage",
+        "variables": [
+          "V"
+        ]
+      },
+      {
+        "port_type": "Na_Nernst_potential",
+        "variables": [
+          "E_Na"
+        ]
+      },
+      {
+        "port_type": "membrane_current",
+        "variables": [
+          "i_leak_Na"
+        ]
+      },
+      {
+        "port_type": "Na_flux",
+        "variables": [
+          "j_leak_Na"
+        ]
+      },
+      {
+        "port_type": "membrane_area",
+        "variables": [
+          "A_mem"
+        ]
+      },
+      {
+        "port_type": "protein_expression",
+        "variables": [
+          "m_expr"
+        ]
+      }
+    ],
+    "variables_and_units": [
+      [
+        "E_Na",
+        "milliV",
+        "access",
+        "boundary_condition"
+      ],
+      [
+        "F",
+        "C_per_mol",
+        "access",
+        "global_constant"
+      ],
+      [
+        "V",
+        "milliV",
+        "access",
+        "boundary_condition"
+      ],
+      [
+        "g_leak_Na",
+        "microS",
+        "access",
+        "variable"
+      ],
+      [
+        "A_mem",
+        "um2",
+        "access",
+        "boundary_condition"
+      ],
+      [
+        "rho_leak_Na",
+        "per_um2",
+        "access",
+        "constant"
+      ],
+      [
+        "gamma_leak_Na",
+        "picoS",
+        "access",
+        "constant"
+      ],
+      [
+        "i_leak_Na",
+        "nanoA",
+        "access",
+        "variable"
+      ],
+      [
+        "j_leak_Na",
+        "mol_per_s",
+        "access",
+        "variable"
+      ],
+      [
+        "R",
+        "J_per_mol_K",
+        "access",
+        "global_constant"
+      ],
+      [
+        "T",
+        "kelvin",
+        "access",
+        "global_constant"
+      ],
+      [
+        "T_ref_rate",
+        "kelvin",
+        "access",
+        "global_constant"
+      ],
+      [
+        "Ea_rate",
+        "J_per_mol",
+        "access",
+        "global_constant"
+      ],
+      [
+        "f_T",
+        "dimensionless",
+        "access",
+        "variable"
+      ]
+    ]
+  }
+]

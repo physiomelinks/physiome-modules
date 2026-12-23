@@ -1,0 +1,9 @@
+module_type: i_leak_Na
+version: adaptive_ArgusUNPUBLISHED_v01
+reviewed: false
+description: 'Ohmic background Na leak of the sympathetic-neuron soma: i_leak_Na = g_leak_Na (V - E_Na), g = A rho gamma;
+  its Na flux goes to the soma''s Na balance.'
+notes: 'Argus2026_v01 with its density rho_leak_Na times the temperature factor f_T, for the generic adaptive cell: here the
+  passive Na+ leak of its membrane. Written by tools/build_adaptive_cell.py from the library version; the maths is otherwise
+  unchanged. Its rates follow temperature by the cell''s one factor f_T = exp(Ea_rate/R (1/T_ref_rate - 1/T)), 1 at 20 C (Ea_rate
+  from tijhuis1993thermodynamically).'

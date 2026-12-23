@@ -3,7 +3,9 @@
  "global": {
   "R": {"value": 8.314, "units": "J_per_mol_K", "data_reference": "definitional; gas constant, as the library's SN modules", "sourced": "no"},
   "T": {"value": 293.15, "units": "kelvin", "data_reference": "lynch2015bioenergetic; operating point 20 C, the temperature Lynch & Marinov normalise maintenance costs to", "sourced": "yes"},
-  "F": {"value": 96485.0, "units": "C_per_mol", "data_reference": "definitional; Faraday constant, as the library's SN modules", "sourced": "no"}
+  "F": {"value": 96485.0, "units": "C_per_mol", "data_reference": "definitional; Faraday constant, as the library's SN modules", "sourced": "no"},
+  "T_ref_rate": {"value": 293.15, "units": "kelvin", "data_reference": "definitional; temperature the cell's rates are stated at, 20 C: every rate is multiplied by exp(Ea_rate/R (1/T_ref_rate - 1/T))", "sourced": "no"},
+  "Ea_rate": {"value": 69000.0, "units": "J_per_mol", "data_reference": "tijhuis1993thermodynamically; activation energy of every rate of the cell: 69 kJ/mol, that of the maintenance Gibbs energy requirement, the same in aerobic and anaerobic growth (Tijhuis 1993, abstract). One factor for every rate, the passive leaks included, is a design choice (Finbar, 2026-12-24)", "sourced": "yes"}
  },
  "C_glc_e": {"value": 0.1, "units": "millimolar", "data_reference": "unreferenced_placeholder; glucose in the medium between food: a lean background, 0.1 mM (open-ocean dissolved glucose is nM-uM; placeholder). The cell is calibrated to just maintain itself here, so growth needs food", "sourced": "no"},
  "C_lac_e": {"value": 0.0, "units": "millimolar", "data_reference": "definitional; no lactate in the medium", "sourced": "no"},

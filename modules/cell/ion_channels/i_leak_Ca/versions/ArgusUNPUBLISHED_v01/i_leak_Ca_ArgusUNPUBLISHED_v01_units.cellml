@@ -47,4 +47,8 @@
         <unit units="mole"/>
         <unit exponent="-1" units="second"/>
     </units>
+    <units name="J_per_mol">
+        <unit units="joule"/>
+        <unit exponent="-1" units="mole"/>
+    </units>
 </model>

@@ -35,7 +35,9 @@
         <!-- ATP made per amino acid catabolised -->
         <variable name="y_aa_cat" public_interface="in" units="dimensionless"/>
         <variable name="N_A" public_interface="in" units="per_mol"/>
-        <!-- share of the proteolysis demand served: min(1, Q_prot_max/Q_prot_demand) -->
+        <!-- most amino acids per second the proteases can remove now: Q_prot_max f_T -->
+        <variable name="Q_prot_cap" public_interface="out" units="per_s"/>
+        <!-- share of the proteolysis demand served: min(1, Q_prot_cap/Q_prot_demand) -->
         <variable name="s_prot" public_interface="out" units="dimensionless"/>
         <!-- share of new copies' amino acids taken from the recycled pool: N_aa/(K_aa + N_aa) -->
         <variable name="phi_aa" public_interface="out" units="dimensionless"/>
@@ -88,7 +90,7 @@
         <variable name="x_ATP" public_interface="out" units="dimensionless"/>
         <!-- x_ATP clamped to 0-1 (the stringent response) -->
         <variable name="throttle" public_interface="out" units="dimensionless"/>
-        <!-- what synthesis can spend now: build_capacity J_ref throttle R_reg -->
+        <!-- what synthesis can spend now: build_capacity J_ref f_T throttle R_reg -->
         <variable name="J_cap" public_interface="out" units="mol_per_s"/>
         <!-- share of the demand served: min(1, J_cap/J_demand_total) -->
         <variable name="s_build" public_interface="out" units="dimensionless"/>
@@ -119,6 +121,14 @@
         <variable name="reg_on_H" public_interface="in" units="dimensionless"/>
         <!-- regulation factor on the cell's protein synthesis (replacing degraded copies and building new ones): prod (1 - reg_on + reg_on f) -->
         <variable name="R_reg" public_interface="out" units="dimensionless"/>
+        <variable name="R" public_interface="in" units="J_per_mol_K"/>
+        <variable name="T" public_interface="in" units="kelvin"/>
+        <!-- temperature the rates are stated at (f_T = 1) -->
+        <variable name="T_ref_rate" public_interface="in" units="kelvin"/>
+        <!-- activation energy of every rate of the cell -->
+        <variable name="Ea_rate" public_interface="in" units="J_per_mol"/>
+        <!-- factor on every rate: exp(Ea_rate/R (1/T_ref_rate - 1/T)) -->
+        <variable name="f_T" public_interface="out" units="dimensionless"/>
         <math xmlns="http://www.w3.org/1998/Math/MathML">
             <apply>
                 <eq/>
@@ -216,12 +226,21 @@
             </apply>
             <apply>
                 <eq/>
+                <ci>Q_prot_cap</ci>
+                <apply>
+                    <times/>
+                    <ci>Q_prot_max</ci>
+                    <ci>f_T</ci>
+                </apply>
+            </apply>
+            <apply>
+                <eq/>
                 <ci>s_prot</ci>
                 <apply>
                     <divide/>
                     <apply>
                         <plus/>
-                        <ci>Q_prot_max</ci>
+                        <ci>Q_prot_cap</ci>
                         <ci>Q_eps</ci>
                     </apply>
                     <apply>
@@ -230,13 +249,13 @@
                             <divide/>
                             <apply>
                                 <plus/>
-                                <ci>Q_prot_max</ci>
+                                <ci>Q_prot_cap</ci>
                                 <ci>Q_prot_demand_total</ci>
                                 <apply>
                                     <abs/>
                                     <apply>
                                         <minus/>
-                                        <ci>Q_prot_max</ci>
+                                        <ci>Q_prot_cap</ci>
                                         <ci>Q_prot_demand_total</ci>
                                     </apply>
                                 </apply>
@@ -286,20 +305,24 @@
                 <eq/>
                 <ci>r_aa_cat</ci>
                 <apply>
-                    <divide/>
+                    <times/>
                     <apply>
                         <divide/>
                         <apply>
-                            <plus/>
-                            <ci>N_aa</ci>
+                            <divide/>
                             <apply>
-                                <abs/>
+                                <plus/>
                                 <ci>N_aa</ci>
+                                <apply>
+                                    <abs/>
+                                    <ci>N_aa</ci>
+                                </apply>
                             </apply>
+                            <cn cellml:units="dimensionless">2.0</cn>
                         </apply>
-                        <cn cellml:units="dimensionless">2.0</cn>
+                        <ci>tau_aa_cat</ci>
                     </apply>
-                    <ci>tau_aa_cat</ci>
+                    <ci>f_T</ci>
                 </apply>
             </apply>
             <apply>
@@ -446,6 +469,7 @@
                     <times/>
                     <ci>build_capacity</ci>
                     <ci>J_ref</ci>
+                    <ci>f_T</ci>
                     <ci>throttle</ci>
                     <ci>R_reg</ci>
                 </apply>
@@ -527,6 +551,34 @@
                 <eq/>
                 <ci>j_Pi_prot</ci>
                 <ci>J_ATP_total</ci>
+            </apply>
+            <apply>
+                <eq/>
+                <ci>f_T</ci>
+                <apply>
+                    <exp/>
+                    <apply>
+                        <times/>
+                        <apply>
+                            <divide/>
+                            <ci>Ea_rate</ci>
+                            <ci>R</ci>
+                        </apply>
+                        <apply>
+                            <minus/>
+                            <apply>
+                                <divide/>
+                                <cn cellml:units="dimensionless">1.0</cn>
+                                <ci>T_ref_rate</ci>
+                            </apply>
+                            <apply>
+                                <divide/>
+                                <cn cellml:units="dimensionless">1.0</cn>
+                                <ci>T</ci>
+                            </apply>
+                        </apply>
+                    </apply>
+                </apply>
             </apply>
         </math>
     </component>

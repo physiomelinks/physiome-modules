@@ -44,6 +44,12 @@
         <variable name="j_ATP_H" public_interface="out" units="mol_per_s"/>
         <variable name="j_ADP_H" public_interface="out" units="mol_per_s"/>
         <variable name="j_Pi_H" public_interface="out" units="mol_per_s"/>
+        <!-- temperature the rates are stated at (f_T = 1) -->
+        <variable name="T_ref_rate" public_interface="in" units="kelvin"/>
+        <!-- activation energy of every rate of the cell -->
+        <variable name="Ea_rate" public_interface="in" units="J_per_mol"/>
+        <!-- factor on every rate: exp(Ea_rate/R (1/T_ref_rate - 1/T)) -->
+        <variable name="f_T" public_interface="out" units="dimensionless"/>
         <math xmlns="http://www.w3.org/1998/Math/MathML">
             <apply>
                 <eq/>
@@ -54,6 +60,7 @@
                     <ci>rho_H_ATPase</ci>
                     <ci>m_expr</ci>
                     <ci>r_H_ATPase</ci>
+                    <ci>f_T</ci>
                     <ci>n_H</ci>
                     <cn cellml:units="nanoC" type="e-notation">1.602176634<sep/>-10</cn>
                 </apply>
@@ -231,6 +238,34 @@
                 <eq/>
                 <ci>j_Pi_H</ci>
                 <ci>v_ATP_H</ci>
+            </apply>
+            <apply>
+                <eq/>
+                <ci>f_T</ci>
+                <apply>
+                    <exp/>
+                    <apply>
+                        <times/>
+                        <apply>
+                            <divide/>
+                            <ci>Ea_rate</ci>
+                            <ci>R</ci>
+                        </apply>
+                        <apply>
+                            <minus/>
+                            <apply>
+                                <divide/>
+                                <cn cellml:units="dimensionless">1.0</cn>
+                                <ci>T_ref_rate</ci>
+                            </apply>
+                            <apply>
+                                <divide/>
+                                <cn cellml:units="dimensionless">1.0</cn>
+                                <ci>T</ci>
+                            </apply>
+                        </apply>
+                    </apply>
+                </apply>
             </apply>
         </math>
     </component>

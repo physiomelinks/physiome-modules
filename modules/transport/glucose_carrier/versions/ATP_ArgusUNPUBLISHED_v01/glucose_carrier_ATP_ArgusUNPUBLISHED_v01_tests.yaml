@@ -11,4 +11,5 @@ notes: 'A glucose carrier driven by n_P ATP hydrolysed, between the medium (entr
   the cytosol counts the H+ and heat of that hydrolysis. Default instance: a binding-protein ABC importer (Mgl type; Km 0.5
   uM, ferenci1996adaptation; n_P = 2 ATP, davidson2008structure); the glucose enters free and the cytosol''s hexokinase step
   phosphorylates it, so a fermenter nets 0 ATP per ABC glucose. m = 1 is as many copies as the calibrated cell''s Glf; the
-  turnover number and K_m_ATP are placeholders.'
+  turnover number and K_m_ATP are placeholders. Its rates follow temperature by the cell''s one factor f_T = exp(Ea_rate/R
+  (1/T_ref_rate - 1/T)), 1 at 20 C (Ea_rate from tijhuis1993thermodynamically).'

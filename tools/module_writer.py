@@ -88,6 +88,15 @@ def kept_record_keys(config_path):
     return keys
 
 
+def kept_search_metadata(config_path):
+    """The "title", "description" and "keywords" of the config at config_path (what the library is searched by, written
+    by hand), so a rebuild keeps them; none when the file is missing."""
+    if not os.path.isfile(config_path):
+        return {}
+    entry = json.load(open(config_path))[0]
+    return {k: entry[k] for k in ('title', 'description', 'keywords') if k in entry}
+
+
 def parameters_json(csv_path):
     """Converts a parameters CSV just written at csv_path to the library's nested JSON beside it (libcuflynx's
     cuflynx-upgrade parameters, which reads the version's config for its globals), removing the CSV. The
@@ -157,7 +166,8 @@ def write_version(category, module_type, component, variables, equations, config
                     roles[var] = 'boundary_condition'
     var_units = {v[0]: v[1] for v in variables}
     config = {
-        'module_type': module_type, 'module_subtype': version, 'module_format': 'cellml',
+        'module_type': module_type, 'module_subtype': version,
+        **kept_search_metadata(os.path.join(d, f'{stem}_modules_config.json')), 'module_format': 'cellml',
         'component_file': f'{stem}_modules.cellml', 'component_type': component, 'default_parameterisation': 'default',
         **kept_record_keys(os.path.join(d, f'{stem}_modules_config.json')), **config_extra,
         'variables_and_units': [[n, var_units[n], 'access', roles[n]] for n in roles],

@@ -9,4 +9,5 @@ notes: 'A glucose/H+ symporter of the major facilitator superfamily (GalP, LacY 
   The protons go to the cytosolic pool (j_H on H_flux, E_H from H_Nernst_potential) and carry a membrane current i = -F j_H
   (membrane_current): the H+-ATPase pumps them out again, about 0.3 ATP per glucose (3 ATP per 10 H+). Km 0.1 mM, the middle
   of the MFS sugar/H+ symporters'' 10 uM-1 mM; m = 1 is as many copies as the calibrated cell''s Glf; the turnover number
-  is a placeholder.'
+  is a placeholder. Its rates follow temperature by the cell''s one factor f_T = exp(Ea_rate/R (1/T_ref_rate - 1/T)), 1 at
+  20 C (Ea_rate from tijhuis1993thermodynamically).'

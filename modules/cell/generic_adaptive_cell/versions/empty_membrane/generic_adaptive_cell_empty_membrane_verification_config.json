@@ -130,7 +130,7 @@
         273.15,
         313.15
       ],
-      "cytosol/T_ref": [
+      "T_ref_rate": [
         283.15,
         303.15
       ],
@@ -152,7 +152,7 @@
       ]
     },
     "extra_parameters": [
-      "cytosol/T_ref",
+      "T_ref_rate",
       "bio/growth_level",
       "bio/repair_level",
       "cytosol/store_alloc",
@@ -162,7 +162,7 @@
       "R",
       "F"
     ],
-    "rationale": "temperatures from 0 to 40 C (the default factors of 0.5 and 2 would put the cell at 147 K and 586 K, where Q10 = 2 changes every rate by 2^15 to 2^29 and nothing physical remains to check); R and F are physical constants, not swept; protein expression targets x0.25-4, growth 0-20x the resting turnover, repair and storage 0-1: the ranges AdaptOrDeity lets a player choose"
+    "rationale": "temperatures from 0 to 40 C (the default factors of 0.5 and 2 would put the cell at 147 K and 586 K); R and F are physical constants, not swept; protein expression targets x0.25-4, growth 0-20x the resting turnover, repair and storage 0-1: the ranges AdaptOrDeity lets a player choose"
   },
   "timestep": {
     "scheme": "rk4",
@@ -198,7 +198,9 @@
     "globals": [
       "R",
       "F",
-      "T"
+      "T",
+      "T_ref_rate",
+      "Ea_rate"
     ]
   }
 }

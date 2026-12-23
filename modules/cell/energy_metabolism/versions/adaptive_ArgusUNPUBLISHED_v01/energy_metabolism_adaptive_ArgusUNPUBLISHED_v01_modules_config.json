@@ -335,24 +335,6 @@
         "global_constant"
       ],
       [
-        "T_ref",
-        "kelvin",
-        "access",
-        "constant"
-      ],
-      [
-        "dT_Q10",
-        "kelvin",
-        "access",
-        "constant"
-      ],
-      [
-        "Q10",
-        "dimensionless",
-        "access",
-        "constant"
-      ],
-      [
         "c_std",
         "millimolar",
         "access",
@@ -495,12 +477,6 @@
         "J_per_mol",
         "access",
         "constant"
-      ],
-      [
-        "f_T",
-        "dimensionless",
-        "access",
-        "variable"
       ],
       [
         "K_eq_hk",
@@ -909,6 +885,24 @@
         "dimensionless",
         "access",
         "variable"
+      ],
+      [
+        "f_T",
+        "dimensionless",
+        "access",
+        "variable"
+      ],
+      [
+        "T_ref_rate",
+        "kelvin",
+        "access",
+        "global_constant"
+      ],
+      [
+        "Ea_rate",
+        "J_per_mol",
+        "access",
+        "global_constant"
       ]
     ]
   }

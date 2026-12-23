@@ -203,6 +203,24 @@
         "dimensionless",
         "access",
         "boundary_condition"
+      ],
+      [
+        "T_ref_rate",
+        "kelvin",
+        "access",
+        "global_constant"
+      ],
+      [
+        "Ea_rate",
+        "J_per_mol",
+        "access",
+        "global_constant"
+      ],
+      [
+        "f_T",
+        "dimensionless",
+        "access",
+        "variable"
       ]
     ]
   }

@@ -12,7 +12,8 @@
   "outputs": [
     "g_leak_H",
     "i_leak_H",
-    "j_leak_H"
+    "j_leak_H",
+    "f_T"
   ],
   "run_parameters": {},
   "invariants": [
@@ -23,6 +24,10 @@
     {
       "description": "second law: i (V - E_H) >= 0",
       "expr": "np.all(i_leak_H*(V - E_H) >= 0)"
+    },
+    {
+      "description": "every rate follows temperature by f_T = exp(Ea_rate/R (1/T_ref_rate - 1/T)) (exact)",
+      "expr": "np.allclose(f_T, np.exp(Ea_rate/R*(1/T_ref_rate - 1/T)), rtol=1e-12, atol=0)"
     }
   ],
   "stability": {
@@ -33,5 +38,18 @@
         "atol": 1e-08
       }
     ]
+  },
+  "bc_sweep": {
+    "ranges": {
+      "T": [
+        273.15,
+        313.15
+      ],
+      "T_ref_rate": [
+        283.15,
+        303.15
+      ]
+    },
+    "rationale": "temperatures from 0 to 40 C (the default factors of 0.5 and 2 would put the cell at 147 K and 586 K)"
   }
 }

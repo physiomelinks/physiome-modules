@@ -58,4 +58,6 @@ notes: 'The cytosol of a fermenting prokaryote-grade cell (AdaptOrDeity''s start
 
   general O2/glucose/lactate/CO2 exchange ports, heat_source_port: mitochondrial_ArgusUNPUBLISHED_v01
 
-  entrance/exit cytosol_face_port, general ATP_hydrolysis_port, compartment_volume, heat_source_port: adaptive_ArgusUNPUBLISHED_v01'
+  entrance/exit cytosol_face_port, general ATP_hydrolysis_port, compartment_volume, heat_source_port: adaptive_ArgusUNPUBLISHED_v01
+  Its rates follow temperature by the cell''s one factor f_T = exp(Ea_rate/R (1/T_ref_rate - 1/T)), 1 at 20 C (Ea_rate from
+  tijhuis1993thermodynamically).'

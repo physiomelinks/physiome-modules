@@ -206,30 +206,6 @@
         "constant"
       ],
       [
-        "T",
-        "kelvin",
-        "access",
-        "global_constant"
-      ],
-      [
-        "T_ref_dmg",
-        "kelvin",
-        "access",
-        "constant"
-      ],
-      [
-        "dT_Q10",
-        "kelvin",
-        "access",
-        "constant"
-      ],
-      [
-        "Q10_dmg",
-        "dimensionless",
-        "access",
-        "constant"
-      ],
-      [
         "r_dmg",
         "per_s",
         "access",
@@ -602,12 +578,6 @@
         "variable"
       ],
       [
-        "f_T_dmg",
-        "dimensionless",
-        "access",
-        "variable"
-      ],
-      [
         "J_RNA",
         "mol_per_s",
         "access",
@@ -777,6 +747,36 @@
       ],
       [
         "R_reg_repair",
+        "dimensionless",
+        "access",
+        "variable"
+      ],
+      [
+        "R",
+        "J_per_mol_K",
+        "access",
+        "global_constant"
+      ],
+      [
+        "T",
+        "kelvin",
+        "access",
+        "global_constant"
+      ],
+      [
+        "T_ref_rate",
+        "kelvin",
+        "access",
+        "global_constant"
+      ],
+      [
+        "Ea_rate",
+        "J_per_mol",
+        "access",
+        "global_constant"
+      ],
+      [
+        "f_T",
         "dimensionless",
         "access",
         "variable"

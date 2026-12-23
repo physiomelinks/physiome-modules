@@ -38,7 +38,8 @@
     "pool_a/m",
     "pool_b/m",
     "pool_c/m",
-    "cyto/C_ATP"
+    "cyto/C_ATP",
+    "f_T"
   ],
   "harness": {
     "module_array": [
@@ -108,7 +109,7 @@
   "invariants": [
     {
       "description": "throttle = clamp((ATP - ATP_floor)/(ATP_ref - ATP_floor), 0, 1); J_cap = build_capacity J_ref throttle R_reg; s_build = min(1, J_cap/J_demand_total) (exact up to the 1e-30 mol/s floor)",
-      "expr": "np.allclose(throttle, np.clip((cyto__C_ATP - ATP_floor)/(ATP_ref - ATP_floor), 0, 1), rtol=1e-12, atol=1e-15) and np.allclose(build_capacity, build_capacity_rest*x_ribo, rtol=1e-12, atol=0) and np.allclose(J_cap, build_capacity*J_ref*throttle*R_reg, rtol=1e-12, atol=0) and np.allclose(s_build, np.where(J_demand_total > J_cap, (J_cap + J_eps)/(J_demand_total + J_eps), 1.0), rtol=1e-9, atol=1e-12)"
+      "expr": "np.allclose(throttle, np.clip((cyto__C_ATP - ATP_floor)/(ATP_ref - ATP_floor), 0, 1), rtol=1e-12, atol=1e-15) and np.allclose(build_capacity, build_capacity_rest*x_ribo, rtol=1e-12, atol=0) and np.allclose(J_cap, build_capacity*J_ref*f_T*throttle*R_reg, rtol=1e-12, atol=0) and np.allclose(s_build, np.where(J_demand_total > J_cap, (J_cap + J_eps)/(J_demand_total + J_eps), 1.0), rtol=1e-9, atol=1e-12)"
     },
     {
       "description": "the pools never spend more than synthesis can: J_build_total <= J_cap (relative 1e-9)",
@@ -122,16 +123,28 @@
     },
     {
       "description": "proteolysis and the recycled pool (exact): s_prot = min(1, Q_prot_max/Q_prot_demand_total), phi_aa = N_aa/(K_aa + N_aa), r_aa_cat = N_aa/tau_aa_cat, J_cat = y_aa_cat r_aa_cat / N_A, J_recycled = J_saved_total + J_cat",
-      "expr": "np.allclose(s_prot, np.where(Q_prot_demand_total > Q_prot_max, (Q_prot_max + Q_eps)/(Q_prot_demand_total + Q_eps), 1.0), rtol=1e-9, atol=1e-12) and np.allclose(phi_aa, np.maximum(N_aa, 0)/(K_aa + np.maximum(N_aa, 0)), rtol=1e-12, atol=1e-15) and np.allclose(J_cat, y_aa_cat*np.maximum(N_aa, 0)/tau_aa_cat/N_A, rtol=1e-12, atol=0) and np.allclose(J_recycled, J_saved_total + J_cat, rtol=1e-12, atol=1e-30)"
+      "expr": "np.allclose(s_prot, np.where(Q_prot_demand_total > Q_prot_max*f_T, (Q_prot_max*f_T + Q_eps)/(Q_prot_demand_total + Q_eps), 1.0), rtol=1e-9, atol=1e-12) and np.allclose(phi_aa, np.maximum(N_aa, 0)/(K_aa + np.maximum(N_aa, 0)), rtol=1e-12, atol=1e-15) and np.allclose(J_cat, y_aa_cat*np.maximum(N_aa, 0)/tau_aa_cat*f_T/N_A, rtol=1e-12, atol=0) and np.allclose(J_recycled, J_saved_total + J_cat, rtol=1e-12, atol=1e-30)"
     },
     {
       "description": "amino acids are conserved: N_aa(t) - N_aa(0) = int (Q_aa_rel_total - Q_aa_use_total - r_aa_cat) dt (relative 1e-4: trapezoid integration of the logged fluxes); the proteases never remove more than their capacity, Q_prot_demand_total s_prot <= Q_prot_max",
-      "expr": "abs(N_aa[-1] - N_aa[0] - np.trapezoid(Q_aa_rel_total - Q_aa_use_total - r_aa_cat, t)) <= 1e-4*np.trapezoid(np.abs(Q_aa_rel_total) + np.abs(Q_aa_use_total) + np.abs(r_aa_cat), t) + 1e-9 and np.all(Q_prot_demand_total*s_prot <= Q_prot_max*(1 + 1e-9) + 1e-9)",
+      "expr": "abs(N_aa[-1] - N_aa[0] - np.trapezoid(Q_aa_rel_total - Q_aa_use_total - r_aa_cat, t)) <= 1e-4*np.trapezoid(np.abs(Q_aa_rel_total) + np.abs(Q_aa_use_total) + np.abs(r_aa_cat), t) + 1e-9 and np.all(Q_prot_demand_total*s_prot <= Q_prot_max*f_T*(1 + 1e-9) + 1e-9)",
       "applies": "run"
+    },
+    {
+      "description": "every rate follows temperature by f_T = exp(Ea_rate/R (1/T_ref_rate - 1/T)) (exact)",
+      "expr": "np.allclose(f_T, np.exp(Ea_rate/R*(1/T_ref_rate - 1/T)), rtol=1e-12, atol=0)"
     }
   ],
   "bc_sweep": {
     "ranges": {
+      "T": [
+        273.15,
+        313.15
+      ],
+      "T_ref_rate": [
+        283.15,
+        303.15
+      ],
       "build_capacity_rest": [
         0.5,
         20.0
@@ -170,7 +183,7 @@
       "ADP",
       "Pi"
     ],
-    "rationale": "synthesis capacity from below to well above the two pools' demand; the ATP floor over the range where the cytosol's falling ATP crosses it"
+    "rationale": "temperatures from 0 to 40 C (the default factors of 0.5 and 2 would put the cell at 147 K and 586 K); synthesis capacity from below to well above the two pools' demand; the ATP floor over the range where the cytosol's falling ATP crosses it"
   },
   "stability": {
     "supported": [

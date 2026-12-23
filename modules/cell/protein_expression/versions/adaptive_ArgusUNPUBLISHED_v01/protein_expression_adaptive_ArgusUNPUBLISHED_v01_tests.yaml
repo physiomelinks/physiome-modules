@@ -26,4 +26,5 @@ notes: 'The protein synthesis of an adaptive cell, serving its protein_pools (on
   little in a fermenter). J_recycled = J_saved_total + J_cat is the ATP the recycled protein returns; J_ATP_total = J_keep
   + J_build + J_prot - J_cat, net. Protein carbon is counted in ATP equivalents, not as carbon: the amino acids are conserved
   as a count (released = reused + catabolised + change in N_aa), and the carbon of those catabolised leaves the model as protein
-  carbon does.'
+  carbon does. Its rates follow temperature by the cell''s one factor f_T = exp(Ea_rate/R (1/T_ref_rate - 1/T)), 1 at 20 C
+  (Ea_rate from tijhuis1993thermodynamically).'

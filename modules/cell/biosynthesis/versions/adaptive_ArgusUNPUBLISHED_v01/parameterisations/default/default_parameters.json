@@ -1,7 +1,10 @@
 {
  "schema_version": 1,
  "global": {
-  "T": {"value": 293.15, "units": "kelvin", "data_reference": "lynch2015bioenergetic; operating point 20 C, the temperature Lynch & Marinov normalise maintenance costs to", "sourced": "yes"}
+  "R": {"value": 8.314, "units": "J_per_mol_K", "data_reference": "definitional; gas constant, as the library's SN modules", "sourced": "no"},
+  "T": {"value": 293.15, "units": "kelvin", "data_reference": "lynch2015bioenergetic; operating point 20 C, the temperature Lynch & Marinov normalise maintenance costs to", "sourced": "yes"},
+  "T_ref_rate": {"value": 293.15, "units": "kelvin", "data_reference": "definitional; temperature the cell's rates are stated at, 20 C: every rate is multiplied by exp(Ea_rate/R (1/T_ref_rate - 1/T))", "sourced": "no"},
+  "Ea_rate": {"value": 69000.0, "units": "J_per_mol", "data_reference": "tijhuis1993thermodynamically; activation energy of every rate of the cell: 69 kJ/mol, that of the maintenance Gibbs energy requirement, the same in aerobic and anaerobic growth (Tijhuis 1993, abstract). One factor for every rate, the passive leaks included, is a design choice (Finbar, 2026-12-24)", "sourced": "yes"}
  },
  "ATP": {"value": 9.6, "units": "millimolar", "data_reference": "bennett2009absolute; glucose-fed, exponentially growing E. coli: ATP 9.6 mM", "sourced": "yes"},
  "ADP": {"value": 0.56, "units": "millimolar", "data_reference": "bennett2009absolute; glucose-fed, exponentially growing E. coli: ADP 0.56 mM (Table 1)", "sourced": "yes"},
@@ -22,9 +25,6 @@
  "N_A": {"value": 6.02214076e+23, "units": "per_mol", "data_reference": "definitional; Avogadro constant (exact)", "sourced": "no"},
  "K_m_ATP_bio": {"value": 0.1, "units": "millimolar", "data_reference": "unreferenced_placeholder; polymerase and synthetase ATP affinity, order 0.1 mM", "sourced": "no"},
  "ATP_ref": {"value": 9.6, "units": "millimolar", "data_reference": "bennett2009absolute; glucose-fed, exponentially growing E. coli: ATP 9.6 mM", "sourced": "yes"},
- "T_ref_dmg": {"value": 293.15, "units": "kelvin", "data_reference": "lynch2015bioenergetic; operating point 20 C, the temperature Lynch & Marinov normalise maintenance costs to", "sourced": "yes"},
- "dT_Q10": {"value": 10.0, "units": "kelvin", "data_reference": "definitional; definition of Q10 (rate ratio per 10 K)", "sourced": "no"},
- "Q10_dmg": {"value": 2.0, "units": "dimensionless", "data_reference": "unreferenced_placeholder; damage doubles per 10 K", "sourced": "no"},
  "r_dmg": {"value": 1.1574074074074074e-06, "units": "per_s", "data_reference": "derived: 1 / damage_lifetime (damage_lifetime: unreferenced_placeholder, placeholder)", "sourced": "no"},
  "Cai": {"value": 9e-05, "units": "millimolar", "data_reference": "gangola1987maintenance; free cytosolic Ca2+ in E. coli 90 +- 10 nM", "sourced": "yes"},
  "k_Ca_dmg": {"value": 0.0005555555555555556, "units": "per_s", "data_reference": "derived: 1 / Ca_overload_lethal_time (Ca_overload_lethal_time: unreferenced_placeholder, placeholder)", "sourced": "no"},

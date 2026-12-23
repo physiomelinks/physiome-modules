@@ -13,4 +13,5 @@ notes: 'The cell''s ribosomes as a count, n_ribo, and what keeping them costs. T
   proteome) keeps its count. Protein synthesis can build at most build_capacity_rest x_ribo (cell/protein_expression, ribosomes
   port), so a cell that cut its upkeep through a famine builds more slowly until its ribosomes are back: a lag. The ATP used,
   J_ATP_ribo = J_ribo + J_ribo_build, is paid through biosynthesis (ribosome_upkeep port). At rest (u = 1, n_ribo = n_ribo_rest)
-  nothing moves.'
+  nothing moves. Its rates follow temperature by the cell''s one factor f_T = exp(Ea_rate/R (1/T_ref_rate - 1/T)), 1 at 20
+  C (Ea_rate from tijhuis1993thermodynamically).'

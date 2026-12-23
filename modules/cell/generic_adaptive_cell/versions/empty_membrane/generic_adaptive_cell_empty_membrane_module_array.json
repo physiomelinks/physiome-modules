@@ -10,7 +10,7 @@
  {"name": "pool_proteome", "module_type": "protein_pool", "module_subtype": "ArgusUNPUBLISHED_v01", "inp_instances": ["reg"], "out_instances": ["protein", "bio"]},
  {"name": "pool_Glyc", "module_type": "protein_pool", "module_subtype": "ArgusUNPUBLISHED_v01", "inp_instances": ["reg"], "out_instances": ["protein", "bio", "cytosol"]},
  {"name": "reg", "module_type": "expression_regulation", "module_subtype": "ArgusUNPUBLISHED_v01", "inp_instances": ["cytosol", "H"], "out_instances": ["bio", "protein", "pool_proteome", "pool_Glyc"]},
- {"name": "i_leak_Na", "module_type": "i_leak_Na", "module_subtype": "Argus2026_v01", "inp_instances": ["membrane", "Na_K"], "out_instances": []},
+ {"name": "i_leak_Na", "module_type": "i_leak_Na", "module_subtype": "adaptive_ArgusUNPUBLISHED_v01", "inp_instances": ["membrane", "Na_K"], "out_instances": []},
  {"name": "i_leak_Ca", "module_type": "i_leak_Ca", "module_subtype": "ArgusUNPUBLISHED_v01", "inp_instances": ["membrane", "Ca"], "out_instances": []},
  {"name": "i_leak_H", "module_type": "i_leak_H", "module_subtype": "ArgusUNPUBLISHED_v01", "inp_instances": ["membrane", "H"], "out_instances": []}
 ]
