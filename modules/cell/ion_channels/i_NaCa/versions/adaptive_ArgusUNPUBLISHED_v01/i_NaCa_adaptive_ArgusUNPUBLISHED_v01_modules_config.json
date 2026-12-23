@@ -24,7 +24,7 @@
       "argus2026unpublished",
       "paci2013computational"
     ],
-    "notes": "Built for: sympathetic neuron, soma or varicosity (Argus sympathetic-neuron model, decomposed from SN_soma / SN_varicosity)",
+    "notes": "Built for: the generic adaptive cell (AdaptOrDeity), from Argus2026_v01",
     "entrance_ports": [],
     "exit_ports": [],
     "general_ports": [

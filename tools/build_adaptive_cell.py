@@ -3284,7 +3284,8 @@ def adaptive_library_version(module_type, src_version, density, note, expressed=
     open(os.path.join(dst, f'{d_stem}_modules.cellml'), 'w').write(cellml)
     shutil.copy(os.path.join(src, f'{s_stem}_units.cellml'), os.path.join(dst, f'{d_stem}_units.cellml'))
     cfg = json.load(open(os.path.join(src, f'{s_stem}_modules_config.json')))
-    cfg[0].update({'module_subtype': V_NEW, 'component_file': f'{d_stem}_modules.cellml', 'component_type': comp_dst, **kept})
+    cfg[0].update({'module_subtype': V_NEW, 'component_file': f'{d_stem}_modules.cellml', 'component_type': comp_dst,
+                   'notes': f'Built for: the generic adaptive cell (AdaptOrDeity), from {src_version}', **kept})
     cfg[0]['general_ports'] = (cfg[0].get('general_ports') or []) + [{'port_type': 'protein_expression',
                                                                        'variables': ['m_expr']}]
     cfg[0]['variables_and_units'] += [[n, u_, 'access', role] for n, u_, _, role, *_ in added]
