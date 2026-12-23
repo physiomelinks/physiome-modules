@@ -1303,26 +1303,25 @@ def verification_test_BC(cm):
 # verification_test_timestep
 # ----------------------------------------------------------------------------------------------
 
-PROTOCOL_TIMESTEP_NOT_APPLICABLE = (
-    'driven by a protocol (verification_config protocol): the fixed-step integrator integrates the model\'s '
-    'equations at constant parameters, so it cannot apply the protocol\'s inputs (traces, sub-experiments); '
-    'the run, invariant, BC and stability tests run the protocol with CVODE')
-PROTOCOL_CVODE_ONLY = ('not run: the protocol\'s inputs (traces, sub-experiments) are applied with CVODE '
-                       '(libcuflynx\'s Myokit helper) only')
+PROTOCOL_NO_SOLVE_IVP = ('not run: libcuflynx\'s solve_ivp helper does not apply a protocol\'s inputs '
+                         '(traces, sub-experiments)')
 
 
 def verification_test_timestep(cm):
     if is_non_cellml(cm.component):
         return _cpp_not_applicable(cm, 'verification_test_timestep')
-    if getattr(cm, 'protocol', None) is not None:
-        return save(cm.component, Result('verification_test_timestep', NOT_APPLICABLE, PROTOCOL_TIMESTEP_NOT_APPLICABLE))
     def check():
         component = cm.component
         ts = cm.spec.get('timestep') or {}
-        scheme = ts.get('scheme', 'rk4')
-        order = fixed_step.SCHEMES[scheme][0]
+        # a protocol sets the runs' times, and is run with backward Euler
+        protocol = getattr(cm, 'protocol', None)
+        if protocol is not None:
+            scheme, order = fixed_step.ProtocolStepper.SCHEME, fixed_step.ProtocolStepper.ORDER
+        else:
+            scheme = ts.get('scheme', 'rk4')
+            order = fixed_step.SCHEMES[scheme][0]
         dts = [float(d) for d in ts.get('dts', [4e-3, 2e-3, 1e-3, 5e-4])]
-        t_end = float(ts.get('t_end', cm.spec['sim_time']))
+        t_end = float(cm.spec['sim_time'] if protocol is not None else ts.get('t_end', cm.spec['sim_time']))
         min_order = float(ts.get('min_order', 0.8))
         tol = float(ts.get('tol', 1e-4))
         cvode_tol = float(ts.get('cvode_tol', 1e-3))
@@ -1334,8 +1333,9 @@ def verification_test_timestep(cm):
         # convergence after a warm-up (timestep.pre_time, else the spec's pre_time), so a start-up
         # transient doesn't dominate the comparison: one tight CVODE run to pre_time, whose final state
         # every step size (and the CVODE reference) starts from
-        pre = float(ts.get('pre_time', cm.spec.get('pre_time', 0.0)) or 0.0)
-        if pre > 0:
+        pre = float(cm.spec['pre_time'] if protocol is not None
+                    else ts.get('pre_time', cm.spec.get('pre_time', 0.0)) or 0.0)
+        if pre > 0 and protocol is None:
             pre = round(pre / dts[0]) * dts[0]            # a whole number of every step size
             with contextlib.redirect_stdout(io.StringIO()):
                 warm = harness.simulation_helper(cm.model_path, dict(cm.spec, dt=dts[0], sim_time=pre, pre_time=0.0),
@@ -1345,15 +1345,22 @@ def verification_test_timestep(cm):
             y0 = np.array([at_pre[q] for q in state_qnames], dtype=float)
 
         outputs = cm.outputs()
-        qnames = [cm.helper._resolve_name(harness.output_name(o))[1] for o in outputs]
-        stride_base = dts[0]
         runs = []
-        for dt in dts:
-            t, Y = fixed_step.integrate(rhs, y0, pre + t_end, dt, scheme, t0=pre)
-            stride = int(round(stride_base / dt))
-            idx = np.arange(0, len(t), stride)
-            vals = np.array([observe(t[i], Y[i], qnames) for i in idx], dtype=float)
-            runs.append((dt, t[idx], vals))
+        if protocol is not None:
+            stride_base = float(cm.spec['dt'])
+            stepper = fixed_step.ProtocolStepper(cm.model_path, cm.spec, reference_tolerances(cm))
+            for dt in dts:
+                t, out = stepper.run(outputs, dt, params=cm.run_point_params())
+                runs.append((dt, t, np.column_stack([out[harness.output_key(o)] for o in outputs])))
+        else:
+            qnames = [cm.helper._resolve_name(harness.output_name(o))[1] for o in outputs]
+            stride_base = dts[0]
+            for dt in dts:
+                t, Y = fixed_step.integrate(rhs, y0, pre + t_end, dt, scheme, t0=pre)
+                stride = int(round(stride_base / dt))
+                idx = np.arange(0, len(t), stride)
+                vals = np.array([observe(t[i], Y[i], qnames) for i in idx], dtype=float)
+                runs.append((dt, t[idx], vals))
 
         finest = runs[-1][2]
         scale = np.maximum(np.max(np.abs(finest), axis=0), np.ptp(finest, axis=0))
@@ -1694,9 +1701,8 @@ def stability_test(cm):
             refine(family, cv_cfg, None, given_step or cv_start, 10.0, given_step is None)
 
         if protocol is not None:
-            for family in ([config_label({'solver': 'solve_ivp', 'method': m}) for m in st['solve_ivp'] or []]
-                           + [f'fixed_step_{s}' for s in (st.get('fixed_step') or {}).get('schemes') or []]):
-                families.append({'family': family, 'works_at': None, 'stop': PROTOCOL_CVODE_ONLY})
+            families += [{'family': config_label({'solver': 'solve_ivp', 'method': m}), 'works_at': None,
+                          'stop': PROTOCOL_NO_SOLVE_IVP} for m in st['solve_ivp'] or []]
         if st['solve_ivp'] and protocol is None:
             try:
                 with contextlib.redirect_stdout(io.StringIO()):
@@ -1720,7 +1726,19 @@ def stability_test(cm):
                 refine(config_label(py_cfg(None)), py_cfg, py_run, cv_start, 10.0, True)
 
         fs = st.get('fixed_step') or {}
-        if fs.get('schemes') and state_qnames and protocol is None:
+        dt_start = float(fs.get('dt_start', (fs.get('dts') or [1e-2])[0]))
+        if fs.get('schemes') and state_qnames and protocol is not None:
+            # one implicit family in place of the explicit schemes, which cannot apply a protocol
+            solver = f'fixed_step_{fixed_step.ProtocolStepper.SCHEME}'
+            try:
+                stepper = fixed_step.ProtocolStepper(cm.model_path, base, reference_tolerances(cm))
+            except Exception as e:
+                families.append({'family': solver, 'works_at': None,
+                                 'stop': f'BE_batched_c build failed: {(str(e).splitlines() or [type(e).__name__])[0][:200]}'})
+            else:
+                refine(solver, lambda dt: {'solver': solver, 'dt': dt},
+                       lambda dt: stepper.run(outputs, dt, params=point), dt_start, 2.0, False)
+        elif fs.get('schemes') and state_qnames:
             qnames = [cm.helper._resolve_name(harness.output_name(o))[1] for o in outputs]
             out_dt = float(cm.spec['dt'])
             for scheme in fs['schemes']:
@@ -1732,7 +1750,7 @@ def stability_test(cm):
                         vals = np.array([observe(t[i], Y[i], qnames) for i in idx], dtype=float)
                     return t[idx], {harness.output_key(o): vals[:, k] for k, o in enumerate(outputs)}
                 refine(f'fixed_step_{scheme}', lambda dt, scheme=scheme: {'solver': f'fixed_step_{scheme}', 'dt': dt},
-                       fx_run, float(fs.get('dt_start', (fs.get('dts') or [1e-2])[0])), 2.0, False)
+                       fx_run, dt_start, 2.0, False)
 
         # declared-supported configurations are always run, even if refinement stopped earlier
         for declared in st.get('supported') or []:

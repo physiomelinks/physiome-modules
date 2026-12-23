@@ -11,7 +11,7 @@ import json
 import numpy as np
 import pytest
 
-from physiome_modules_testing import checks, harness
+from physiome_modules_testing import checks, fixed_step, harness
 from physiome_modules_testing.library import load_version, protocol_problems
 
 # u_in is 2000 J/m3 above u_out, then ramps to 2000 below it
@@ -79,14 +79,53 @@ def test_the_driven_input_is_not_swept(cm):
     assert names and not {'u_in', 'u_out', 'K_vo', 'K_vc'} & set(names)
 
 
-def test_fixed_step_tests_are_not_applicable(cm):
-    r = checks.verification_test_timestep(cm)
-    assert r.status == checks.NOT_APPLICABLE and 'protocol' in r.message
+@pytest.mark.parametrize('protocol', [REVERSAL, STEPS], ids=['trace', 'two_sub_experiments'])
+def test_timestep_runs_the_protocol_with_backward_euler(cm, out_dir, protocol):
+    version = load_version('valve', 'pp')
+    version.spec = dict(cm.component.spec, protocol=_obs_data(out_dir / 'timestep_obs_data.json', protocol),
+                        timestep={'dts': [1.6e-5, 8e-6, 4e-6, 2e-6]})   # zeta moves at ~80 /s
+    r = checks.verification_test_timestep(checks.ComponentModel(version, str(out_dir)))
+    assert r.status == checks.PASSED, r.message
+    assert r.metrics['scheme'] == 'backward_euler' and r.metrics['expected_order'] == 1
+    assert r.metrics['observed_orders'][-1] == pytest.approx(1.0, abs=0.1)
+
+
+def test_protocol_steps_are_fixed(cm):
+    stepper = fixed_step.ProtocolStepper(cm.model_path, cm.spec, checks.reference_tolerances(cm))
+    blocks = len(stepper.helper.info['blocks'])
+    for dt in (1e-3, 1e-4):
+        before = stepper.helper.stats()['steps']
+        t, out = stepper.run(['zeta', 'u_in'], dt)
+        np.testing.assert_allclose(out['u_in'], np.interp(t, TRACE_T, TRACE_U))
+        steps = (stepper.helper.stats()['steps'] - before) / blocks
+        assert 0.2 / dt <= steps <= 0.2 / dt + 20      # a few short ones at the start and at the breakpoint
+
+
+def test_a_step_cut_to_converge_is_an_error(cm, monkeypatch):
+    stepper = fixed_step.ProtocolStepper(cm.model_path, cm.spec, checks.reference_tolerances(cm))
+    set_options = stepper.helper.sim.set_options
+    monkeypatch.setattr(stepper.helper.sim, 'set_options', lambda **kw: set_options(**dict(kw, max_newton=1)))
+    with pytest.raises(RuntimeError, match='did not converge|simulation failed'):
+        stepper.run(['zeta'], 1e-2)
+
+
+def test_stability_runs_the_protocol_at_fixed_steps(cm):
     r = checks.stability_test(cm)
     assert r.status == checks.PASSED, r.message
-    stops = {f['family']: f['stop'] for f in r.metrics['families']}
-    assert stops['solve_ivp (method=RK45)'] == stops['fixed_step_rk4'] == checks.PROTOCOL_CVODE_ONLY
-    assert all(row['config']['solver'] == 'CVODE_myokit' for row in r.metrics['matrix'])
+    families = {f['family']: f for f in r.metrics['families']}
+    assert families['solve_ivp (method=RK45)']['stop'] == checks.PROTOCOL_NO_SOLVE_IVP
+    assert families['fixed_step_backward_euler']['works_at'] and 'fixed_step_rk4' not in families
+    assert {row['config']['solver'] for row in r.metrics['matrix']} == {'CVODE_myokit', 'fixed_step_backward_euler'}
+
+
+def test_a_failed_batched_build_is_a_family_that_does_not_run(cm, monkeypatch):
+    def no_build(*args):
+        raise RuntimeError('no compiler')
+    monkeypatch.setattr(fixed_step, 'ProtocolStepper', type('Stub', (), {'SCHEME': 'backward_euler', '__init__': no_build}))
+    r = checks.stability_test(cm)
+    assert r.status == checks.PASSED, r.message
+    family = next(f for f in r.metrics['families'] if f['family'] == 'fixed_step_backward_euler')
+    assert family['works_at'] is None and 'no compiler' in family['stop']
 
 
 def test_sub_experiments_are_joined(cm, out_dir):
