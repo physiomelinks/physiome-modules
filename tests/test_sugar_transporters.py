@@ -239,10 +239,11 @@ def level1_differences(cm, scenario, path=LEVEL1):
 @pytest.mark.parametrize('scenario', sorted(SCENARIOS))
 def test_level1_unchanged(scenario, fermenter):
     '''With the carriers' pools at 0 the fermenter reproduces its level-1 traces within LEVEL1_RTOL of each output's
-    scale (outputs that are zero in level 1, round-off, are not compared).'''
+    scale (outputs that are zero in level 1, round-off, are not compared: below 1e-30, and for a damage, whose lethal
+    load is 1, below the precision of 1).'''
     diffs = level1_differences(fermenter, scenario)
     bad = [f'{name}: differs by {d:.3g} of its scale ({scale:.3g})' for d, name, scale in diffs
-           if d > LEVEL1_RTOL and scale > 1e-30]
+           if d > LEVEL1_RTOL and scale > (np.finfo(float).eps if '__bio__D' in name else 1e-30)]
     assert not bad, '\n'.join(bad)
 
 

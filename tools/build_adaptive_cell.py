@@ -3538,7 +3538,7 @@ bio_inv = [
      'expr': 'np.allclose(x_unpaid, np.maximum(0.0, 1 - f_ATP_bio*R_reg_upkeep), rtol=1e-9, atol=1e-15) and '
              'np.all(x_unpaid >= 0) and np.allclose(u_upkeep, 1 - x_unpaid, rtol=1e-12, atol=0) and '
              'np.allclose(J_RNA, n_mRNA*L_mRNA*c_nt_recycle*np.log(2)/t_half_mRNA*f_T/N_A*u_upkeep, rtol=1e-12, '
-             'atol=0) and np.allclose(J_lipid, 2*A_mem*surface_factor/area_per_lipid*c_lipid*k_lipid/N_A*u_upkeep, '
+             'atol=0) and np.allclose(J_lipid, 2*A_mem*surface_factor/area_per_lipid*c_lipid*k_lipid*f_T/N_A*u_upkeep, '
              'rtol=1e-12, atol=0) and np.allclose(J_ATP_bio, J_RNA + J_ATP_ribo_in + J_lipid + J_repair + J_growth_used, '
              'rtol=1e-12, atol=0) and '
              + ' and '.join(f'np.allclose(R_rep_{x}, repair_level*r_rep_max*f_T*D_{x}/(K_D + D_{x})*f_ATP_bio*R_reg_repair, '
@@ -3748,10 +3748,10 @@ rib_inv = [
              'np.allclose(J_ATP_ribo, J_ribo + J_ribo_build, rtol=1e-12, atol=1e-30) and '
              'np.allclose(x_ribo, n_ribo/n_ribo_rest, rtol=1e-12, atol=0)'},
     {'description': 'with the upkeep paid and the resting count nothing moves: no loss, no rebuilding, J_ATP_ribo is the '
-                    'resting rRNA upkeep (exact)',
+                    'resting rRNA upkeep at this temperature (exact)',
      'expr': 'np.any(x_unpaid != 0.0) or n_ribo[0] != n_ribo_rest or (np.all(R_ribo_loss == 0.0) and '
              'np.all(R_ribo_build == 0.0) and np.all(x_ribo == 1.0) and np.allclose(J_ATP_ribo, '
-             'n_ribo_rest*L_rRNA*c_nt_recycle*k_ribo/N_A, rtol=1e-12, atol=0))'},
+             'n_ribo_rest*L_rRNA*c_nt_recycle*k_ribo*f_T/N_A, rtol=1e-12, atol=0))'},
 ]
 write_version('cell', 'ribosomes', 'ribosomes', rib_vars, rib_eqs,
               {'required_citations': ['argus2026unpublished'], 'exit_ports': [], 'entrance_ports': [],

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-21T21:45:54Z",
+  "generatedAt": "2026-12-23T21:44:30Z",
   "modules": [
     {
       "id": "breathing_linear/ArgusUNPUBLISHED_v01",
@@ -988,7 +988,7 @@
       "version": "empty_membrane",
       "format": "supermodule",
       "title": "Adaptive cell base: general mechanisms, no transporters",
-      "description": "The base of every AdaptOrDeity cell: the general mechanisms with no transport proteins. A ~2 um disc of membrane (membrane_potential adaptive: capacitor, disc geometry) around a cytosol (energy_metabolism adaptive: bond-graph glycolysis, maintenance ATPase and glycogen), its Na+/K+ (ion_concentrations SN_soma_Argus2026_v01), Ca2+ (Ca_handling adaptive, fixed buffer) and H+ (H_handling adaptive, buffered, pH and E_H) pools, the passive leaks of a lipid membrane (i_leak_Na, i_leak_Ca, i_leak_H), biosynthesis (RNA and lipids, damage and repair, growth towards a daughter), the ribosomes (lost when their upkeep goes unpaid, rebuilt at de novo cost; protein synthesis builds in proportion to them), protein synthesis (protein_expression adaptive), its regulation by falling ATP, G6P, glucose and pH (expression_regulation: every pool's target, growth, and the maintenance: protein synthesis, RNA and lipid upkeep, repair and the maintenance ATPase, each switched on by the game, all off by default) and two protein_pools every cell has: the proteome (ribosomal, nucleoid and other unmodelled proteins) and the glycolytic enzymes (scaling V_gly). Its default values are the fermenter cell's, so a cell type that adds its proteins starts calibrated; alone it has no carriers or pumps, so it runs down (its glucose is spent and its gradients leak away). Cell types extend it: fermenter (generic_adaptive_cell fermenter); later bases add the proteins a class shares (an animal cell: the Na+/K+-ATPase, NCX, ...).",
+      "description": "The base of every AdaptOrDeity cell: the general mechanisms with no transport proteins. A ~2 um disc of membrane (membrane_potential adaptive: capacitor, disc geometry) around a cytosol (energy_metabolism adaptive: bond-graph glycolysis, maintenance ATPase and glycogen), its Na+/K+ (ion_concentrations SN_soma_Argus2026_v01), Ca2+ (Ca_handling adaptive, fixed buffer) and H+ (H_handling adaptive, buffered, pH and E_H) pools, the passive leaks of a lipid membrane (i_leak_Na, i_leak_Ca, i_leak_H), biosynthesis (RNA and lipids, damage and repair, growth towards a daughter), the ribosomes (lost when their upkeep goes unpaid, rebuilt at de novo cost; protein synthesis builds in proportion to them), protein synthesis (protein_expression adaptive), its regulation by falling ATP, G6P, glucose and pH (expression_regulation: every pool's target, growth, and the maintenance: protein synthesis, RNA and lipid upkeep, repair and the maintenance ATPase, each switched on by the game, all off by default) and two protein_pools every cell has: the proteome (ribosomal, nucleoid and other unmodelled proteins) and the glycolytic enzymes (scaling V_gly). Its default values are the fermenter cell's, so a cell type that adds its proteins starts calibrated; every rate follows temperature by one factor, f_T = exp(Ea_rate/R (1/T_ref_rate - 1/T)); alone it has no carriers or pumps, so it runs down (its glucose is spent and its gradients leak away). Cell types extend it: fermenter (generic_adaptive_cell fermenter); later bases add the proteins a class shares (an animal cell: the Na+/K+-ATPase, NCX, ...).",
       "keywords": [
         "adaptive cell",
         "cell model",
@@ -1989,6 +1989,33 @@
         "config": "modules/cell/ion_channels/i_leak_K/versions/Argus2026_v01/i_leak_K_Argus2026_v01_modules_config.json",
         "cellml": "modules/cell/ion_channels/i_leak_K/versions/Argus2026_v01/i_leak_K_Argus2026_v01_modules.cellml",
         "units": "modules/cell/ion_channels/i_leak_K/versions/Argus2026_v01/i_leak_K_Argus2026_v01_units.cellml"
+      }
+    },
+    {
+      "id": "i_leak_Na/adaptive_ArgusUNPUBLISHED_v01",
+      "category": "cell/ion_channels",
+      "module_type": "i_leak_Na",
+      "version": "adaptive_ArgusUNPUBLISHED_v01",
+      "format": "cellml",
+      "title": "Na+ leak following temperature, adaptive cell",
+      "description": "Ohmic passive sodium leak i = g (V - E_Na) of the generic adaptive cell's membrane, its conductance multiplied by the cell's temperature factor. Couples to Na Nernst potential, Na flux, voltage and membrane area.",
+      "keywords": [
+        "sodium leak",
+        "leak current",
+        "temperature",
+        "adaptive cell",
+        "prokaryote"
+      ],
+      "licence": "CC0-1.0",
+      "required_citations": [
+        "argus2026sympathetic",
+        "argus2026unpublished"
+      ],
+      "default_parameterisation": "default",
+      "files": {
+        "config": "modules/cell/ion_channels/i_leak_Na/versions/adaptive_ArgusUNPUBLISHED_v01/i_leak_Na_adaptive_ArgusUNPUBLISHED_v01_modules_config.json",
+        "cellml": "modules/cell/ion_channels/i_leak_Na/versions/adaptive_ArgusUNPUBLISHED_v01/i_leak_Na_adaptive_ArgusUNPUBLISHED_v01_modules.cellml",
+        "units": "modules/cell/ion_channels/i_leak_Na/versions/adaptive_ArgusUNPUBLISHED_v01/i_leak_Na_adaptive_ArgusUNPUBLISHED_v01_units.cellml"
       }
     },
     {

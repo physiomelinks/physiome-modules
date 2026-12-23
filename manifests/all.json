@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T19:37:04Z",
+  "generatedAt": "2026-12-23T21:44:30Z",
   "collections": {
     "modules": [
       {
@@ -381,6 +381,11 @@
         "name": "i_leak_K (Argus2026_v01)",
         "file": "i_leak_K_Argus2026_v01_modules.cellml",
         "path": "modules/cell/ion_channels/i_leak_K/versions/Argus2026_v01/i_leak_K_Argus2026_v01_modules.cellml"
+      },
+      {
+        "name": "i_leak_Na (adaptive_ArgusUNPUBLISHED_v01)",
+        "file": "i_leak_Na_adaptive_ArgusUNPUBLISHED_v01_modules.cellml",
+        "path": "modules/cell/ion_channels/i_leak_Na/versions/adaptive_ArgusUNPUBLISHED_v01/i_leak_Na_adaptive_ArgusUNPUBLISHED_v01_modules.cellml"
       },
       {
         "name": "i_leak_Na (Argus2026_v01)",
@@ -2203,6 +2208,11 @@
         "name": "i_leak_K (Argus2026_v01)",
         "file": "i_leak_K_Argus2026_v01_modules_config.json",
         "path": "modules/cell/ion_channels/i_leak_K/versions/Argus2026_v01/i_leak_K_Argus2026_v01_modules_config.json"
+      },
+      {
+        "name": "i_leak_Na (adaptive_ArgusUNPUBLISHED_v01)",
+        "file": "i_leak_Na_adaptive_ArgusUNPUBLISHED_v01_modules_config.json",
+        "path": "modules/cell/ion_channels/i_leak_Na/versions/adaptive_ArgusUNPUBLISHED_v01/i_leak_Na_adaptive_ArgusUNPUBLISHED_v01_modules_config.json"
       },
       {
         "name": "i_leak_Na (Argus2026_v01)",
@@ -4040,6 +4050,11 @@
         "name": "i_leak_K (Argus2026_v01)",
         "file": "i_leak_K_Argus2026_v01_units.cellml",
         "path": "modules/cell/ion_channels/i_leak_K/versions/Argus2026_v01/i_leak_K_Argus2026_v01_units.cellml"
+      },
+      {
+        "name": "i_leak_Na (adaptive_ArgusUNPUBLISHED_v01)",
+        "file": "i_leak_Na_adaptive_ArgusUNPUBLISHED_v01_units.cellml",
+        "path": "modules/cell/ion_channels/i_leak_Na/versions/adaptive_ArgusUNPUBLISHED_v01/i_leak_Na_adaptive_ArgusUNPUBLISHED_v01_units.cellml"
       },
       {
         "name": "i_leak_Na (Argus2026_v01)",
