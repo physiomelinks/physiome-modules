@@ -8,4 +8,5 @@ notes: 'A polysaccharide hydrolase on the cell surface (a lipid-anchored alpha-a
   polymer the enzyme reaches in mM glucose units: the game computes S from the particle touching or near the cell and releases
   the glucose outside the cell, where the cell''s carriers take it up; the enzyme imports nothing, so the cell''s mass and
   energy balances do not change with it. kcat, K_m_poly and the length are placeholders; n_0 is set so the level-1 cell can
-  feed on a packet (hydrolysis_capacity times its resting glucose need).'
+  feed on a packet (hydrolysis_capacity times its resting glucose need). Its rates follow temperature by the cell''s one factor
+  f_T = exp(Ea_rate/R (1/T_ref_rate - 1/T)), 1 at 20 C (Ea_rate from tijhuis1993thermodynamically).'

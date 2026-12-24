@@ -34,10 +34,6 @@
         <variable name="N_A" public_interface="in" units="per_mol"/>
         <variable name="K_m_ATP_bio" public_interface="in" units="millimolar"/>
         <variable name="ATP_ref" public_interface="in" units="millimolar"/>
-        <variable name="T" public_interface="in" units="kelvin"/>
-        <variable name="T_ref_dmg" public_interface="in" units="kelvin"/>
-        <variable name="dT_Q10" public_interface="in" units="kelvin"/>
-        <variable name="Q10_dmg" public_interface="in" units="dimensionless"/>
         <!-- wear of ribosomes and proteins: fraction of a lethal load per second -->
         <variable name="r_dmg" public_interface="in" units="per_s"/>
         <!-- free cytosolic Ca2+ (internal_Ca port) -->
@@ -96,7 +92,7 @@
         <variable name="M_build_protein" public_interface="out" units="mole"/>
         <!-- ATP the glycogen store would give (glycogen_store port) -->
         <variable name="M_glyc_ATP" public_interface="in" units="mole"/>
-        <!-- ATP asked for the daughter: growth_level J_ref throttle -->
+        <!-- ATP asked for the daughter: growth_level J_ref f_T throttle -->
         <variable name="J_growth" public_interface="out" units="mol_per_s"/>
         <!-- ATP to build a daughter: proteins, RNA, lipids and DNA -->
         <variable name="M_daughter" public_interface="out" units="mole"/>
@@ -157,7 +153,6 @@
         <variable name="n_lipid" public_interface="out" units="dimensionless"/>
         <!-- synthesis slows as ATP runs out: 1 at ATP_ref -->
         <variable name="f_ATP_bio" public_interface="out" units="dimensionless"/>
-        <variable name="f_T_dmg" public_interface="out" units="dimensionless"/>
         <!-- mRNA turnover -->
         <variable name="J_RNA" public_interface="out" units="mol_per_s"/>
         <!-- membrane lipid turnover, scales with membrane area -->
@@ -213,6 +208,14 @@
         <variable name="reg_on_H_repair" public_interface="in" units="dimensionless"/>
         <!-- regulation factor on repair: prod (1 - reg_on + reg_on f) -->
         <variable name="R_reg_repair" public_interface="out" units="dimensionless"/>
+        <variable name="R" public_interface="in" units="J_per_mol_K"/>
+        <variable name="T" public_interface="in" units="kelvin"/>
+        <!-- temperature the rates are stated at (f_T = 1) -->
+        <variable name="T_ref_rate" public_interface="in" units="kelvin"/>
+        <!-- activation energy of every rate of the cell -->
+        <variable name="Ea_rate" public_interface="in" units="J_per_mol"/>
+        <!-- factor on every rate: exp(Ea_rate/R (1/T_ref_rate - 1/T)) -->
+        <variable name="f_T" public_interface="out" units="dimensionless"/>
         <math xmlns="http://www.w3.org/1998/Math/MathML">
             <apply>
                 <eq/>
@@ -373,23 +376,6 @@
             </apply>
             <apply>
                 <eq/>
-                <ci>f_T_dmg</ci>
-                <apply>
-                    <power/>
-                    <ci>Q10_dmg</ci>
-                    <apply>
-                        <divide/>
-                        <apply>
-                            <minus/>
-                            <ci>T</ci>
-                            <ci>T_ref_dmg</ci>
-                        </apply>
-                        <ci>dT_Q10</ci>
-                    </apply>
-                </apply>
-            </apply>
-            <apply>
-                <eq/>
                 <ci>x_unpaid_raw</ci>
                 <apply>
                     <plus/>
@@ -458,18 +444,22 @@
                     <apply>
                         <divide/>
                         <apply>
-                            <divide/>
+                            <times/>
                             <apply>
-                                <times/>
-                                <ci>n_mRNA</ci>
-                                <ci>L_mRNA</ci>
-                                <ci>c_nt_recycle</ci>
+                                <divide/>
                                 <apply>
-                                    <ln/>
-                                    <cn cellml:units="dimensionless">2.0</cn>
+                                    <times/>
+                                    <ci>n_mRNA</ci>
+                                    <ci>L_mRNA</ci>
+                                    <ci>c_nt_recycle</ci>
+                                    <apply>
+                                        <ln/>
+                                        <cn cellml:units="dimensionless">2.0</cn>
+                                    </apply>
                                 </apply>
+                                <ci>t_half_mRNA</ci>
                             </apply>
-                            <ci>t_half_mRNA</ci>
+                            <ci>f_T</ci>
                         </apply>
                         <ci>N_A</ci>
                     </apply>
@@ -488,6 +478,7 @@
                             <ci>n_lipid</ci>
                             <ci>c_lipid</ci>
                             <ci>k_lipid</ci>
+                            <ci>f_T</ci>
                         </apply>
                         <ci>N_A</ci>
                     </apply>
@@ -597,6 +588,7 @@
                 <apply>
                     <times/>
                     <ci>k_lipid_dmg</ci>
+                    <ci>f_T</ci>
                     <ci>x_unpaid</ci>
                 </apply>
             </apply>
@@ -615,6 +607,7 @@
                 <apply>
                     <times/>
                     <ci>k_qc_dmg</ci>
+                    <ci>f_T</ci>
                     <apply>
                         <minus/>
                         <cn cellml:units="dimensionless">1.0</cn>
@@ -629,18 +622,21 @@
                     <plus/>
                     <apply>
                         <times/>
-                        <ci>r_dmg</ci>
-                        <ci>f_T_dmg</ci>
-                    </apply>
-                    <apply>
-                        <times/>
-                        <ci>k_Ca_dmg</ci>
-                        <ci>f_Ca_dmg</ci>
-                    </apply>
-                    <apply>
-                        <times/>
-                        <ci>k_K_dmg</ci>
-                        <ci>f_K_dmg</ci>
+                        <apply>
+                            <plus/>
+                            <ci>r_dmg</ci>
+                            <apply>
+                                <times/>
+                                <ci>k_Ca_dmg</ci>
+                                <ci>f_Ca_dmg</ci>
+                            </apply>
+                            <apply>
+                                <times/>
+                                <ci>k_K_dmg</ci>
+                                <ci>f_K_dmg</ci>
+                            </apply>
+                        </apply>
+                        <ci>f_T</ci>
                     </apply>
                     <ci>R_dmg_qc</ci>
                 </apply>
@@ -651,6 +647,7 @@
                 <apply>
                     <times/>
                     <ci>k_energy_dmg</ci>
+                    <ci>f_T</ci>
                     <ci>f_energy_dmg</ci>
                 </apply>
             </apply>
@@ -674,6 +671,7 @@
                             <times/>
                             <ci>repair_level</ci>
                             <ci>r_rep_max</ci>
+                            <ci>f_T</ci>
                             <ci>D_phys</ci>
                         </apply>
                         <apply>
@@ -697,6 +695,7 @@
                             <times/>
                             <ci>repair_level</ci>
                             <ci>r_rep_max</ci>
+                            <ci>f_T</ci>
                             <ci>D_rad</ci>
                         </apply>
                         <apply>
@@ -720,6 +719,7 @@
                             <times/>
                             <ci>repair_level</ci>
                             <ci>r_rep_max</ci>
+                            <ci>f_T</ci>
                             <ci>D_ribo</ci>
                         </apply>
                         <apply>
@@ -743,6 +743,7 @@
                             <times/>
                             <ci>repair_level</ci>
                             <ci>r_rep_max</ci>
+                            <ci>f_T</ci>
                             <ci>D_energy</ci>
                         </apply>
                         <apply>
@@ -920,6 +921,7 @@
                     <times/>
                     <ci>growth_level</ci>
                     <ci>J_ref</ci>
+                    <ci>f_T</ci>
                     <ci>throttle</ci>
                     <ci>R_reg</ci>
                 </apply>
@@ -1094,6 +1096,34 @@
                     <ci>P_growth</ci>
                 </apply>
                 <ci>J_growth_used</ci>
+            </apply>
+            <apply>
+                <eq/>
+                <ci>f_T</ci>
+                <apply>
+                    <exp/>
+                    <apply>
+                        <times/>
+                        <apply>
+                            <divide/>
+                            <ci>Ea_rate</ci>
+                            <ci>R</ci>
+                        </apply>
+                        <apply>
+                            <minus/>
+                            <apply>
+                                <divide/>
+                                <cn cellml:units="dimensionless">1.0</cn>
+                                <ci>T_ref_rate</ci>
+                            </apply>
+                            <apply>
+                                <divide/>
+                                <cn cellml:units="dimensionless">1.0</cn>
+                                <ci>T</ci>
+                            </apply>
+                        </apply>
+                    </apply>
+                </apply>
             </apply>
         </math>
     </component>

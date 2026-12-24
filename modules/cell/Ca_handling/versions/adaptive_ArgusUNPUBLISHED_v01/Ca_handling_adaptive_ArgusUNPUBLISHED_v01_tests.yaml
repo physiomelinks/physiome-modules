@@ -8,4 +8,5 @@ notes: 'Cytosolic Ca of a cell without an ER (a prokaryote): one free Ca pool wi
 
 
   Ports of the versions of Ca_handling (they differ): adaptive_ArgusUNPUBLISHED_v01 has internal_Ca, Ca_flux and compartment_volume
-  only.'
+  only. Its rates follow temperature by the cell''s one factor f_T = exp(Ea_rate/R (1/T_ref_rate - 1/T)), 1 at 20 C (Ea_rate
+  from tijhuis1993thermodynamically).'

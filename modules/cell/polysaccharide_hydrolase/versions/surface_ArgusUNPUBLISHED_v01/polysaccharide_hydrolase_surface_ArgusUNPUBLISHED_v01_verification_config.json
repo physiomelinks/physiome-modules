@@ -11,27 +11,40 @@
   },
   "outputs": [
     "n_copies",
-    "V_hydrolysis_max"
+    "V_hydrolysis_max",
+    "f_T"
   ],
   "run_parameters": {},
   "invariants": [
     {
       "description": "capacity (exact): V_hydrolysis_max = kcat n_0 m_expr / N_A, proportional to expression",
-      "expr": "np.allclose(V_hydrolysis_max, kcat*n_0*m_expr/N_A, rtol=1e-12, atol=0) and np.allclose(n_copies, n_0*m_expr, rtol=1e-12, atol=0)"
+      "expr": "np.allclose(V_hydrolysis_max, kcat*f_T*n_0*m_expr/N_A, rtol=1e-12, atol=0) and np.allclose(n_copies, n_0*m_expr, rtol=1e-12, atol=0)"
     },
     {
       "description": "the capacity is never negative",
       "expr": "np.all(V_hydrolysis_max >= 0)"
+    },
+    {
+      "description": "every rate follows temperature by f_T = exp(Ea_rate/R (1/T_ref_rate - 1/T)) (exact)",
+      "expr": "np.allclose(f_T, np.exp(Ea_rate/R*(1/T_ref_rate - 1/T)), rtol=1e-12, atol=0)"
     }
   ],
   "bc_sweep": {
     "ranges": {
+      "T": [
+        273.15,
+        313.15
+      ],
+      "T_ref_rate": [
+        283.15,
+        303.15
+      ],
       "m_expr": [
         0.0,
         4.0
       ]
     },
-    "rationale": "expression from none to the game's maximum"
+    "rationale": "temperatures from 0 to 40 C (the default factors of 0.5 and 2 would put the cell at 147 K and 586 K); expression from none to the game's maximum"
   },
   "stability": {
     "supported": [

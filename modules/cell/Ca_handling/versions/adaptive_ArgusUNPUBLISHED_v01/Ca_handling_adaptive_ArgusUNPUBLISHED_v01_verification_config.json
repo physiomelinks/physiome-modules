@@ -13,7 +13,8 @@
     "Cai",
     "B_Cai",
     "CaB_Cai",
-    "Ca_total"
+    "Ca_total",
+    "f_T"
   ],
   "run_parameters": {
     "Cai_init": 0.0002
@@ -27,13 +28,27 @@
       "description": "the buffer reaches equilibrium: k_bind Cai B = k_unbind CaB at the end (relative 1e-6)",
       "expr": "abs(k_bind_Ca*Cai[-1]*B_Cai[-1] - k_unbind_Ca*CaB_Cai[-1]) <= 1e-6*k_unbind_Ca*CaB_Cai[-1]",
       "applies": "run"
+    },
+    {
+      "description": "every rate follows temperature by f_T = exp(Ea_rate/R (1/T_ref_rate - 1/T)) (exact)",
+      "expr": "np.allclose(f_T, np.exp(Ea_rate/R*(1/T_ref_rate - 1/T)), rtol=1e-12, atol=0)"
     }
   ],
   "bc_sweep": {
     "constraints": [
       "B_Ca_init <= B_Ca_total"
     ],
-    "rationale": "the free buffer cannot exceed the total buffer"
+    "rationale": "temperatures from 0 to 40 C (the default factors of 0.5 and 2 would put the cell at 147 K and 586 K); the free buffer cannot exceed the total buffer",
+    "ranges": {
+      "T": [
+        273.15,
+        313.15
+      ],
+      "T_ref_rate": [
+        283.15,
+        303.15
+      ]
+    }
   },
   "timestep": {
     "scheme": "rk4",

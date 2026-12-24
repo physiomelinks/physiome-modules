@@ -11,7 +11,7 @@ notes: 'The rest of a cell''s energy budget besides pumps and protein turnover. 
   synthesis to the paid share within minutes, repeating the protein synthesis switch. Damage D (1 = lethal) is the sum of
   three types, each repaired by its own machinery at repair_level r_rep_max D_x/(K_D + D_x) and costing C_repair per unit:
   physical damage to the envelope (D_phys, at r_dmg_phys from attacks plus the unrenewed lipids), radiation damage to DNA
-  (D_rad, k_rad_dmg per gray of dose_rate) and ribosome and protein damage (D_ribo: wear at r_dmg, Q10 2, plus k_Ca_dmg Cai^n/(K_Ca_dmg^n
+  (D_rad, k_rad_dmg per gray of dose_rate) and ribosome and protein damage (D_ribo: wear at r_dmg, plus k_Ca_dmg Cai^n/(K_Ca_dmg^n
   + Cai^n) as Ca2+ overload displaces Mg2+ from the ribosomes: about 170 Mg2+ hold each ribosome together, with 1-2 mM free
   in the cytosol; plus k_K_dmg (1 - Ki/K_K_dmg)^2 once K+, which ribosomes need to translate, falls below K_K_dmg, plus k_qc_dmg
   (1 - R_reg_maint) while the maintenance ATPase is cut: its unitemised work includes the chaperones, proteases and stalled-ribosome
@@ -31,4 +31,5 @@ notes: 'The rest of a cell''s energy budget besides pumps and protein turnover. 
   repair by R_reg_repair, so a famine-adapted cell can cut them, as the stringent response cuts rRNA and phospholipid synthesis
   (Potrykus & Cashel 2008). Each cut costs something: cutting repair lets damage accumulate, cutting the upkeep damages the
   envelope and loses ribosomes that are rebuilt slowly and at de novo cost once it is paid again, and cutting the maintenance
-  ATPase damages ribosomes and proteins. At rest (f = 1) none of these terms moves.'
+  ATPase damages ribosomes and proteins. At rest (f = 1) none of these terms moves. Its rates follow temperature by the cell''s
+  one factor f_T = exp(Ea_rate/R (1/T_ref_rate - 1/T)), 1 at 20 C (Ea_rate from tijhuis1993thermodynamically).'

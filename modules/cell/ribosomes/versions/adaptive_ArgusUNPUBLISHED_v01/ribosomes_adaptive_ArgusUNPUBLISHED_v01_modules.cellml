@@ -42,6 +42,14 @@
         <variable name="J_ribo_build" public_interface="out" units="mol_per_s"/>
         <!-- all ATP the ribosomes use, paid through biosynthesis (ribosome_upkeep port) -->
         <variable name="J_ATP_ribo" public_interface="out" units="mol_per_s"/>
+        <variable name="R" public_interface="in" units="J_per_mol_K"/>
+        <variable name="T" public_interface="in" units="kelvin"/>
+        <!-- temperature the rates are stated at (f_T = 1) -->
+        <variable name="T_ref_rate" public_interface="in" units="kelvin"/>
+        <!-- activation energy of every rate of the cell -->
+        <variable name="Ea_rate" public_interface="in" units="J_per_mol"/>
+        <!-- factor on every rate: exp(Ea_rate/R (1/T_ref_rate - 1/T)) -->
+        <variable name="f_T" public_interface="out" units="dimensionless"/>
         <math xmlns="http://www.w3.org/1998/Math/MathML">
             <apply>
                 <eq/>
@@ -67,6 +75,7 @@
                 <apply>
                     <times/>
                     <ci>k_ribo</ci>
+                    <ci>f_T</ci>
                     <ci>n_ribo</ci>
                     <ci>x_unpaid</ci>
                 </apply>
@@ -81,6 +90,7 @@
                         <apply>
                             <times/>
                             <ci>k_ribo_build</ci>
+                            <ci>f_T</ci>
                             <apply>
                                 <plus/>
                                 <apply>
@@ -137,6 +147,7 @@
                             <ci>L_rRNA</ci>
                             <ci>c_nt_recycle</ci>
                             <ci>k_ribo</ci>
+                            <ci>f_T</ci>
                         </apply>
                         <ci>N_A</ci>
                     </apply>
@@ -178,6 +189,34 @@
                     <minus/>
                     <ci>R_ribo_build</ci>
                     <ci>R_ribo_loss</ci>
+                </apply>
+            </apply>
+            <apply>
+                <eq/>
+                <ci>f_T</ci>
+                <apply>
+                    <exp/>
+                    <apply>
+                        <times/>
+                        <apply>
+                            <divide/>
+                            <ci>Ea_rate</ci>
+                            <ci>R</ci>
+                        </apply>
+                        <apply>
+                            <minus/>
+                            <apply>
+                                <divide/>
+                                <cn cellml:units="dimensionless">1.0</cn>
+                                <ci>T_ref_rate</ci>
+                            </apply>
+                            <apply>
+                                <divide/>
+                                <cn cellml:units="dimensionless">1.0</cn>
+                                <ci>T</ci>
+                            </apply>
+                        </apply>
+                    </apply>
                 </apply>
             </apply>
         </math>

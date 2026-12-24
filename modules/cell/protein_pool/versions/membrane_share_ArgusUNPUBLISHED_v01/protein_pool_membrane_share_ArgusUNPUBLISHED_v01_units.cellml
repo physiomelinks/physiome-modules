@@ -10,6 +10,11 @@
         <unit exponent="2" prefix="micro" units="metre"/>
         <unit exponent="-2" prefix="nano" units="metre"/>
     </units>
+    <units name="J_per_mol_K">
+        <unit units="joule"/>
+        <unit exponent="-1" units="mole"/>
+        <unit exponent="-1" units="kelvin"/>
+    </units>
     <units name="per_s">
         <unit exponent="-1" units="second"/>
     </units>
@@ -23,5 +28,9 @@
     <units name="mol_per_s">
         <unit units="mole"/>
         <unit exponent="-1" units="second"/>
+    </units>
+    <units name="J_per_mol">
+        <unit units="joule"/>
+        <unit exponent="-1" units="mole"/>
     </units>
 </model>

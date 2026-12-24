@@ -30,6 +30,7 @@ Module versions (equations as infix text, tools/cellml_writer.py):
   cell/ion_channels/i_KH/KefC_ArgusUNPUBLISHED_v01       KefC K+/H+ exchanger (electroneutral)
   cell/ion_channels/i_leak_K/adaptive_ArgusUNPUBLISHED_v01  i_leak_K Argus2026_v01 times expression (the Trk channel)
   cell/ion_channels/i_NaCa/adaptive_ArgusUNPUBLISHED_v01    i_NaCa Argus2026_v01 times expression
+  cell/ion_channels/i_leak_Na/adaptive_ArgusUNPUBLISHED_v01  i_leak_Na Argus2026_v01 following temperature
   cell/ion_channels/i_NaK/ATP_ArgusUNPUBLISHED_v01       the Argus2026_v01 pump plus ATP use (eukaryotic; not in the
                                                          fermenter, kept for later bases)
   transport/cell_membrane_face/adaptive_ArgusUNPUBLISHED_v01  Glf glucose facilitator and lactate-/H+ symporter
@@ -39,7 +40,12 @@ Module versions (equations as infix text, tools/cellml_writer.py):
   transport/glucose_carrier/H_symport_ArgusUNPUBLISHED_v01  glucose/H+ symport (GalP-type MFS carrier, 1 H+)
 
 and reuses, unchanged, the sympathetic-neuron maths for the Na/K concentrations (ion_concentrations
-SN_soma_Argus2026_v01) and the Na leak (i_leak_Na Argus2026_v01), through the supermodules' parameters.
+SN_soma_Argus2026_v01), through the supermodules' parameters.
+
+Temperature: every rate (enzymes, pumps, carriers, passive leaks, protein, RNA, lipid and ribosome turnover, growth,
+damage and repair) is multiplied by one factor f_T = exp(Ea_rate/R (1/T_ref_rate - 1/T)), 1 at 20 C, which each module
+computes from the shared globals T, R, T_ref_rate and Ea_rate (follow_temperature). Equations only write f_T. Not
+scaled: the flagellar motor (driven by torque) and what the game sets (attacks, radiation).
 
 Calibration (all at T = 20 C, the temperature Lynch & Marinov normalise to): the fermenter's default instance is an
 exact steady state at V = -105 mV and pH 7.6 with the target concentrations. Total ATP turnover equals Lynch & Marinov's
@@ -52,13 +58,14 @@ import csv
 import json
 import math
 import os
+import re
 import sys
 
 import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from module_writer import (BIB, REPO, kept_record_keys, parameter_rows, parameters_json, register_bib,  # noqa: E402
-                           supermodule_layout)
+from module_writer import (BIB, REPO, UNITS, kept_record_keys, kept_search_metadata, parameter_rows, parameters_json,  # noqa: E402
+                           register_bib, supermodule_layout, units_model)
 from module_writer import write_version as _write_version  # noqa: E402
 from matrix_references import MATRIX_BIB  # noqa: E402
 from energy_metabolism_references import ENERGY_BIB  # noqa: E402
@@ -67,10 +74,54 @@ from physiome_modules_testing.phlynx import NO_SUPERMODULE_SUPPORT  # a supermod
 
 def write_version(category, module_type, component, variables, equations, config_extra, params, verification, tests,
                   bib_keys, version, extra_instances=None):
+    if any(re.search(r'\bf_T\b', rhs) for _, rhs in equations):
+        variables, equations, config_extra, params, verification, tests, bib_keys = follow_temperature(
+            variables, equations, config_extra, params, verification, tests, bib_keys)
     params = sourced_rows(f'{module_type}/{version}', params)
     extra = {k: sourced_rows(f'{module_type}/{version}:{k}', v) for k, v in (extra_instances or {}).items()}
     return _write_version(category, module_type, component, variables, equations, config_extra, params, verification,
                           tests, bib_keys, version, extra or None)
+
+
+TEMPERATURE_SWEEP = {
+    'ranges': {'T': [273.15, 313.15], 'T_ref_rate': [283.15, 303.15]},
+    'rationale': 'temperatures from 0 to 40 C (the default factors of 0.5 and 2 would put the cell at 147 K and 586 K)',
+}
+
+
+RATE_FACTOR = 'exp(Ea_rate / R * (1.0 / T_ref_rate - 1.0 / T))'
+RATE_NOTE = ('Its rates follow temperature by the cell\'s one factor f_T = exp(Ea_rate/R (1/T_ref_rate - 1/T)), 1 at 20 C '
+             '(Ea_rate from tijhuis1993thermodynamically).')
+
+
+def follow_temperature(variables, equations, config_extra, params, verification, tests, bib_keys):
+    """Gives a module whose equations use f_T the factor every rate of the cell follows temperature by, computed in the
+    module from the shared globals T, R, T_ref_rate and Ea_rate, so no port has to carry it."""
+    have = {v[0] for v in variables}
+    new = [v for v in (('R', 'J_per_mol_K', 'in', None, None), ('T', 'kelvin', 'in', None, None),
+                       ('T_ref_rate', 'kelvin', 'in', None, 'temperature the rates are stated at (f_T = 1)'),
+                       ('Ea_rate', 'J_per_mol', 'in', None, 'activation energy of every rate of the cell'),
+                       ('f_T', 'dimensionless', 'out', None, 'factor on every rate: exp(Ea_rate/R (1/T_ref_rate - 1/T))'))
+           if v[0] not in have]
+    names = [v[0] for v in new]
+    rows = {'R': ('R', R, 'definitional; gas constant, as the library\'s SN modules', True),
+            'T': ('T', T, 'operating point: 20 C', False), 'T_ref_rate': ('T_ref_rate', T_REF_RATE, '', False),
+            'Ea_rate': ('Ea_rate', EA_RATE, '', False)}
+    config_extra = {**config_extra, 'roles': {**config_extra['roles'], **{n: 'global_constant' for n in names if n != 'f_T'},
+                                              'f_T': 'variable'}}
+    sweep = verification.get('bc_sweep', {})
+    verification = {
+        **verification, 'outputs': verification['outputs'] + ['f_T'] * ('f_T' not in verification['outputs']),
+        'invariants': verification['invariants'] + [
+            {'description': 'every rate follows temperature by f_T = exp(Ea_rate/R (1/T_ref_rate - 1/T)) (exact)',
+             'expr': 'np.allclose(f_T, np.exp(Ea_rate/R*(1/T_ref_rate - 1/T)), rtol=1e-12, atol=0)'}],
+        'bc_sweep': {**sweep, 'ranges': {**TEMPERATURE_SWEEP['ranges'], **sweep.get('ranges', {})},
+                     'rationale': '; '.join(x['rationale'] for x in (TEMPERATURE_SWEEP, sweep) if 'rationale' in x)}}
+    return (variables + new, equations + [('f_T', RATE_FACTOR)] * ('f_T' in names), config_extra,
+            params + [rows[n] for n in names if n in rows], verification,
+            {**tests, 'notes': f'{tests["notes"].rstrip()} {RATE_NOTE}'},
+            bib_keys + ['tijhuis1993thermodynamically'])
+
 
 V_NEW = 'adaptive_ArgusUNPUBLISHED_v01'   # modules of the generic adaptive cell
 PH = 'unreferenced_placeholder'
@@ -140,6 +191,7 @@ def sourced_rows(where, rows):
 R, F, NA = par('R'), par('F'), par('N_A')
 E_CHARGE_NC = par('e_charge')
 T = par('T')
+EA_RATE, T_REF_RATE = par('Ea_rate'), par('T_ref_rate')   # every rate follows temperature by one factor (f_T)
 R_CELL, H_CELL = par('R_cell'), par('h_cell')
 A_MEM = 2 * math.pi * R_CELL * H_CELL          # um2: in-plane membrane only (top and bottom are insulated in the game)
 VOL = math.pi * R_CELL ** 2 * H_CELL * 1e-18   # m3
@@ -236,7 +288,6 @@ assert ncx_factor < 0, 'the exchanger must run forward (Ca out) at the resting p
 RHO_NCX = I_NCX / ncx_factor / (A_MEM * NCX['r_NaCa'] * E_CHARGE_NC)
 
 # ---- metabolism (rates in mM/s = mol/m3/s)
-Q10, T_REF, DT_Q10 = par('Q10'), T, par('dT_Q10')
 V_GLY_SS = R_TOT / (2 * VOL)                # glycolysis makes all the ATP
 V_HYD_SS = None                              # set below, after the protein costs
 GLY = {k: par(k) for k in ('K_glc', 'K_ADP_gly', 'K_Pi_gly', 'K_lac', 'K_ATP_gly', 'K_ATP_hk')}
@@ -310,7 +361,7 @@ R_PROT = sum(n * L for _, L, n, _ in PROTEINS.values()) * C_MAINT * K_DEG / NA  
 VOL_UM3 = VOL * 1e18
 A_SURFACE = 2 * math.pi * R_CELL ** 2 + 2 * math.pi * R_CELL * H_CELL     # um2: the whole surface (lipids cover it all)
 BIO = {k: par(k) for k in ('L_mRNA', 't_half_mRNA', 'L_rRNA', 'k_ribo', 'c_nt_recycle', 'c_nt_denovo', 'area_per_lipid',
-                            'c_lipid', 'k_lipid', 'genome_nt', 'K_D', 'repair_cost_fraction', 'Q10_dmg', 'k_rad_dmg',
+                            'c_lipid', 'k_lipid', 'genome_nt', 'K_D', 'repair_cost_fraction', 'k_rad_dmg',
                             'K_Ca_dmg', 'n_Ca_dmg')}
 BIO['k_Ca_dmg'] = der(1.0 / par('Ca_overload_lethal_time'), '1 / Ca_overload_lethal_time', 'Ca_overload_lethal_time')
 BIO['k_K_dmg'] = der(1.0 / par('K_loss_lethal_time'), '1 / K_loss_lethal_time', 'K_loss_lethal_time')
@@ -437,6 +488,14 @@ print(f'H+-ATPase thermodynamics: ATP affinity {A_HYD / 1e3:.2f} kJ/mol vs H+ wo
 register_bib(MATRIX_BIB)
 register_bib(ENERGY_BIB)
 register_bib({
+    'tijhuis1993thermodynamically': dict(type='article',
+                                         author='Tijhuis, L. and Van Loosdrecht, M. C. M. and Heijnen, J. J.',
+                                         title='A thermodynamically based correlation for maintenance Gibbs energy '
+                                               'requirements in aerobic and anaerobic chemotrophic growth',
+                                         journal='Biotechnology and Bioengineering', year='1993', volume='42',
+                                         number='4', pages='509--519', doi='10.1002/bit.260420415',
+                                         note='The maintenance Gibbs energy requirement follows temperature with one '
+                                              'activation energy, 69 kJ/mol'),
     # regulated proteolysis: its ATP cost and speed
     'kenniston2003linkage': dict(type='article',
                                  author='Kenniston, Jon A. and Baker, Tania A. and Fernandez, Julio M. and Sauer, Robert T.',
@@ -754,12 +813,6 @@ register_bib({
 
 
 
-TEMPERATURE_SWEEP = {
-    'ranges': {'T': [273.15, 313.15], 'T_ref': [283.15, 303.15]},
-    'rationale': 'temperatures from 0 to 40 C (the default factors of 0.5 and 2 would put the cell at 147 K and 586 K, '
-                 'where Q10 = 2 changes every rate by 2^15 to 2^29 and nothing physical remains to check)',
-}
-
 # Regulation of a target by falling metabolites (cell/expression_regulation sends f_s, 0-1, on regulation_signals and
 # the other regulation ports): a target is multiplied by R_reg = prod_s (1 - reg_on_s + reg_on_s f_s), so a switch
 # reg_on_s = 1 makes species s lower it, and with every switch at 0 (the default) R_reg = 1 exactly. f_s is exactly 1 at
@@ -846,7 +899,6 @@ cyto_vars += [(f'j_{s}_ext', 'mol_per_s', 'in', None, 'summed ATP-consuming tran
 cyto_vars += [
     ('V_c', 'm3', 'in', None, 'volume (compartment_volume port)'),
     ('T', 'kelvin', 'in', None, None), ('R', 'J_per_mol_K', 'in', None, None),
-    ('T_ref', 'kelvin', 'in', None, None), ('dT_Q10', 'kelvin', 'in', None, None), ('Q10', 'dimensionless', 'in', None, None),
     ('c_std', 'millimolar', 'in', None, None),
     ('dG0_ferm', 'J_per_mol', 'in', None, 'standard Gibbs energies (glucose -> 2 lactate; ATP hydrolysis)'),
     ('dG0_hyd', 'J_per_mol', 'in', None, None),
@@ -865,7 +917,6 @@ cyto_vars += [
     ('V_hyd', 'millimolar_per_s', 'in', None, None), ('K_ATP_hyd', 'millimolar', 'in', None, None),
     ('K_ADP_hyd', 'millimolar', 'in', None, None), ('K_Pi_hyd', 'millimolar', 'in', None, None),
     ('h_lac_gly', 'J_per_mol', 'in', None, 'enthalpies released (positive = heat out)'), ('h_ATP', 'J_per_mol', 'in', None, None),
-    ('f_T', 'dimensionless', 'out', None, None),
     ('K_eq_hk', 'dimensionless', 'out', None, None), ('K_eq_lg', 'dimensionless', 'out', None, None),
     ('K_eq_hyd', 'dimensionless', 'out', None, None),
     ('Gamma_hk', 'dimensionless', 'out', None, 'mass-action ratios'), ('Gamma_lg', 'dimensionless', 'out', None, None),
@@ -928,7 +979,6 @@ cyto_vars += [
 ] + reg_vars('the maintenance ATPase', 'maintenance_regulation')
 cyto_eqs = [
     ('R_reg', REG_EXPR),
-    ('f_T', 'Q10 ** ((T - T_ref) / dT_Q10)'),
     ('K_eq_hk', 'exp(-dG0_hk / (R * T))'),
     ('K_eq_lg', 'exp(-(dG0_ferm - 2.0 * dG0_hyd - dG0_hk) / (R * T))'),
     ('K_eq_hyd', 'exp(-dG0_hyd / (R * T))'),
@@ -1075,9 +1125,6 @@ cyto_params = [
     ('V_c', VOL, 'geometry: disc of radius 1 um, 2 um deep (the starting cell)', False),
     ('T', T, 'operating point: 20 C, the temperature Lynch & Marinov normalise maintenance costs to', False),
     ('R', R, 'definitional; gas constant, as the library\'s SN modules', True),
-    ('T_ref', T_REF, 'reference temperature of the rate capacities (20 C)', False),
-    ('dT_Q10', DT_Q10, 'definition of Q10 (rate ratio per 10 K)', True),
-    ('Q10', Q10, f'{PH}; metabolic Q10 is typically 2-3; 2 chosen pending a source', False),
     ('c_std', C_STD, 'definitional; standard concentration 1 M for the thermodynamic factors', True),
     ('dG0_ferm', DG0_FERM, f'{PH}; textbook standard Gibbs energy of glucose -> 2 lactate (-196 kJ/mol; BioNumbers BNID '
                            '106539 lists -183.6)', False),
@@ -1244,8 +1291,8 @@ cyto_verif = {
                        ['membrane_face/A_mem', 'um2', A_MEM, 'harness: in-plane membrane of the 2 um cell']],
     },
     'invariants': cyto_invariants,
-    'bc_sweep': {'ranges': {**TEMPERATURE_SWEEP['ranges'], 'dG0_ferm': [-230000.0, -160000.0], 'mx_alloc': [0.0, 1.0]},
-                 'rationale': TEMPERATURE_SWEEP['rationale'] + '; the standard Gibbs energy of glucose to lactate within '
+    'bc_sweep': {'ranges': {'dG0_ferm': [-230000.0, -160000.0], 'mx_alloc': [0.0, 1.0]},
+                 'rationale': 'the standard Gibbs energy of glucose to lactate within '
                               'about 20% of the textbook -196 kJ/mol (BioNumbers -183.6): at half of it the lower '
                               'glycolysis would come near equilibrium, which no fermenter\'s chemistry allows; mx_alloc '
                               'over its whole range (0-1)'},
@@ -1337,8 +1384,8 @@ ca_vars = [
 ]
 ca_eqs = [
     ('CaB_Cai', 'B_Ca_total - B_Cai'),
-    ('d/dt B_Cai', 'k_unbind_Ca * CaB_Cai - k_bind_Ca * Cai * B_Cai'),
-    ('d/dt Cai', 'j_Ca_in / Vol + k_unbind_Ca * CaB_Cai - k_bind_Ca * Cai * B_Cai'),
+    ('d/dt B_Cai', 'f_T * (k_unbind_Ca * CaB_Cai - k_bind_Ca * Cai * B_Cai)'),
+    ('d/dt Cai', 'j_Ca_in / Vol + f_T * (k_unbind_Ca * CaB_Cai - k_bind_Ca * Cai * B_Cai)'),
     ('Ca_total', 'Cai + CaB_Cai'),
 ]
 write_version('cell', 'Ca_handling', 'Ca_fermenter', ca_vars, ca_eqs,
@@ -1398,7 +1445,7 @@ lca_vars = [
     ('i_leak_Ca', 'nanoA', 'out', None, None), ('j_leak_Ca', 'mol_per_s', 'out', None, 'Ca into the cell'),
 ]
 lca_eqs = [
-    ('g_leak_Ca', 'A_mem * rho_leak_Ca * gamma_leak_Ca * u(1e-6, microS_per_picoS)'),
+    ('g_leak_Ca', 'A_mem * rho_leak_Ca * gamma_leak_Ca * f_T * u(1e-6, microS_per_picoS)'),
     ('E_Ca', 'R * T / (2.0 * F) * ln(Cao / Cai) * u(1000.0, milliV_per_V)'),
     ('i_leak_Ca', 'g_leak_Ca * (V - E_Ca)'),
     ('j_leak_Ca', '-i_leak_Ca / (2.0 * F) * u(1e-9, A_per_nanoA)'),
@@ -1573,9 +1620,9 @@ mf_vars = [
     ('m_LacT', 'dimensionless', 'in', None, 'lactate carrier expression (second protein_expression port)'),
 ]
 mf_eqs = [
-    ('J_glc', 'jmax_glc * m_Glf * A_mem * (C_glc_e / (K_glc_t + C_glc_e) - C_glc / (K_glc_t + C_glc))'),
+    ('J_glc', 'jmax_glc * m_Glf * f_T * A_mem * (C_glc_e / (K_glc_t + C_glc_e) - C_glc / (K_glc_t + C_glc))'),
     ('X_lac_e', 'C_lac_e * H_e / H_ref'), ('X_lac_i', 'C_lac * H_i / H_ref'),
-    ('J_lac', 'jmax_lac * m_LacT * A_mem * (X_lac_e / (K_lac_t + X_lac_e) - X_lac_i / (K_lac_t + X_lac_i))'),
+    ('J_lac', 'jmax_lac * m_LacT * f_T * A_mem * (X_lac_e / (K_lac_t + X_lac_e) - X_lac_i / (K_lac_t + X_lac_i))'),
     ('J_H_lac', 'J_lac'),
     ('J_glc_e', '-J_glc'), ('J_lac_e', '-J_lac'), ('J_glc_c', 'J_glc'), ('J_lac_c', 'J_lac'),
     ('J_ATP_c', 'u(0.0, mol_per_s)'), ('J_ADP_c', 'u(0.0, mol_per_s)'), ('J_Pi_c', 'u(0.0, mol_per_s)'),
@@ -1626,7 +1673,7 @@ write_version('transport', 'cell_membrane_face', 'cell_membrane_face_fermenter',
                            'X_lac_i'], 'run_parameters': {},
                'invariants': [{'description': 'symmetric carriers; mass conserved across the membrane; ATP, ADP and Pi do '
                                               'not cross (exact)',
-                               'expr': 'np.allclose(J_glc, jmax_glc*m_Glf*A_mem*(C_glc_e/(K_glc_t + C_glc_e) - C_glc/(K_glc_t + '
+                               'expr': 'np.allclose(J_glc, jmax_glc*m_Glf*f_T*A_mem*(C_glc_e/(K_glc_t + C_glc_e) - C_glc/(K_glc_t + '
                                        'C_glc)), rtol=1e-12, atol=0) and np.array_equal(J_glc_e, -J_glc_c) and '
                                        'np.array_equal(J_lac_e, -J_lac_c) and np.all(J_ATP_c == 0) and np.array_equal(J_H_lac, J_lac)'},
                               {'description': 'second law: each carrier runs down its gradient, J ln(C_out/C_in) >= 0',
@@ -1736,7 +1783,7 @@ lh_vars = [
     ('j_leak_H', 'mol_per_s', 'out', None, 'H+ into the cell'),
 ]
 write_version('cell/ion_channels', 'i_leak_H', 'i_leak_H', lh_vars,
-              [('g_leak_H', 'A_mem * g_spec_leak_H'), ('i_leak_H', 'g_leak_H * (V - E_H)'),
+              [('g_leak_H', 'A_mem * g_spec_leak_H * f_T'), ('i_leak_H', 'g_leak_H * (V - E_H)'),
                ('j_leak_H', '-i_leak_H / F * u(1e-9, A_per_nanoA)')],
               {'required_citations': ['argus2026unpublished'], 'entrance_ports': [], 'exit_ports': [],
                'general_ports': [{'port_type': 'membrane_voltage', 'variables': ['V']},
@@ -1790,7 +1837,7 @@ ha_vars = [
     ('j_Pi_H', 'mol_per_s', 'out', None, None),
 ]
 ha_eqs = [
-    ('k_H_ATPase', 'A_mem * rho_H_ATPase * m_expr * r_H_ATPase * n_H * u(1.602176634e-10, nanoC)'),
+    ('k_H_ATPase', 'A_mem * rho_H_ATPase * m_expr * r_H_ATPase * f_T * n_H * u(1.602176634e-10, nanoC)'),
     ('A_ATP', '-dG0_hyd - R * T * ln(abs((ADP / c_std) * (Pi / c_std) / (ATP / c_std)) + 1e-300)'),
     ('W_H', 'n_H * F * (E_H - V) * u(1e-3, V_per_milliV)'),
     ('f_thermo', '1.0 - exp(-(A_ATP - W_H) / (R * T))'),
@@ -1864,7 +1911,7 @@ def exchanger(module_type, component, version, desc_vars, drive, drive_desc, j_v
         ('F', 'C_per_mol', 'in', None, None),
         ('drive', 'milliV', 'out', None, drive_desc),
         ('r_cycle', 'mol_per_s', 'out', None, 'exchange cycles per second (forward positive)')] + j_vars
-    eqs = [('drive', drive), ('r_cycle', 'A_mem * g_spec * m_expr * drive / F * u(1e-9, A_per_nanoA)')] + current
+    eqs = [('drive', drive), ('r_cycle', 'A_mem * g_spec * m_expr * f_T * drive / F * u(1e-9, A_per_nanoA)')] + current
     roles = {v[0]: 'boundary_condition' for v in desc_vars}
     roles.update({'A_mem': 'boundary_condition', 'm_expr': 'boundary_condition', 'g_spec': 'constant',
                   'F': 'global_constant', 'drive': 'variable',
@@ -2145,7 +2192,7 @@ gca_eqs = [
     ('ATP_eq', 'ADP * Pi / c_std * exp(dG0_hyd / (R * T))'),
     ('A_ATP', '-dG0_hyd - R * T * ln(abs((ADP / c_std) * (Pi / c_std) / (ATP / c_std)) + 1e-300)'),
     # glc_e + n_P ATP <=> glc_i + n_P (ADP + Pi): saturating in glucose outside and in ATP, zero at equilibrium
-    ('J_glc', 'jmax_glc * m_expr * A_mem * (C_glc_e * (ATP / K_m_ATP) ** n_P - C_glc * (ATP_eq / K_m_ATP) ** n_P) '
+    ('J_glc', 'jmax_glc * m_expr * f_T * A_mem * (C_glc_e * (ATP / K_m_ATP) ** n_P - C_glc * (ATP_eq / K_m_ATP) ** n_P) '
               '/ ((K_glc_t + C_glc_e) * (1.0 + ATP / K_m_ATP) ** n_P)'),
     ('A_glc', f'{A_GLC_EXPR} + n_P * A_ATP'),
     ('J_ATP_cost', 'n_P * J_glc'), ('j_ATP', '-J_ATP_cost'), ('j_ADP', 'J_ATP_cost'), ('j_Pi', 'J_ATP_cost'),
@@ -2176,7 +2223,7 @@ write_version('transport', GC, 'glucose_carrier_ATP', gca_vars, gca_eqs,
                'invariants': [
                    {'description': 'rate law (relative 1e-9): J = jmax m A_mem (C_e a^n - C_i a_eq^n)/((K + C_e)(1 + '
                                    'a)^n), a = ATP/K_m_ATP, a_eq = ATP_eq/K_m_ATP, ATP_eq = ADP Pi/(c_std K_eq_hyd)',
-                    'expr': 'np.allclose(J_glc, jmax_glc*m_expr*A_mem*(C_glc_e*(ATP/K_m_ATP)**n_P - C_glc*(ADP*Pi/c_std*'
+                    'expr': 'np.allclose(J_glc, jmax_glc*m_expr*f_T*A_mem*(C_glc_e*(ATP/K_m_ATP)**n_P - C_glc*(ADP*Pi/c_std*'
                             'np.exp(dG0_hyd/(R*T))/K_m_ATP)**n_P)/((K_glc_t + C_glc_e)*(1 + ATP/K_m_ATP)**n_P), '
                             'rtol=1e-9, atol=1e-12*abs(jmax_glc*A_mem*max(m_expr, 1e-30)))'},
                    {'description': 'stoichiometry (exact): n_P ATP -> ADP + Pi per glucose; glucose is conserved across '
@@ -2238,7 +2285,7 @@ gcp_eqs = [
     # the PEP comes from the lower glycolysis, which needs ADP and Pi: the PTS slows with it as ATP builds up
     ('f_PEP', 'ADP / (K_ADP_PEP + ADP) * Pi / (K_Pi_PEP + Pi)'),
     # glc_e + ATP <=> G6P_i + ADP: Michaelis-Menten in glucose outside, saturating in ATP, zero at equilibrium
-    ('J_glc', 'jmax_glc * m_expr * A_mem * f_PEP * (C_glc_e * ATP - C_G6P * ADP / K_eq) / ((K_m_ATP + ATP) '
+    ('J_glc', 'jmax_glc * m_expr * f_T * A_mem * f_PEP * (C_glc_e * ATP - C_G6P * ADP / K_eq) / ((K_m_ATP + ATP) '
               '* (K_glc_t + C_glc_e))'),
     ('A_glc', 'R * T * (ln(K_eq) - ln(abs(Gamma) + 1e-300))'),
     ('J_glc_e', '-J_glc'), ('J_lac_e', 'u(0.0, mol_per_s)'), ('J_G6P', 'J_glc'),
@@ -2280,7 +2327,7 @@ write_version('transport', GC, 'glucose_carrier_PTS', gcp_vars, gcp_eqs,
                    {'description': 'rate law (relative 1e-9): J = jmax m A_mem f_PEP (C_e ATP - G6P ADP/K_eq)/((K_m_ATP '
                                    '+ ATP)(K + C_e)), f_PEP = ADP/(K_ADP_PEP + ADP) Pi/(K_Pi_PEP + Pi), K_eq = '
                                    'exp(-dG0_hk/RT)',
-                    'expr': 'np.allclose(J_glc, jmax_glc*m_expr*A_mem*ADP/(K_ADP_PEP + ADP)*Pi/(K_Pi_PEP + Pi)*(C_glc_e*ATP '
+                    'expr': 'np.allclose(J_glc, jmax_glc*m_expr*f_T*A_mem*ADP/(K_ADP_PEP + ADP)*Pi/(K_Pi_PEP + Pi)*(C_glc_e*ATP '
                             '- C_G6P*ADP*np.exp(dG0_hk/(R*T)))/((K_m_ATP + ATP)*(K_glc_t + C_glc_e)), rtol=1e-9, '
                             'atol=1e-12*abs(jmax_glc*A_mem*max(m_expr, 1e-30)))'},
                    {'description': 'stoichiometry (exact): glucose leaves the medium and arrives as G6P, one ATP '
@@ -2337,7 +2384,7 @@ gch_vars = face_side_vars + [
 gch_eqs = [
     ('W_H', 'n_H * F * (E_H - V) * u(1e-3, V_per_milliV)'),
     # glc_e + n_H H_e <=> glc_i + n_H H_i: Michaelis-Menten in glucose outside, zero at equilibrium
-    ('J_glc', 'jmax_glc * m_expr * A_mem * (C_glc_e - C_glc * exp(-W_H / (R * T))) / (K_glc_t + C_glc_e)'),
+    ('J_glc', 'jmax_glc * m_expr * f_T * A_mem * (C_glc_e - C_glc * exp(-W_H / (R * T))) / (K_glc_t + C_glc_e)'),
     ('A_glc', f'{A_GLC_EXPR} + W_H'),
     ('j_H', 'n_H * J_glc'), ('i_glc_H', '-F * j_H * u(1e9, nanoA_per_A)'),
 ] + face_side_eqs
@@ -2363,7 +2410,7 @@ write_version('transport', GC, 'glucose_carrier_H_symport', gch_vars, gch_eqs,
                'invariants': [
                    {'description': 'rate law (relative 1e-9): J = jmax m A_mem (C_e - C_i exp(-W_H/RT))/(K + C_e), W_H = '
                                    'n_H F (E_H - V)',
-                    'expr': 'np.allclose(J_glc, jmax_glc*m_expr*A_mem*(C_glc_e - C_glc*np.exp(-n_H*F*(E_H - V)*1e-3/'
+                    'expr': 'np.allclose(J_glc, jmax_glc*m_expr*f_T*A_mem*(C_glc_e - C_glc*np.exp(-n_H*F*(E_H - V)*1e-3/'
                             '(R*T)))/(K_glc_t + C_glc_e), rtol=1e-9, atol=1e-12*abs(jmax_glc*A_mem*max(m_expr, 1e-30)))'},
                    {'description': 'stoichiometry (exact): n_H H+ per glucose, carrying the current i = -F j_H; glucose is '
                                    'conserved across the membrane; lactate, ATP, ADP and Pi do not cross',
@@ -2405,7 +2452,7 @@ hyd_vars = [
     ('n_copies', 'dimensionless', 'out', None, 'copies on the surface'),
     ('V_hydrolysis_max', 'mol_per_s', 'out', None, 'glucose units the copies release per second at saturating polymer'),
 ]
-hyd_eqs = [('n_copies', 'n_0 * m_expr'), ('V_hydrolysis_max', 'kcat * n_copies / N_A')]
+hyd_eqs = [('n_copies', 'n_0 * m_expr'), ('V_hydrolysis_max', 'kcat * f_T * n_copies / N_A')]
 hyd_roles = {'m_expr': 'boundary_condition', 'n_0': 'constant', 'kcat': 'constant', 'K_m_poly': 'constant',
              'N_A': 'constant', 'n_copies': 'variable', 'V_hydrolysis_max': 'variable'}
 write_version('cell', 'polysaccharide_hydrolase', 'polysaccharide_hydrolase_surface', hyd_vars, hyd_eqs,
@@ -2418,7 +2465,7 @@ write_version('cell', 'polysaccharide_hydrolase', 'polysaccharide_hydrolase_surf
               {**RUN1, 'outputs': ['n_copies', 'V_hydrolysis_max'], 'run_parameters': {},
                'invariants': [
                    {'description': 'capacity (exact): V_hydrolysis_max = kcat n_0 m_expr / N_A, proportional to expression',
-                    'expr': 'np.allclose(V_hydrolysis_max, kcat*n_0*m_expr/N_A, rtol=1e-12, atol=0) and '
+                    'expr': 'np.allclose(V_hydrolysis_max, kcat*f_T*n_0*m_expr/N_A, rtol=1e-12, atol=0) and '
                             'np.allclose(n_copies, n_0*m_expr, rtol=1e-12, atol=0)'},
                    {'description': 'the capacity is never negative', 'expr': 'np.all(V_hydrolysis_max >= 0)'}],
                'bc_sweep': {'ranges': {'m_expr': [0.0, 4.0]},
@@ -2487,7 +2534,7 @@ pool_vars = [
     ('phi_aa', 'dimensionless', 'in', None, 'share of a new copy\'s amino acids taken from the recycled pool '
                                             '(protein_synthesis port)'),
     ('n', 'dimensionless', 'out', None, 'copies per cell'),
-    ('r_rel', 'per_s', 'out', None, '(m_goal - m)/tau'),
+    ('r_rel', 'per_s', 'out', None, '(m_goal - m)/tau f_T'),
     ('r_up', 'per_s', 'out', None, 'rising part of r_rel (copies to build)'),
     ('m_kept', 'dimensionless', 'out', None, 'the copies the cell replaces as they are degraded: min(m, m_goal)'),
     ('r_rep', 'per_s', 'out', None, 'replacement synthesis: k_deg R_syn m_kept, slowed as ATP runs out'),
@@ -2517,23 +2564,23 @@ pool_vars = [
 pool_eqs = [
     ('n', 'n_0 * m'),
     ('R_reg', REG_EXPR), ('m_goal', 'm_target * R_reg'),
-    ('r_rel', '(m_goal - m) / tau'),
+    ('r_rel', '(m_goal - m) / tau * f_T'),
     ('r_up', '(r_rel + abs(r_rel)) / 2.0'),
     ('f_ATP', 'ATP / (K_m_ATP + ATP) * (K_m_ATP + ATP_ref) / ATP_ref'),
     ('f_build', '(f_ATP + 1.0 - abs(f_ATP - 1.0)) / 2.0'),
     ('m_kept', '(m + m_goal - abs(m - m_goal)) / 2.0'),
-    ('r_deg', 'k_deg * m * f_build'),
+    ('r_deg', 'k_deg * f_T * m * f_build'),
     # the copies above the goal, and the share of the rest synthesis does not replace (exactly 0 at or below the goal
     # with synthesis unregulated)
-    ('r_down', '-k_deg * f_build * ((m - m_goal + abs(m - m_goal)) / 2.0 + (1.0 - R_syn) * m_kept)'),
+    ('r_down', '-k_deg * f_T * f_build * ((m - m_goal + abs(m - m_goal)) / 2.0 + (1.0 - R_syn) * m_kept)'),
     ('r_rep', 'r_deg + r_down'),
     # replacement remakes a degraded copy from its recycled amino acids (c_poly + c_recycle); degradation costs c_deg
     ('J_keep', 'n_0 * L * ((c_poly + c_recycle) * r_rep + c_deg * r_deg) / N_A'),
     ('J_demand', f'r_up * n_0 * L * {C_BUILD_EXPR} / N_A'),
     ('r_build', 'r_up * s_build * f_build'),
     # copies above the goal are removed by ATP-dependent proteolysis, within the proteases' share s_prot
-    ('Q_prot_demand', 'n_0 * L * (m - m_goal + abs(m - m_goal)) / 2.0 / tau_prot'),
-    ('r_prot', '(m - m_goal + abs(m - m_goal)) / 2.0 / tau_prot * s_prot * f_build'),
+    ('Q_prot_demand', 'n_0 * L * (m - m_goal + abs(m - m_goal)) / 2.0 / tau_prot * f_T'),
+    ('r_prot', '(m - m_goal + abs(m - m_goal)) / 2.0 / tau_prot * f_T * s_prot * f_build'),
     ('J_prot', 'c_deg * n_0 * L * r_prot / N_A'),
     # their amino acids, and those of copies degraded and not replaced, go to the cell's recycled pool; a share phi_aa
     # of a new copy's amino acids comes from it at c_recycle each instead of c_syn
@@ -2587,8 +2634,8 @@ pool_inv = [
     {'description': 'turnover (exact): copies are degraded at r_deg = k_deg m min(f_ATP, 1) and replaced up to the goal '
                     'at r_rep = k_deg R_syn min(m, m_goal) min(f_ATP, 1); r_down = r_rep - r_deg is never positive, and is '
                     '0 at the goal with synthesis unregulated',
-     'expr': 'np.allclose(r_deg, k_deg*m*np.minimum(f_ATP, 1), rtol=1e-12, atol=0) and np.allclose(r_rep, '
-             'k_deg*R_syn*np.minimum(m, m_goal)*np.minimum(f_ATP, 1), rtol=1e-12, atol=1e-18) and '
+     'expr': 'np.allclose(r_deg, k_deg*f_T*m*np.minimum(f_ATP, 1), rtol=1e-12, atol=0) and np.allclose(r_rep, '
+             'k_deg*f_T*R_syn*np.minimum(m, m_goal)*np.minimum(f_ATP, 1), rtol=1e-12, atol=1e-18) and '
              'np.allclose(r_down, r_rep - r_deg, rtol=1e-12, atol=1e-18) and np.all(r_down <= 1e-18)'},
     {'description': 'costs (exact): J_keep = n_0 L ((c_poly + c_recycle) r_rep + c_deg r_deg) / N_A (at the goal n L '
                     '(c_poly + c_deg + c_recycle) k_deg min(f_ATP, 1) / N_A), J_demand = r_up n_0 L '
@@ -2597,7 +2644,7 @@ pool_inv = [
                     'J_prot, M_build = n L (c_syn + c_poly) / '
                     'N_A, A_protein = n_0 footprint m, share = A_protein / A_ceiling, s_unit = n_0 footprint / A_ceiling',
      'expr': 'np.allclose(J_keep, n_0*L*((c_poly + c_recycle)*r_rep + c_deg*r_deg)/N_A, rtol=1e-12, atol=0) and '
-             'np.allclose(J_demand, np.maximum(m_goal - m, 0)/tau*n_0*L*(c_syn + c_poly)/N_A, rtol=1e-9, atol=1e-30) and '
+             'np.allclose(J_demand, np.maximum(m_goal - m, 0)/tau*f_T*n_0*L*(c_syn + c_poly)/N_A, rtol=1e-9, atol=1e-30) and '
              'np.allclose(J_saved, (c_syn - c_recycle)*phi_aa*n_0*L*r_build/N_A, rtol=1e-9, atol=1e-30) and '
              'np.allclose(J_build, J_demand*s_build*np.minimum(f_ATP, 1) - J_saved, rtol=1e-9, atol=1e-30) and '
              'np.allclose(J_prot, c_deg*n_0*L*r_prot/N_A, rtol=1e-12, atol=0) and '
@@ -2609,8 +2656,8 @@ pool_inv = [
     {'description': 'proteolysis and recycling (exact): r_prot = max(m - m_goal, 0) / tau_prot s_prot min(f_ATP, 1), '
                     'Q_prot_demand = n_0 L max(m - m_goal, 0) / tau_prot, Q_aa_rel = n_0 L (r_prot - r_down) >= 0, '
                     'Q_aa_use = n_0 L phi_aa r_build',
-     'expr': 'np.allclose(r_prot, np.maximum(m - m_goal, 0)/tau_prot*s_prot*np.minimum(f_ATP, 1), rtol=1e-12, '
-             'atol=1e-18) and np.allclose(Q_prot_demand, n_0*L*np.maximum(m - m_goal, 0)/tau_prot, rtol=1e-12, '
+     'expr': 'np.allclose(r_prot, np.maximum(m - m_goal, 0)/tau_prot*f_T*s_prot*np.minimum(f_ATP, 1), rtol=1e-12, '
+             'atol=1e-18) and np.allclose(Q_prot_demand, n_0*L*np.maximum(m - m_goal, 0)/tau_prot*f_T, rtol=1e-12, '
              'atol=1e-12) and np.allclose(Q_aa_rel, n_0*L*(r_prot - r_down), rtol=1e-12, atol=1e-12) and '
              'np.all(Q_aa_rel >= 0) and np.allclose(Q_aa_use, n_0*L*phi_aa*r_build, rtol=1e-12, atol=1e-12)'},
     {'description': 'the copies built are paid for: n_0 L (c_syn + c_poly) / N_A (m(t) - m(0) - int (r_down - r_prot) '
@@ -2829,7 +2876,8 @@ pe_vars = [
     ('tau_aa_cat', 'second', 'in', None, 'time constant of the catabolism of recycled amino acids not reused'),
     ('y_aa_cat', 'dimensionless', 'in', None, 'ATP made per amino acid catabolised'),
     ('N_A', 'per_mol', 'in', None, None),
-    ('s_prot', 'dimensionless', 'out', None, 'share of the proteolysis demand served: min(1, Q_prot_max/Q_prot_demand)'),
+    ('Q_prot_cap', 'per_s', 'out', None, 'most amino acids per second the proteases can remove now: Q_prot_max f_T'),
+    ('s_prot', 'dimensionless', 'out', None, 'share of the proteolysis demand served: min(1, Q_prot_cap/Q_prot_demand)'),
     ('phi_aa', 'dimensionless', 'out', None, 'share of new copies\' amino acids taken from the recycled pool: N_aa/(K_aa + '
                                              'N_aa)'),
     ('r_aa_cat', 'per_s', 'out', None, 'recycled amino acids catabolised per second'),
@@ -2859,7 +2907,7 @@ pe_vars = [
     ('area_max_fraction', 'dimensionless', 'in', None, 'most of the cell surface the proteins may take'),
     ('x_ATP', 'dimensionless', 'out', None, '(ATP - ATP_floor)/(ATP_ref - ATP_floor)'),
     ('throttle', 'dimensionless', 'out', None, 'x_ATP clamped to 0-1 (the stringent response)'),
-    ('J_cap', 'mol_per_s', 'out', None, 'what synthesis can spend now: build_capacity J_ref throttle R_reg'),
+    ('J_cap', 'mol_per_s', 'out', None, 'what synthesis can spend now: build_capacity J_ref f_T throttle R_reg'),
     ('s_build', 'dimensionless', 'out', None, 'share of the demand served: min(1, J_cap/J_demand_total)'),
     ('A_surface', 'um2', 'out', None, 'whole cell surface'),
     ('A_protein_max', 'um2', 'out', None, 'most membrane area the proteins may take'),
@@ -2872,13 +2920,14 @@ pe_eqs = [
     ('J_demand_total', 'J_demand_in'), ('J_keep_total', 'J_keep_in'),
     ('Q_prot_demand_total', 'Q_prot_demand_in'), ('Q_aa_rel_total', 'Q_aa_rel_in'), ('Q_aa_use_total', 'Q_aa_use_in'),
     ('J_prot_total', 'J_prot_in'), ('J_saved_total', 'J_saved_in'),
-    # min(1, Q_prot_max/Q_prot_demand) as for s_build
-    ('s_prot', '(Q_prot_max + Q_eps) / ((Q_prot_max + Q_prot_demand_total + abs(Q_prot_max - Q_prot_demand_total)) / 2.0 '
+    ('Q_prot_cap', 'Q_prot_max * f_T'),
+    # min(1, Q_prot_cap/Q_prot_demand) as for s_build
+    ('s_prot', '(Q_prot_cap + Q_eps) / ((Q_prot_cap + Q_prot_demand_total + abs(Q_prot_cap - Q_prot_demand_total)) / 2.0 '
                '+ Q_eps)'),
     # the recycled pool: filled by proteolysis, drawn by building, the rest catabolised (a negative round-off N_aa
     # counts as 0)
     ('phi_aa', '(N_aa + abs(N_aa)) / 2.0 / (K_aa + (N_aa + abs(N_aa)) / 2.0)'),
-    ('r_aa_cat', '(N_aa + abs(N_aa)) / 2.0 / tau_aa_cat'),
+    ('r_aa_cat', '(N_aa + abs(N_aa)) / 2.0 / tau_aa_cat * f_T'),
     ('J_cat', 'y_aa_cat * r_aa_cat / N_A'),
     ('d/dt N_aa', 'Q_aa_rel_in - Q_aa_use_in - r_aa_cat'),
     ('J_recycled', 'J_saved_in + J_cat'),
@@ -2887,7 +2936,7 @@ pe_eqs = [
     ('x_ATP', '(ATP - ATP_floor) / (ATP_ref - ATP_floor)'),
     ('throttle', '((x_ATP + abs(x_ATP)) / 2.0 + 1.0 - abs((x_ATP + abs(x_ATP)) / 2.0 - 1.0)) / 2.0'),
     ('build_capacity', 'build_capacity_rest * x_ribo'),
-    ('J_cap', 'build_capacity * J_ref * throttle * R_reg'),
+    ('J_cap', 'build_capacity * J_ref * f_T * throttle * R_reg'),
     # min(1, J_cap/J_demand) as (J_cap + eps)/(max(J_cap, J_demand) + eps): 1 with nothing to build, 0 with no capacity
     ('s_build', '(J_cap + J_eps) / ((J_cap + J_demand_total + abs(J_cap - J_demand_total)) / 2.0 + J_eps)'),
     ('A_surface', 'A_mem * surface_factor'),
@@ -2934,7 +2983,7 @@ pe_inv = [
                     'throttle R_reg; s_build = min(1, J_cap/J_demand_total) (exact up to the 1e-30 mol/s floor)',
      'expr': 'np.allclose(throttle, np.clip((cyto__C_ATP - ATP_floor)/(ATP_ref - ATP_floor), 0, 1), rtol=1e-12, '
              'atol=1e-15) and np.allclose(build_capacity, build_capacity_rest*x_ribo, rtol=1e-12, atol=0) and '
-             'np.allclose(J_cap, build_capacity*J_ref*throttle*R_reg, rtol=1e-12, atol=0) and '
+             'np.allclose(J_cap, build_capacity*J_ref*f_T*throttle*R_reg, rtol=1e-12, atol=0) and '
              'np.allclose(s_build, np.where(J_demand_total > J_cap, (J_cap + J_eps)/(J_demand_total + J_eps), 1.0), '
              'rtol=1e-9, atol=1e-12)'},
     {'description': 'the pools never spend more than synthesis can: J_build_total <= J_cap (relative 1e-9)',
@@ -2946,16 +2995,16 @@ pe_inv = [
     {'description': 'proteolysis and the recycled pool (exact): s_prot = min(1, Q_prot_max/Q_prot_demand_total), phi_aa = '
                     'N_aa/(K_aa + N_aa), r_aa_cat = N_aa/tau_aa_cat, J_cat = y_aa_cat r_aa_cat / N_A, J_recycled = '
                     'J_saved_total + J_cat',
-     'expr': 'np.allclose(s_prot, np.where(Q_prot_demand_total > Q_prot_max, (Q_prot_max + Q_eps)/(Q_prot_demand_total '
+     'expr': 'np.allclose(s_prot, np.where(Q_prot_demand_total > Q_prot_max*f_T, (Q_prot_max*f_T + Q_eps)/(Q_prot_demand_total '
              '+ Q_eps), 1.0), rtol=1e-9, atol=1e-12) and np.allclose(phi_aa, np.maximum(N_aa, 0)/(K_aa + '
-             'np.maximum(N_aa, 0)), rtol=1e-12, atol=1e-15) and np.allclose(J_cat, y_aa_cat*np.maximum(N_aa, 0)/tau_aa_cat'
+             'np.maximum(N_aa, 0)), rtol=1e-12, atol=1e-15) and np.allclose(J_cat, y_aa_cat*np.maximum(N_aa, 0)/tau_aa_cat*f_T'
              '/N_A, rtol=1e-12, atol=0) and np.allclose(J_recycled, J_saved_total + J_cat, rtol=1e-12, atol=1e-30)'},
     {'description': 'amino acids are conserved: N_aa(t) - N_aa(0) = int (Q_aa_rel_total - Q_aa_use_total - r_aa_cat) dt '
                     '(relative 1e-4: trapezoid integration of the logged fluxes); the proteases never remove more than '
                     'their capacity, Q_prot_demand_total s_prot <= Q_prot_max',
      'expr': 'abs(N_aa[-1] - N_aa[0] - np.trapezoid(Q_aa_rel_total - Q_aa_use_total - r_aa_cat, t)) <= 1e-4*np.trapezoid('
              'np.abs(Q_aa_rel_total) + np.abs(Q_aa_use_total) + np.abs(r_aa_cat), t) + 1e-9 and np.all(Q_prot_demand_total*s_prot '
-             '<= Q_prot_max*(1 + 1e-9) + 1e-9)', 'applies': 'run'},
+             '<= Q_prot_max*f_T*(1 + 1e-9) + 1e-9)', 'applies': 'run'},
 ]
 write_version('cell', 'protein_expression', 'protein_expression_adaptive', pe_vars, pe_eqs,
               {'required_citations': ['argus2026unpublished'],
@@ -3174,12 +3223,34 @@ write_version('cell', 'expression_regulation', 'expression_regulation', reg_cvar
 
 
 # --- adaptive versions of library channels: their density times the expression m_expr (protein_expression port)
-def adaptive_library_version(module_type, src_version, density, note, defaults):
-    """Copies a library version with its density scaled by m_expr; defaults: {variable: (value, ref, sourced)}."""
+RATE_MATHML = """            <apply>
+                <eq/>
+                <ci>f_T</ci>
+                <apply>
+                    <exp/>
+                    <apply>
+                        <times/>
+                        <apply><divide/><ci>Ea_rate</ci><ci>R</ci></apply>
+                        <apply>
+                            <minus/>
+                            <apply><divide/><cn cellml:units="dimensionless">1</cn><ci>T_ref_rate</ci></apply>
+                            <apply><divide/><cn cellml:units="dimensionless">1</cn><ci>T</ci></apply>
+                        </apply>
+                    </apply>
+                </apply>
+            </apply>
+"""
+
+
+def adaptive_library_version(module_type, src_version, density, note, expressed=True):
+    """Copies a library version with its density scaled by the temperature factor f_T and, for a protein (expressed), by
+    its expression m_expr."""
     import shutil
     from supermodule_writer import module_dir
     src = module_dir(module_type, src_version)
     dst = os.path.join(os.path.dirname(src), V_NEW)
+    config_path = os.path.join(dst, f'{module_type}_{V_NEW}_modules_config.json')
+    kept = {**kept_record_keys(config_path), **kept_search_metadata(config_path)}
     if os.path.isdir(dst):
         shutil.rmtree(dst)
     os.makedirs(os.path.join(dst, 'parameterisations', 'default'))
@@ -3190,30 +3261,45 @@ def adaptive_library_version(module_type, src_version, density, note, defaults):
     comp_src, comp_dst = cfg_src['component_type'], f'{module_type}_adaptive'
     assert cellml.count(f'<component name="{comp_src}">') == 1
     cellml = cellml.replace(f'<component name="{comp_src}">', f'<component name="{comp_dst}">')
+    added = ([('m_expr', 'dimensionless', 'in', 'boundary_condition', 1.0,
+               'definitional; baseline expression (the calibrated cell)', 'no')] if expressed else [])
+    have = {v[0] for v in cfg_src['variables_and_units']}
+    added += [v for v in [
+        ('R', 'J_per_mol_K', 'in', 'global_constant', float(R), 'definitional; gas constant', 'yes'),
+        ('T', 'kelvin', 'in', 'global_constant', float(T), 'operating point: 20 C', 'no'),
+        ('T_ref_rate', 'kelvin', 'in', 'global_constant', float(T_REF_RATE), par_ref('T_ref_rate'), 'no'),
+        ('Ea_rate', 'J_per_mol', 'in', 'global_constant', float(EA_RATE), par_ref('Ea_rate'), 'yes'),
+        ('f_T', 'dimensionless', 'out', 'variable', None, None, None)] if v[0] not in have]
     decl = f'<variable name="{density}" public_interface="in" units="per_um2"/>'
     assert cellml.count(decl) == 1
-    cellml = cellml.replace(decl, decl + '\n        <variable name="m_expr" public_interface="in" units="dimensionless"/>')
+    cellml = cellml.replace(decl, decl + ''.join(
+        f'\n        <variable name="{n}" public_interface="{io_}" units="{u_}"/>' for n, u_, io_, *_ in added))
+    math_end = cellml.rindex('</math>')
+    math_end = cellml.rindex('\n', 0, math_end) + 1
+    cellml = cellml[:math_end] + RATE_MATHML + cellml[math_end:]
     ci = f'<ci>{density}</ci>'
     n_ci = cellml.count(ci)
     assert n_ci == 1, f'{module_type}: {density} appears {n_ci} times in the maths'
-    cellml = cellml.replace(ci, f'<apply><times/>{ci}<ci>m_expr</ci></apply>')
+    cellml = cellml.replace(ci, f'<apply><times/>{ci}{"<ci>m_expr</ci>" * expressed}<ci>f_T</ci></apply>')
     open(os.path.join(dst, f'{d_stem}_modules.cellml'), 'w').write(cellml)
-    shutil.copy(os.path.join(src, f'{s_stem}_units.cellml'), os.path.join(dst, f'{d_stem}_units.cellml'))
+    units = open(os.path.join(src, f'{s_stem}_units.cellml')).read()
+    missing = {u_: UNITS[u_] for _, u_, *_ in added if u_ in UNITS and f'<units name="{u_}">' not in units}
+    blocks = re.findall(r' *<units name=.*?</units>\n', units_model(missing), re.S)
+    assert len(blocks) == len(missing)
+    end = units.rindex('</model>')
+    open(os.path.join(dst, f'{d_stem}_units.cellml'), 'w').write(units[:end] + ''.join(blocks) + units[end:])
     cfg = json.load(open(os.path.join(src, f'{s_stem}_modules_config.json')))
-    cfg[0].update({'module_subtype': V_NEW, 'component_file': f'{d_stem}_modules.cellml', 'component_type': comp_dst})
-    cfg[0]['general_ports'] = (cfg[0].get('general_ports') or []) + [{'port_type': 'protein_expression',
-                                                                       'variables': ['m_expr']}]
-    cfg[0]['variables_and_units'].append(['m_expr', 'dimensionless', 'access', 'boundary_condition'])
+    cfg[0].update({'module_subtype': V_NEW, 'component_file': f'{d_stem}_modules.cellml', 'component_type': comp_dst,
+                   'notes': f'Built for: the generic adaptive cell (AdaptOrDeity), from {src_version}', **kept})
+    if expressed:
+        cfg[0]['general_ports'] = (cfg[0].get('general_ports') or []) + [{'port_type': 'protein_expression',
+                                                                           'variables': ['m_expr']}]
+    cfg[0]['variables_and_units'] += [[n, u_, 'access', role] for n, u_, _, role, *_ in added]
     cfg[0]['required_citations'] = sorted(set(cfg[0].get('required_citations', [])) | {'argus2026unpublished'})
     json.dump(cfg, open(os.path.join(dst, f'{d_stem}_modules_config.json'), 'w'), indent=2)
-    rows = []
-    for r in parameter_rows(os.path.join(src, 'parameterisations', 'default', 'default_parameters.json')):
-        if r['variable_name'] in defaults:
-            v, ref, src_ok = defaults[r['variable_name']]
-            r.update(value=repr(float(v)), data_reference=ref, sourced='yes' if src_ok else 'no')
-        rows.append(r)
-    rows.append({'variable_name': 'm_expr', 'units': 'dimensionless', 'value': '1.0',
-                 'data_reference': 'definitional; baseline expression (the calibrated cell)', 'sourced': 'no'})
+    rows = parameter_rows(os.path.join(src, 'parameterisations', 'default', 'default_parameters.json'))
+    rows += [{'variable_name': n, 'units': u_, 'value': repr(v), 'data_reference': ref, 'sourced': src_ok}
+             for n, u_, _, _, v, ref, src_ok in added if v is not None]
     csv_path = os.path.join(dst, 'parameterisations', 'default', 'default_parameters.csv')
     with open(csv_path, 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=['variable_name', 'units', 'value', 'data_reference', 'sourced'],
@@ -3224,14 +3310,18 @@ def adaptive_library_version(module_type, src_version, density, note, defaults):
     ver = json.load(open(os.path.join(src, f'{s_stem}_verification_config.json')))
     ver['version'] = V_NEW
     for inv in ver.get('invariants', []):
-        inv['expr'] = inv['expr'].replace(density, f'({density}*m_expr)')
+        inv['expr'] = inv['expr'].replace(density, f'({density}{"*m_expr" * expressed}*f_T)')
+    ver['outputs'] = ver['outputs'] + ['f_T']
+    ver['bc_sweep']['ranges'] = {**TEMPERATURE_SWEEP['ranges'], **ver['bc_sweep'].get('ranges', {})}
+    ver['bc_sweep']['rationale'] = TEMPERATURE_SWEEP['rationale']
     json.dump(ver, open(os.path.join(dst, f'{d_stem}_verification_config.json'), 'w'), indent=2)
     tests = yaml.safe_load(open(os.path.join(src, f'{s_stem}_tests.yaml')))
     tests = {'module_type': module_type, 'version': V_NEW, 'reviewed': False,
              'description': tests.get('description', ''),
-             'notes': (f'{src_version} with its density {density} times the expression m_expr (protein_expression '
-                       f'port; 1 = the calibrated cell), for the generic adaptive cell: {note} Written by '
-                       'tools/build_adaptive_cell.py from the library version; the maths is otherwise unchanged.')}
+             'notes': (f'{src_version} with its density {density} times '
+                       + 'the expression m_expr (protein_expression port; 1 = the calibrated cell) and ' * expressed
+                       + f'the temperature factor f_T, for the generic adaptive cell: {note} Written by '
+                       f'tools/build_adaptive_cell.py from the library version; the maths is otherwise unchanged. {RATE_NOTE}')}
     yaml.safe_dump(tests, open(os.path.join(dst, f'{d_stem}_tests.yaml'), 'w'), sort_keys=False, width=120)
     shutil.copy(os.path.join(src, f'{s_stem}_references.bib'), os.path.join(dst, f'{d_stem}_references.bib'))
     bib = open(os.path.join(dst, f'{d_stem}_references.bib')).read()
@@ -3241,8 +3331,9 @@ def adaptive_library_version(module_type, src_version, density, note, defaults):
 
 
 from module_writer import bib_text  # noqa: E402
-adaptive_library_version('i_leak_K', 'Argus2026_v01', 'rho_leak_K', 'here the Trk K+ uptake channel of the fermenter.', {})
-adaptive_library_version('i_NaCa', 'Argus2026_v01', 'rho_NaCa', 'here the archaeal NCX_Mj-type exchanger.', {})
+adaptive_library_version('i_leak_K', 'Argus2026_v01', 'rho_leak_K', 'here the Trk K+ uptake channel of the fermenter.')
+adaptive_library_version('i_NaCa', 'Argus2026_v01', 'rho_NaCa', 'here the archaeal NCX_Mj-type exchanger.')
+adaptive_library_version('i_leak_Na', 'Argus2026_v01', 'rho_leak_Na', 'here the passive Na+ leak of its membrane.', False)
 
 # ------------------------------------------------------------------ 6d. biosynthesis: RNA, ribosomes, lipids, damage, growth
 bio_vars = [
@@ -3262,8 +3353,6 @@ bio_vars = [
     ('genome_nt', 'dimensionless', 'in', None, 'nucleotides in one genome (both strands)'),
     ('N_A', 'per_mol', 'in', None, None),
     ('K_m_ATP_bio', 'millimolar', 'in', None, None), ('ATP_ref', 'millimolar', 'in', None, None),
-    ('T', 'kelvin', 'in', None, None), ('T_ref_dmg', 'kelvin', 'in', None, None),
-    ('dT_Q10', 'kelvin', 'in', None, None), ('Q10_dmg', 'dimensionless', 'in', None, None),
     ('r_dmg', 'per_s', 'in', None, 'wear of ribosomes and proteins: fraction of a lethal load per second'),
     ('Cai', 'millimolar', 'in', None, 'free cytosolic Ca2+ (internal_Ca port)'),
     ('k_Ca_dmg', 'per_s', 'in', None, 'ribosome damage at full Ca2+ overload'),
@@ -3296,7 +3385,7 @@ bio_vars = [
     ('M_build_in', 'mole', 'in', None, 'the pools\' build costs, summed on the daughter_share port'),
     ('M_build_protein', 'mole', 'out', None, 'ATP to build the cell\'s proteins'),
     ('M_glyc_ATP', 'mole', 'in', None, 'ATP the glycogen store would give (glycogen_store port)'),
-    ('J_growth', 'mol_per_s', 'out', None, 'ATP asked for the daughter: growth_level J_ref throttle'),
+    ('J_growth', 'mol_per_s', 'out', None, 'ATP asked for the daughter: growth_level J_ref f_T throttle'),
     ('M_daughter', 'mole', 'out', None, 'ATP to build a daughter: proteins, RNA, lipids and DNA'),
     ('growth_progress', 'dimensionless', 'out', None, 'share of a daughter built'),
     ('glycogen_progress', 'dimensionless', 'out', None, 'share of a daughter the glycogen store could finish'),
@@ -3329,7 +3418,6 @@ bio_vars = [
     ('P_growth', 'mole', 'out', 'P_init', 'ATP invested in the daughter so far'),
     ('n_lipid', 'dimensionless', 'out', None, 'phospholipids in the membrane (both leaflets of the whole surface)'),
     ('f_ATP_bio', 'dimensionless', 'out', None, 'synthesis slows as ATP runs out: 1 at ATP_ref'),
-    ('f_T_dmg', 'dimensionless', 'out', None, None),
     ('J_RNA', 'mol_per_s', 'out', None, 'mRNA turnover'),
     ('J_lipid', 'mol_per_s', 'out', None, 'membrane lipid turnover, scales with membrane area'),
     ('R_repair', 'per_s', 'out', None, 'damage repaired per second, all types'),
@@ -3346,28 +3434,27 @@ bio_eqs = [
     ('R_reg_upkeep', reg_expr('_upkeep')), ('R_reg_repair', reg_expr('_repair')),
     ('n_lipid', '2.0 * A_mem * surface_factor / area_per_lipid'),
     ('f_ATP_bio', 'ATP / (K_m_ATP_bio + ATP) * (K_m_ATP_bio + ATP_ref) / ATP_ref'),
-    ('f_T_dmg', 'Q10_dmg ** ((T - T_ref_dmg) / dT_Q10)'),
     # what is not paid is lost (lipids unrenewed here, ribosomes in cell/ribosomes): x_unpaid = max(0, 1 - f_ATP_bio
     # R_reg_upkeep), written as (1 - f_ATP_bio) + f_ATP_bio (1 - R_reg_upkeep) with 1 - f_ATP_bio = K_m (ATP_ref - ATP) /
     # ((K_m + ATP) ATP_ref), so a share near 0 keeps its precision (no 1 - (1 - eps) cancellation)
     ('x_unpaid_raw', 'K_m_ATP_bio * (ATP_ref - ATP) / ((K_m_ATP_bio + ATP) * ATP_ref) + f_ATP_bio * (1.0 - R_reg_upkeep)'),
     ('x_unpaid', '(x_unpaid_raw + abs(x_unpaid_raw)) / 2.0'),
     ('u_upkeep', '1.0 - x_unpaid'),
-    ('J_RNA', 'n_mRNA * L_mRNA * c_nt_recycle * ln(2.0) / t_half_mRNA / N_A * u_upkeep'),
-    ('J_lipid', 'n_lipid * c_lipid * k_lipid / N_A * u_upkeep'),
+    ('J_RNA', 'n_mRNA * L_mRNA * c_nt_recycle * ln(2.0) / t_half_mRNA * f_T / N_A * u_upkeep'),
+    ('J_lipid', 'n_lipid * c_lipid * k_lipid * f_T / N_A * u_upkeep'),
     ('f_Ca_dmg', 'Cai ** n_Ca_dmg / (K_Ca_dmg ** n_Ca_dmg + Cai ** n_Ca_dmg)'),
     ('f_K_dmg', '(((1.0 - Ki / K_K_dmg) + abs(1.0 - Ki / K_K_dmg)) / 2.0) ** 2.0'),
     ('f_energy_dmg', '(((1.0 - ATP / ATP_dmg) + abs(1.0 - ATP / ATP_dmg)) / 2.0) ** 2.0'),
-    ('R_dmg_lipid', 'k_lipid_dmg * x_unpaid'),
+    ('R_dmg_lipid', 'k_lipid_dmg * f_T * x_unpaid'),
     ('R_dmg_phys', 'r_dmg_phys + R_dmg_lipid'),
-    ('R_dmg_qc', 'k_qc_dmg * (1.0 - R_reg_maint)'),
-    ('R_dmg_ribo', 'r_dmg * f_T_dmg + k_Ca_dmg * f_Ca_dmg + k_K_dmg * f_K_dmg + R_dmg_qc'),
-    ('R_dmg_energy', 'k_energy_dmg * f_energy_dmg'),
+    ('R_dmg_qc', 'k_qc_dmg * f_T * (1.0 - R_reg_maint)'),
+    ('R_dmg_ribo', '(r_dmg + k_Ca_dmg * f_Ca_dmg + k_K_dmg * f_K_dmg) * f_T + R_dmg_qc'),
+    ('R_dmg_energy', 'k_energy_dmg * f_T * f_energy_dmg'),
     ('R_dmg_rad', 'k_rad_dmg * dose_rate'),
-    ('R_rep_phys', 'repair_level * r_rep_max * D_phys / (K_D + D_phys) * f_ATP_bio * R_reg_repair'),
-    ('R_rep_rad', 'repair_level * r_rep_max * D_rad / (K_D + D_rad) * f_ATP_bio * R_reg_repair'),
-    ('R_rep_ribo', 'repair_level * r_rep_max * D_ribo / (K_D + D_ribo) * f_ATP_bio * R_reg_repair'),
-    ('R_rep_energy', 'repair_level * r_rep_max * D_energy / (K_D + D_energy) * f_ATP_bio * R_reg_repair'),
+    ('R_rep_phys', 'repair_level * r_rep_max * f_T * D_phys / (K_D + D_phys) * f_ATP_bio * R_reg_repair'),
+    ('R_rep_rad', 'repair_level * r_rep_max * f_T * D_rad / (K_D + D_rad) * f_ATP_bio * R_reg_repair'),
+    ('R_rep_ribo', 'repair_level * r_rep_max * f_T * D_ribo / (K_D + D_ribo) * f_ATP_bio * R_reg_repair'),
+    ('R_rep_energy', 'repair_level * r_rep_max * f_T * D_energy / (K_D + D_energy) * f_ATP_bio * R_reg_repair'),
     ('R_repair', 'R_rep_phys + R_rep_rad + R_rep_ribo + R_rep_energy'),
     ('D', 'D_phys + D_rad + D_ribo + D_energy'),
     ('J_repair', 'R_repair * C_repair'),
@@ -3375,7 +3462,7 @@ bio_eqs = [
     ('throttle', '((x_ATP + abs(x_ATP)) / 2.0 + 1.0 - abs((x_ATP + abs(x_ATP)) / 2.0 - 1.0)) / 2.0'),
     ('M_build_protein', 'M_build_in'),
     ('R_reg', REG_EXPR),
-    ('J_growth', 'growth_level * J_ref * throttle * R_reg'),
+    ('J_growth', 'growth_level * J_ref * f_T * throttle * R_reg'),
     ('J_growth_used', 'J_growth * f_ATP_bio'),
     ('M_daughter', 'M_build_bio + M_build_protein'),
     ('growth_progress', 'P_growth / M_daughter'), ('glycogen_progress', 'M_glyc_ATP / M_daughter'),
@@ -3393,7 +3480,6 @@ bio_roles.update({n: 'boundary_condition' for n in ('ATP', 'ADP', 'Pi', 'A_mem',
                                                     'M_glyc_ATP', 'Cai', 'Ki', 'r_dmg_phys', 'dose_rate', 'R_reg_maint',
                                                     'J_ATP_ribo_in')})
 bio_roles['M_build_in'] = 'variable'   # summed from the pools
-bio_roles['T'] = 'global_constant'
 bio_roles.update(REG_ROLES)
 bio_roles.update({**reg_switch_roles('_upkeep'), **reg_switch_roles('_repair')})
 bio_params = [
@@ -3417,8 +3503,6 @@ bio_params = [
     ('N_A', NA, 'definitional; Avogadro constant', True),
     ('K_m_ATP_bio', par('K_m_ATP_bio'), f'{PH}; polymerase and synthetase ATP affinity, order 0.1 mM', False),
     ('ATP_ref', ATP, 'definitional; costs stated at the resting ATP', False),
-    ('T', T, 'operating point: 20 C', False), ('T_ref_dmg', T, 'reference temperature of the damage rate (20 C)', False),
-    ('dT_Q10', DT_Q10, 'definition of Q10', True), ('Q10_dmg', BIO['Q10_dmg'], f'{PH}; damage doubles per 10 K', False),
     ('r_dmg', BIO['r_dmg'], f'{PH}; an unrepaired cell accumulates a lethal load in 10 days at 20 C', False),
     ('Cai', CAI, 'gangola1987maintenance; 90 nM', True),
     ('k_Ca_dmg', BIO['k_Ca_dmg'], f'{PH}; full Ca2+ overload kills an unrepaired cell in 30 min', False),
@@ -3459,11 +3543,11 @@ bio_inv = [
                     'growth',
      'expr': 'np.allclose(x_unpaid, np.maximum(0.0, 1 - f_ATP_bio*R_reg_upkeep), rtol=1e-9, atol=1e-15) and '
              'np.all(x_unpaid >= 0) and np.allclose(u_upkeep, 1 - x_unpaid, rtol=1e-12, atol=0) and '
-             'np.allclose(J_RNA, n_mRNA*L_mRNA*c_nt_recycle*np.log(2)/t_half_mRNA/N_A*u_upkeep, rtol=1e-12, '
-             'atol=0) and np.allclose(J_lipid, 2*A_mem*surface_factor/area_per_lipid*c_lipid*k_lipid/N_A*u_upkeep, '
+             'np.allclose(J_RNA, n_mRNA*L_mRNA*c_nt_recycle*np.log(2)/t_half_mRNA*f_T/N_A*u_upkeep, rtol=1e-12, '
+             'atol=0) and np.allclose(J_lipid, 2*A_mem*surface_factor/area_per_lipid*c_lipid*k_lipid*f_T/N_A*u_upkeep, '
              'rtol=1e-12, atol=0) and np.allclose(J_ATP_bio, J_RNA + J_ATP_ribo_in + J_lipid + J_repair + J_growth_used, '
              'rtol=1e-12, atol=0) and '
-             + ' and '.join(f'np.allclose(R_rep_{x}, repair_level*r_rep_max*D_{x}/(K_D + D_{x})*f_ATP_bio*R_reg_repair, '
+             + ' and '.join(f'np.allclose(R_rep_{x}, repair_level*r_rep_max*f_T*D_{x}/(K_D + D_{x})*f_ATP_bio*R_reg_repair, '
                             'rtol=1e-12, atol=1e-30)' for x in ('phys', 'rad', 'ribo', 'energy')) +
              ' and np.allclose(R_repair, R_rep_phys + R_rep_rad + R_rep_ribo + R_rep_energy, rtol=1e-12, atol=1e-30) and '
              'np.allclose(J_repair, R_repair*C_repair, rtol=1e-12, atol=0) and '
@@ -3472,7 +3556,7 @@ bio_inv = [
                     'growth_level J_ref throttle R_reg; the daughter costs M_build_bio + M_build_protein; progress = P_growth / M_daughter, glycogen '
                     'progress = M_glyc_ATP / M_daughter (exact)',
      'expr': 'np.allclose(throttle, np.clip((ATP - ATP_floor)/(ATP_ref - ATP_floor), 0, 1), rtol=1e-12, atol=1e-15) and '
-             'np.allclose(J_growth, growth_level*J_ref*throttle*R_reg, rtol=1e-12, atol=0) and np.allclose(M_daughter, '
+             'np.allclose(J_growth, growth_level*J_ref*f_T*throttle*R_reg, rtol=1e-12, atol=0) and np.allclose(M_daughter, '
              'M_build_bio + M_build_protein, rtol=1e-12, atol=0) and np.allclose(growth_progress, P_growth/M_daughter, '
              'rtol=1e-12, atol=1e-15) and np.allclose(glycogen_progress, M_glyc_ATP/M_daughter, rtol=1e-12, atol=1e-15)'},
     {'description': 'the daughter receives exactly the growth ATP spent: P(t) - P(0) = int J_growth_used dt (relative 1e-6)',
@@ -3491,14 +3575,14 @@ bio_inv = [
      'expr': 'np.allclose(f_Ca_dmg, Cai**n_Ca_dmg/(K_Ca_dmg**n_Ca_dmg + Cai**n_Ca_dmg), rtol=1e-12, atol=1e-30) and '
              'np.allclose(f_K_dmg, np.clip(1 - Ki/K_K_dmg, 0, None)**2, rtol=1e-12, atol=1e-30) and '
              'np.allclose(f_energy_dmg, np.clip(1 - ATP/ATP_dmg, 0, None)**2, rtol=1e-12, atol=1e-30) and '
-             'np.allclose(R_dmg_qc, k_qc_dmg*(1 - R_reg_maint), rtol=1e-12, atol=1e-30) and '
-             'np.allclose(R_dmg_ribo, r_dmg*f_T_dmg + k_Ca_dmg*f_Ca_dmg + k_K_dmg*f_K_dmg + R_dmg_qc, rtol=1e-12, '
-             'atol=1e-30) and np.allclose(R_dmg_lipid, k_lipid_dmg*x_unpaid, rtol=1e-12, atol=1e-30) and '
+             'np.allclose(R_dmg_qc, k_qc_dmg*f_T*(1 - R_reg_maint), rtol=1e-12, atol=1e-30) and '
+             'np.allclose(R_dmg_ribo, (r_dmg + k_Ca_dmg*f_Ca_dmg + k_K_dmg*f_K_dmg)*f_T + R_dmg_qc, rtol=1e-12, '
+             'atol=1e-30) and np.allclose(R_dmg_lipid, k_lipid_dmg*f_T*x_unpaid, rtol=1e-12, atol=1e-30) and '
              'np.allclose(R_dmg_phys, r_dmg_phys + R_dmg_lipid, rtol=1e-12, atol=1e-30) and '
              'np.all(R_dmg_lipid[x_unpaid == 0.0] == 0.0) and np.all(R_dmg_qc[R_reg_maint == 1.0] == 0.0) and '
-             'np.allclose(R_dmg_energy, k_energy_dmg*f_energy_dmg, rtol=1e-12, atol=1e-30) and '
+             'np.allclose(R_dmg_energy, k_energy_dmg*f_T*f_energy_dmg, rtol=1e-12, atol=1e-30) and '
              'np.allclose(R_dmg_rad, k_rad_dmg*dose_rate, rtol=1e-12, atol=1e-30)'},
-    reg_invariant('growth_level*J_ref*throttle', 'J_growth'),
+    reg_invariant('growth_level*J_ref*f_T*throttle', 'J_growth'),
     {'description': 'regulation of the upkeep (exact): R_reg_upkeep = prod (1 - reg_on_upkeep + reg_on_upkeep f); 1 '
                     'with every switch off',
      'expr': f'np.allclose(R_reg_upkeep, {reg_np("_upkeep")}, rtol=1e-12, atol=0) and '
@@ -3530,7 +3614,7 @@ write_version('cell', 'biosynthesis', 'biosynthesis_fermenter', bio_vars, bio_eq
                            'R_dmg_phys', 'R_dmg_lipid', 'R_dmg_qc', 'u_upkeep', 'x_unpaid',
                            'J_growth', 'J_growth_used',
                            'M_daughter', 'growth_progress', 'glycogen_progress', 'throttle', 'x_ATP', 'M_build_protein',
-                           'J_ATP_bio', 'M_build_bio', 'j_ATP_bio', 'j_ADP_bio', 'f_ATP_bio', 'f_T_dmg', 'n_lipid', 'R_reg',
+                           'J_ATP_bio', 'M_build_bio', 'j_ATP_bio', 'j_ADP_bio', 'f_ATP_bio', 'n_lipid', 'R_reg',
                            'R_reg_upkeep', 'R_reg_repair'],
                'run_parameters': {'growth_level': 1.0, 'repair_level': 0.5, 'reg_on_ATP': 1.0, 'f_ATP_reg': 0.8,
                                   'r_dmg_phys': 1e-5, 'dose_rate': 1e-3, 'Cai': 0.2, 'Ki': 60.0, 'ATP': 0.5,
@@ -3564,7 +3648,7 @@ write_version('cell', 'biosynthesis', 'biosynthesis_fermenter', bio_vars, bio_eq
                   'and costing C_repair per unit: physical damage to the envelope (D_phys, at r_dmg_phys from attacks '
                   'plus the unrenewed lipids), '
                   'radiation damage to DNA (D_rad, k_rad_dmg per gray of dose_rate) and ribosome and protein damage '
-                  '(D_ribo: wear at r_dmg, Q10 2, plus k_Ca_dmg Cai^n/(K_Ca_dmg^n + Cai^n) as Ca2+ overload displaces '
+                  '(D_ribo: wear at r_dmg, plus k_Ca_dmg Cai^n/(K_Ca_dmg^n + Cai^n) as Ca2+ overload displaces '
                   'Mg2+ from the ribosomes: about 170 Mg2+ hold each ribosome together, with 1-2 mM free in the cytosol; '
                   'plus k_K_dmg (1 - Ki/K_K_dmg)^2 once K+, which ribosomes need to translate, falls below K_K_dmg, plus '
                   'k_qc_dmg (1 - R_reg_maint) while the maintenance ATPase is cut: its unitemised work includes the '
@@ -3624,11 +3708,11 @@ rib_vars = [
 rib_eqs = [
     ('u_upkeep', '1.0 - x_unpaid'),
     ('x_ribo', 'n_ribo / n_ribo_rest'),
-    ('R_ribo_loss', 'k_ribo * n_ribo * x_unpaid'),
+    ('R_ribo_loss', 'k_ribo * f_T * n_ribo * x_unpaid'),
     # max(0, n_ribo_rest - n_ribo): rebuilding stops at the resting count
-    ('R_ribo_build', 'k_ribo_build * (n_ribo_rest - n_ribo + abs(n_ribo_rest - n_ribo)) / 2.0 * u_upkeep ** n_ribo_build'),
+    ('R_ribo_build', 'k_ribo_build * f_T * (n_ribo_rest - n_ribo + abs(n_ribo_rest - n_ribo)) / 2.0 * u_upkeep ** n_ribo_build'),
     ('c_ribo_build', 'L_rRNA * c_nt_denovo + aa_ribo * c_aa_build'),
-    ('J_ribo', 'n_ribo * L_rRNA * c_nt_recycle * k_ribo / N_A * u_upkeep'),
+    ('J_ribo', 'n_ribo * L_rRNA * c_nt_recycle * k_ribo * f_T / N_A * u_upkeep'),
     ('J_ribo_build', 'R_ribo_build * c_ribo_build / N_A'),
     ('J_ATP_ribo', 'J_ribo + J_ribo_build'),
     ('d/dt n_ribo', 'R_ribo_build - R_ribo_loss'),
@@ -3661,19 +3745,19 @@ rib_inv = [
                     'c_aa_build; J_ribo = n_ribo L_rRNA c_nt_recycle k_ribo u_upkeep / N_A; J_ribo_build = R_ribo_build '
                     'c_ribo_build / N_A; x_ribo = n_ribo / n_ribo_rest',
      'expr': 'np.allclose(u_upkeep, 1 - x_unpaid, rtol=1e-12, atol=0) and '
-             'np.allclose(R_ribo_loss, k_ribo*n_ribo*x_unpaid, rtol=1e-12, atol=1e-30) and '
-             'np.allclose(R_ribo_build, k_ribo_build*np.clip(n_ribo_rest - n_ribo, 0, None)*u_upkeep**n_ribo_build, rtol=1e-9, '
+             'np.allclose(R_ribo_loss, k_ribo*f_T*n_ribo*x_unpaid, rtol=1e-12, atol=1e-30) and '
+             'np.allclose(R_ribo_build, k_ribo_build*f_T*np.clip(n_ribo_rest - n_ribo, 0, None)*u_upkeep**n_ribo_build, rtol=1e-9, '
              'atol=1e-12*k_ribo_build*n_ribo_rest) and '
              'np.allclose(c_ribo_build, L_rRNA*c_nt_denovo + aa_ribo*c_aa_build, rtol=1e-12, atol=0) and '
-             'np.allclose(J_ribo, n_ribo*L_rRNA*c_nt_recycle*k_ribo*u_upkeep/N_A, rtol=1e-12, atol=1e-30) and '
+             'np.allclose(J_ribo, n_ribo*L_rRNA*c_nt_recycle*k_ribo*f_T*u_upkeep/N_A, rtol=1e-12, atol=1e-30) and '
              'np.allclose(J_ribo_build, R_ribo_build*c_ribo_build/N_A, rtol=1e-12, atol=1e-30) and '
              'np.allclose(J_ATP_ribo, J_ribo + J_ribo_build, rtol=1e-12, atol=1e-30) and '
              'np.allclose(x_ribo, n_ribo/n_ribo_rest, rtol=1e-12, atol=0)'},
     {'description': 'with the upkeep paid and the resting count nothing moves: no loss, no rebuilding, J_ATP_ribo is the '
-                    'resting rRNA upkeep (exact)',
+                    'resting rRNA upkeep at this temperature (exact)',
      'expr': 'np.any(x_unpaid != 0.0) or n_ribo[0] != n_ribo_rest or (np.all(R_ribo_loss == 0.0) and '
              'np.all(R_ribo_build == 0.0) and np.all(x_ribo == 1.0) and np.allclose(J_ATP_ribo, '
-             'n_ribo_rest*L_rRNA*c_nt_recycle*k_ribo/N_A, rtol=1e-12, atol=0))'},
+             'n_ribo_rest*L_rRNA*c_nt_recycle*k_ribo*f_T/N_A, rtol=1e-12, atol=0))'},
 ]
 write_version('cell', 'ribosomes', 'ribosomes', rib_vars, rib_eqs,
               {'required_citations': ['argus2026unpublished'], 'exit_ports': [], 'entrance_ports': [],
@@ -3752,7 +3836,7 @@ def with_links(cell):
 
 
 O = lambda value, ref, sourced=False: (value, ref, sourced)
-LEAKS = [S('i_leak_Na', 'i_leak_Na', 'Argus2026_v01'), S('i_leak_Ca', 'i_leak_Ca', 'ArgusUNPUBLISHED_v01'),
+LEAKS = [S('i_leak_Na', 'i_leak_Na', V_NEW), S('i_leak_Ca', 'i_leak_Ca', 'ArgusUNPUBLISHED_v01'),
          S('i_leak_H', 'i_leak_H', V_PROK)]
 define_cell(
     'empty_membrane',
@@ -3792,7 +3876,7 @@ define_cell(
         'all off by default) and two protein_pools every '
         'cell has: the proteome (ribosomal, nucleoid and other unmodelled proteins) and the glycolytic enzymes (scaling '
         'V_gly). Its default values are the fermenter cell\'s, so a cell type that adds its proteins starts calibrated; '
-        'alone it has no carriers or pumps, so it runs down (its glucose is spent and its gradients leak away). Cell types '
+        'every rate follows temperature by one factor, f_T = exp(Ea_rate/R (1/T_ref_rate - 1/T)); alone it has no carriers or pumps, so it runs down (its glucose is spent and its gradients leak away). Cell types '
         'extend it: fermenter (generic_adaptive_cell fermenter); later bases add the proteins a class shares (an animal '
         'cell: the Na+/K+-ATPase, NCX, ...).'))
 
@@ -4012,12 +4096,13 @@ def write_cell(cell, steady, sweep_extra, timestep=None, solve_ivp=None):
     subs = with_links(cell)
     names = [s['name'] for s in subs]
     stem = f'{GAC}_{name}'
-    config = [{'module_type': GAC, 'module_subtype': name, 'module_format': 'supermodule',
-               'default_parameterisation': 'default',
-               **kept_record_keys(os.path.join(d, f'{stem}_modules_config.json')),
+    config_path = os.path.join(d, f'{stem}_modules_config.json')
+    config = [{'module_type': GAC, 'module_subtype': name,
+               **{k: v for k, v in kept_search_metadata(config_path).items() if k != 'description'},
+               'module_format': 'supermodule', 'default_parameterisation': 'default', **kept_record_keys(config_path),
                'required_citations': ['argus2026unpublished'], 'description': cell['description'],
                'submodules': subs}]
-    json.dump(config, open(os.path.join(d, f'{stem}_modules_config.json'), 'w'), indent=2)
+    json.dump(config, open(config_path, 'w'), indent=2)
     rows = supermodule_rows(subs)
     have = {r[0] for r in rows}
     for k in cell['overrides']:
@@ -4037,7 +4122,7 @@ def write_cell(cell, steady, sweep_extra, timestep=None, solve_ivp=None):
     parameters_json(csv_path)
     supermodule_layout(os.path.join(d, f'{stem}_modules_config.json'))
     vals = {r[0]: float(r[2]) for r in out}
-    ranges = {'T': [273.15, 313.15], 'cytosol/T_ref': [283.15, 303.15],
+    ranges = {'T': [273.15, 313.15], 'T_ref_rate': [283.15, 303.15],
               'bio/growth_level': [0.0, 20.0], 'bio/repair_level': [0.0, 1.0], 'cytosol/store_alloc': [0.0, 1.0],
               **{f'{n}/m_target': [0.25, 4.0] for n in names if n.startswith('pool_') and n != 'pool_proteome'
                  and n[5:] not in MEMBRANE_SHARE_KEYS},
@@ -4063,7 +4148,7 @@ def write_cell(cell, steady, sweep_extra, timestep=None, solve_ivp=None):
         'stability': {'supported': [{'solver': 'CVODE_myokit', 'rtol': 1e-8, 'atol': 1e-14}], 't_end': 1.0,
                       'time_budget': 10, **({'solve_ivp': solve_ivp} if solve_ivp else {})},
         'validation': {'default': {}},
-        'supermodule': {'globals': ['R', 'F', 'T']},
+        'supermodule': {'globals': ['R', 'F', 'T', 'T_ref_rate', 'Ea_rate']},
     }
     json.dump(verif, open(os.path.join(d, f'{stem}_verification_config.json'), 'w'), indent=2)
     extends = f' It extends generic_adaptive_cell {cell["extends"]} with: {", ".join(cell["added"])}.' if cell['extends'] else ''
@@ -4139,6 +4224,7 @@ for d in [os.path.join(REPO, 'modules', *parts) for parts in [
         ('cell', 'ion_channels', 'i_KH', 'versions', 'KefC_ArgusUNPUBLISHED_v01'),
         ('cell', 'biosynthesis', 'versions', V_NEW), ('cell', 'protein_expression', 'versions', V_NEW),
         ('cell', 'protein_pool', 'versions', POOL_V), ('cell', 'ion_channels', 'i_leak_K', 'versions', V_NEW),
+        ('cell', 'ion_channels', 'i_leak_Na', 'versions', V_NEW),
         ('cell', 'ion_channels', 'i_NaCa', 'versions', V_NEW),
         ('cell', 'ion_channels', 'i_H_flagellum', 'versions', 'MotAB_ArgusUNPUBLISHED_v01'),
         ('transport', GC, 'versions', V_GC_ATP), ('transport', GC, 'versions', V_GC_H),

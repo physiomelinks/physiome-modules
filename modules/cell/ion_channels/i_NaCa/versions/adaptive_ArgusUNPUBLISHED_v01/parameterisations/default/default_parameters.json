@@ -3,7 +3,9 @@
  "global": {
   "R": {"value": 8.314, "units": "J_per_mol_K", "data_reference": "definitional; gas constant, SN_simple's rounding of the CODATA 2018 exact value 8.314462618 J/(mol K)", "sourced": "yes"},
   "T": {"value": 295.15, "units": "kelvin", "data_reference": "davis2021transcriptomic; Methods (Ch. 2): \"All recordings were performed at room temperature\" (value not stated; 22 degC assumed); p. 215: neurons died above 30 degC", "sourced": "yes"},
-  "F": {"value": 96485, "units": "C_per_mol", "data_reference": "definitional; Faraday constant, SN_simple's rounding of the CODATA 2018 exact value 96485.33212 C/mol", "sourced": "yes"}
+  "F": {"value": 96485, "units": "C_per_mol", "data_reference": "definitional; Faraday constant, SN_simple's rounding of the CODATA 2018 exact value 96485.33212 C/mol", "sourced": "yes"},
+  "T_ref_rate": {"value": 293.15, "units": "kelvin", "data_reference": "definitional; temperature the cell's rates are stated at, 20 C: every rate is multiplied by exp(Ea_rate/R (1/T_ref_rate - 1/T))", "sourced": "no"},
+  "Ea_rate": {"value": 69000.0, "units": "J_per_mol", "data_reference": "tijhuis1993thermodynamically; activation energy of every rate of the cell: 69 kJ/mol, that of the maintenance Gibbs energy requirement, the same in aerobic and anaerobic growth (Tijhuis 1993, abstract). One factor for every rate, the passive leaks included, is a design choice (Finbar, 2026-12-24)", "sourced": "yes"}
  },
  "Cai": {"value": 0.0001, "units": "millimolar", "data_reference": "definitional; resting cytosolic Ca 1e-4 mM (Cai_init, cf. wanaverbecq2003plasma) used when unconnected", "sourced": "no"},
  "Cao": {"value": 2, "units": "millimolar", "data_reference": "tao2011model; Supporting Material (Document S1) parameter list: [Ca2+]o = 2 mM (listed for the SA-node cell; no separate neuron value). khaliq2003contribution also uses 2 mM", "sourced": "yes"},

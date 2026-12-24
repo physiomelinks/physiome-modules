@@ -32,9 +32,6 @@
         <variable name="V_c" public_interface="in" units="m3"/>
         <variable name="T" public_interface="in" units="kelvin"/>
         <variable name="R" public_interface="in" units="J_per_mol_K"/>
-        <variable name="T_ref" public_interface="in" units="kelvin"/>
-        <variable name="dT_Q10" public_interface="in" units="kelvin"/>
-        <variable name="Q10" public_interface="in" units="dimensionless"/>
         <variable name="c_std" public_interface="in" units="millimolar"/>
         <!-- standard Gibbs energies (glucose -&gt; 2 lactate; ATP hydrolysis) -->
         <variable name="dG0_ferm" public_interface="in" units="J_per_mol"/>
@@ -70,7 +67,6 @@
         <!-- enthalpies released (positive = heat out) -->
         <variable name="h_lac_gly" public_interface="in" units="J_per_mol"/>
         <variable name="h_ATP" public_interface="in" units="J_per_mol"/>
-        <variable name="f_T" public_interface="out" units="dimensionless"/>
         <variable name="K_eq_hk" public_interface="out" units="dimensionless"/>
         <variable name="K_eq_lg" public_interface="out" units="dimensionless"/>
         <variable name="K_eq_hyd" public_interface="out" units="dimensionless"/>
@@ -181,6 +177,12 @@
         <variable name="reg_on_H" public_interface="in" units="dimensionless"/>
         <!-- regulation factor on the maintenance ATPase: prod (1 - reg_on + reg_on f) -->
         <variable name="R_reg" public_interface="out" units="dimensionless"/>
+        <!-- temperature the rates are stated at (f_T = 1) -->
+        <variable name="T_ref_rate" public_interface="in" units="kelvin"/>
+        <!-- activation energy of every rate of the cell -->
+        <variable name="Ea_rate" public_interface="in" units="J_per_mol"/>
+        <!-- factor on every rate: exp(Ea_rate/R (1/T_ref_rate - 1/T)) -->
+        <variable name="f_T" public_interface="out" units="dimensionless"/>
         <math xmlns="http://www.w3.org/1998/Math/MathML">
             <apply>
                 <eq/>
@@ -238,23 +240,6 @@
                             <ci>reg_on_H</ci>
                             <ci>f_H_reg</ci>
                         </apply>
-                    </apply>
-                </apply>
-            </apply>
-            <apply>
-                <eq/>
-                <ci>f_T</ci>
-                <apply>
-                    <power/>
-                    <ci>Q10</ci>
-                    <apply>
-                        <divide/>
-                        <apply>
-                            <minus/>
-                            <ci>T</ci>
-                            <ci>T_ref</ci>
-                        </apply>
-                        <ci>dT_Q10</ci>
                     </apply>
                 </apply>
             </apply>
@@ -1797,6 +1782,34 @@
                     </apply>
                     <ci>V_c</ci>
                     <ci>v_mx</ci>
+                </apply>
+            </apply>
+            <apply>
+                <eq/>
+                <ci>f_T</ci>
+                <apply>
+                    <exp/>
+                    <apply>
+                        <times/>
+                        <apply>
+                            <divide/>
+                            <ci>Ea_rate</ci>
+                            <ci>R</ci>
+                        </apply>
+                        <apply>
+                            <minus/>
+                            <apply>
+                                <divide/>
+                                <cn cellml:units="dimensionless">1.0</cn>
+                                <ci>T_ref_rate</ci>
+                            </apply>
+                            <apply>
+                                <divide/>
+                                <cn cellml:units="dimensionless">1.0</cn>
+                                <ci>T</ci>
+                            </apply>
+                        </apply>
+                    </apply>
                 </apply>
             </apply>
         </math>

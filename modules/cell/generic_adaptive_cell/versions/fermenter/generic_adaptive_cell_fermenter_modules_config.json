@@ -63,7 +63,7 @@
       },
       {
         "module_type": "i_leak_Na",
-        "module_subtype": "Argus2026_v01"
+        "module_subtype": "adaptive_ArgusUNPUBLISHED_v01"
       },
       {
         "module_type": "i_leak_Ca",

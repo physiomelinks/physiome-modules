@@ -4,5 +4,6 @@ reviewed: false
 description: 'Ohmic background K leak of the sympathetic-neuron soma: i_leak_K = g_leak_K (V - E_K), g = A rho gamma; its
   K flux goes to the soma''s K balance.'
 notes: 'Argus2026_v01 with its density rho_leak_K times the expression m_expr (protein_expression port; 1 = the calibrated
-  cell), for the generic adaptive cell: here the Trk K+ uptake channel of the fermenter. Written by tools/build_adaptive_cell.py
-  from the library version; the maths is otherwise unchanged.'
+  cell) and the temperature factor f_T, for the generic adaptive cell: here the Trk K+ uptake channel of the fermenter. Written
+  by tools/build_adaptive_cell.py from the library version; the maths is otherwise unchanged. Its rates follow temperature
+  by the cell''s one factor f_T = exp(Ea_rate/R (1/T_ref_rate - 1/T)), 1 at 20 C (Ea_rate from tijhuis1993thermodynamically).'

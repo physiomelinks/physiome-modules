@@ -2,7 +2,9 @@
  "schema_version": 1,
  "global": {
   "T": {"value": 293.15, "units": "kelvin", "data_reference": "lynch2015bioenergetic; operating point 20 C, the temperature Lynch & Marinov normalise maintenance costs to", "sourced": "yes"},
-  "R": {"value": 8.314, "units": "J_per_mol_K", "data_reference": "definitional; gas constant, as the library's SN modules", "sourced": "no"}
+  "R": {"value": 8.314, "units": "J_per_mol_K", "data_reference": "definitional; gas constant, as the library's SN modules", "sourced": "no"},
+  "T_ref_rate": {"value": 293.15, "units": "kelvin", "data_reference": "definitional; temperature the cell's rates are stated at, 20 C: every rate is multiplied by exp(Ea_rate/R (1/T_ref_rate - 1/T))", "sourced": "no"},
+  "Ea_rate": {"value": 69000.0, "units": "J_per_mol", "data_reference": "tijhuis1993thermodynamically; activation energy of every rate of the cell: 69 kJ/mol, that of the maintenance Gibbs energy requirement, the same in aerobic and anaerobic growth (Tijhuis 1993, abstract). One factor for every rate, the passive leaks included, is a design choice (Finbar, 2026-12-24)", "sourced": "yes"}
  },
  "C_glc_init": {"value": 0.002, "units": "millimolar", "data_reference": "unreferenced_placeholder; design value; no measurement found (searched 2026-10-23): free glucose inside the cell (no E. coli measurement: PTS uptake delivers G6P). glucose inside an uptake-limited cell at rest: low, so glycolysis has ~50x headroom (growing fermenters run 10-40x their maintenance flux)", "sourced": "no"},
  "C_lac_init": {"value": 0.26990316647694707, "units": "millimolar", "data_reference": "calibrated: steady state of the lumped cell (export by the membrane carrier = production)", "sourced": "no"},
@@ -25,9 +27,6 @@
  "j_ADP_ext": {"value": 0.0, "units": "mol_per_s", "data_reference": "no transporter connected", "sourced": "no"},
  "j_Pi_ext": {"value": 0.0, "units": "mol_per_s", "data_reference": "no transporter connected", "sourced": "no"},
  "V_c": {"value": 6.283185307179586e-18, "units": "m3", "data_reference": "geometry: disc of radius 1 um, 2 um deep (the starting cell)", "sourced": "no"},
- "T_ref": {"value": 293.15, "units": "kelvin", "data_reference": "lynch2015bioenergetic; operating point 20 C, the temperature Lynch & Marinov normalise maintenance costs to", "sourced": "yes"},
- "dT_Q10": {"value": 10.0, "units": "kelvin", "data_reference": "definitional; definition of Q10 (rate ratio per 10 K)", "sourced": "no"},
- "Q10": {"value": 2.0, "units": "dimensionless", "data_reference": "unreferenced_placeholder; metabolic Q10 typically 2-3", "sourced": "no"},
  "c_std": {"value": 1000.0, "units": "millimolar", "data_reference": "definitional; standard concentration 1 M for thermodynamic factors", "sourced": "no"},
  "dG0_ferm": {"value": -193300.0, "units": "J_per_mol", "data_reference": "beber2022equilibrator; glucose -> 2 lactate: -193.3 +- 3.7 kJ/mol (the same for D- and L-lactate), eQuilibrator 3.0 at pH 7.0, pMg 3, I 0.25 M, 25 C (under 0.5 kJ/mol from its value at 20 C); the four standard Gibbs energies are one set", "sourced": "yes"},
  "dG0_hyd": {"value": -27400.0, "units": "J_per_mol", "data_reference": "beber2022equilibrator; ATP + H2O -> ADP + Pi: -27.4 +- 0.6 kJ/mol, eQuilibrator 3.0 at pH 7.0, pMg 3, I 0.25 M, 25 C (under 0.5 kJ/mol from its value at 20 C); the four standard Gibbs energies are one set", "sourced": "yes"},

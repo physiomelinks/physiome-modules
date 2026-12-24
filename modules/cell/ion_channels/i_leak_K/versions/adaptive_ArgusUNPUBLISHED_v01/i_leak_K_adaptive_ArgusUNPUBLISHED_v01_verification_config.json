@@ -11,7 +11,8 @@
   },
   "outputs": [
     "i_leak_K",
-    "j_leak_K"
+    "j_leak_K",
+    "f_T"
   ],
   "invariants": [
     {
@@ -20,7 +21,7 @@
     },
     {
       "description": "ohmic leak: i_leak_K = g_leak_K (V - E_K) exactly (zero at E_K, the sign of V - E_K, linear in V)",
-      "expr": "np.max(np.abs(i_leak_K - A_mem*(rho_leak_K*m_expr)*gamma_leak_K*1e-6*(V - E_K))) <= 1e-12*(1 + np.max(np.abs(i_leak_K)))"
+      "expr": "np.max(np.abs(i_leak_K - A_mem*(rho_leak_K*m_expr*f_T)*gamma_leak_K*1e-6*(V - E_K))) <= 1e-12*(1 + np.max(np.abs(i_leak_K)))"
     }
   ],
   "bc_sweep": {
@@ -31,7 +32,17 @@
       1.5,
       2.0
     ],
-    "ranges": {}
+    "ranges": {
+      "T": [
+        273.15,
+        313.15
+      ],
+      "T_ref_rate": [
+        283.15,
+        303.15
+      ]
+    },
+    "rationale": "temperatures from 0 to 40 C (the default factors of 0.5 and 2 would put the cell at 147 K and 586 K)"
   },
   "timestep": {
     "scheme": "rk4",

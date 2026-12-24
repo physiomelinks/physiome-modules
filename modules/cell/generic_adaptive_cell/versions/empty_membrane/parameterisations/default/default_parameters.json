@@ -3,7 +3,9 @@
  "global": {
   "F": {"value": 96485.0, "units": "C_per_mol", "data_reference": "definitional; Faraday constant, SN_simple's rounding of the CODATA 2018 exact value 96485.33212 C/mol", "sourced": "yes"},
   "R": {"value": 8.314, "units": "J_per_mol_K", "data_reference": "definitional; gas constant, SN_simple's rounding of the CODATA 2018 exact value 8.314462618 J/(mol K)", "sourced": "yes"},
-  "T": {"value": 293.15, "units": "kelvin", "data_reference": "operating point: 20 C, the temperature Lynch & Marinov normalise maintenance costs to", "sourced": "no"}
+  "T": {"value": 293.15, "units": "kelvin", "data_reference": "operating point: 20 C, the temperature Lynch & Marinov normalise maintenance costs to", "sourced": "no"},
+  "T_ref_rate": {"value": 293.15, "units": "kelvin", "data_reference": "definitional; temperature the cell's rates are stated at, 20 C: every rate is multiplied by exp(Ea_rate/R (1/T_ref_rate - 1/T))", "sourced": "no"},
+  "Ea_rate": {"value": 69000.0, "units": "J_per_mol", "data_reference": "tijhuis1993thermodynamically; activation energy of every rate of the cell: 69 kJ/mol, that of the maintenance Gibbs energy requirement, the same in aerobic and anaerobic growth (Tijhuis 1993, abstract). One factor for every rate, the passive leaks included, is a design choice (Finbar, 2026-12-24)", "sourced": "yes"}
  },
  "membrane": {
   "R_cell": {"value": 1.0, "units": "um", "data_reference": "unreferenced_placeholder; a 2 um cell (typical prokaryote): disc radius", "sourced": "no"},
@@ -62,9 +64,6 @@
   "j_ADP_ext": {"value": 0.0, "units": "mol_per_s", "data_reference": "no transporter connected", "sourced": "no"},
   "j_Pi_ext": {"value": 0.0, "units": "mol_per_s", "data_reference": "no transporter connected", "sourced": "no"},
   "V_c": {"value": 6.283185307179586e-18, "units": "m3", "data_reference": "geometry: disc of radius 1 um, 2 um deep (the starting cell)", "sourced": "no"},
-  "T_ref": {"value": 293.15, "units": "kelvin", "data_reference": "lynch2015bioenergetic; operating point 20 C, the temperature Lynch & Marinov normalise maintenance costs to", "sourced": "yes"},
-  "dT_Q10": {"value": 10.0, "units": "kelvin", "data_reference": "definitional; definition of Q10 (rate ratio per 10 K)", "sourced": "no"},
-  "Q10": {"value": 2.0, "units": "dimensionless", "data_reference": "unreferenced_placeholder; metabolic Q10 typically 2-3", "sourced": "no"},
   "c_std": {"value": 1000.0, "units": "millimolar", "data_reference": "definitional; standard concentration 1 M for thermodynamic factors", "sourced": "no"},
   "dG0_ferm": {"value": -193300.0, "units": "J_per_mol", "data_reference": "beber2022equilibrator; glucose -> 2 lactate: -193.3 +- 3.7 kJ/mol (the same for D- and L-lactate), eQuilibrator 3.0 at pH 7.0, pMg 3, I 0.25 M, 25 C (under 0.5 kJ/mol from its value at 20 C); the four standard Gibbs energies are one set", "sourced": "yes"},
   "dG0_hyd": {"value": -27400.0, "units": "J_per_mol", "data_reference": "beber2022equilibrator; ATP + H2O -> ADP + Pi: -27.4 +- 0.6 kJ/mol, eQuilibrator 3.0 at pH 7.0, pMg 3, I 0.25 M, 25 C (under 0.5 kJ/mol from its value at 20 C); the four standard Gibbs energies are one set", "sourced": "yes"},
@@ -135,9 +134,6 @@
   "N_A": {"value": 6.02214076e+23, "units": "per_mol", "data_reference": "definitional; Avogadro constant (exact)", "sourced": "no"},
   "K_m_ATP_bio": {"value": 0.1, "units": "millimolar", "data_reference": "unreferenced_placeholder; polymerase and synthetase ATP affinity, order 0.1 mM", "sourced": "no"},
   "ATP_ref": {"value": 9.6, "units": "millimolar", "data_reference": "bennett2009absolute; glucose-fed, exponentially growing E. coli: ATP 9.6 mM", "sourced": "yes"},
-  "T_ref_dmg": {"value": 293.15, "units": "kelvin", "data_reference": "lynch2015bioenergetic; operating point 20 C, the temperature Lynch & Marinov normalise maintenance costs to", "sourced": "yes"},
-  "dT_Q10": {"value": 10.0, "units": "kelvin", "data_reference": "definitional; definition of Q10 (rate ratio per 10 K)", "sourced": "no"},
-  "Q10_dmg": {"value": 2.0, "units": "dimensionless", "data_reference": "unreferenced_placeholder; damage doubles per 10 K", "sourced": "no"},
   "r_dmg": {"value": 1.1574074074074074e-06, "units": "per_s", "data_reference": "derived: 1 / damage_lifetime (damage_lifetime: unreferenced_placeholder, placeholder)", "sourced": "no"},
   "Cai": {"value": 9e-05, "units": "millimolar", "data_reference": "gangola1987maintenance; free cytosolic Ca2+ in E. coli 90 +- 10 nM", "sourced": "yes"},
   "k_Ca_dmg": {"value": 0.0005555555555555556, "units": "per_s", "data_reference": "derived: 1 / Ca_overload_lethal_time (Ca_overload_lethal_time: unreferenced_placeholder, placeholder)", "sourced": "no"},

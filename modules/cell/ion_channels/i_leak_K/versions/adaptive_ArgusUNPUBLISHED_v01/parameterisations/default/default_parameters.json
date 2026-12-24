@@ -1,7 +1,11 @@
 {
  "schema_version": 1,
  "global": {
-  "F": {"value": 96485, "units": "C_per_mol", "data_reference": "definitional; Faraday constant, SN_simple's rounding of the CODATA 2018 exact value 96485.33212 C/mol", "sourced": "yes"}
+  "F": {"value": 96485, "units": "C_per_mol", "data_reference": "definitional; Faraday constant, SN_simple's rounding of the CODATA 2018 exact value 96485.33212 C/mol", "sourced": "yes"},
+  "R": {"value": 8.314, "units": "J_per_mol_K", "data_reference": "definitional; gas constant", "sourced": "yes"},
+  "T": {"value": 293.15, "units": "kelvin", "data_reference": "operating point: 20 C", "sourced": "no"},
+  "T_ref_rate": {"value": 293.15, "units": "kelvin", "data_reference": "definitional; temperature the cell's rates are stated at, 20 C: every rate is multiplied by exp(Ea_rate/R (1/T_ref_rate - 1/T))", "sourced": "no"},
+  "Ea_rate": {"value": 69000.0, "units": "J_per_mol", "data_reference": "tijhuis1993thermodynamically; activation energy of every rate of the cell: 69 kJ/mol, that of the maintenance Gibbs energy requirement, the same in aerobic and anaerobic growth (Tijhuis 1993, abstract). One factor for every rate, the passive leaks included, is a design choice (Finbar, 2026-12-24)", "sourced": "yes"}
  },
  "E_K": {"value": -96.4979, "units": "milliV", "data_reference": "definitional; Nernst potential RT/F ln(Ko/Ki) at Ko 4.5, Ki 200 mM, 295.15 K (the soma defaults; used when unconnected)", "sourced": "no"},
  "V": {"value": -70.0, "units": "milliV", "data_reference": "definitional; clamp value when unconnected: the SN resting potential (-70 mV, cf. davis2020downregulation)", "sourced": "no"},

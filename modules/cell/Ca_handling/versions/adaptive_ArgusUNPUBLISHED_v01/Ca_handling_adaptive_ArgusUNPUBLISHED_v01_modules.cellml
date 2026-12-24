@@ -18,6 +18,14 @@
         <variable name="Vol" public_interface="in" units="m3"/>
         <!-- free + bound -->
         <variable name="Ca_total" public_interface="out" units="millimolar"/>
+        <variable name="R" public_interface="in" units="J_per_mol_K"/>
+        <variable name="T" public_interface="in" units="kelvin"/>
+        <!-- temperature the rates are stated at (f_T = 1) -->
+        <variable name="T_ref_rate" public_interface="in" units="kelvin"/>
+        <!-- activation energy of every rate of the cell -->
+        <variable name="Ea_rate" public_interface="in" units="J_per_mol"/>
+        <!-- factor on every rate: exp(Ea_rate/R (1/T_ref_rate - 1/T)) -->
+        <variable name="f_T" public_interface="out" units="dimensionless"/>
         <math xmlns="http://www.w3.org/1998/Math/MathML">
             <apply>
                 <eq/>
@@ -38,17 +46,21 @@
                     <ci>B_Cai</ci>
                 </apply>
                 <apply>
-                    <minus/>
+                    <times/>
+                    <ci>f_T</ci>
                     <apply>
-                        <times/>
-                        <ci>k_unbind_Ca</ci>
-                        <ci>CaB_Cai</ci>
-                    </apply>
-                    <apply>
-                        <times/>
-                        <ci>k_bind_Ca</ci>
-                        <ci>Cai</ci>
-                        <ci>B_Cai</ci>
+                        <minus/>
+                        <apply>
+                            <times/>
+                            <ci>k_unbind_Ca</ci>
+                            <ci>CaB_Cai</ci>
+                        </apply>
+                        <apply>
+                            <times/>
+                            <ci>k_bind_Ca</ci>
+                            <ci>Cai</ci>
+                            <ci>B_Cai</ci>
+                        </apply>
                     </apply>
                 </apply>
             </apply>
@@ -62,25 +74,29 @@
                     <ci>Cai</ci>
                 </apply>
                 <apply>
-                    <minus/>
+                    <plus/>
                     <apply>
-                        <plus/>
-                        <apply>
-                            <divide/>
-                            <ci>j_Ca_in</ci>
-                            <ci>Vol</ci>
-                        </apply>
-                        <apply>
-                            <times/>
-                            <ci>k_unbind_Ca</ci>
-                            <ci>CaB_Cai</ci>
-                        </apply>
+                        <divide/>
+                        <ci>j_Ca_in</ci>
+                        <ci>Vol</ci>
                     </apply>
                     <apply>
                         <times/>
-                        <ci>k_bind_Ca</ci>
-                        <ci>Cai</ci>
-                        <ci>B_Cai</ci>
+                        <ci>f_T</ci>
+                        <apply>
+                            <minus/>
+                            <apply>
+                                <times/>
+                                <ci>k_unbind_Ca</ci>
+                                <ci>CaB_Cai</ci>
+                            </apply>
+                            <apply>
+                                <times/>
+                                <ci>k_bind_Ca</ci>
+                                <ci>Cai</ci>
+                                <ci>B_Cai</ci>
+                            </apply>
+                        </apply>
                     </apply>
                 </apply>
             </apply>
@@ -91,6 +107,34 @@
                     <plus/>
                     <ci>Cai</ci>
                     <ci>CaB_Cai</ci>
+                </apply>
+            </apply>
+            <apply>
+                <eq/>
+                <ci>f_T</ci>
+                <apply>
+                    <exp/>
+                    <apply>
+                        <times/>
+                        <apply>
+                            <divide/>
+                            <ci>Ea_rate</ci>
+                            <ci>R</ci>
+                        </apply>
+                        <apply>
+                            <minus/>
+                            <apply>
+                                <divide/>
+                                <cn cellml:units="dimensionless">1.0</cn>
+                                <ci>T_ref_rate</ci>
+                            </apply>
+                            <apply>
+                                <divide/>
+                                <cn cellml:units="dimensionless">1.0</cn>
+                                <ci>T</ci>
+                            </apply>
+                        </apply>
+                    </apply>
                 </apply>
             </apply>
         </math>

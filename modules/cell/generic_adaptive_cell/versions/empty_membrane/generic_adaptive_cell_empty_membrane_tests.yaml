@@ -11,9 +11,10 @@ description: 'The base of every AdaptOrDeity cell: the general mechanisms with n
   the maintenance: protein synthesis, RNA and lipid upkeep, repair and the maintenance ATPase, each switched on by the game,
   all off by default) and two protein_pools every cell has: the proteome (ribosomal, nucleoid and other unmodelled proteins)
   and the glycolytic enzymes (scaling V_gly). Its default values are the fermenter cell''s, so a cell type that adds its proteins
-  starts calibrated; alone it has no carriers or pumps, so it runs down (its glucose is spent and its gradients leak away).
-  Cell types extend it: fermenter (generic_adaptive_cell fermenter); later bases add the proteins a class shares (an animal
-  cell: the Na+/K+-ATPase, NCX, ...).'
+  starts calibrated; every rate follows temperature by one factor, f_T = exp(Ea_rate/R (1/T_ref_rate - 1/T)); alone it has
+  no carriers or pumps, so it runs down (its glucose is spent and its gradients leak away). Cell types extend it: fermenter
+  (generic_adaptive_cell fermenter); later bases add the proteins a class shares (an animal cell: the Na+/K+-ATPase, NCX,
+  ...).'
 notes: 'Assembled by tools/build_adaptive_cell.py from modules/cell/generic_adaptive_cell/parameters.json: its parameter rows
   are its submodules'' default instances (every value with its source there) with the overrides the cell sets. Protein expression:
   each protein_pool has a target m_target set by the game.'

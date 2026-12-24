@@ -12,7 +12,8 @@
   "outputs": [
     "i_NaCa",
     "j_NaCa_Ca",
-    "j_NaCa_Na"
+    "j_NaCa_Na",
+    "f_T"
   ],
   "invariants": [
     {
@@ -36,7 +37,17 @@
       1.5,
       2.0
     ],
-    "ranges": {}
+    "ranges": {
+      "T": [
+        273.15,
+        313.15
+      ],
+      "T_ref_rate": [
+        283.15,
+        303.15
+      ]
+    },
+    "rationale": "temperatures from 0 to 40 C (the default factors of 0.5 and 2 would put the cell at 147 K and 586 K)"
   },
   "timestep": {
     "scheme": "rk4",

@@ -7,4 +7,5 @@ notes: 'The F1Fo ATPase of a fermenting bacterium, which hydrolyses the ATP made
   + H_i) f_thermo with f_thermo = 1 - exp(-(A_ATP - W_H)/RT), W_H = n_H F (E_H - V): the same thermodynamic brake as the Na/K
   pump (i_NaK ATP_ArgusUNPUBLISHED_v01), so below equilibrium it runs backwards and synthesises ATP, as the enzyme is reversible.
   The H+ activation term is a placeholder for the pH regulation Kobayashi reports. Each ATP hydrolysed also releases one H+,
-  which the cytosol (energy_metabolism) accounts for.'
+  which the cytosol (energy_metabolism) accounts for. Its rates follow temperature by the cell''s one factor f_T = exp(Ea_rate/R
+  (1/T_ref_rate - 1/T)), 1 at 20 C (Ea_rate from tijhuis1993thermodynamically).'
