@@ -32,7 +32,7 @@ def _system(tmp_path, workflow=True, spec=None):
 def written(tmp_path, monkeypatch):
     '''A model whose default set write_default wrote from a run (libcuflynx's writer stubbed: it writes the
     path it is given).'''
-    from libcuflynx.calibration_workflow import runner
+    from libcuflynx.calibration_workflow import default_set
     calls = []
 
     def write(workflow, run_dir, path, module_library_dirs=None):
@@ -41,7 +41,7 @@ def written(tmp_path, monkeypatch):
             f.write('{"schema_version": 1, "x": {"value": 2, "units": "s", "data_reference": "calibrated"}}')
         return path
 
-    monkeypatch.setattr(runner, 'write_calibrated_parameters_to', write)
+    monkeypatch.setattr(default_set, 'write_calibrated_parameters_to', write)
     s = _system(tmp_path)
     assert systems.write_default(s, str(tmp_path / 'run')) == s.parameters_path
     return s, calls
@@ -76,6 +76,7 @@ def test_write_default_writes_the_run_and_records_its_inputs(written):
     # recorded (a local path)
     assert sorted(record['inputs']) == ['../uncalibrated/uncalibrated_parameters.json',
                                         'cell_calibration_workflow.json', 'protocols/fig1_obs_data.json']
+    assert record['libcuflynx_version']                           # libcuflynx's record (Q-0783)
     assert systems.workflow_stale(s) == []
 
 
@@ -120,7 +121,8 @@ def test_a_workflow_run_under_default_leaves_the_set_current(written):
 def test_git_ignores_a_workflow_run_under_default(library):
     '''A run's results in default/ do not show up as untracked files; the inputs beside them do.'''
     default = f'{library}/x/parameterisations/default'
-    runs = [f'{default}/{d}/fit/best_fit.csv' for d in systems.NOT_INPUT_DIRS]
+    from libcuflynx.calibration_workflow.default_set import NOT_INPUT_DIRS
+    runs = [f'{default}/{d}/fit/best_fit.csv' for d in NOT_INPUT_DIRS]
     inputs = [f'{default}/x_calibration_workflow.json', f'{default}/protocols/fig1_obs_data.json']
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     ignored = subprocess.run(['git', 'check-ignore', '--no-index', *runs, *inputs], cwd=root,
