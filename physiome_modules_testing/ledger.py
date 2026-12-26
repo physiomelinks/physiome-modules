@@ -106,6 +106,21 @@ def _git_head(path):
         return _dir_hash(path)
 
 
+def _cuflynx_app_hash(program):
+    '''Hash of the CUFLynx app: the program, and every file of the ``_internal/`` folder a release
+    archive unpacks beside it, by relative path and content.'''
+    h = hashlib.sha256()
+    _hash_file(h, program, 'cuflynx')
+    internal = os.path.join(os.path.dirname(os.path.abspath(program)), '_internal')
+    for d, dirs, files in os.walk(internal):
+        dirs.sort()
+        for f in sorted(files):
+            p = os.path.join(d, f)
+            if os.path.isfile(p):
+                _hash_file(h, p, os.path.relpath(p, internal))
+    return h.hexdigest()
+
+
 @functools.lru_cache(maxsize=None)
 def shared_inputs(stage):
     '''Hash of what every version's outcome in a stage depends on.'''
@@ -125,9 +140,7 @@ def shared_inputs(stage):
     if stage == 'pipeline' and os.environ.get('PHLYNX_DIR'):
         h.update(_git_head(os.environ['PHLYNX_DIR']).encode())
     if stage in ('pipeline', 'omex') and os.environ.get('CUFLYNX_BIN') and os.path.isfile(os.environ['CUFLYNX_BIN']):
-        hb = hashlib.sha256()
-        _hash_file(hb, os.environ['CUFLYNX_BIN'], 'cuflynx')
-        h.update(hb.hexdigest().encode())
+        h.update(_cuflynx_app_hash(os.environ['CUFLYNX_BIN']).encode())
     return h.hexdigest()
 
 
