@@ -6,8 +6,11 @@ them. Standard library only, so it runs in any Python.
     CUFLYNX_BIN=~/software/CUFLynx python physiome_modules_testing/bridges/cuflynx/simulate_omex.py job.json
 
 job.json: {"models": [{"id", "omex", "sim_time", "extra_outputs", "out"}], "solver_info": {...}}
-For each model: POST /api/omex/upload, then POST /api/simulate for the model's states plus
-extra_outputs ('component/variable', skipped when CUFLynx can't resolve them), writing <out> with the time, outputs and status. Prints a JSON summary on stdout.
+For each model: POST /api/omex/upload, then POST /api/config with the job's solver_info and the
+model's dt (an archive's own solver settings apply on upload, so they are replaced after it), then
+POST /api/simulate for the model's states plus extra_outputs ('component/variable', skipped when
+CUFLynx can't resolve them), writing <out> with the time, outputs and status. Prints a JSON summary
+on stdout.
 
 The binary runs as `CUFLynx --port <free> --browser` (serve only) with BROWSER=true, so no
 browser window opens, and a throwaway CUFLYNX_CONFIG_DIR, so the user's saved settings (e.g.
@@ -154,19 +157,36 @@ def launch(binary):
     sys.exit(3)
 
 
+SOLVER = 'CVODE_myokit'
+
+
+def _settings(base, solver_info, dt):
+    """POST the solver settings, replacing all of the app's (also those an uploaded archive
+    brought); None when the reply has them, else what went wrong."""
+    asked = dict(solver_info, method='CVODE')
+    status, reply = _req('POST', f'{base}/api/config', {
+        'generated_model_format': 'cellml', 'solver': SOLVER, 'solver_info': dict(asked, dt=dt)})
+    if status != 200:
+        return f'config {status}: {str(reply)[:2000]}'
+    got = dict(reply.get('solver_info') or {})
+    got_dt = got.pop('dt', None)
+    if reply.get('solver') != SOLVER or got != asked or got_dt != dt:
+        return (f'config: asked for {SOLVER} {asked} dt {dt}, the app runs '
+                f'{reply.get("solver")} {got} dt {got_dt}')
+    return None
+
+
 def run(job, binary):
     proc, base, health = launch(binary)
     summary = []
     try:
-        config = {'generated_model_format': 'cellml', 'solver': 'CVODE_myokit',
-                  'solver_info': dict(job.get('solver_info') or {}, method='CVODE')}
-        config_status, _ = _req('POST', f'{base}/api/config', config)
         for m in job['models']:
-            res = {'id': m['id'], 'ok': False, 'stage': 'upload', 'cuflynx_version': health.get('version'),
-                   'config_status': config_status}
+            res = {'id': m['id'], 'ok': False, 'stage': 'upload', 'cuflynx_version': health.get('version')}
             status, body = _upload(f'{base}/api/omex/upload', m['omex'])
             if status != 200:
                 res['error'] = f'upload {status}: {str(body)[:2000]}'
+            elif (problem := _settings(base, job.get('solver_info') or {}, float(m.get('dt', 0.01)))):
+                res['stage'], res['error'] = 'config', problem
             else:
                 res['model_id'] = body.get('model_id')
                 res['import_warnings'] = body.get('warnings') or []

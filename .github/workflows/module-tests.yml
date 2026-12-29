@@ -202,7 +202,8 @@ jobs:
       PHYSIOME_MODULES_LEDGER_DIR: /home/runner/.cam-ledger
       # where the pipeline and omex stages find PhLynx and CUFLynx (part of their fingerprints)
       PHLYNX_DIR: ${{ github.workspace }}/_phlynx
-      CUFLYNX_BIN: ${{ github.workspace }}/_cuflynx/CUFLynx-linux-x86_64
+      # the release's Linux archive unpacks to CUFLynx/CUFLynx, with its _internal/ folder beside it
+      CUFLYNX_BIN: ${{ github.workspace }}/_cuflynx/CUFLynx/CUFLynx
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -252,21 +253,24 @@ jobs:
         if: matrix.stage != 'vv'
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          gh release download --repo physiomelinks/CUFLynx --pattern 'CUFLynx-linux-x86_64' --dir _cuflynx
-          chmod +x _cuflynx/CUFLynx-linux-x86_64
+          set -euo pipefail
+          gh release download --repo physiomelinks/CUFLynx --pattern 'CUFLynx-linux-x86_64.tar.gz' --dir _cuflynx
+          tar xzf _cuflynx/CUFLynx-linux-x86_64.tar.gz -C _cuflynx
+          rm _cuflynx/CUFLynx-linux-x86_64.tar.gz
+          test -x "$CUFLYNX_BIN"
           gh release view --repo physiomelinks/CUFLynx --json tagName --jq .tagName
       - name: PhLynx -> CUFLynx pipeline
         id: pipeline
         if: matrix.stage == 'pipeline'
         run: |
-          make pipeline PYTHON=python MODULE=${{ matrix.category }} PYTEST_ARGS="$SHARD_ARGS" PHLYNX_DIR=$PWD/_phlynx CUFLYNX_BIN=$PWD/_cuflynx/CUFLynx-linux-x86_64 \
+          make pipeline PYTHON=python MODULE=${{ matrix.category }} PYTEST_ARGS="$SHARD_ARGS" PHLYNX_DIR=$PWD/_phlynx CUFLYNX_BIN="$CUFLYNX_BIN" \
             || echo "failed=true" >> "$GITHUB_OUTPUT"
       - name: CUFLynx archive per parameterisation (built from the library's files, then loaded and run in CUFLynx)
         id: omex
         if: matrix.stage == 'omex'
         run: |
           # the test builds each parameterisation's archive at its own path (make omex's output) and runs it
-          make omex-test PYTHON=python MODULE=${{ matrix.category }} PYTEST_ARGS="$SHARD_ARGS" CUFLYNX_BIN=$PWD/_cuflynx/CUFLynx-linux-x86_64 \
+          make omex-test PYTHON=python MODULE=${{ matrix.category }} PYTEST_ARGS="$SHARD_ARGS" CUFLYNX_BIN="$CUFLYNX_BIN" \
             || echo "failed=true" >> "$GITHUB_OUTPUT"
       - name: Failure-risk analysis (on request, reviewed versions)
         if: github.event_name == 'workflow_dispatch' && inputs.risk && matrix.stage == 'vv' && startsWith(matrix.shard, '1/')
