@@ -12,7 +12,7 @@ Parameter sets:
       the model's values: what generation, the tests and users get unless the spec's
       "parameterisation" names another set. For a model with a calibration workflow it is the
       workflow's result (python -m physiome_modules_testing.system write-default), and nothing else writes it;
-      default_calibration.json records the inputs it was calibrated from. The workflow lives beside
+      default_calibration.json (libcuflynx's calibration record) records the inputs it was calibrated from. The workflow lives beside
       it: <model>_calibration_workflow.json, its functions file, obs_data, params_for_id, protocols/
       and SOURCES.md.
   parameterisations/uncalibrated/uncalibrated_parameters.json
@@ -125,11 +125,9 @@ class System:
 
 
 PARAMETERISATIONS, DEFAULT, UNCALIBRATED = 'parameterisations', 'default', 'uncalibrated'
-# beside default_parameters.json: the sha256 of each workflow input it was calibrated from
-CALIBRATION_RECORD = 'default_calibration.json'
-# directories under default/ that hold no input: Python caches, and where a workflow run writes its results
-# (CUFLynx runs a workflow in <workflow folder>/output/ or <workflow folder>/workflow_output/<name>/)
-NOT_INPUT_DIRS = ('__pycache__', 'output', 'workflow_output')
+# beside default_parameters.json: libcuflynx's calibration record of the workflow inputs it was calibrated from
+# (libcuflynx.calibration_workflow.default_set, which also says which files are inputs)
+CALIBRATION_RECORD = f'{DEFAULT}_calibration.json'
 
 
 def workflow_path(model_dir, name):
@@ -144,56 +142,23 @@ def parameters_path(model_dir, parameterisation=DEFAULT):
     return os.path.join(model_dir, PARAMETERISATIONS, parameterisation, f'{parameterisation}_parameters.json')
 
 
-def _workflow_inputs(system):
-    '''{path relative to default/: sha256} of every workflow input: each file in default/ but the workflow's
-    result, notes (*.md) and the directories of NOT_INPUT_DIRS (Python caches and workflow run results), and in
-    uncalibrated/ (../uncalibrated/uncalibrated_parameters.json).'''
-    from libcuflynx.calibration_workflow.runner import sha256
-    root = os.path.dirname(system.workflow_path)
-    outputs = {os.path.join(root, f'{DEFAULT}_parameters.json'), os.path.join(root, CALIBRATION_RECORD)}
-    out = {}
-    for top in (root, os.path.join(system.dir, PARAMETERISATIONS, UNCALIBRATED)):
-        for d, dirs, files in os.walk(top):
-            dirs[:] = sorted(x for x in dirs if x not in NOT_INPUT_DIRS)
-            for f in sorted(files):
-                path = os.path.join(d, f)
-                if not f.endswith('.md') and not f.startswith('.') and path not in outputs:
-                    out[os.path.relpath(path, root).replace(os.sep, '/')] = sha256(path)
-    return out
-
-
 def workflow_stale(system):
-    '''Why the model's default set is not its workflow's result for its inputs now
-    ([] when it is; None when the model has no workflow): no record of a calibration, or inputs
-    changed, added or removed since (e.g. a module recalibration wrote into uncalibrated/).'''
+    '''Why the model's default set is not its workflow's result for its inputs now ([] when it is; None when
+    the model has no workflow): libcuflynx's default_set_stale (no record, or inputs in default/ or
+    ../uncalibrated/ changed, added or removed since, e.g. a module recalibration wrote into uncalibrated/).'''
     if not system.workflow_path:
         return None
-    record_path = os.path.join(system.dir, PARAMETERISATIONS, DEFAULT, CALIBRATION_RECORD)
-    if not os.path.isfile(record_path):
-        return [f'default has no {CALIBRATION_RECORD}: it was not written by the workflow']
-    with open(record_path) as f:
-        then = json.load(f).get('inputs') or {}
-    now = _workflow_inputs(system)
-    return ([f'{p} changed' for p in sorted(now) if p in then and then[p] != now[p]]
-            + [f'{p} added' for p in sorted(set(now) - set(then))]
-            + [f'{p} removed' for p in sorted(set(then) - set(now))])
+    from libcuflynx.calibration_workflow import default_set_stale
+    return default_set_stale(system.workflow_path)
 
 
 def write_default(system, run_dir):
-    '''Writes the workflow run in run_dir (complete and current) as the default set, with its record;
-    returns the default parameters path.'''
-    import datetime
-    from libcuflynx.calibration_workflow.runner import write_calibrated_parameters_to
+    '''Writes the workflow run in run_dir (complete and current) as the default set, with its record
+    (libcuflynx's write_default_set); returns the default parameters path.'''
+    from libcuflynx.calibration_workflow import write_default_set
     if not system.workflow_path:
         raise ValueError(f'{system.id} has no calibration workflow ({DEFAULT}/{system.name}_calibration_workflow.json)')
-    path = parameters_path(system.dir)
-    write_calibrated_parameters_to(system.workflow_path, run_dir, path, module_library_dirs=library_dirs())
-    record = {'date': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d'),
-              'inputs': _workflow_inputs(system)}
-    with open(os.path.join(os.path.dirname(path), CALIBRATION_RECORD), 'w') as f:
-        json.dump(record, f, indent=1)
-        f.write('\n')
-    return path
+    return write_default_set(system.workflow_path, run_dir, module_library_dirs=library_dirs())
 
 
 def system_models():
