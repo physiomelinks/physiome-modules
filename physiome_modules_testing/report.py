@@ -138,7 +138,8 @@ TEST_ABOUT = {
     'verification_test_timestep': 'Integrates the generated right-hand side with a fixed-step scheme at '
                                   'successively halved steps. Differences between successive solutions must '
                                   'shrink at the scheme\'s order, and the finest solution must agree with '
-                                  'libcuflynx\'s CVODE run at tight tolerances.',
+                                  'libcuflynx\'s CVODE run at tight tolerances. A version driven by a '
+                                  'protocol is run with backward Euler.',
     'verification_test_rhs': 'Evaluates the generated right-hand side at the points of the spec\'s rhs_reference '
                              '(time, states, parameter values) and checks the state rates, and any observed '
                              'variables, equal the reference values (e.g. from the code the module was written '

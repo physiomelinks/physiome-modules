@@ -6,11 +6,16 @@ rather than a clean order of accuracy. Here the model's right-hand side (from th
 Myokit model libcuflynx simulates) is compiled into a Python function and integrated with a
 classical fixed-step scheme, so the error against a fine reference must shrink as
 O(dt^order) when the module is implemented consistently.
+
+A version driven by a protocol (traces, sub-experiments) is integrated by libcuflynx's BE_batched_c, which
+applies the whole protocol, with its error control off: backward Euler at a fixed step (``ProtocolStepper``).
 """
 import math
 
 import numpy as np
 from myokit.formats.python import PythonExpressionWriter
+
+from physiome_modules_testing import harness
 
 SCHEMES = {
     # name: (order, butcher tableau (a, b, c))
@@ -87,3 +92,29 @@ def integrate(rhs, y0, t_end, dt, scheme='rk4', t0=0.0):
         y = y + dt * sum(b[s] * k[s] for s in range(stages))
         Y[i + 1] = y
     return t, Y
+
+
+class ProtocolStepper:
+    '''
+    Backward Euler at a fixed step through the protocol of ``spec`` (see harness.with_protocol), its Newton
+    iterations converged to ``tolerances`` (rtol, atol). BE_batched_c ends a step on each trace breakpoint, and
+    starts each sub-experiment and leaves each breakpoint with a few shorter steps.
+    '''
+    SCHEME = 'backward_euler'
+    ORDER = 1
+    _NO_ERROR_CONTROL = 1e16      # loosens the step's error tolerance, and tightens newton_tol to match
+
+    def __init__(self, model_path, spec, tolerances):
+        self.tolerances = tolerances
+        self.helper = harness.simulation_helper(model_path, spec, solver='BE_batched_c')
+
+    def run(self, outputs, dt, params=None):
+        '''(t, {output_key: values}) at step ``dt``; a RuntimeError if a step had to be cut to converge.'''
+        loose = self._NO_ERROR_CONTROL
+        self.helper.sim.set_options(rtol=self.tolerances['rtol'] * loose, atol=self.tolerances['atol'] * loose,
+                                    newton_tol=1 / loose, max_newton=20, max_step=dt)
+        rejected = self.helper.stats()['rejected_steps']
+        t, out = harness.run(self.helper, outputs, params=params)
+        if self.helper.stats()['rejected_steps'] > rejected:
+            raise RuntimeError(f'backward Euler did not converge at step {dt:g}')
+        return t, out

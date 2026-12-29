@@ -800,7 +800,7 @@ parameterisation's parameters. Every version runs them, component or supermodule
 | `run_test` | generates the version alone (or in its spec's `harness` network) and simulates it; every output finite |
 | `verification_test_invariants` | the spec's invariants hold at the run parameters |
 | `verification_test_BC` | each boundary condition / constant swept over its tested range; runs finite, invariants hold. Points outside a valid range are skipped; failures are classified and a solver setting recommended (below) |
-| `verification_test_timestep` | fixed-step integration converges at the scheme's order and matches CVODE (N/A for a version driven by a `protocol`, below) |
+| `verification_test_timestep` | fixed-step integration converges at the scheme's order and matches CVODE (backward Euler for a version driven by a `protocol`, below) |
 | `verification_test_rhs` | the generated right-hand side equals the spec's `rhs_reference` values at its points (N/A without one); runs for unreviewed versions too |
 | `stability_test` | the solver/tolerance/step matrix; the declared-supported configurations work |
 | `phlynx_export_test`, `cuflynx_simulate_test`, `phlynx_equivalence_test` | the PhLynx → CUFLynx pipeline (`tests/test_phlynx.py`) |
@@ -975,10 +975,13 @@ test-network neighbour). libcuflynx's `ProtocolExecutor` runs it, with CVODE thr
 - The run, invariant, BC sweep and stability tests run the protocol. `run_parameters` and sweep values
   are set before it runs, and the protocol's inputs override them. A CSV or targets baseline of the
   version runs it too, at the protocol's times.
-- `verification_test_timestep` is N/A, because the fixed-step integrator integrates the equations at
-  constant parameters. The stability matrix runs its CVODE configurations only. Its solve_ivp and
-  fixed-step families are listed as not run, because libcuflynx's solve_ivp helper does not take
-  traces.
+- `verification_test_timestep` and the stability matrix's fixed-step family run the protocol with
+  backward Euler (`backward_euler`; libcuflynx's `BE_batched_c` with its error control off), whatever
+  `timestep.scheme` and `fixed_step.schemes` name; empty `schemes` still turn the family off. The
+  protocol sets the runs' times, so `timestep.pre_time` and `t_end` are not used. Backward Euler is
+  first order: give `timestep.dts` small enough to meet `tol` (about 1e-4 of the fastest time constant).
+- The stability matrix lists its solve_ivp families as not run, because libcuflynx's solve_ivp helper
+  does not apply a protocol.
 
 A baseline compares the model with an obs_data in the same way: `validation.<p>.baseline.obs_data`
 names the file (relative to the version directory). The model, at the parameterisation's parameters

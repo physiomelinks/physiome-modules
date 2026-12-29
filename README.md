@@ -64,9 +64,9 @@ Each version (one config entry: `module_type`/`module_subtype`) is generated alo
 | `run_test` | generates and simulates the version; every output finite |
 | `verification_test_invariants` | the spec's invariants hold (exact solutions, conservation laws, bounds, delays) |
 | `verification_test_BC` | sweeps each boundary condition and constant over a range (a supermodule: its globals and open boundary conditions); every run finite and invariants hold |
-| `verification_test_timestep` | fixed-step integration of the generated right-hand side at halved steps converges at the scheme's order, and agrees with CVODE at tight tolerances |
+| `verification_test_timestep` | fixed-step integration of the generated right-hand side at halved steps converges at the scheme's order, and agrees with CVODE at tight tolerances (backward Euler for a version driven by a protocol) |
 | `verification_test_rhs` | the generated right-hand side equals reference values (the spec's `rhs_reference`, e.g. from the code a module was written from) at given times, states and parameters; N/A without one |
-| `stability_test` | a matrix of solvers, tolerances and timesteps (CVODE, SciPy `solve_ivp`, fixed-step Euler/Heun/RK4); reports which work, and requires the declared-supported ones to work |
+| `stability_test` | a matrix of solvers, tolerances and timesteps (CVODE, SciPy `solve_ivp`, fixed-step Euler/Heun/RK4, or backward Euler under a protocol); reports which work, and requires the declared-supported ones to work |
 | `validation_test_baseline` | per parameterisation: model vs baseline data (NRMSE threshold) or scalar targets |
 | `validation_test_calibrate` | per parameterisation: calibrate to its obs_data with libcuflynx parameter identification, predict held-out data, and write `<p>_calibrated_parameters.json` / `<p>_calibration.json` to the version's `results/parameterisations/<p>/`; `python -m physiome_modules_testing.calibrate keep <module_type>/<version> <p>` copies them into the parameterisation, to commit |
 
