@@ -632,12 +632,40 @@
    "status": "placeholder",
    "note": "the SN soma's buffer off-rate (matveev2002new, actual set)"
   },
-  "c_syn": {
-   "value": 24.0,
-   "units": "dimensionless",
-   "source": "akashi2002metabolic",
+  "Y_ATP_ferm": {
+   "value": 10.3,
+   "units": "g_per_mol",
+   "source": "hempfling1975effects",
+   "status": "sourced",
+   "note": "growth yield on ATP of E. coli B in anaerobic continuous culture limited by glucose: 10.3 g dry weight per mol ATP, maintenance not included (Hempfling & Mainzer 1975, abstract). The builder derives c_syn, the ATP per amino acid made, so that a daughter costs this yield: about 13.7, where Akashi & Gojobori's 24 values the carbon built in at an aerobic cell's ATP yield (akashi2002metabolic), and the carbon itself is now taken from G6P (G_daughter)"
+  },
+  "cell_density": {
+   "value": 1.1,
+   "units": "g_per_mL",
+   "source": "unreferenced_placeholder",
    "status": "placeholder",
-   "note": "~P per amino acid made from glucose; Akashi & Gojobori give 12-74, 24 assumed as the proteome mean"
+   "note": "buoyant density of an E. coli cell, about 1.1 g/mL (to cite; the game's food and dead bodies use the same value)"
+  },
+  "dry_fraction": {
+   "value": 0.3,
+   "units": "dimensionless",
+   "source": "unreferenced_placeholder",
+   "status": "placeholder",
+   "note": "dry mass as a share of the cell's mass, about 30% for E. coli (to cite)"
+  },
+  "carbon_fraction_dry": {
+   "value": 0.5,
+   "units": "dimensionless",
+   "source": "unreferenced_placeholder",
+   "status": "placeholder",
+   "note": "carbon as a share of dry mass, about 50% (to cite); with 72 g of carbon per mol glucose it gives a daughter's carbon as glucose, G_daughter"
+  },
+  "K_G6P_bio": {
+   "value": 0.01,
+   "units": "millimolar",
+   "source": "unreferenced_placeholder",
+   "status": "placeholder",
+   "note": "G6P at which biosynthesis takes the daughter's carbon at half rate: a guard that stops growth before G6P runs out, 1% below the resting G6P of 1 mM (a choice, not a measured affinity)"
   },
   "c_poly": {
    "value": 4.0,

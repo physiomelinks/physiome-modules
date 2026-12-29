@@ -37,6 +37,13 @@
         ]
       },
       {
+        "port_type": "G6P_port",
+        "variables": [
+          "C_G6P",
+          "j_G6P_bio"
+        ]
+      },
+      {
         "port_type": "membrane_area",
         "variables": [
           "A_mem"
@@ -633,6 +640,42 @@
       ],
       [
         "j_Pi_bio",
+        "mol_per_s",
+        "access",
+        "variable"
+      ],
+      [
+        "C_G6P",
+        "millimolar",
+        "access",
+        "boundary_condition"
+      ],
+      [
+        "G_daughter",
+        "mole",
+        "access",
+        "constant"
+      ],
+      [
+        "K_G6P_bio",
+        "millimolar",
+        "access",
+        "constant"
+      ],
+      [
+        "f_G6P_bio",
+        "dimensionless",
+        "access",
+        "variable"
+      ],
+      [
+        "J_carbon",
+        "mol_per_s",
+        "access",
+        "variable"
+      ],
+      [
+        "j_G6P_bio",
         "mol_per_s",
         "access",
         "variable"

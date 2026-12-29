@@ -16,6 +16,6 @@
  "c_nt_recycle": {"value": 2.0, "units": "dimensionless", "data_reference": "definitional; NMP -> NDP -> NTP costs 2 ~P", "sourced": "no"},
  "c_nt_denovo": {"value": 50.0, "units": "dimensionless", "data_reference": "lynch2015bioenergetic; of order 50 ~P per nucleotide made from glucose", "sourced": "no"},
  "aa_ribo": {"value": 7500.0, "units": "dimensionless", "data_reference": "unreferenced_placeholder; amino acids in the ~54 proteins of one E. coli ribosome, of order 7,500 (from memory)", "sourced": "no"},
- "c_aa_build": {"value": 28.0, "units": "dimensionless", "data_reference": "derived: c_syn + c_poly (c_syn: akashi2002metabolic, placeholder; c_poly: definitional, definitional)", "sourced": "no"},
+ "c_aa_build": {"value": 17.71178678301872, "units": "dimensionless", "data_reference": "derived: c_syn + c_poly (Y_ATP_ferm: hempfling1975effects, sourced; cell_density: unreferenced_placeholder, placeholder; dry_fraction: unreferenced_placeholder, placeholder; c_poly: definitional, definitional)", "sourced": "no"},
  "N_A": {"value": 6.02214076e+23, "units": "per_mol", "data_reference": "definitional; Avogadro constant (exact)", "sourced": "no"}
 }

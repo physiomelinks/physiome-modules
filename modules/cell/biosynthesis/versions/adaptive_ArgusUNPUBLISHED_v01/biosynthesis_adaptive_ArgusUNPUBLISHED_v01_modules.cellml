@@ -170,6 +170,17 @@
         <variable name="j_ATP_bio" public_interface="out" units="mol_per_s"/>
         <variable name="j_ADP_bio" public_interface="out" units="mol_per_s"/>
         <variable name="j_Pi_bio" public_interface="out" units="mol_per_s"/>
+        <!-- cytosol G6P (G6P_port) -->
+        <variable name="C_G6P" public_interface="in" units="millimolar"/>
+        <!-- glucose built into a daughter: her carbon -->
+        <variable name="G_daughter" public_interface="in" units="mole"/>
+        <!-- G6P at which the daughter's carbon is taken at half rate -->
+        <variable name="K_G6P_bio" public_interface="in" units="millimolar"/>
+        <!-- growth stops as G6P runs out: C_G6P / (K_G6P_bio + C_G6P) -->
+        <variable name="f_G6P_bio" public_interface="out" units="dimensionless"/>
+        <!-- glucose built into the daughter, taken as G6P (its phosphate freed as Pi) -->
+        <variable name="J_carbon" public_interface="out" units="mol_per_s"/>
+        <variable name="j_G6P_bio" public_interface="out" units="mol_per_s"/>
         <!-- regulation by ATP, 0-1, 1 at and above rest (growth_regulation port) -->
         <variable name="f_ATP_reg" public_interface="in" units="dimensionless"/>
         <!-- regulation by G6P, 0-1, 1 at and above rest (growth_regulation port) -->
@@ -928,11 +939,38 @@
             </apply>
             <apply>
                 <eq/>
+                <ci>f_G6P_bio</ci>
+                <apply>
+                    <divide/>
+                    <ci>C_G6P</ci>
+                    <apply>
+                        <plus/>
+                        <ci>K_G6P_bio</ci>
+                        <ci>C_G6P</ci>
+                    </apply>
+                </apply>
+            </apply>
+            <apply>
+                <eq/>
                 <ci>J_growth_used</ci>
                 <apply>
                     <times/>
                     <ci>J_growth</ci>
                     <ci>f_ATP_bio</ci>
+                    <ci>f_G6P_bio</ci>
+                </apply>
+            </apply>
+            <apply>
+                <eq/>
+                <ci>J_carbon</ci>
+                <apply>
+                    <divide/>
+                    <apply>
+                        <times/>
+                        <ci>J_growth_used</ci>
+                        <ci>G_daughter</ci>
+                    </apply>
+                    <ci>M_daughter</ci>
                 </apply>
             </apply>
             <apply>
@@ -1024,7 +1062,19 @@
             <apply>
                 <eq/>
                 <ci>j_Pi_bio</ci>
-                <ci>J_ATP_bio</ci>
+                <apply>
+                    <plus/>
+                    <ci>J_ATP_bio</ci>
+                    <ci>J_carbon</ci>
+                </apply>
+            </apply>
+            <apply>
+                <eq/>
+                <ci>j_G6P_bio</ci>
+                <apply>
+                    <minus/>
+                    <ci>J_carbon</ci>
+                </apply>
             </apply>
             <apply>
                 <eq/>

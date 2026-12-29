@@ -25,3 +25,4 @@ modules/**/instances/*/*.omex
 # a workflow run started inside CUFLynx writes beside the workflow (physiome_modules_testing.system.NOT_INPUT_DIRS)
 **/parameterisations/default/output/
 **/parameterisations/default/workflow_output/
+/param_id_output/

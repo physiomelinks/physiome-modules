@@ -72,6 +72,7 @@
     "mod/bio/D_ribo",
     "mod/bio/D_energy",
     "mod/bio/P_growth",
+    "mod/bio/J_carbon",
     "mod/bio/J_ATP_bio",
     "mod/bio/M_build_bio",
     "mod/bio/M_daughter",

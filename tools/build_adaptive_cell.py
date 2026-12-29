@@ -325,7 +325,7 @@ _x_lac = 1.0 / par('lactate_exporter_headroom')                  # exporter satu
 LAC_I = K_LAC_T * _x_lac / (1 - _x_lac) * H_REF / H_I
 
 # ---- protein expression: ATP to keep (turn over) and to build each transport protein and the rest of the proteome
-C_SYN, C_POLY, C_DEG, C_RECYCLE = par('c_syn'), par('c_poly'), par('c_deg'), par('c_recycle')
+C_POLY, C_DEG, C_RECYCLE = par('c_poly'), par('c_deg'), par('c_recycle')
 K_DEG = par('k_deg')
 PROTEOME_PER_UM3, L_PROTEOME = par('proteome_per_um3'), par('L_proteome')
 GLYCOLYTIC_SHARE = par('glycolytic_share')
@@ -355,7 +355,7 @@ PROTEINS = {
                      '(1 - glycolytic_share) x proteome_per_um3 x cell volume', 'glycolytic_share', 'proteome_per_um3'),
                  'proteome_per_um3 x cell volume, less the glycolytic enzymes'),
 }
-C_MAINT, C_BUILD = C_POLY + C_DEG + C_RECYCLE, C_SYN + C_POLY
+C_MAINT = C_POLY + C_DEG + C_RECYCLE
 R_PROT = sum(n * L for _, L, n, _ in PROTEINS.values()) * C_MAINT * K_DEG / NA     # mol ATP/s at rest
 # ---- biosynthesis: RNA, ribosomes, lipids, DNA, growth, damage and repair (ATP in mol/s, costs in ~P)
 VOL_UM3 = VOL * 1e18
@@ -384,10 +384,23 @@ BIO['n_lipid'] = 2 * A_SURFACE / BIO['area_per_lipid']
 J_RNA = BIO['n_mRNA'] * BIO['L_mRNA'] * BIO['c_nt_recycle'] * math.log(2) / BIO['t_half_mRNA'] / NA
 J_RIBO = BIO['n_ribo'] * BIO['L_rRNA'] * BIO['c_nt_recycle'] * BIO['k_ribo'] / NA
 J_LIPID = BIO['n_lipid'] * BIO['c_lipid'] * BIO['k_lipid'] / NA
-M_BUILD_PROT = sum(n * L for _, L, n, _ in PROTEINS.values()) * C_BUILD / NA
 M_BUILD_RNA = (BIO['n_mRNA'] * BIO['L_mRNA'] + BIO['n_ribo'] * BIO['L_rRNA']) * BIO['c_nt_denovo'] / NA
 M_BUILD_LIPID = BIO['n_lipid'] * BIO['c_lipid'] / NA
 M_BUILD_DNA = BIO['genome_nt'] * BIO['c_nt_denovo'] / NA
+# a daughter costs the measured fermentative growth yield on ATP: c_syn, the ATP per amino acid made, is what the
+# proteins' share of it leaves; her carbon is taken from G6P on top (G_daughter), so it is not charged again as ATP
+DRY_MASS = VOL * 1e6 * par('cell_density') * par('dry_fraction')   # g
+N_AA_REST = sum(n * L for _, L, n, _ in PROTEINS.values())
+C_SYN = der((DRY_MASS / par('Y_ATP_ferm') - M_BUILD_RNA - M_BUILD_LIPID - M_BUILD_DNA) * NA / N_AA_REST - C_POLY,
+            'the daughter costs the measured yield, cell volume x cell_density x dry_fraction / Y_ATP_ferm: what her RNA, '
+            'lipids and DNA leave, per amino acid of the resting proteins, less c_poly', 'cell_density', 'dry_fraction',
+            'Y_ATP_ferm', 'c_poly')
+assert C_SYN > C_RECYCLE, 'making an amino acid must cost more than recycling one'
+C_BUILD = C_SYN + C_POLY
+G_DAUGHTER = der(DRY_MASS * par('carbon_fraction_dry') / (6 * 12.011), 'cell volume x cell_density x dry_fraction x '
+                 'carbon_fraction_dry / 72.066 g of carbon per mol glucose', 'cell_density', 'dry_fraction',
+                 'carbon_fraction_dry')
+M_BUILD_PROT = N_AA_REST * C_BUILD / NA
 M_DAUGHTER = M_BUILD_PROT + M_BUILD_RNA + M_BUILD_LIPID + M_BUILD_DNA
 C_REPAIR = der(BIO['repair_cost_fraction'] * M_DAUGHTER, 'repair_cost_fraction x the daughter\'s itemised cost', 'repair_cost_fraction')                   # mol ATP to repair a whole unit of damage
 R_REP_MAX = der(BIO['r_rep_ratio'] * BIO['r_dmg'], 'repair_capacity_ratio / damage_lifetime', 'repair_capacity_ratio', 'damage_lifetime')
@@ -761,6 +774,12 @@ register_bib({
                                 journal='Proceedings of the National Academy of Sciences', year='2002', volume='99',
                                 number='6', pages='3695--3700', doi='10.1073/pnas.062526999',
                                 note='Biosynthetic cost 12-74 high-energy phosphate bonds per amino acid in E. coli'),
+    'hempfling1975effects': dict(type='article', author='Hempfling, W. P. and Mainzer, S. E.',
+                                 title='Effects of varying the carbon source limiting growth on yield and maintenance '
+                                       'characteristics of Escherichia coli in continuous culture',
+                                 journal='Journal of Bacteriology', year='1975', volume='123', number='3',
+                                 pages='1076--1087', doi='10.1128/jb.123.3.1076-1087.1975',
+                                 note='Anaerobic glucose-limited continuous culture: Y_ATP 10.3 g dry weight per mol ATP'),
     'cao2011crystal': dict(type='article',
                            author='Cao, Yu and Jin, Xiangshu and Huang, Hua and Derebe, Mehabaw Getahun and Levin, Elena J. '
                                   'and Kabaleeswaran, Venkataraman and Pan, Yaping and Punta, Marco and Love, James and '
@@ -2746,7 +2765,7 @@ write_version('cell', 'protein_pool', 'protein_pool', pool_vars, pool_eqs,
                   'unconnected); the game sets the switches reg_on_s (0 or 1; all 0 by default, so R_reg = 1 exactly and '
                   'the target is the player\'s). Regulation changes the target, and through it what is replaced.'),
                'parameterisation_notes': {k: f'{PROTEINS[k][0]}: {PROTEINS[k][3]}' for k in PROTEINS}},
-              ['argus2026unpublished', 'akashi2002metabolic', 'lynch2015bioenergetic', 'milo2010bionumbers',
+              ['argus2026unpublished', 'akashi2002metabolic', 'hempfling1975effects', 'lynch2015bioenergetic', 'milo2010bionumbers',
                'maurizi1992proteases', 'willetts1967intracellular', 'gupta2024global', 'bernstein2002global',
                'kenniston2003linkage', 'purcell2012temperature', 'herman1995degradation', 'zhou1998regulation'], POOL_V,
               extra_instances=pool_extra)
@@ -2837,7 +2856,7 @@ write_version('cell', 'protein_pool', 'protein_pool_membrane_share', share_vars,
                                 if k in PROTEINS},
                              **{k: f'{CARRIERS[k][0]}: none at start; n_0 = the calibrated cell\'s Glf copies'
                                 for k in CARRIERS}}},
-              ['argus2026unpublished', 'akashi2002metabolic', 'lynch2015bioenergetic', 'milo2010bionumbers',
+              ['argus2026unpublished', 'akashi2002metabolic', 'hempfling1975effects', 'lynch2015bioenergetic', 'milo2010bionumbers',
                'maurizi1992proteases', 'gupta2024global', 'bernstein2002global', 'willetts1967intracellular',
                'kenniston2003linkage', 'purcell2012temperature', 'herman1995degradation', 'zhou1998regulation'], POOL_SHARE_V,
               extra_instances=share_extra)
@@ -2846,9 +2865,9 @@ write_version('cell', 'protein_pool', 'protein_pool_membrane_share', share_vars,
 # the most ATP the ribosomes can turn into new protein, in multiples of the resting turnover
 BUILD_CAPACITY = der(BIO['n_ribo'] * par('k_elong') * par('ribosome_active_fraction') * C_BUILD / NA / R_TOT,
                      'ribosomes x k_elong x ribosome_active_fraction x (c_syn + c_poly) / N_A / the resting ATP turnover',
-                     'ribosomes_per_um3', 'k_elong', 'ribosome_active_fraction', 'c_syn', 'maintenance_coefficient')
+                     'ribosomes_per_um3', 'k_elong', 'ribosome_active_fraction', 'Y_ATP_ferm', 'cell_density', 'dry_fraction', 'maintenance_coefficient')
 # the most amino acids per second the cell's proteases can remove: proteolysis_capacity x the resting cell's protein
-AA_REST = sum(n * L for _, L, n, _ in PROTEINS.values())
+AA_REST = N_AA_REST
 Q_PROT_MAX = der(par('proteolysis_capacity') * AA_REST, 'proteolysis_capacity x the amino acids in the resting cell\'s '
                  'proteins (sum of n_0 L over its pools)', 'proteolysis_capacity', 'proteome_per_um3', 'L_proteome')
 # recycled amino acids at which half of a new copy's amino acids come from them, as a count in the cell
@@ -3427,6 +3446,12 @@ bio_vars = [
     ('M_build_bio', 'mole', 'out', None, 'ATP to build a daughter\'s RNA, lipids and DNA (proteins: protein_expression)'),
     ('j_ATP_bio', 'mol_per_s', 'out', None, None), ('j_ADP_bio', 'mol_per_s', 'out', None, None),
     ('j_Pi_bio', 'mol_per_s', 'out', None, None),
+    ('C_G6P', 'millimolar', 'in', None, 'cytosol G6P (G6P_port)'),
+    ('G_daughter', 'mole', 'in', None, 'glucose built into a daughter: her carbon'),
+    ('K_G6P_bio', 'millimolar', 'in', None, 'G6P at which the daughter\'s carbon is taken at half rate'),
+    ('f_G6P_bio', 'dimensionless', 'out', None, 'growth stops as G6P runs out: C_G6P / (K_G6P_bio + C_G6P)'),
+    ('J_carbon', 'mol_per_s', 'out', None, 'glucose built into the daughter, taken as G6P (its phosphate freed as Pi)'),
+    ('j_G6P_bio', 'mol_per_s', 'out', None, None),
 ] + (reg_vars('growth', 'growth_regulation')
      + reg_switch_vars('RNA and lipid upkeep (mRNA and rRNA turnover, lipid turnover)', '_upkeep')
      + reg_switch_vars('repair', '_repair'))
@@ -3463,12 +3488,16 @@ bio_eqs = [
     ('M_build_protein', 'M_build_in'),
     ('R_reg', REG_EXPR),
     ('J_growth', 'growth_level * J_ref * f_T * throttle * R_reg'),
-    ('J_growth_used', 'J_growth * f_ATP_bio'),
+    ('f_G6P_bio', 'C_G6P / (K_G6P_bio + C_G6P)'),
+    ('J_growth_used', 'J_growth * f_ATP_bio * f_G6P_bio'),
+    # her carbon goes in with her ATP: G6P + H2O -> glucose unit + Pi, G_daughter in all
+    ('J_carbon', 'J_growth_used * G_daughter / M_daughter'),
     ('M_daughter', 'M_build_bio + M_build_protein'),
     ('growth_progress', 'P_growth / M_daughter'), ('glycogen_progress', 'M_glyc_ATP / M_daughter'),
     ('J_ATP_bio', 'J_RNA + J_ATP_ribo_in + J_lipid + J_repair + J_growth_used'),
     ('M_build_bio', '((n_mRNA * L_mRNA + n_ribo * L_rRNA + genome_nt) * c_nt_denovo + n_lipid * c_lipid) / N_A'),
-    ('j_ATP_bio', '-J_ATP_bio'), ('j_ADP_bio', 'J_ATP_bio'), ('j_Pi_bio', 'J_ATP_bio'),
+    ('j_ATP_bio', '-J_ATP_bio'), ('j_ADP_bio', 'J_ATP_bio'), ('j_Pi_bio', 'J_ATP_bio + J_carbon'),
+    ('j_G6P_bio', '-J_carbon'),
     ('d/dt D_phys', 'R_dmg_phys - R_rep_phys'),
     ('d/dt D_rad', 'R_dmg_rad - R_rep_rad'),
     ('d/dt D_ribo', 'R_dmg_ribo - R_rep_ribo'),
@@ -3476,7 +3505,7 @@ bio_eqs = [
     ('d/dt P_growth', 'J_growth_used'),
 ]
 bio_roles = {v[0]: ('variable' if v[2] == 'out' else 'constant') for v in bio_vars if v[0] != 't'}
-bio_roles.update({n: 'boundary_condition' for n in ('ATP', 'ADP', 'Pi', 'A_mem', 'repair_level', 'growth_level',
+bio_roles.update({n: 'boundary_condition' for n in ('ATP', 'ADP', 'Pi', 'C_G6P', 'A_mem', 'repair_level', 'growth_level',
                                                     'M_glyc_ATP', 'Cai', 'Ki', 'r_dmg_phys', 'dose_rate', 'R_reg_maint',
                                                     'J_ATP_ribo_in')})
 bio_roles['M_build_in'] = 'variable'   # summed from the pools
@@ -3536,6 +3565,9 @@ bio_params = [
     ('D_ribo_init', D_REST, 'calibrated: steady wear at full repair', False),
     ('D_energy_init', 0.0, 'definitional; no de-energisation damage at start', False),
     ('P_init', 0.0, 'definitional; no daughter under way', False),
+    ('C_G6P', G6P_I, f'{PH}; port only', False),
+    ('G_daughter', G_DAUGHTER, '', False),
+    ('K_G6P_bio', par('K_G6P_bio'), '', False),
 ] + REG_ROWS + reg_switch_rows('_upkeep') + reg_switch_rows('_repair')
 bio_inv = [
     {'description': 'costs and the ATP port balance (exact): the upkeep paid is u_upkeep = 1 - max(0, 1 - f_ATP_bio '
@@ -3552,6 +3584,13 @@ bio_inv = [
              ' and np.allclose(R_repair, R_rep_phys + R_rep_rad + R_rep_ribo + R_rep_energy, rtol=1e-12, atol=1e-30) and '
              'np.allclose(J_repair, R_repair*C_repair, rtol=1e-12, atol=0) and '
              'np.allclose(j_ATP_bio, -J_ATP_bio, rtol=1e-12, atol=0) and np.allclose(j_ADP_bio, J_ATP_bio, rtol=1e-12, atol=0)'},
+    {'description': 'the daughter\'s carbon goes in with her ATP (exact): J_carbon = J_growth_used G_daughter / M_daughter, '
+                    'taken as G6P with its phosphate freed, j_G6P = -J_carbon, j_Pi = J_ATP_bio + J_carbon; growth stops as '
+                    'G6P runs out, J_growth_used = J_growth f_ATP_bio C_G6P / (K_G6P_bio + C_G6P)',
+     'expr': 'np.allclose(J_carbon, J_growth_used*G_daughter/M_daughter, rtol=1e-12, atol=0) and '
+             'np.allclose(j_G6P_bio, -J_carbon, rtol=1e-12, atol=0) and '
+             'np.allclose(j_Pi_bio, J_ATP_bio + J_carbon, rtol=1e-12, atol=0) and '
+             'np.allclose(J_growth_used, J_growth*f_ATP_bio*C_G6P/(K_G6P_bio + C_G6P), rtol=1e-12, atol=0)'},
     {'description': 'growth is asked in multiples of the resting turnover, throttled and regulated: J_growth = '
                     'growth_level J_ref throttle R_reg; the daughter costs M_build_bio + M_build_protein; progress = P_growth / M_daughter, glycogen '
                     'progress = M_glyc_ATP / M_daughter (exact)',
@@ -3596,6 +3635,8 @@ write_version('cell', 'biosynthesis', 'biosynthesis_fermenter', bio_vars, bio_eq
               {'required_citations': ['argus2026unpublished'], 'exit_ports': [], 'entrance_ports': [],
                'general_ports': [{'port_type': 'ATP_hydrolysis_port',
                                   'variables': ['ATP', 'ADP', 'Pi', 'j_ATP_bio', 'j_ADP_bio', 'j_Pi_bio']},
+                                 # the daughter's carbon, from the cytosol's G6P
+                                 {'port_type': 'G6P_port', 'variables': ['C_G6P', 'j_G6P_bio']},
                                  {'port_type': 'membrane_area', 'variables': ['A_mem']},
                                  {'port_type': 'daughter_share', 'variables': ['M_build_in'], 'multi_port': 'sum'},
                                  {'port_type': 'glycogen_store', 'variables': ['M_glyc_ATP']},
@@ -3612,7 +3653,7 @@ write_version('cell', 'biosynthesis', 'biosynthesis_fermenter', bio_vars, bio_eq
                'outputs': ['D', 'D_phys', 'D_rad', 'D_ribo', 'D_energy', 'f_Ca_dmg', 'f_K_dmg', 'f_energy_dmg',
                            'R_dmg_ribo', 'R_dmg_rad', 'R_dmg_energy', 'R_rep_phys', 'R_rep_rad', 'R_rep_ribo', 'R_rep_energy', 'P_growth', 'J_RNA', 'J_lipid', 'R_repair', 'J_repair',
                            'R_dmg_phys', 'R_dmg_lipid', 'R_dmg_qc', 'u_upkeep', 'x_unpaid',
-                           'J_growth', 'J_growth_used',
+                           'J_growth', 'J_growth_used', 'f_G6P_bio', 'J_carbon', 'j_G6P_bio', 'j_Pi_bio',
                            'M_daughter', 'growth_progress', 'glycogen_progress', 'throttle', 'x_ATP', 'M_build_protein',
                            'J_ATP_bio', 'M_build_bio', 'j_ATP_bio', 'j_ADP_bio', 'f_ATP_bio', 'n_lipid', 'R_reg',
                            'R_reg_upkeep', 'R_reg_repair'],
@@ -3621,7 +3662,7 @@ write_version('cell', 'biosynthesis', 'biosynthesis_fermenter', bio_vars, bio_eq
                                   'reg_on_ATP_upkeep': 1.0, 'reg_on_ATP_repair': 1.0, 'R_reg_maint': 0.4},
                'invariants': bio_inv,
                'bc_sweep': {'ranges': {'T': [273.15, 313.15], 'repair_level': [0.0, 1.0], 'growth_level': [0.0, 20.0],
-                                       'ATP': [0.0, 12.0], 'f_ATP_reg': [0.0, 1.0], 'Cai': [0.0, 5.0], 'Ki': [0.0, 250.0],
+                                       'ATP': [0.0, 12.0], 'C_G6P': [0.0, 10.0], 'f_ATP_reg': [0.0, 1.0], 'Cai': [0.0, 5.0], 'Ki': [0.0, 250.0],
                                        'r_dmg_phys': [0.0, 1e-3], 'dose_rate': [0.0, 1.0], 'R_reg_maint': [0.0, 1.0]},
                             'rationale': 'temperatures 0-40 C; repair level and growth over the ranges the game offers; '
                                          'Cai from rest to a dead cell\'s (~2 mM), Ki from none to rest; an attack '
@@ -3674,7 +3715,7 @@ write_version('cell', 'biosynthesis', 'biosynthesis_fermenter', bio_vars, bio_eq
                   'accumulate, cutting the upkeep damages the envelope and loses ribosomes that are rebuilt slowly and at '
                   'de novo cost once it is paid again, and cutting the maintenance ATPase damages ribosomes and proteins. '
                   'At rest (f = 1) none of these terms moves.')},
-              ['argus2026unpublished', 'milo2010bionumbers', 'bernstein2002global', 'lynch2015bioenergetic',
+              ['argus2026unpublished', 'hempfling1975effects', 'milo2010bionumbers', 'bernstein2002global', 'lynch2015bioenergetic',
                'bennett2009absolute', 'potrykus2008still'], V_NEW)
 
 # ------------------------------------------------------------------ 6e. ribosomes: lost when their upkeep is unpaid, rebuilt
@@ -3730,7 +3771,7 @@ rib_params = [
     ('c_nt_recycle', BIO['c_nt_recycle'], 'definitional; NMP -> NDP -> NTP costs 2 ~P', False),
     ('c_nt_denovo', BIO['c_nt_denovo'], '', False),
     ('aa_ribo', BIO['aa_ribo'], '', False),
-    ('c_aa_build', der(C_SYN + C_POLY, 'c_syn + c_poly', 'c_syn', 'c_poly'), '', False),
+    ('c_aa_build', der(C_SYN + C_POLY, 'c_syn + c_poly', 'Y_ATP_ferm', 'cell_density', 'dry_fraction', 'c_poly'), '', False),
     ('N_A', NA, 'definitional; Avogadro constant', True),
 ]
 rib_inv = [
@@ -4013,14 +4054,14 @@ def cell_invariants(names, steady):
     if carriers:
         glc_in = ' + '.join([m('membrane_face', 'J_glc')] + [m(c, 'J_glc') for c in carriers])
         inv += [
-            {'description': 'carbon is conserved through every glucose carrier and the matrix exported: Vol d(6 glc + '
-                            '6 G6P + 3 lac + 6 glycogen) = int (6 sum J_glc + 3 J_lac - 6 J_mx) dt (relative 1e-5: '
-                            'trapezoid integration of the logged fluxes)',
+            {'description': 'carbon is conserved through every glucose carrier, the matrix exported and the daughter: '
+                            'Vol d(6 glc + 6 G6P + 3 lac + 6 glycogen) = int (6 sum J_glc + 3 J_lac - 6 J_mx - 6 J_carbon) '
+                            'dt (relative 1e-5: trapezoid integration of the logged fluxes)',
              'expr': f'abs({VOL0}*(6*{D(m("cytosol", "C_glc"))} + 6*{D(m("cytosol", "C_G6P"))} + '
                      f'3*{D(m("cytosol", "C_lac"))} + 6*{D(m("cytosol", "C_glyc"))}) - np.trapezoid(6*({glc_in}) + '
-                     f'3*{m("membrane_face", "J_lac")} - 6*{m("cytosol", "J_mx")}, t)) '
+                     f'3*{m("membrane_face", "J_lac")} - 6*{m("cytosol", "J_mx")} - 6*{m("bio", "J_carbon")}, t)) '
                      f'<= 1e-5*np.trapezoid(np.abs(6*({glc_in})) + np.abs(3*{m("membrane_face", "J_lac")}) + '
-                     f'np.abs(6*{m("cytosol", "J_mx")}), t) + 1e-30'},
+                     f'np.abs(6*{m("cytosol", "J_mx")}) + np.abs(6*{m("bio", "J_carbon")}), t) + 1e-30'},
             {'description': 'the carriers\' costs follow their stoichiometry (exact): one PEP (ATP equivalent) per '
                             'glucose for the PTS, which delivers it as G6P, n_P ATP per glucose for the ABC importer, one '
                             'H+ per glucose for the symporter',
@@ -4064,7 +4105,7 @@ def cell_outputs(names):
             ('protein', 'J_prot_total'), ('protein', 'J_saved_total'), ('protein', 'J_cat'), ('protein', 'J_recycled'),
             ('protein', 'N_aa'), ('protein', 'phi_aa'), ('protein', 's_prot'), ('protein', 'Q_aa_rel_total'),
             ('protein', 'Q_aa_use_total'), ('protein', 'r_aa_cat'),
-            ('bio', 'D'), ('bio', 'D_phys'), ('bio', 'D_rad'), ('bio', 'D_ribo'), ('bio', 'D_energy'), ('bio', 'P_growth'), ('bio', 'J_ATP_bio'), ('bio', 'M_build_bio'), ('bio', 'M_daughter'),
+            ('bio', 'D'), ('bio', 'D_phys'), ('bio', 'D_rad'), ('bio', 'D_ribo'), ('bio', 'D_energy'), ('bio', 'P_growth'), ('bio', 'J_carbon'), ('bio', 'J_ATP_bio'), ('bio', 'M_build_bio'), ('bio', 'M_daughter'),
             ('bio', 'growth_progress'), ('bio', 'R_reg')] + [('reg', f_) for f_ in REG_F]
     if 'i_H_ATPase' in names:
         base += [('i_K_Trk', 'i_leak_K'), ('i_H_ATPase', 'i_H_ATPase'), ('i_H_ATPase', 'v_ATP_H'),

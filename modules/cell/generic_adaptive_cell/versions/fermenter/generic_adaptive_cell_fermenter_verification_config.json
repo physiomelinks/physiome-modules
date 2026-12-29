@@ -72,6 +72,7 @@
     "mod/bio/D_ribo",
     "mod/bio/D_energy",
     "mod/bio/P_growth",
+    "mod/bio/J_carbon",
     "mod/bio/J_ATP_bio",
     "mod/bio/M_build_bio",
     "mod/bio/M_daughter",
@@ -195,8 +196,8 @@
       "expr": "np.all(mod__i_NaH__r_cycle*-(mod__membrane__V + mod__Na_K__E_Na - 2*mod__H__E_H) >= 0) and np.all(mod__i_KH__r_cycle*(mod__H__E_H - mod__Na_K__E_K) >= 0)"
     },
     {
-      "description": "carbon is conserved through every glucose carrier and the matrix exported: Vol d(6 glc + 6 G6P + 3 lac + 6 glycogen) = int (6 sum J_glc + 3 J_lac - 6 J_mx) dt (relative 1e-5: trapezoid integration of the logged fluxes)",
-      "expr": "abs(mod__membrane__Vol[0]*(6*(mod__cytosol__C_glc[-1] - mod__cytosol__C_glc[0]) + 6*(mod__cytosol__C_G6P[-1] - mod__cytosol__C_G6P[0]) + 3*(mod__cytosol__C_lac[-1] - mod__cytosol__C_lac[0]) + 6*(mod__cytosol__C_glyc[-1] - mod__cytosol__C_glyc[0])) - np.trapezoid(6*(mod__membrane_face__J_glc + mod__glc_PTS__J_glc + mod__glc_ABC__J_glc + mod__glc_GalP__J_glc) + 3*mod__membrane_face__J_lac - 6*mod__cytosol__J_mx, t)) <= 1e-5*np.trapezoid(np.abs(6*(mod__membrane_face__J_glc + mod__glc_PTS__J_glc + mod__glc_ABC__J_glc + mod__glc_GalP__J_glc)) + np.abs(3*mod__membrane_face__J_lac) + np.abs(6*mod__cytosol__J_mx), t) + 1e-30"
+      "description": "carbon is conserved through every glucose carrier, the matrix exported and the daughter: Vol d(6 glc + 6 G6P + 3 lac + 6 glycogen) = int (6 sum J_glc + 3 J_lac - 6 J_mx - 6 J_carbon) dt (relative 1e-5: trapezoid integration of the logged fluxes)",
+      "expr": "abs(mod__membrane__Vol[0]*(6*(mod__cytosol__C_glc[-1] - mod__cytosol__C_glc[0]) + 6*(mod__cytosol__C_G6P[-1] - mod__cytosol__C_G6P[0]) + 3*(mod__cytosol__C_lac[-1] - mod__cytosol__C_lac[0]) + 6*(mod__cytosol__C_glyc[-1] - mod__cytosol__C_glyc[0])) - np.trapezoid(6*(mod__membrane_face__J_glc + mod__glc_PTS__J_glc + mod__glc_ABC__J_glc + mod__glc_GalP__J_glc) + 3*mod__membrane_face__J_lac - 6*mod__cytosol__J_mx - 6*mod__bio__J_carbon, t)) <= 1e-5*np.trapezoid(np.abs(6*(mod__membrane_face__J_glc + mod__glc_PTS__J_glc + mod__glc_ABC__J_glc + mod__glc_GalP__J_glc)) + np.abs(3*mod__membrane_face__J_lac) + np.abs(6*mod__cytosol__J_mx) + np.abs(6*mod__bio__J_carbon), t) + 1e-30"
     },
     {
       "description": "the carriers' costs follow their stoichiometry (exact): one PEP (ATP equivalent) per glucose for the PTS, which delivers it as G6P, n_P ATP per glucose for the ABC importer, one H+ per glucose for the symporter",
