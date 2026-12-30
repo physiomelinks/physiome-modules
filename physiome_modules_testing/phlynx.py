@@ -49,7 +49,7 @@ def phlynx_dir():
 
 def cuflynx_bin():
     b = os.environ.get('CUFLYNX_BIN') or os.path.expanduser('~/software/CUFLynx')
-    if not os.access(b, os.X_OK):
+    if not (os.path.isfile(b) and os.access(b, os.X_OK)):
         raise PipelineUnavailable(f'no CUFLynx binary at {b} (set CUFLYNX_BIN)')
     return b
 

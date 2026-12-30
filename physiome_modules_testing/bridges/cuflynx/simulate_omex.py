@@ -228,7 +228,7 @@ def run(job, binary):
 
 if __name__ == '__main__':
     binary = os.environ.get('CUFLYNX_BIN') or DEFAULT_BIN
-    if not os.access(binary, os.X_OK):
+    if not (os.path.isfile(binary) and os.access(binary, os.X_OK)):
         print(f'BRIDGE_UNSUPPORTED: no CUFLynx binary at {binary} (set CUFLYNX_BIN)', file=sys.stderr)
         sys.exit(3)
     with open(sys.argv[1]) as f:
