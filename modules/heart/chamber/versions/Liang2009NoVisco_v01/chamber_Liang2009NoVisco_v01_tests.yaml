@@ -15,9 +15,11 @@ notes: 'Heart chamber with the time-varying elastance of Liang et al. 2009 (MBEC
   s/ml), as the circulatory_autogen model does, so the pressure differs from Liang''s where dV/dt is large (ejection and
   rapid filling).**
   The lv dead volume q_us stays Korakianitis''s 5 ml: calibrated with the afterload and preload to Liang''s P-V loop
-  (Fig. 4e EDV and ESV) in the validation loop with a contracting left atrium, it comes out at 5.3 ml (chamber
-  Liang2009NoVisco_v01) and 4.3 ml (Liang2009_v01), confirming it; q_us stays in the calibration as a check, not applied
-  (review 2026-10-12).
+  (Fig. 4e EDV and ESV) in the validation loop with a contracting left atrium, it comes out at 5.2 ml (chamber
+  Liang2009NoVisco_v01) and 4.2 ml (Liang2009_v01), confirming it; the committed calibration keeps it at 5 ml.
+  The validation loop''s aortic-root compliance is bounded at 2.44 ml/mmHg, the highest arterial compliance measured in 70
+  healthy people (marcus1994noninvasive, abstract), and the fit reaches the bound; the terminal''s is bounded to 0.4-3.5
+  ml/mmHg, a choice without a source, and is not determined by the data (1.4-1.8 ml/mmHg fit equally well).
   The phase chi (contraction, relaxation and diastole, piecewise linear in the beat phase, with chi_floor and the
   activation e = (1 - cos(2 pi chi_final))/2) is ArgusUnpublished work (argus2026unpublished): Liang''s activation is an
   explicit function of time (Eqs. 11-12); here it is a function of the clock''s beat phase s, chi_floor = P(s) and
@@ -30,10 +32,9 @@ expected_failures:
     2026-10-13 with CUFLynx run from source on a libcuflynx with #536: the archive loads and runs; its outputs match
     libcuflynx to 3.6e-6 (the pulmonary conduit''s valve flow pvc_module/v; the test''s tolerance is 1e-6), the stiff valve
     difference the heart archives also show.'
-  validation_test_baseline: 'lv: the peak LV pressure is 120.6 mmHg vs Liang''s 108 (target 97-119) at periodic steady state: without Liang''s
-    viscoelastic S dV/dt term (Eq. 9) the ejection pressure is 13 % high; chamber/Liang2009_v01, with the term, peaks at
-    115.6 mmHg and passes. The other held-out targets (minimum and end-diastolic pressure) and the calibration pass
-    (review 2026-10-12).'
+  validation_test_baseline: 'lv: the peak LV pressure is 123.0 mmHg vs Liang''s 108 (target 97-119) at periodic steady state: without Liang''s
+    viscoelastic S dV/dt term (Eq. 9) the ejection pressure is 14 % high; chamber/Liang2009_v01, with the term, peaks at
+    111.6 mmHg and passes. The other held-out targets (minimum and end-diastolic pressure) and the calibration pass.'
 review:
   summary: 'Reviewed 2026-10-09 to 2026-10-13 with Finbar Argus (was chamber/vv). Liang 2009 time-varying elastance without
     the viscoelastic term; parameterisations lv (default), rv, la, ra traced to Liang Table 2 and Korakianitis & Shi 2006
@@ -41,9 +42,10 @@ review:
   decisions:
   - 'tests: a cardiac_clock harness (was clamped, constant); 5 invariants; BC sweep with T 0.4-1.5 s; CVODE MaximumStep 1 ms
     (the piecewise phase rate mistimed beats without it); time-step test partial after a 30 s warm-up (first order across a switch)'
-  - 'validation: a left-heart loop with a contracting LA; afterload (compliance bounded to Liang''s ~1.5 ml/mmHg), preload
-    and q_us calibrated to Liang Fig. 4b and the Fig. 4e EDV/ESV at periodic steady state (spec periodic_steady_state);
-    the Fig. 4a LV pressure held out (nrmse 0.075); q_us stays Korakianitis''s 5 ml (the calibration confirms it)'
-  - 'the omitted viscoelastic S dV/dt is a bold departure: the peak LV pressure is 120.6 vs 108 mmHg (expected failure);
+  - 'validation: a left-heart loop with a contracting LA; afterload and preload calibrated to Liang Fig. 4b and the Fig. 4e EDV/ESV
+    at periodic steady state (spec periodic_steady_state); the Fig. 4a LV pressure held out (nrmse 0.058); q_us stays Korakianitis''s 5 ml (the calibration confirms it)'
+  - 'the omitted viscoelastic S dV/dt is a bold departure: the peak LV pressure is 123.0 vs 108 mmHg (expected failure);
     chamber/Liang2009_v01 has the term'
   - 'creator Finbar Argus; the gated phase variable chi is ArgusUnpublished work'
+  - 'lv validation refitted 2026-12-30 with the terminal''s outlet at 1066 Pa, q_us fixed at 5 ml and the compliance bounds in
+    the notes (Finbar Argus, Q-0836 and Q-0841): the aortic pressure is 106/80 mmHg (Liang 105/79)'

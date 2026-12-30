@@ -1,22 +1,21 @@
 {
  "parameterisation": "lv",
  "version": "chamber/Liang2009_v01",
- "date": "2026-10-12",
+ "date": "2026-12-30",
  "passed": true,
- "summary": "start nominal -> systemic_T/R_T=1.836e+08, systemic_T/C_T=1.134e-08, aortic_root/R=1.46e+05, aortic_root/C=9.999e-09, q_us=1.219e-06, pv_p/P=1124 (prediction nrmse 0.0751)",
+ "summary": "start nominal -> systemic_T/R_T=1.625e+08, systemic_T/C_T=1.212e-08, aortic_root/R=3.491e+06, aortic_root/C=1.83e-08, pv_p/P=1092 (prediction nrmse 0.0475)",
  "method": "CMA-ES",
  "files": [
   "parameterisations/lv/lv_obs_data.json",
   "parameterisations/lv/lv_params_for_id.json"
  ],
- "cost": 1.382912819777519,
+ "cost": 0.17597325904519445,
  "calibrated_parameters": {
-  "systemic_T/R_T": 183635941.48614553,
-  "systemic_T/C_T": 1.1341120944462719e-08,
-  "aortic_root/R": 145958.8092557007,
-  "aortic_root/C": 9.999010781035373e-09,
-  "q_us": 1.2186393825707875e-06,
-  "pv_p/P": 1123.8410030276455
+  "systemic_T/R_T": 162545613.60583046,
+  "systemic_T/C_T": 1.2122010764735205e-08,
+  "aortic_root/R": 3491332.967847888,
+  "aortic_root/C": 1.8299998620067155e-08,
+  "pv_p/P": 1092.1853113626269
  },
  "runs": [
   {
@@ -25,26 +24,25 @@
     "rtol": 0.001,
     "pre_time": 30.0,
     "changes": {
-     "aortic_root__u": 8.912293783181727e-05,
-     "q": 7.796546478104647e-05,
-     "u": 0.00011721776505085554
+     "aortic_root__u": 2.699069108772025e-07,
+     "q": 2.710576645857439e-07,
+     "u": 4.379897319813561e-07
     }
    },
    "start": {},
    "calibrated_parameters": {
-    "systemic_T/R_T": 183635941.48614553,
-    "systemic_T/C_T": 1.1341120944462719e-08,
-    "aortic_root/R": 145958.8092557007,
-    "aortic_root/C": 9.999010781035373e-09,
-    "q_us": 1.2186393825707875e-06,
-    "pv_p/P": 1123.8410030276455
+    "systemic_T/R_T": 162545613.60583046,
+    "systemic_T/C_T": 1.2122010764735205e-08,
+    "aortic_root/R": 3491332.967847888,
+    "aortic_root/C": 1.8299998620067155e-08,
+    "pv_p/P": 1092.1853113626269
    },
-   "cost": 1.382912819777519,
+   "cost": 0.17597325904519445,
    "calibration_scores": {
-    "u": 0.07473325271776755
+    "u": 0.047291890278694515
    },
    "prediction_scores": {
-    "u": 0.07508432284351355
+    "u": 0.04750196290285092
    },
    "constant_items": {}
   }
