@@ -251,14 +251,14 @@
           [
             "aortic_root/R",
             "Js_per_m6",
-            "102598",
-            "calibrated (libcuflynx CMA-ES, 2026-10-12) with the lv features (liang2009multi Fig. 4b aortic pressure, Fig. 4e EDV/ESV) at periodic steady state (30 s warm-up), compliance bounded to Liang's ~1.5 ml/mmHg: parameterisations/lv/lv_obs_data.json, lv_calibration.json"
+            "3.96223e+06",
+            "calibrated (libcuflynx CMA-ES, 2027-01-02) with the lv features (liang2009multi Fig. 4b aortic pressure, Fig. 4e EDV/ESV) at periodic steady state (30 s warm-up), outlet at 1066 Pa: parameterisations/lv/lv_obs_data.json, lv_calibration.json"
           ],
           [
             "aortic_root/C",
             "m6_per_J",
-            "9.99986e-09",
-            "calibrated (libcuflynx CMA-ES, 2026-10-12) with the lv features (liang2009multi Fig. 4b aortic pressure, Fig. 4e EDV/ESV) at periodic steady state (30 s warm-up), compliance bounded to Liang's ~1.5 ml/mmHg: parameterisations/lv/lv_obs_data.json, lv_calibration.json"
+            "1.83e-08",
+            "calibrated (libcuflynx CMA-ES, 2027-01-02) with the lv features (liang2009multi Fig. 4b aortic pressure, Fig. 4e EDV/ESV) at periodic steady state (30 s warm-up), outlet at 1066 Pa; at its upper bound, 2.44 ml/mmHg, the highest arterial compliance of 70 healthy people (marcus1994noninvasive, abstract): parameterisations/lv/lv_obs_data.json, lv_calibration.json"
           ],
           [
             "aortic_root/u_ext",
@@ -287,14 +287,14 @@
           [
             "systemic_T/R_T",
             "Js_per_m6",
-            "1.87418e+08",
-            "calibrated (libcuflynx CMA-ES, 2026-10-12) with the lv features (liang2009multi Fig. 4b aortic pressure, Fig. 4e EDV/ESV) at periodic steady state (30 s warm-up), compliance bounded to Liang's ~1.5 ml/mmHg: parameterisations/lv/lv_obs_data.json, lv_calibration.json"
+            "1.62036e+08",
+            "calibrated (libcuflynx CMA-ES, 2027-01-02) with the lv features (liang2009multi Fig. 4b aortic pressure, Fig. 4e EDV/ESV) at periodic steady state (30 s warm-up), outlet at 1066 Pa: parameterisations/lv/lv_obs_data.json, lv_calibration.json"
           ],
           [
             "systemic_T/C_T",
             "m6_per_J",
-            "1.06705e-08",
-            "calibrated (libcuflynx CMA-ES, 2026-10-12) with the lv features (liang2009multi Fig. 4b aortic pressure, Fig. 4e EDV/ESV) at periodic steady state (30 s warm-up), compliance bounded to Liang's ~1.5 ml/mmHg: parameterisations/lv/lv_obs_data.json, lv_calibration.json"
+            "6.00049e-10",
+            "mcveigh1993vascular; abstract: 0.08 ml/mmHg, the mean oscillatory arterial compliance of 22 control subjects (95% CI 0.04-0.12)"
           ],
           [
             "systemic_T/I_T",
@@ -323,8 +323,8 @@
           [
             "pv_p/P",
             "J_per_m3",
-            "1111.97",
-            "calibrated (libcuflynx CMA-ES, 2026-10-12) with the lv features (liang2009multi Fig. 4b aortic pressure, Fig. 4e EDV/ESV) at periodic steady state (30 s warm-up), compliance bounded to Liang's ~1.5 ml/mmHg: parameterisations/lv/lv_obs_data.json, lv_calibration.json"
+            "1092.18",
+            "calibrated (libcuflynx CMA-ES, 2027-01-02) with the lv features (liang2009multi Fig. 4b aortic pressure, Fig. 4e EDV/ESV) at periodic steady state (30 s warm-up), outlet at 1066 Pa: parameterisations/lv/lv_obs_data.json, lv_calibration.json"
           ],
           [
             "pvc/M_rg",

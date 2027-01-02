@@ -1,22 +1,20 @@
 {
  "parameterisation": "lv",
  "version": "chamber/Liang2009NoVisco_v01",
- "date": "2026-10-12",
+ "date": "2027-01-02",
  "passed": true,
- "summary": "start nominal -> systemic_T/R_T=1.851e+08, systemic_T/C_T=1.111e-08, aortic_root/R=1.002e+05, aortic_root/C=1e-08, q_us=2.461e-06, pv_p/P=1074 (prediction nrmse 0.0761)",
+ "summary": "start nominal -> systemic_T/R_T=1.628e+08, aortic_root/R=1.88e+06, aortic_root/C=1.83e-08, pv_p/P=1058 (prediction nrmse 0.0573)",
  "method": "CMA-ES",
  "files": [
   "parameterisations/lv/lv_obs_data.json",
   "parameterisations/lv/lv_params_for_id.json"
  ],
- "cost": 1.4636028786046396,
+ "cost": 0.06886574907024177,
  "calibrated_parameters": {
-  "systemic_T/R_T": 185123766.2265153,
-  "systemic_T/C_T": 1.1112653636757753e-08,
-  "aortic_root/R": 100189.53749150099,
-  "aortic_root/C": 9.999930841649884e-09,
-  "q_us": 2.4613106810559335e-06,
-  "pv_p/P": 1074.0333368645272
+  "systemic_T/R_T": 162848000.0,
+  "aortic_root/R": 1879900.0,
+  "aortic_root/C": 1.83e-08,
+  "pv_p/P": 1058.05
  },
  "runs": [
   {
@@ -25,26 +23,24 @@
     "rtol": 0.001,
     "pre_time": 30.0,
     "changes": {
-     "aortic_root__u": 0.00014064290886522157,
-     "q": 0.000105555565672909,
-     "u": 0.00012025541083085056
+     "aortic_root__u": 5.6747610104621e-07,
+     "q": 1.4016844161146753e-07,
+     "u": 1.4302399494808276e-07
     }
    },
    "start": {},
    "calibrated_parameters": {
-    "systemic_T/R_T": 185123766.2265153,
-    "systemic_T/C_T": 1.1112653636757753e-08,
-    "aortic_root/R": 100189.53749150099,
-    "aortic_root/C": 9.999930841649884e-09,
-    "q_us": 2.4613106810559335e-06,
-    "pv_p/P": 1074.0333368645272
+    "systemic_T/R_T": 162848000.0,
+    "aortic_root/R": 1879900.0,
+    "aortic_root/C": 1.83e-08,
+    "pv_p/P": 1058.05
    },
-   "cost": 1.4636028786046396,
+   "cost": 0.06886574907024177,
    "calibration_scores": {
-    "u": 0.07576269477487456
+    "u": 0.0570734576894052
    },
    "prediction_scores": {
-    "u": 0.0761208666157609
+    "u": 0.05733568607686702
    },
    "constant_items": {}
   }
