@@ -12,8 +12,8 @@ notes: 'chamber/Liang2009NoVisco_v01 with the viscoelastic term of Liang et al. 
   (Fig. 4e EDV and ESV) in the validation loop with a contracting left atrium, it comes out at 5.2 ml (chamber
   Liang2009NoVisco_v01) and 4.2 ml (Liang2009_v01), confirming it; the committed calibration keeps it at 5 ml.
   The validation loop''s aortic-root compliance is bounded at 2.44 ml/mmHg, the highest arterial compliance measured in 70
-  healthy people (marcus1994noninvasive, abstract), and the fit reaches the bound; the terminal''s is bounded to 0.4-3.5
-  ml/mmHg, a choice without a source, and is not determined by the data (1.4-1.8 ml/mmHg fit equally well).
+  healthy people (marcus1994noninvasive, abstract), and the fit reaches the bound; the terminal''s is
+  held at 0.08 ml/mmHg, the mean oscillatory arterial compliance of 22 control subjects (mcveigh1993vascular, abstract).
   The phase chi (contraction, relaxation and diastole, piecewise linear in the beat phase, with chi_floor and the
   activation e = (1 - cos(2 pi chi_final))/2) is ArgusUnpublished work (argus2026unpublished): Liang''s activation is an
   explicit function of time (Eqs. 11-12); here it is a function of the clock''s beat phase s, chi_floor = P(s) and
@@ -32,7 +32,7 @@ review:
     (it does not; the validation loop''s missing atrial kick did). It reproduces Liang''s LV more closely.'
   decisions:
   - 'validation as chamber/Liang2009NoVisco_v01 (same loop, calibration and periodic steady state): all held-out targets pass
-    (peak 111.6 mmHg, Liang 108); held-out LV pressure nrmse 0.048'
+    (peak 111.5 mmHg, Liang 108); held-out LV pressure nrmse 0.047'
   - 'creator Finbar Argus; parameterisations as Liang2009NoVisco_v01 plus k_S = 500 s/m^3 (Liang Table 2)'
-  - 'lv validation refitted 2026-12-30 with the terminal''s outlet at 1066 Pa, q_us fixed at 5 ml and the compliance bounds in
-    the notes (Finbar Argus, Q-0836 and Q-0841): the aortic pressure is 106/80 mmHg (Liang 105/79)'
+  - 'lv validation refitted 2027-01-03 with the terminal''s outlet at 1066 Pa, q_us fixed at 5 ml and the compliances in
+    the notes (Finbar Argus, Q-0836, Q-0841 and Q-0846): the aortic pressure is 106/79 mmHg (Liang 105/79)'

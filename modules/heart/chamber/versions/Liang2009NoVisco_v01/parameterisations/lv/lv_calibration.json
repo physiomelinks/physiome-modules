@@ -1,21 +1,20 @@
 {
  "parameterisation": "lv",
  "version": "chamber/Liang2009NoVisco_v01",
- "date": "2026-12-30",
+ "date": "2027-01-02",
  "passed": true,
- "summary": "start nominal -> systemic_T/R_T=1.632e+08, systemic_T/C_T=1.304e-08, aortic_root/R=1.474e+06, aortic_root/C=1.83e-08, pv_p/P=1058 (prediction nrmse 0.0579)",
+ "summary": "start nominal -> systemic_T/R_T=1.628e+08, aortic_root/R=1.88e+06, aortic_root/C=1.83e-08, pv_p/P=1058 (prediction nrmse 0.0573)",
  "method": "CMA-ES",
  "files": [
   "parameterisations/lv/lv_obs_data.json",
   "parameterisations/lv/lv_params_for_id.json"
  ],
- "cost": 0.07737487570416199,
+ "cost": 0.06886574907024177,
  "calibrated_parameters": {
-  "systemic_T/R_T": 163226069.67515805,
-  "systemic_T/C_T": 1.3039957379694457e-08,
-  "aortic_root/R": 1474290.2142793038,
-  "aortic_root/C": 1.8299925726323994e-08,
-  "pv_p/P": 1058.0894682003536
+  "systemic_T/R_T": 162848000.0,
+  "aortic_root/R": 1879900.0,
+  "aortic_root/C": 1.83e-08,
+  "pv_p/P": 1058.05
  },
  "runs": [
   {
@@ -24,25 +23,24 @@
     "rtol": 0.001,
     "pre_time": 30.0,
     "changes": {
-     "aortic_root__u": 1.043562878779945e-06,
-     "q": 2.632476715195877e-07,
-     "u": 4.702271359586684e-07
+     "aortic_root__u": 5.6747610104621e-07,
+     "q": 1.4016844161146753e-07,
+     "u": 1.4302399494808276e-07
     }
    },
    "start": {},
    "calibrated_parameters": {
-    "systemic_T/R_T": 163226069.67515805,
-    "systemic_T/C_T": 1.3039957379694457e-08,
-    "aortic_root/R": 1474290.2142793038,
-    "aortic_root/C": 1.8299925726323994e-08,
-    "pv_p/P": 1058.0894682003536
+    "systemic_T/R_T": 162848000.0,
+    "aortic_root/R": 1879900.0,
+    "aortic_root/C": 1.83e-08,
+    "pv_p/P": 1058.05
    },
-   "cost": 0.07737487570416199,
+   "cost": 0.06886574907024177,
    "calibration_scores": {
-    "u": 0.057619481931081816
+    "u": 0.0570734576894052
    },
    "prediction_scores": {
-    "u": 0.05788463752938888
+    "u": 0.05733568607686702
    },
    "constant_items": {}
   }
